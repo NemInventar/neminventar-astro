@@ -3598,21 +3598,29 @@
    }
   ],
   "image_alts": {
-   "/billeder/designer-eksempler/skabsvaeg-massiv-eg.jpg": {
-    "alt": "Three wardrobes in solid oak with inset doors, the middle one open with a hanging rail and two finger-jointed drawers",
-    "caption": "Wardrobes in solid oak with inset doors"
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503151106.jpg": {
+    "alt": "Floor-to-ceiling wardrobe wall in solid walnut in a hotel suite, two doors open with a hanging rail and finger-jointed drawers",
+    "caption": "Wardrobe wall in solid walnut"
    },
-   "/billeder/designer-eksempler/garderobeskab-massiv-valnoed.jpg": {
-    "alt": "Two wardrobes in solid walnut without handles",
-    "caption": "Wardrobe in solid walnut without handles"
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503140973.jpg": {
+    "alt": "Wardrobe in solid oak in a hotel room with top cabinets to the ceiling, one door open with a hat shelf, a hanging rail and two finger-jointed drawers",
+    "caption": "Solid oak wardrobe in the hotel room"
    },
-   "/billeder/designer-eksempler/skabsvaeg-moerk-eg.jpg": {
-    "alt": "Wall of cabinets in dark oak with a bench",
-    "caption": "Wall of cabinets in dark oak with a bench"
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503160260.jpg": {
+    "alt": "Guest cloakroom in dark oiled oak by a restaurant, the doors standing fully open with coats on the rail and hats on the shelf",
+    "caption": "Guest cloakroom by the restaurant"
    },
-   "/billeder/designer-eksempler/spa-hoeje-terra.jpg": {
-    "alt": "Tall changing room cabinets in compact laminate in a dark stone colour for spa and wellness",
-    "caption": "Tall cabinets in dark stone for spa and wellness"
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503168781.jpg": {
+    "alt": "Changing room in a members' club with walnut veneer lockers with locks and a bench with drawers and a grey fabric cushion",
+    "caption": "Members' lockers in walnut veneer with bench"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503177875.jpg": {
+    "alt": "Spa changing room with tall cabinets in dark stone-coloured compact laminate and an oiled oak bench with towels",
+    "caption": "Dark compact laminate cabinets for the spa"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503186383.jpg": {
+    "alt": "Open drawer in solid oak with finger joints at the corner and folded shirts, below the hanging rail in the wardrobe",
+    "caption": "Finger-jointed drawer in solid oak"
    }
   },
   "seo_title": "Wardrobes for hotels and spas | Nem Inventar",
