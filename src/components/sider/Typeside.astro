@@ -192,9 +192,9 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         </div>
         <details class="pd-faq"><summary>{FARVE_FAQ.q}</summary><p>{FARVE_FAQ.a}</p></details>
         {en
-          ? (pris ? <p class="pd-made" set:html={T.prisLinje!(designerSprog(pris.link, lang), kr(pris.inkl), kr(pris.ex))} /> : <p class="pd-made" set:html={T.tilMaal!} />)
+          ? (pris ? <p class="pd-made" id="pris" set:html={T.prisLinje!(designerSprog(pris.link, lang), kr(pris.inkl), kr(pris.ex))} /> : <p class="pd-made" set:html={T.tilMaal!} />)
           : pris
-          ? <p class="pd-made"><b>Standardudgaven i designeren: <a href={pris.link}>{kr(pris.inkl)} kr.</a></b> inkl. moms ({kr(pris.ex)} kr. ekskl. moms for virksomheder), ekskl. levering · ændr mål og antal, så følger prisen med · tegnet i 3D til godkendelse, før vi bygger</p>
+          ? <p class="pd-made" id="pris"><b>Standardudgaven i designeren: <a href={pris.link}>{kr(pris.inkl)} kr.</a></b> inkl. moms ({kr(pris.ex)} kr. ekskl. moms for virksomheder), ekskl. levering · ændr mål og antal, så følger prisen med · tegnet i 3D til godkendelse, før vi bygger</p>
           : <p class="pd-made"><b>Til mål</b> · pris efter opmåling · tegnet i 3D til godkendelse, før vi bygger</p>}
         <div class="detail-cta">
           <a id="pris-knap" href={pHref(v0 ?? { slug: product.slug, navn: product.name })} class="btn btn-primary">{T.prisKnap}<span id="pris-label">{v0 && varianter.length > 1 ? ` · ${v0.label}` : ''}</span> <span class="arr">→</span></a>
@@ -237,7 +237,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
       </div>
       <div class="types all rv">
         {others.map((p) => { const im = typeBillede(p, colors); return (
-          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} tag={fotoTag(im.foto, lang)} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} />
+          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} tag={fotoTag(im.foto, lang)} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} slug={p.slug} />
         ); })}
       </div>
       {relLanding.length > 0 && (

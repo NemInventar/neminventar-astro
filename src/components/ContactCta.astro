@@ -5,8 +5,11 @@ import { PHONE, PHONE_TEL } from '../lib/contact';
 interface Props { variant?: 'full' | 'short'; subject?: string; lang?: 'da' | 'en' }
 const { variant = 'short', subject, lang = 'da' } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const q = subject ? `?emne=${encodeURIComponent(subject)}` : '';
-const kontakt = `${base}kontakt${q}`;
+// "Send udbud" og "Send mål" åbner den samme formular på hvert sit spor (?spor=, læses af ContactForm) og lander på
+// formularen (#formular), som på telefon står under kontaktoplysningerne. Emnet følger med som før.
+const medSpor = (sti: string, spor: 'skitse' | 'udbud') => `${base}${sti}?spor=${spor}${subject ? `&emne=${encodeURIComponent(subject)}` : ''}#formular`;
+const udbud = medSpor('kontakt', 'udbud');
+const maal = medSpor('kontakt', 'skitse');
 ---
 {lang === 'en' ? (
   <section class="sec sec-dark" id="contact"><div class="wrap">
@@ -18,7 +21,7 @@ const kontakt = `${base}kontakt${q}`;
       </div>
     </div>
     <div class="cta2-actions rv">
-      <a href={`${base}en/contact/${q}`} class="btn btn-light">Send drawings or tender documents <span class="arr">→</span></a>
+      <a href={medSpor('en/contact/', 'udbud')} class="btn btn-light">Send drawings or tender documents <span class="arr">→</span></a>
       <a href={`tel:${PHONE_TEL}`} class="btn btn-dark-ghost">{PHONE}</a>
     </div>
     <div class="clines rv">
@@ -41,19 +44,19 @@ const kontakt = `${base}kontakt${q}`;
           <span class="kick">Udbud og projekter</span>
           <h3>Send tegninger eller tilbudsliste</h3>
           <p>Arkitekttegninger, beskrivelse, tilbudsliste eller rumskemaer. Vi vender tilbage med de spørgsmål, der skal afklares, og et tilbud med 3D og dokumentation, I kan holde op mod udbuddet.</p>
-          <a href={kontakt} class="btn btn-light">Send udbud <span class="arr">→</span></a>
+          <a href={udbud} class="btn btn-light">Send udbud <span class="arr">→</span></a>
         </div>
         <div class="ccard">
           <span class="kick">Enkelte møbler</span>
           <h3>Send mål og antal</h3>
           <p>Skriv mål, antal og ønsker til materiale og farve. I får tegning og pris, før noget går i produktion. Typisk 8–12 uger fra ordre til levering. Private kan også bestille.</p>
-          <a href={kontakt} class="btn btn-dark-ghost">Send mål <span class="arr">→</span></a>
+          <a href={maal} class="btn btn-dark-ghost">Send mål <span class="arr">→</span></a>
         </div>
       </div>
     ) : (
       <div class="cta2-actions rv">
-        <a href={kontakt} class="btn btn-light">Send mål <span class="arr">→</span></a>
-        <a href={kontakt} class="btn btn-dark-ghost">Send udbud <span class="arr">→</span></a>
+        <a href={udbud} class="btn btn-light">Send udbud <span class="arr">→</span></a>
+        <a href={maal} class="btn btn-dark-ghost">Send mål <span class="arr">→</span></a>
       </div>
     )}
     <div class="clines rv">

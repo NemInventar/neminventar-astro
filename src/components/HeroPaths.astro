@@ -13,6 +13,7 @@ import { varianterAf, prisHref, variantTilbud, typeTilbud } from '../lib/variant
 import SendPanel from './SendPanel';
 import { typeHref, kuloerNavn } from '../lib/engelsk';
 import { designerSprog } from '../lib/stier';
+import { PHONE, PHONE_TEL } from '../lib/contact';
 // lang (Milot 06-11-2026: "der skal ikke være forskel på hvordan forsiden er på engelsk eller dansk, altså designeren skal
 // stadig virke"): samme top på /en/, teksterne i T. Typer og kulører kommer allerede på engelsk fra Forside.astro.
 interface Props { products: WebProduct[]; colors: WebColor[]; lang?: 'da' | 'en' }
@@ -35,6 +36,7 @@ const T = en ? {
   hul: 'Hole pattern', spredt: 'Sparse', standard: 'Standard', taet: 'Dense', fint: 'Fine',
   spec: '4 tall cabinets · 240 × 210 × 60 cm', designer: 'Build it yourself in the designer', tilbud: 'Get a quote for this', eksempler: 'See examples →', ifc: 'Download IFC →',
   katalogT: 'The catalogue', katalogN: 'All types are built to measure', aabn: 'Open in the designer', pris: 'Get a price for this', foto: 'Photo', vis: 'Visualisation',
+  seInventar: 'See the products', sendUdbud: 'Send drawings or tender documents', ring: 'Architect or contractor? Call',
   cfoot: 'Visualisations and photos of types we build.', alleTyper: 'See all types →', alleTyperHref: `${base}en/products/`,
 } : {
   kick: 'Fast inventar til byggeri', h1a: 'Se det, før vi', h1em: 'bygger', h1b: 'det.',
@@ -52,6 +54,7 @@ const T = en ? {
   hul: 'Hulmønster', spredt: 'Spredt', standard: 'Standard', taet: 'Tæt', fint: 'Fint',
   spec: '4 højskabe · 240 × 210 × 60 cm', designer: 'Byg selv i designeren', tilbud: 'Få et tilbud på denne', eksempler: 'Se eksempler →', ifc: 'Hent IFC →',
   katalogT: 'Kataloget', katalogN: 'Alle typer bygges på mål', aabn: 'Åbn i designeren', pris: 'Få pris på denne', foto: 'Foto', vis: 'Visualisering',
+  seInventar: 'Se inventar', sendUdbud: 'Send tegninger eller udbud', ring: 'Arkitekt eller entreprenør? Ring',
   cfoot: 'Visualiseringer og fotos af typer, vi bygger.', alleTyper: 'Se alle typer →', alleTyperHref: `${base}inventar`,
 };
 
@@ -105,6 +108,14 @@ const katalog = KATALOG_TOP.map((k) => {
   <div class="hp-left">
     <h1><span class="hp-kick">{T.kick}<span class="vh">.</span></span> {T.h1a} <em>{T.h1em}</em> {T.h1b}</h1>
     <p class="hp-lead">{T.lead}</p>
+    {/* Telefon (04-12-2026, handoff 9620e4d2): de to veje en projektkøber leder efter står på første skærm, før 3D'en — som
+        almindelige links. "Send tegninger eller udbud" bliver på forsiden (#send), så henvendelsen beholder sin kilde, og
+        åbner panelet på udbudssporet (data-spor → SendPanel). På computer er blokken skjult: dér står de tre veje. */}
+    <div class="hp-quick">
+      <a class="btn btn-primary" href="#send" data-spor="udbud">{T.sendUdbud} <span class="arr">→</span></a>
+      <a class="btn btn-ghost" href={T.alleTyperHref}>{T.seInventar} <span class="arr">→</span></a>
+      <a class="hp-ring" href={`tel:${PHONE_TEL}`}>{T.ring} <b>{en ? PHONE : PHONE.replace('+45 ', '')}</b></a>
+    </div>
     <nav class="hp-paths" aria-label={T.veje}>
       <a class="hp-path" href="#design" data-p="design" aria-current="true">
         <span class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span>
@@ -251,6 +262,7 @@ const katalog = KATALOG_TOP.map((k) => {
   .hp-path small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.4}
   .hp-path[aria-current="true"] small{color:#CFC4B2}
   .hp-path .ar{font-size:18px;opacity:.5}
+  .hp-quick{display:none}
   .hp-assure{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:18px;font-size:13.5px;color:var(--muted)}
   .hp-assure span{display:flex;align-items:center;gap:7px}
   .hp-assure span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--warm-soft)}
@@ -333,13 +345,20 @@ const katalog = KATALOG_TOP.map((k) => {
   .hp-still picture{display:contents}
   @media (max-width:980px){
     .hp-grid{grid-template-columns:1fr}
-    /* telefon: billedet lige under overskriften, før teksten og de tre veje */
+    /* telefon (04-12-2026): hvad vi leverer og de to veje (.hp-quick) på første skærm, 3D'en lige under. De tre faner er
+       skjult — knapperne dækker katalog og send — så rækkefølgen på skærmen er den samme som for tastatur og skærmlæser.
+       3D-panelet bliver stående, når send- eller katalogpanelet åbnes (uden faner var der ingen vej tilbage til det). */
     .hp-left{display:contents}
     .hp h1{order:1}
-    .hp-right{order:2}
-    .hp-lead{order:3;margin-top:0}
-    .hp-paths{order:4;margin-top:0}
+    .hp-lead{order:2;margin-top:0;font-size:16px;line-height:1.5}
+    .hp-quick{order:3;display:grid;gap:10px}
+    .hp-quick .btn{justify-content:center;text-align:center}
+    .hp-ring{font-size:14.5px;color:var(--muted);text-align:center;text-decoration:none;padding:4px 0}
+    .hp-ring b{color:var(--ink);white-space:nowrap;text-decoration:underline;text-decoration-color:var(--warm-soft);text-underline-offset:3px}
+    .hp-right{order:4}
+    .hp-paths{display:none}
     .hp-assure{order:5;margin-top:0}
+    :global(.js) #design.hp-panel:not(.on){display:block}
     .hp-stage.wow:not(.is-3d){aspect-ratio:4/3}
     .hp-stage.wow .hp-tag{top:12px;bottom:auto}
     .hp-stage.wow:not(.is-3d) .hp-toggle{left:50%;right:auto;bottom:16px;transform:translateX(-50%);padding:13px 22px;font-size:15px;background:var(--ink);box-shadow:0 12px 28px -10px rgba(0,0,0,.55);white-space:nowrap}
@@ -387,7 +406,13 @@ const katalog = KATALOG_TOP.map((k) => {
   // links andre steder på siden (fx "Få en pris" → #send) åbner den rigtige fane
   document.querySelectorAll<HTMLAnchorElement>('a[href="#send"],a[href="#katalog"],a[href="#design"]').forEach((a) => {
     if (a.classList.contains('hp-path')) return;
-    a.addEventListener('click', () => vis(a.getAttribute('href')!.slice(1), false));
+    a.addEventListener('click', () => {
+      // data-spor (telefonens "Send tegninger eller udbud"): panelet åbner på det spor. Læses af SendPanel — fra window,
+      // hvis det hydreres efter klikket (client:visible).
+      const spor = a.dataset.spor;
+      if (spor) { (window as unknown as { niSpor?: string }).niSpor = spor; window.dispatchEvent(new CustomEvent('ni:spor', { detail: spor })); }
+      vis(a.getAttribute('href')!.slice(1), false);
+    });
   });
   if (panels.includes(location.hash.slice(1))) vis(location.hash.slice(1), false);
   // "Få pris på denne" på en variant (katalogpanelet og inspirationen): bliv på forsiden, så formularen kan se, hvor

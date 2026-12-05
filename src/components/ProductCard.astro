@@ -1,9 +1,20 @@
 ---
 // Kort for en type i kataloget — samme kort på forsiden, landingssiderne og produktsiderne ("Andre typer"), på begge sprog.
+// Pris (04-12-2026, handoff 9620e4d2): har typen en pris på standardudgaven (src/data/produkt-priser.json, samme opslag
+// som typesiden), fører knappen til prislinjen på typesiden (#pris), hvor beløb, moms og forbehold står. Uden pris beder
+// knappen om et tilbud med typen som emne. Kortet viser bevidst intet beløb: det er for smalt til enhed, moms og omfang.
+// Billede og titel fører altid til typesiden. slug = den danske slug (også på engelsk).
 import { cdn } from '../lib/img';
-interface Props { name: string; href: string; img: string; pos?: string; tag: string; fam: string; desc: string; dataFam?: string; lang?: 'da' | 'en' }
-const { name, href, img, pos = '50% 60%', tag, fam, desc, dataFam, lang = 'da' } = Astro.props;
+import { kontaktMedEmne } from '../lib/stier';
+import produktPriser from '../data/produkt-priser.json';
+interface Props { name: string; href: string; img: string; pos?: string; tag: string; fam: string; desc: string; dataFam?: string; lang?: 'da' | 'en'; slug?: string }
+const { name, href, img, pos = '50% 60%', tag, fam, desc, dataFam, lang = 'da', slug } = Astro.props;
 const en = lang === 'en';
+const harPris = !!slug && slug in (produktPriser.priser as Record<string, unknown>);
+const T = en
+  ? { made: 'Made to measure', medPris: 'standard version priced', udenPris: 'priced from the drawings', sePris: 'See price', tilbud: 'Request a quote' }
+  : { made: 'Til mål', medPris: 'pris på standardudgaven', udenPris: 'pris ud fra tegninger eller mål', sePris: 'Se pris', tilbud: 'Bed om tilbud' };
+const knap = harPris ? { href: `${href}#pris`, t: T.sePris } : { href: `${import.meta.env.BASE_URL}${kontaktMedEmne(lang, name)}`, t: T.tilbud };
 ---
 <article class="tcard" data-fam={dataFam}>
   <a class="ph" href={href} aria-label={name}>
@@ -15,8 +26,8 @@ const en = lang === 'en';
     <h3><a href={href}>{name}</a></h3>
     <p class="desc">{desc}</p>
     <div class="tfoot">
-      {en ? <span class="made"><b>Made to measure</b> · priced from the drawings</span> : <span class="made"><b>Til mål</b> · pris efter opmåling</span>}
-      <a href={href} class="order">{en ? 'See more' : 'Se mere'} <span class="arr">→</span></a>
+      <span class="made"><b>{T.made}</b> · {harPris ? T.medPris : T.udenPris}</span>
+      <a href={knap.href} class="order" aria-label={`${knap.t}: ${name}`}>{knap.t} <span class="arr">→</span></a>
     </div>
   </div>
 </article>

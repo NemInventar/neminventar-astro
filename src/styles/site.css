@@ -521,6 +521,13 @@ footer a:hover{color:var(--ink)}
 .contact-info .callback-form{margin-top:26px}
 .contact-tel{display:inline-block;margin-top:24px;font-family:'Archivo',sans-serif;font-size:clamp(26px,3vw,34px);font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .contact-tel:hover{color:var(--warm)}
+/* Sporet fra "Send mål"/"Send udbud" (?spor=): kort overskrift og hjælp over felterne. #formular og #pris er ankre,
+   der skal stå fri af den faste menu. */
+.form{scroll-margin-top:96px}
+#pris{scroll-margin-top:120px}
+.form-spor{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.form-spor h2{font-size:22px;letter-spacing:-.01em;margin:0 0 6px}
+.form-spor p{font-size:14.5px;color:var(--muted);line-height:1.55;margin:0;max-width:56ch}
 /* Privat / erhverv i kontaktformularen */
 .kundetype{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:20px;background:var(--paper)}
 .kundetype button{border:none;background:none;font:inherit;font-size:14.5px;font-weight:600;color:var(--muted);padding:8px 20px;border-radius:999px;cursor:pointer}

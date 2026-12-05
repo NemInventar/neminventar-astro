@@ -21,10 +21,10 @@ const products = en ? produkterPaaEngelsk(daProducts) : daProducts;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
 
-type Card = { name: string; href: string; img: string; pos: string; foto: boolean; fam: string; desc: string };
+type Card = { slug: string; name: string; href: string; img: string; pos: string; foto: boolean; fam: string; desc: string };
 const cards: Card[] = products.map((p) => {
   const im = typeBillede(p, colors);
-  return { name: p.name, href: `${base}${typeHref(lang, p.slug)}`, img: im.img, pos: im.pos, foto: im.foto, fam: famOf(p), desc: p.intro ?? p.short_description ?? '' };
+  return { slug: p.slug, name: p.name, href: `${base}${typeHref(lang, p.slug)}`, img: im.img, pos: im.pos, foto: im.foto, fam: famOf(p), desc: p.intro ?? p.short_description ?? '' };
 });
 // Grupperet pr. familie. Inden for en familie: katalogets rækkefølge (web_display_order).
 const all = cards.sort((a, b) => FAM_ORDER.indexOf(a.fam) - FAM_ORDER.indexOf(b.fam));
@@ -76,7 +76,7 @@ const ogImage = all[0]?.img ? new URL(cdn(all[0].img, 1200), site).href : undefi
       {FAM_ORDER.filter((f) => famCount(f) > 0).map((f) => <button type="button" class="fchip" data-f={f} aria-pressed="false">{famNavn(f, lang)}<small>{famCount(f)}</small></button>)}
     </div>
     <div class="types expanded" id="types">
-      {all.map((c) => <ProductCard name={c.name} href={c.href} img={c.img} pos={c.pos} tag={fotoTag(c.foto, lang)} fam={famNavn(c.fam, lang)} desc={c.desc} dataFam={c.fam} lang={lang} />)}
+      {all.map((c) => <ProductCard name={c.name} href={c.href} img={c.img} pos={c.pos} tag={fotoTag(c.foto, lang)} fam={famNavn(c.fam, lang)} desc={c.desc} dataFam={c.fam} lang={lang} slug={c.slug} />)}
     </div>
   </div></section>
 

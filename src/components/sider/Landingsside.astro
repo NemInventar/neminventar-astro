@@ -381,7 +381,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       </div>
       <div class="types all rv">
         {relProducts.map((p) => { const im = typeBillede(p, colors); return (
-          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} tag={fotoTag(im.foto, lang)} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} />
+          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} tag={fotoTag(im.foto, lang)} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} slug={p.slug} />
         ); })}
       </div>
     </div></section>
