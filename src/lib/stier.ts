@@ -12,6 +12,7 @@ export const SIDER = {
   inventar: { da: 'inventar', en: 'en/products/' },
   projekter: { da: 'projekter', en: 'en/projects/' },
   omOs: { da: 'om-os', en: 'en/about/' },
+  oversigt: { da: 'det-laver-vi', en: 'en/what-we-make/' },
   designDetSelv: { da: 'design-det-selv/', en: 'en/design-it-yourself/' },
   privatliv: { da: 'privatlivspolitik', en: 'en/privacy/' },
   cookies: { da: 'cookiepolitik', en: 'en/cookies/' },
