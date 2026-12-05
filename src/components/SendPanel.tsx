@@ -33,12 +33,17 @@ export default function SendPanel({ lang = 'da' }: { lang?: 'da' | 'en' }) {
 
   useEffect(() => {
     // Panelet hydreres først, når det bliver synligt (client:visible) — en besked, der kom før, ligger på window.
-    const w = window as unknown as { niTilbud?: unknown };
+    const w = window as unknown as { niTilbud?: unknown; niSpor?: unknown };
     const t0 = somTilbud(w.niTilbud);
     if (t0) { setTilbud(t0); setMode('skitse'); }
+    // 'ni:spor' (forsidens "Send tegninger eller udbud" på telefon): åbn panelet på det spor, uden forudfyldt tilbud.
+    const tilSpor = (s: unknown) => { if (s === 'skitse' || s === 'udbud') { setTilbud(null); setMode(s); } };
+    if (!t0) tilSpor(w.niSpor);
+    const onSpor = (e: Event) => tilSpor((e as CustomEvent<unknown>).detail);
+    window.addEventListener('ni:spor', onSpor);
     const on = (e: Event) => { const t = somTilbud((e as CustomEvent<unknown>).detail); if (t) { setTilbud(t); setMode('skitse'); } };
     window.addEventListener('ni:tilbud', on);
-    return () => window.removeEventListener('ni:tilbud', on);
+    return () => { window.removeEventListener('ni:tilbud', on); window.removeEventListener('ni:spor', onSpor); };
   }, []);
 
   const kopier = () => {
