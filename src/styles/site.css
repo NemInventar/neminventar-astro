@@ -850,6 +850,8 @@ footer a:hover{color:var(--ink)}
 .nav-menu{display:none;position:relative;flex:none}
 .nav-menu summary{list-style:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:border-color .2s}
 .nav-menu summary::-webkit-details-marker{display:none}
+/* "Menu" ved ikonet (05-12-2026): tre streger alene blev ikke læst som en menu */
+.nav-menu summary{width:auto;display:flex;align-items:center;gap:9px;padding:0 15px 0 13px;border-radius:999px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .nav-menu summary:hover{border-color:var(--ink)}
 .nav-menu .bars{position:relative;width:16px;height:2px;background:var(--ink);border-radius:2px;transition:background .2s}
 .nav-menu .bars::before,.nav-menu .bars::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s var(--ease),top .25s var(--ease)}

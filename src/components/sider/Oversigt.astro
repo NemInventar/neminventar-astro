@@ -1,0 +1,108 @@
+---
+// "Det laver vi" på begge sprog: /det-laver-vi og /en/what-we-make/ (05-12-2026, handoff 9620e4d2). Indholdsfortegnelsen
+// over typer, landingssider og guides stod før midt på forsiden som 72 links; nu har den sin egen side, og forsiden har en
+// kort række med bygningstyperne og et link hertil (ankeret /#ydelser findes stadig dér). En indholdsfortegnelse i spalter
+// med almindelige links, ikke kasser (07-10-2026: "68 hvide kasser" var en mur). Typer → typesider; resten er sider at
+// læse (emneGruppe i lib/forside) og står også i footeren. På engelsk: kun sider, der findes på engelsk.
+import Base from '../../layouts/Base.astro';
+import ContactCta from '../ContactCta.astro';
+import { getWebProducts, getWebLandingPages } from '../../lib/supabase';
+import { emneGruppe } from '../../lib/forside';
+import { produkterPaaEngelsk, typeHref, landingEnSti, landingPaaEngelsk, HAANDSKREVET_NAVN } from '../../lib/engelsk';
+import { side } from '../../lib/stier';
+import { guidesFor, guidePath } from '../../lib/guides-i18n';
+
+interface Props { lang?: 'da' | 'en' }
+const { lang = 'da' } = Astro.props;
+const en = lang === 'en';
+const [daProducts, landing] = await Promise.all([getWebProducts(), getWebLandingPages()]);
+const products = en ? produkterPaaEngelsk(daProducts) : daProducts;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site!;
+const segmenter = landing.filter((l) => l.kind === 'segment');
+const emner = landing.filter((l) => l.kind === 'emne');
+const guides = landing.filter((l) => l.kind === 'guide');
+const guidesEn = guidesFor('en', landing);
+// inventar først, så materialerne — én liste (som footerens "Inventar og materialer")
+const inventarMat = [...emner.filter((l) => emneGruppe(l.slug) === 'inventar'), ...emner.filter((l) => emneGruppe(l.slug) === 'materialer')];
+const arbejdsform = emner.filter((l) => emneGruppe(l.slug) === 'arbejdsform');
+const paaEngelsk = (ls: typeof landing) => ls.flatMap((l) => {
+  const sti = landingEnSti(l.slug);
+  const navn = landingPaaEngelsk(l)?.nav_label ?? HAANDSKREVET_NAVN[l.slug];
+  return sti && navn ? [{ href: base + sti, nav_label: navn }] : [];
+});
+const typer = [...products].sort((a, b) => a.name.localeCompare(b.name, lang));
+type Link = { href: string; nav_label: string };
+const da = (ls: typeof landing): Link[] => ls.map((l) => ({ href: `${base}${l.slug}`, nav_label: l.nav_label }));
+const G = en ? {
+  typer: 'Types', alle: 'All types →', inventar: 'Furniture and materials', til: 'For', arbejde: 'How we work', guides: 'Guides',
+  inventarL: [...paaEngelsk(inventarMat), { href: `${base}en/lockers-with-bench/`, nav_label: 'Lockers with bench' }],
+  tilL: paaEngelsk(segmenter), arbejdeL: paaEngelsk(arbejdsform),
+  guidesL: guidesEn.map((g) => ({ href: base + guidePath('en', g.slug), nav_label: g.nav_label })),
+  title: 'What we make: all types, materials and guides | Nem Inventar',
+  description: 'An overview of the fixed furniture we build: types, materials, building types and guides, each with its own page.',
+  label: 'Overview', h1: ['What we', 'make.'], lede: 'All types, materials, building types and guides in one place.',
+} : {
+  typer: 'Typer', alle: 'Alle typer →', inventar: 'Inventar og materialer', til: 'Til', arbejde: 'Sådan arbejder vi', guides: 'Guides',
+  inventarL: da(inventarMat), tilL: da(segmenter), arbejdeL: da(arbejdsform), guidesL: da(guides),
+  title: 'Det laver vi: alle typer, materialer og guides | Nem Inventar',
+  description: 'Oversigt over det faste inventar, vi bygger: typer, materialer, bygningstyper og guides, hver med sin egen side.',
+  label: 'Oversigt', h1: ['Det laver', 'vi.'], lede: 'Alle typer, materialer, bygningstyper og guides på ét sted.',
+};
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Nem Inventar', item: new URL(base + side(lang, 'forside'), site).href },
+    { '@type': 'ListItem', position: 2, name: en ? 'What we make' : 'Det laver vi', item: new URL(base + side(lang, 'oversigt'), site).href },
+  ],
+}];
+---
+<Base lang={lang} title={G.title} description={G.description} jsonLd={jsonLd} alternates={[
+  { hreflang: 'da', href: new URL(base + 'det-laver-vi/', site).href },
+  { hreflang: 'en', href: new URL(base + 'en/what-we-make/', site).href },
+]}>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">{G.label}</span>
+        <h1 class="ov-h1">{G.h1[0]} <em>{G.h1[1]}</em></h1>
+        <p class="lede">{G.lede}</p>
+      </div>
+    </div>
+    <nav class="yd-links" id="ydelser" aria-label={en ? 'What we make' : 'Det laver vi'}>
+      <div class="yd-idx">
+        <div class="yd-grp yd-2">
+          <h2>{G.typer}</h2>
+          <ul>{typer.map((p) => <li><a href={`${base}${typeHref(lang, p.slug)}`}>{p.name}</a></li>)}</ul>
+          <a class="ulink yd-alle" href={`${base}${side(lang, 'inventar')}`}>{G.alle}</a>
+        </div>
+        {G.inventarL.length > 0 && <div class="yd-grp yd-2"><h2>{G.inventar}</h2><ul>{G.inventarL.map((l) => <li><a href={l.href}>{l.nav_label}</a></li>)}</ul></div>}
+        <div class="yd-grp">
+          {G.tilL.length > 0 && <><h2>{G.til}</h2><ul>{G.tilL.map((l) => <li><a href={l.href}>{l.nav_label}</a></li>)}</ul></>}
+          {G.arbejdeL.length > 0 && <><h2>{G.arbejde}</h2><ul>{G.arbejdeL.map((l) => <li><a href={l.href}>{l.nav_label}</a></li>)}</ul></>}
+        </div>
+        {G.guidesL.length > 0 && <div class="yd-grp"><h2>{G.guides}</h2><ul>{G.guidesL.map((l) => <li><a href={l.href}>{l.nav_label}</a></li>)}</ul></div>}
+      </div>
+    </nav>
+  </div></section>
+
+  <ContactCta lang={lang} />
+
+  <style>
+    .ov-h1{font-size:clamp(36px,4.6vw,64px);margin-top:22px}
+    .yd-links{margin-top:8px;padding-top:28px;border-top:1px solid var(--line)}
+    .yd-alle{display:inline-block;font-size:14px;margin-top:10px;white-space:nowrap}
+    /* indholdsfortegnelsen: 6 spor — typer og inventar to spor hver (to spalter), "Til" og guides ét hver */
+    .yd-idx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 28px}
+    .yd-grp.yd-2{grid-column:span 2}
+    .yd-grp.yd-2 ul{columns:2;column-gap:28px}
+    .yd-grp h2{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+    .yd-grp h2:not(:first-child){margin-top:22px}
+    .yd-grp ul{list-style:none;margin:0;padding:0}
+    .yd-grp li{break-inside:avoid;margin:0 0 7px;font-size:14.5px;line-height:1.35}
+    .yd-grp li a{color:var(--ink);text-decoration:none}
+    .yd-grp li a:hover{color:var(--warm);text-decoration:underline;text-underline-offset:3px}
+    @media (max-width:1020px){.yd-idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:520px){.yd-grp.yd-2 ul{column-gap:18px}.yd-grp li{font-size:14px}}
+  </style>
+</Base>
