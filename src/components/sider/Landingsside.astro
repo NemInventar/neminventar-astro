@@ -121,7 +121,8 @@ const isSegment = page.kind === 'segment';
 // Opbygningen med stort topbillede og åben tekst (Joachim 05-12-2026 om hotel-siden: "frygtelig kedelig"): slås til, når
 // mindst ét billede har `afsnit` (nummeret på den mellemoverskrift, billedet hører til). Topbilledet står i fuld bredde,
 // hvert afsnit står åbent med sit billede ved siden af, skiftevis til højre og venstre. Billeder uden `afsnit` vises til sidst.
-const magasin = !isGuide && images.some((im) => im.afsnit != null);
+// Ikke på sider med annoncebilleder forrest: dér skal klikket lande på billedet med pris og link til designet.
+const magasin = !isGuide && forrest.length === 0 && images.some((im) => im.afsnit != null);
 const vedAfsnit = (n: number) => images.slice(1).filter((im) => im.afsnit === n);
 const loeseBilleder = images.slice(1).filter((im) => im.afsnit == null);
 // Bevar rækkefølgen fra tabellen — den er redaktionel.
@@ -270,6 +271,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             {page.lead && <p class="lead">{page.lead}</p>}
             <div class="detail-cta">
               <a href={kontaktHref} class="btn btn-primary">{T.send} <span class="arr">→</span></a>
+              {eks0 && <a href={eLink(eks0)} class="btn btn-ghost" data-eks={eks0.id} data-produkt={eks0.produkt} data-side={sideNavn}>{T.bygSelv} <span class="arr">→</span></a>}
               <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
               {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
             </div>
@@ -277,7 +279,15 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         </div>
       </section>
       {(() => {
-        const tekst = (para: string) => <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>;
+        const tekst = (para: string) => {
+          const t = tabel(para);
+          return t ? (
+            <div class="lp-tabel"><table>
+              <thead><tr>{t.hoved.map((c) => <th>{c}</th>)}</tr></thead>
+              <tbody>{t.rk.map((r) => <tr>{r.map((c) => <td>{segs(c).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
+            </table></div>
+          ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>;
+        };
         let nr = 0;
         return blokke.map((b, i) => {
           if (!b.h) return b.afsnit.length > 0 && <section class="mg-intro"><div class="wrap">{b.afsnit.map(tekst)}</div></section>;
