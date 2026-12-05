@@ -118,6 +118,12 @@ const videos = (page.images ?? []).filter((im) => im.kind === 'video');
 const hero = images[0];
 const isGuide = page.kind === 'guide';
 const isSegment = page.kind === 'segment';
+// Opbygningen med stort topbillede og åben tekst (Joachim 05-12-2026 om hotel-siden: "frygtelig kedelig"): slås til, når
+// mindst ét billede har `afsnit` (nummeret på den mellemoverskrift, billedet hører til). Topbilledet står i fuld bredde,
+// hvert afsnit står åbent med sit billede ved siden af, skiftevis til højre og venstre. Billeder uden `afsnit` vises til sidst.
+const magasin = !isGuide && images.some((im) => im.afsnit != null);
+const vedAfsnit = (n: number) => images.slice(1).filter((im) => im.afsnit === n);
+const loeseBilleder = images.slice(1).filter((im) => im.afsnit == null);
 // Bevar rækkefølgen fra tabellen — den er redaktionel.
 const pick = <X extends { slug: string }>(all: X[], slugs: string[]) =>
   slugs.map((s) => all.find((x) => x.slug === s)).filter((x): x is X => Boolean(x));
@@ -245,6 +251,75 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         </div>
       )}
     </div></section>
+  ) : magasin ? (
+    <!-- ============ STORT TOPBILLEDE + ÅBEN TEKST (images[].afsnit) ============ -->
+    <Fragment>
+      <section class="mg-top">
+        {hero && (
+          <figure class="mg-hero">
+            <img src={cdn(hero.src, 2000)} alt={hero.alt} fetchpriority="high" />
+            <figcaption class="mg-cap"><b>{label(hero.kind)}</b>{hero.caption}</figcaption>
+          </figure>
+        )}
+        <div class="wrap mg-head">
+          <div>
+            {page.kicker && <span class="kicker">{page.kicker}</span>}
+            <h1>{page.h1}</h1>
+          </div>
+          <div>
+            {page.lead && <p class="lead">{page.lead}</p>}
+            <div class="detail-cta">
+              <a href={kontaktHref} class="btn btn-primary">{T.send} <span class="arr">→</span></a>
+              <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
+              {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
+            </div>
+          </div>
+        </div>
+      </section>
+      {(() => {
+        const tekst = (para: string) => <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>;
+        let nr = 0;
+        return blokke.map((b, i) => {
+          if (!b.h) return b.afsnit.length > 0 && <section class="mg-intro"><div class="wrap">{b.afsnit.map(tekst)}</div></section>;
+          const bl = vedAfsnit(i);
+          if (bl.length) nr += 1;
+          return (
+            <section class={`mg-sek${bl.length ? (nr % 2 ? '' : ' flip') : ' alene'}`}><div class="wrap">
+              <div class="mg-txt rv"><h2>{b.h}</h2>{b.afsnit.map(tekst)}</div>
+              {bl.length > 0 && (
+                <div class="mg-bil rv">
+                  {bl.map((im) => (
+                    <figure>
+                      <img src={cdn(im.src, 1200)} alt={im.alt} loading="lazy" decoding="async" />
+                      <figcaption class="mg-cap"><b>{label(im.kind)}</b>{im.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div></section>
+          );
+        });
+      })()}
+      {page.highlights?.length > 0 && (
+        <section class="mg-facts"><div class="wrap">
+          <dl class="lp-facts three rv">
+            {page.highlights.map((h) => (<div><dt>{h.k}</dt><dd>{h.v}</dd></div>))}
+          </dl>
+        </div></section>
+      )}
+      {loeseBilleder.length > 0 && (
+        <section class="mg-facts"><div class="wrap">
+          <div class="cd-gallery lp-billeder rv">
+            {loeseBilleder.map((im) => (
+              <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`}>
+                <img src={cdn(im.src, 800)} alt={im.alt} loading="lazy" decoding="async" />
+                <figcaption class="img-tag"><b>{label(im.kind)}</b><span>{im.caption}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        </div></section>
+      )}
+    </Fragment>
   ) : (
     <!-- ============ EMNE / MÅLGRUPPE: galleri + tekst ============ -->
     <section class="detail pd"><div class="wrap">
@@ -332,7 +407,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
-  {!isGuide && paragraphs.length > 0 && (
+  {!isGuide && !magasin && paragraphs.length > 0 && (
     <section class="sec lp-tekst"><div class="wrap">
       <div class="prose lp-prose">
         {(() => {
@@ -473,5 +548,38 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-sek[open] summary::after{content:"–"}
     .lp-sek summary .lp-h2{margin:0;font-size:clamp(19px,1.8vw,23px)}
     .lp-sek[open] summary{margin-bottom:14px}
+    /* Opbygningen med stort topbillede og åben tekst */
+    .mg-hero{margin:0;position:relative}
+    .mg-hero img{display:block;width:100%;height:min(74vh,820px);min-height:320px;object-fit:cover}
+    .mg-cap{margin-top:10px;font-size:13px;color:var(--muted)}
+    .mg-cap b{font-weight:600;color:var(--ink);margin-right:8px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+    .mg-hero .mg-cap{position:absolute;left:20px;bottom:16px;margin:0;padding:6px 12px;border-radius:999px;background:rgba(250,248,244,.92)}
+    .mg-head{display:grid;grid-template-columns:1.1fr 1fr;gap:32px 72px;align-items:start;padding-top:56px;padding-bottom:24px}
+    .mg-head h1{font-size:clamp(34px,4.4vw,60px);line-height:1.04;letter-spacing:-.02em;margin:10px 0 0}
+    .mg-head .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:var(--muted);margin:0}
+    .mg-head .detail-cta{margin-top:28px}
+    .mg-intro{padding:40px 0 8px}
+    .mg-intro p{font-size:clamp(20px,2.2vw,28px);line-height:1.4;letter-spacing:-.01em;max-width:28em;margin:0}
+    .mg-sek{padding:clamp(48px,7vw,104px) 0}
+    .mg-sek .wrap{display:grid;grid-template-columns:5fr 7fr;gap:32px 72px;align-items:center}
+    .mg-sek.flip .mg-txt{order:2}
+    .mg-sek.flip .wrap{grid-template-columns:7fr 5fr}
+    .mg-sek.alene{padding:clamp(32px,4vw,56px) 0}
+    .mg-sek.alene .wrap{display:block}
+    .mg-sek.alene .mg-txt{max-width:720px}
+    .mg-txt h2{font-size:clamp(26px,2.8vw,38px);line-height:1.1;letter-spacing:-.015em;margin:0 0 20px}
+    .mg-txt p{font-size:17px;line-height:1.65;color:var(--muted);margin:0 0 16px;max-width:34em}
+    .mg-txt p a,.mg-intro p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+    .mg-bil{display:grid;gap:20px}
+    .mg-bil figure{margin:0}
+    .mg-bil img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+    .mg-facts{padding:8px 0 56px}
+    @media(max-width:900px){
+      .mg-hero img{height:56vh}
+      .mg-head,.mg-sek .wrap,.mg-sek.flip .wrap{grid-template-columns:1fr}
+      .mg-head{padding-top:32px}
+      .mg-sek.flip .mg-txt{order:0}
+      .mg-sek .mg-bil{order:-1}
+    }
   </style>
 </Base>
