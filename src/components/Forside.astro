@@ -1,8 +1,8 @@
 ---
 // Forside v3 (05-10-2026): "Se det, før vi bygger det." Godkendt af Joachim ("forsiden er vild, det er præcis sådan
 // det skal være"). Mockup: mockups/forside-v3.html · spec: docs/superpowers/specs/2026-10-05-ny-forside-design.md.
-// Syv afsnit med almindelig scroll: toppen med tre veje → bevisbjælke → inspiration → det laver vi → sådan arbejder vi
-// → projekter → kulører → kontakt. Indhold fra Supabase-views; kun udvalg og rækkefølge står i src/lib/forside.ts.
+// Syv afsnit med almindelig scroll: toppen med tre veje → bevisbjælke → projekter → inspiration → det laver vi (kort,
+// hele listen står på /det-laver-vi) → sådan arbejder vi → kulører → kontakt (rækkefølgen fra 05-12-2026). Indhold fra Supabase-views; kun udvalg og rækkefølge står i src/lib/forside.ts.
 // En sag nævnes sparsomt (opmærksomhedspunkt, Joachim 05-10): fotos får en billedtekst om, hvad de viser.
 // Én forside på to sprog (Milot 06-11-2026: "der skal ikke være forskel på hvordan forsiden er på engelsk eller dansk,
 // altså designeren skal stadig virke"): / og /en/ er denne komponent. Teksterne står i T; typer, kulører, sager og holdet
@@ -18,12 +18,11 @@ import ProjectCard from './ProjectCard.astro';
 import { getWebProducts, getWebCases, getWebLandingPages, getWebColors } from '../lib/supabase';
 import { cdn } from '../lib/img';
 import { morkhoj } from '../lib/catalog';
-import { KATALOG_TOP, PROJEKTER, emneGruppe, INDLEJR_URL } from '../lib/forside';
+import { KATALOG_TOP, PROJEKTER, INDLEJR_URL } from '../lib/forside';
 import { TEAM } from '../lib/team';
 import { PHONE, PHONE_TEL } from '../lib/contact';
 import { produkterPaaEngelsk, kulorerPaaEngelsk, sagerPaaEngelsk, TEAM_EN, typeHref, landingEnSti, landingPaaEngelsk, landingHref, HAANDSKREVET_NAVN } from '../lib/engelsk';
 import { side } from '../lib/stier';
-import { guidesFor, guidePath } from '../lib/guides-i18n';
 
 interface Props { lang?: 'da' | 'en' }
 const { lang = 'da' } = Astro.props;
@@ -36,12 +35,6 @@ const colors = en ? kulorerPaaEngelsk(daColors) : daColors;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
 const segmenter = landing.filter((l) => l.kind === 'segment');
-const emner = landing.filter((l) => l.kind === 'emne');
-const guides = landing.filter((l) => l.kind === 'guide');
-const guidesEn = guidesFor('en', landing);
-// inventar først, så materialerne — én liste (som footerens "Inventar og materialer")
-const inventarMat = [...emner.filter((l) => emneGruppe(l.slug) === 'inventar'), ...emner.filter((l) => emneGruppe(l.slug) === 'materialer')];
-const arbejdsform = emner.filter((l) => emneGruppe(l.slug) === 'arbejdsform');
 const hasLanding = (slug: string) => !en && landing.some((l) => l.slug === slug);
 // Engelsk: de samme spalter med de sider, der findes på engelsk (oversat eller håndskrevet), i samme rækkefølge.
 const paaEngelsk = (ls: typeof landing) => ls.flatMap((l) => {
@@ -49,16 +42,14 @@ const paaEngelsk = (ls: typeof landing) => ls.flatMap((l) => {
   const navn = landingPaaEngelsk(l)?.nav_label ?? HAANDSKREVET_NAVN[l.slug];
   return sti && navn ? [{ href: base + sti, nav_label: navn }] : [];
 });
-const inventarMatEn = en ? [...paaEngelsk(inventarMat), { href: `${base}en/lockers-with-bench/`, nav_label: 'Lockers with bench' }] : [];
 const segmenterEn = en ? paaEngelsk(segmenter) : [];
-const arbejdsformEn = en ? paaEngelsk(arbejdsform) : [];
 const projekter = PROJEKTER.map((s) => cases.find((c) => c.slug === s)).filter((c): c is NonNullable<typeof c> => !!c);
-const typer = [...products].sort((a, b) => a.name.localeCompare(b.name, lang));
 
 const T = en ? {
   title: 'Bespoke joinery and fixed furniture for construction in Denmark | Nem Inventar',
   description: 'Fixed furniture made to measure for schools, institutions, sports halls and homes. See it in 3D, send a sketch or a tender, and get a reply within one working day.',
   itemList: 'Fixed furniture from Nem Inventar',
+  yd: { h: 'What we make', til: 'Furniture for:', alle: 'The full overview: types, materials and guides →' },
   insp: { label: 'Inspiration', h: ['Seen in 3D before it is', 'built.'], lede: 'Visualisations of types we build. Each version can be priced as it stands, or rebuilt to your measurements and colour.', op: 'To the catalogue at the top ↑' },
   saadan: { id: 'how', label: 'How we work', h: ['From 3D model to', 'finished room.'], lede: 'We are a joinery firm, and the team are engineers. Every cabinet, bench and niche is built as a 3D model first; the same model gives the drawing for your approval and the parts list for production.' },
   docs: 'Documentation and files:', chips: ['Nordic Swan Ecolabel buildings', 'DGNB', 'EPD', 'IFC models'], dalux: 'https://www.dalux.com/', ibinder: 'https://ibinder.com/en/',
@@ -73,6 +64,7 @@ const T = en ? {
   title: 'Fast inventar på mål til byggeri | Nem Inventar',
   description: 'Fast inventar på mål til skoler, institutioner, idrætshaller og boliger. Se det i 3D, send en skitse eller et udbud, og få svar inden for én arbejdsdag.',
   itemList: 'Fast inventar fra Nem Inventar',
+  yd: { h: 'Det laver vi', til: 'Inventar til:', alle: 'Hele oversigten: typer, materialer og guides →' },
   insp: { label: 'Inspiration', h: ['Set i 3D, før det', 'bygges.'], lede: 'Visualiseringer af typer, vi bygger. Hver udgave kan prissættes, som den står, eller bygges om til jeres mål og kulør.', op: 'Til kataloget i toppen ↑' },
   saadan: { id: 'saadan', label: 'Sådan arbejder vi', h: ['Fra 3D-model til', 'færdigt rum.'], lede: 'Vi er et snedkerfirma, og holdet er ingeniører. Hvert skab, hver bænk og hver niche bygges først som 3D-model; samme model giver tegningen til jeres godkendelse og styklisten til produktionen.' },
   docs: 'Dokumentation og filer:', chips: ['Svanemærket byggeri', 'DGNB', 'EPD', 'IFC-modeller'], dalux: 'https://www.dalux.com/da/', ibinder: 'https://ibinder.com/da/',
@@ -113,6 +105,19 @@ const itemList = {
   <!-- 2 · BEVIS: fire tal fra fire sager -->
   <ProofRow cases={cases} lang={lang} />
 
+  <!-- 5 · PROJEKTER (her nævnes sagerne ved navn) -->
+  <section class="sec projekter-udvalg" id="projekter-udvalg"><div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <span class="label">{T.proj.label}</span>
+        <h2>{T.proj.h[0]} <em>{T.proj.h[1]}</em></h2>
+        <p class="lede">{T.proj.lede}</p>
+      </div>
+      <a href={`${base}${side(lang, 'projekter')}`} class="ulink">{T.proj.alle}</a>
+    </div>
+    <div class="pgrid three rv">{projekter.map((c) => <ProjectCard c={c} compact lang={lang} />)}</div>
+  </div></section>
+
   <!-- 3 · INSPIRATION -->
   <section class="sec" id="inventar"><div class="wrap">
     <div class="sec-head rv">
@@ -125,45 +130,17 @@ const itemList = {
     </div>
     <div class="rv"><InspirationMosaic products={products} colors={colors} lang={lang} /></div>
 
-    <!-- 3b · DET LAVER VI: link-hubben til typerne og landingssiderne (ankeret #ydelser bruges af alle landingssider).
-         En indholdsfortegnelse i spalter med almindelige links, ikke kasser (07-10-2026: "68 hvide kasser" var en mur).
-         Typer → typesider; resten er sider at læse (emneGruppe i lib/forside) og står også i footeren.
-         På engelsk: typerne (siderne er på dansk), de engelske sider og de engelske guides. -->
-    {en ? (
-      <nav class="yd-links rv" id="ydelser" aria-labelledby="yd-h">
-        <h2 class="label yd-h" id="yd-h">What we make</h2>
-        <div class="yd-idx">
-          <div class="yd-grp yd-2">
-            <h3>Types</h3>
-            <ul>{typer.map((p) => <li><a href={`${base}${typeHref('en', p.slug)}`}>{p.name}</a></li>)}</ul>
-            <a class="ulink yd-alle" href={`${base}en/products/`}>All types →</a>
-          </div>
-          {inventarMatEn.length > 0 && <div class="yd-grp yd-2"><h3>Furniture and materials</h3><ul>{inventarMatEn.map((l) => <li><a href={l.href}>{l.nav_label}</a></li>)}</ul></div>}
-          <div class="yd-grp">
-            {segmenterEn.length > 0 && <><h3>For</h3><ul>{segmenterEn.map((l) => <li><a href={l.href}>{l.nav_label}</a></li>)}</ul></>}
-            {arbejdsformEn.length > 0 && <><h3>How we work</h3><ul>{arbejdsformEn.map((l) => <li><a href={l.href}>{l.nav_label}</a></li>)}</ul></>}
-          </div>
-          {guidesEn.length > 0 && <div class="yd-grp"><h3>Guides</h3><ul>{guidesEn.map((g) => <li><a href={base + guidePath('en', g.slug)}>{g.nav_label}</a></li>)}</ul></div>}
-        </div>
-      </nav>
-    ) : (
-      <nav class="yd-links rv" id="ydelser" aria-labelledby="yd-h">
-        <h2 class="label yd-h" id="yd-h">Det laver vi</h2>
-        <div class="yd-idx">
-          <div class="yd-grp yd-2">
-            <h3>Typer</h3>
-            <ul>{typer.map((p) => <li><a href={`${base}produkter/${p.slug}`}>{p.name}</a></li>)}</ul>
-            <a class="ulink yd-alle" href={`${base}inventar`}>Alle typer →</a>
-          </div>
-          {inventarMat.length > 0 && <div class="yd-grp yd-2"><h3>Inventar og materialer</h3><ul>{inventarMat.map((l) => <li><a href={`${base}${l.slug}`}>{l.nav_label}</a></li>)}</ul></div>}
-          <div class="yd-grp">
-            {segmenter.length > 0 && <><h3>Til</h3><ul>{segmenter.map((l) => <li><a href={`${base}${l.slug}`}>{l.nav_label}</a></li>)}</ul></>}
-            {arbejdsform.length > 0 && <><h3>Sådan arbejder vi</h3><ul>{arbejdsform.map((l) => <li><a href={`${base}${l.slug}`}>{l.nav_label}</a></li>)}</ul></>}
-          </div>
-          {guides.length > 0 && <div class="yd-grp"><h3>Guides</h3><ul>{guides.map((l) => <li><a href={`${base}${l.slug}`}>{l.nav_label}</a></li>)}</ul></div>}
-        </div>
-      </nav>
-    )}
+    <!-- 3b · DET LAVER VI (05-12-2026): hele indholdsfortegnelsen (72 links) har sin egen side, /det-laver-vi
+         (sider/Oversigt.astro). Her står bygningstyperne og linket dertil. Ankeret #ydelser bruges af alle landingssider.
+         Landingssiderne står også i footeren, så hver side stadig har et almindeligt link fra forsiden. -->
+    <nav class="yd-links rv" id="ydelser" aria-labelledby="yd-h">
+      <h2 class="label yd-h" id="yd-h">{T.yd.h}</h2>
+      <div class="yd-row">
+        <span class="lbl">{T.yd.til}</span>
+        {(en ? segmenterEn : segmenter.map((l) => ({ href: `${base}${l.slug}`, nav_label: l.nav_label }))).map((l) => <a class="pill" href={l.href}>{l.nav_label}</a>)}
+      </div>
+      <a class="ulink yd-alle" href={`${base}${side(lang, 'oversigt')}`}>{T.yd.alle}</a>
+    </nav>
   </div></section>
 
   <!-- 4 · SÅDAN ARBEJDER VI -->
@@ -184,19 +161,6 @@ const itemList = {
       <a class="chip" href={T.dalux} target="_blank" rel="noopener">Dalux ↗</a>
       <a class="chip" href={T.ibinder} target="_blank" rel="noopener">iBinder ↗</a>
     </div>
-  </div></section>
-
-  <!-- 5 · PROJEKTER (her nævnes sagerne ved navn) -->
-  <section class="sec projekter-udvalg" id="projekter-udvalg"><div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <span class="label">{T.proj.label}</span>
-        <h2>{T.proj.h[0]} <em>{T.proj.h[1]}</em></h2>
-        <p class="lede">{T.proj.lede}</p>
-      </div>
-      <a href={`${base}${side(lang, 'projekter')}`} class="ulink">{T.proj.alle}</a>
-    </div>
-    <div class="pgrid three rv">{projekter.map((c) => <ProjectCard c={c} compact lang={lang} />)}</div>
   </div></section>
 
   <!-- 6 · KULØRER -->
@@ -244,19 +208,7 @@ const itemList = {
   <style>
     .yd-links{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
     .yd-h{margin-bottom:6px}
-    .yd-alle{display:inline-block;font-size:14px;margin-top:10px;white-space:nowrap}
-    /* indholdsfortegnelsen: 6 spor — typer og inventar to spor hver (to spalter), "Til" og guides ét hver */
-    .yd-idx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 28px;margin-top:18px}
-    .yd-grp.yd-2{grid-column:span 2}
-    .yd-grp.yd-2 ul{columns:2;column-gap:28px}
-    .yd-grp h3{font-family:'Inter',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
-    .yd-grp h3:not(:first-child){margin-top:22px}
-    .yd-grp ul{list-style:none;margin:0;padding:0}
-    .yd-grp li{break-inside:avoid;margin:0 0 7px;font-size:14.5px;line-height:1.35}
-    .yd-grp li a{color:var(--ink);text-decoration:none}
-    .yd-grp li a:hover{color:var(--warm);text-decoration:underline;text-underline-offset:3px}
-    @media (max-width:1020px){.yd-idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media (max-width:520px){.yd-grp.yd-2 ul{column-gap:18px}.yd-grp li{font-size:14px}}
+    .yd-alle{display:inline-block;font-size:14px;margin-top:18px}
     .docs{display:flex;gap:8px 10px;flex-wrap:wrap;align-items:center;margin-top:32px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
     .docs b{color:var(--ink);font-weight:600;margin-right:6px}
     .docs .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink);text-decoration:none}

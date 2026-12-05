@@ -74,8 +74,11 @@ try:
         tjek(f"kortbillede = typesidens hovedbillede ({len(kort)} kort)", len(kort) >= 15 and not skaev, skaev)
 
         # 0c · "Det laver vi": indholdsfortegnelse i spalter (ba0a652, 07-10-2026), én overskrift pr. gruppe
+        # 05-12-2026: indholdsfortegnelsen har sin egen side (/det-laver-vi); forsiden har en kort række og linket dertil
         pg.goto(URL, wait_until="domcontentloaded")
-        grupper = pg.eval_on_selector_all("#ydelser .yd-grp h3", "hs => hs.map(h => h.textContent.trim())")
+        tjek("forsiden: #ydelser linker til oversigten", pg.locator('#ydelser a[href*="det-laver-vi"]').count() == 1)
+        pg.goto(URL.rstrip("/") + "/det-laver-vi/", wait_until="domcontentloaded")
+        grupper = pg.eval_on_selector_all("#ydelser .yd-grp h2", "hs => hs.map(h => h.textContent.trim())")
         tjek("Det laver vi: Typer, Inventar og materialer, Til, Sådan arbejder vi, Guides",
              grupper == ["Typer", "Inventar og materialer", "Til", "Sådan arbejder vi", "Guides"], grupper)
         typer_ud = pg.eval_on_selector_all("#ydelser .yd-grp:first-of-type ul a", "as => as.length > 0 && as.every(a => a.getAttribute('href').includes('/produkter/'))")
