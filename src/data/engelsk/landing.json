@@ -4024,5 +4024,111 @@
    "fitted hotel furniture"
   ],
   "kilde": "bbd7b8b32e54"
+ },
+ {
+  "da_slug": "troldegarderober",
+  "slug": "childrens-cloakroom-units",
+  "nav_label": "Children's cloakroom units",
+  "kicker": "Children's cloakrooms",
+  "h1": "Children's cloakroom units made to measure in plywood and coloured oil",
+  "lead": "A cloakroom unit is the child's own place in the daycare centre, and it is the first thing the parents see in the morning. We draw it from the architect's drawings and build it in plywood with coloured oil, so the cloakroom becomes part of the architecture of the building.",
+  "body": "A children's cloakroom unit, known in Denmark as a troldegarderobe, has one place per child. The hooks sit at the top, and the bottom is deeper, so the child can sit on it and shoes and boots can stand below. It is found in almost every Danish nursery and kindergarten, and it fills a whole wall in the room where the day starts and ends. That makes it worth drawing properly. We draw children's cloakroom units in 3D from the architect's drawings and build them in our own production.\n\n## One place for each child\n\nWhen a whole group has to get into snowsuits at the same time, it goes faster if each child has their own place and can find it themselves. Each module has hooks for outdoor clothes, a compartment for spare clothes and a low base to sit on. We draw the width of the module to suit the wall and the number of children, so the row fits from corner to corner.\n\nFor Daginstitution Vinge we are making 92 cloakroom units with one module per child. The rest of the furniture for the centre is described under [furniture for daycare centres](/inventar-til-daginstitutioner).\n\n## The colour is part of the drawing\n\nWe use coloured oil, and the colour is agreed with the architect. The oil lets the grain of the wood show through the colour, so the surface is still wood. The colour can be on the back panel of each module, on the sides or on the whole unit, and it can change along the row, so each group gets its own tone and the children learn to recognise their place by the colour. At Vinge the modules are oiled in red and blue, which divides the rows.\n\n## The shape can be something other than a box\n\nThe plywood is cut on a CNC machine from the drawing, so an arch or a gable is as precise as a straight edge. The top of each module can be a small house gable, the opening can be an arch, and the corners can be rounded, so there are no sharp edges at child height. The edge of the plywood is left visible with its layers and becomes part of the look.\n\nThe cloakroom can stand along the wall or free in the room as an island with places on both sides, so it also divides the room.\n\n## The shoe grate and the wet clothes\n\nThe bottom of the module is deeper than the rest and can have a shoe grate, so shoes and boots drip off over the grate and do not stand in water. The wood is oiled and not lacquered, so a surface worn by boots and bags can be refreshed on site. Read more about [plywood](/krydsfiner-inventar) and [shoe shelves](/skohylder).\n\n## Drawn in 3D and tested on a sample\n\nWe draw the cloakrooms in 3D from the architect's drawings and specification, and the architect and the client approve the workshop drawings before we start production. The architect can have the 3D model. For many identical modules we are happy to build a sample first, so the height, the joints and the colour can be seen on a real piece of furniture before the rest goes into production. See [workshop drawings and 3D model](/vaerkstedstegninger-og-3d-model) and [furniture for architects](/inventar-til-arkitekter).\n\nIf the project is out to tender, we give a price per item on the tender list. If it is in the design phase, we are happy to give an estimate and discuss construction and materials. [Send drawings or a sketch](/kontakt?emne=Troldegarderober), or call +45 42 42 26 84.",
+  "faq": [
+   {
+    "q": "What is a troldegarderobe?",
+    "a": "It is the Danish name for a children's cloakroom unit with one place per child, with hooks for outdoor clothes at the top and a deeper base for shoes and boots, often with a shoe grate so they can drip off. It is used in nurseries and kindergartens. It is the type we are making 92 of for Daginstitution Vinge."
+   },
+   {
+    "q": "Can the cloakroom units be made in the architect's colours?",
+    "a": "Yes. We use coloured oil, and the colour is agreed with the architect. The oil lets the structure of the wood show through the colour, and several colours can be used to divide the rows or give each group its own tone."
+   },
+   {
+    "q": "Can a cloakroom unit have a different shape from the usual one?",
+    "a": "Yes. The plywood is cut on a CNC machine from the drawing, so the top can be a gable, the opening an arch and the corners rounded. We draw the shape in 3D from the architect's sketch, and you approve the workshop drawings before we start production."
+   },
+   {
+    "q": "How wide is one place in a cloakroom unit?",
+    "a": "We draw it to suit the wall and the number of children, so the row fits from corner to corner. Tell us the number of children per group and the length of the wall, or send the floor plan, and we will suggest a layout."
+   },
+   {
+    "q": "How do we keep wet shoes and boots from damaging the cloakroom?",
+    "a": "The base can be made deeper than the rest of the module and given a shoe grate, so the shoes drip off over the grate. The wood is oiled, so a surface that has become worn can be refreshed on site."
+   },
+   {
+    "q": "What should we send to get a price for cloakroom units?",
+    "a": "The drawings and the whole joinery specification, including the general sections, and the number of children per group. If you have a tender list, we give a price per item on it. Send it to tilbud@neminventar.dk."
+   }
+  ],
+  "highlights": [
+   {
+    "k": "Type",
+    "v": "Children's cloakroom with one place per child"
+   },
+   {
+    "k": "Material",
+    "v": "Plywood with a visible edge, oiled"
+   },
+   {
+    "k": "Colours",
+    "v": "Coloured oil agreed with the architect"
+   },
+   {
+    "k": "Shape",
+    "v": "Gables, arches and rounded corners cut on CNC"
+   },
+   {
+    "k": "Layout",
+    "v": "Along the wall or freestanding with two sides"
+   },
+   {
+    "k": "Basis",
+    "v": "The architect's drawings, a sample before the series"
+   }
+  ],
+  "image_alts": {
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796507977330.jpg": {
+    "alt": "Long row of children's cloakroom units in birch plywood with one module per child, where the coloured oil on the back panels shifts from terracotta through yellow and green to blue",
+    "caption": "The colour shifts along the row"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796508021629.jpg": {
+    "alt": "Wall-to-wall children's cloakroom units in oak with one module per child, hooks, bench and shoe grate, and every third bay oiled dark green",
+    "caption": "One place per child, in oak and dark green"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796508150669.jpg": {
+    "alt": "Low cloakroom unit for a nursery in black-oiled birch plywood with arched niches in light birch and baskets on top",
+    "caption": "Low cloakroom for the nursery"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796508132107.jpg": {
+    "alt": "Two rows of children's cloakroom units facing each other in birch plywood, one oiled red and the other blue, with the grain showing through the colour",
+    "caption": "One row in red, one in blue"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796507986252.jpg": {
+    "alt": "Children's cloakroom units shaped as a row of small houses in birch plywood with gables of different heights and coloured oil in green, yellow and rose",
+    "caption": "A little house for each child"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796507995322.jpg": {
+    "alt": "Freestanding children's cloakroom with places on both sides in birch plywood with arched niches oiled blue and red inside",
+    "caption": "Freestanding island with arches"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796508140782.jpg": {
+    "alt": "Children's cloakroom units in birch plywood with a wave-shaped top edge and round peepholes in the dividers, back panels in yellow and green oil",
+    "caption": "Wave top and peepholes"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796508003467.jpg": {
+    "alt": "Close-up of a cloakroom module in birch plywood with a green-oiled back panel, wooden pegs, a bench with a rounded front edge and a shoe grate with a pair of yellow rubber boots",
+    "caption": "The shoe grate below the bench"
+   }
+  },
+  "seo_title": "Children's cloakroom units made to measure | Nem Inventar",
+  "seo_description": "Children's cloakroom units for nurseries and kindergartens, drawn from the architect's drawings and built in plywood with coloured oil. One place per child.",
+  "keywords": [
+   "children's cloakroom units",
+   "kindergarten cloakroom",
+   "nursery cloakroom furniture",
+   "daycare cloakroom",
+   "cubbies for kindergarten",
+   "troldegarderobe"
+  ],
+  "kilde": "5d82a4020e87"
  }
 ]
