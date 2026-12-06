@@ -75,6 +75,7 @@ export interface WebImage {
   caption?: string | null;
   poster?: string | null;
   eks?: string | null; // eksempel-id i src/data/designer-eksempler.json: billedet kan åbnes i designeren
+  afsnit?: number | null; // landingssider: billedet står ved brødtekstens afsnit nr. (1 = første "## "). Sat på mindst ét billede = opbygningen med stort topbillede og åben tekst
 }
 
 // Landingsside pr. emne (materiale/produkt), målgruppe eller guide (forklarende artikel) — v_web_landing_pages.
