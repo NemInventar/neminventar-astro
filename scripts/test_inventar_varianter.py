@@ -38,7 +38,22 @@ def fang_post(page, sendt):
     page.route("**/contact-form", h)  # supabase.co/functions/v1/… og api.neminventar.dk/… (API_AKTIV)
 
 
+def til_trin(page, scope, sel):
+    """contact-form v14: formularen spørger ét trin ad gangen. Klik første svar (eller Videre), til `sel` ses."""
+    for _ in range(10):
+        if page.locator(f"{scope} {sel}").count() > 0:
+            return
+        page.wait_for_timeout(450)  # klik spærres 400 ms efter et trinskift (dobbeltklik)
+        videre = page.locator(f"{scope} .trin button.btn-primary[type=button]")
+        if videre.count() > 0:
+            videre.first.click()
+        else:
+            page.locator(f"{scope} .trin .valg").first.click()
+    raise AssertionError(f"{sel} kom aldrig frem i {scope}")
+
+
 def udfyld_og_send(page, scope):
+    til_trin(page, scope, "#cf-name")
     page.fill(f"{scope} #cf-name", "Test Testesen")
     page.fill(f"{scope} #cf-company", "Test ApS")
     page.fill(f"{scope} #cf-email", "test@example.com")
@@ -127,6 +142,8 @@ try:
             # 4 · kontaktsiden med ?v= sender spor variant + konfiguration
             page.locator("#pris-knap").click()
             page.wait_for_url(re.compile(r"/kontakt/?\?"))  # serveren må gerne tilføje en skråstreg
+            page.wait_for_selector("form.form .trin .valg")
+            til_trin(page, "body", "#cf-message")
             page.wait_for_function("document.querySelector('#cf-message') && document.querySelector('#cf-message').value.startsWith('Vedr. ')")
             udfyld_og_send(page, "body")
             body = sendt[-1] if sendt else {}
@@ -141,7 +158,8 @@ try:
             cta.scroll_into_view_if_needed()
             cta.hover()
             cta.click()
-            page.wait_for_selector("#send.on #cf-message")
+            page.wait_for_selector("#send.on form.form .trin .valg")
+            til_trin(page, "#send", "#cf-message")
             page.wait_for_function("document.querySelector('#send #cf-message').value.startsWith('Vedr. ')")
             tjek(f"[{tag}] forsiden: bliver på forsiden", "/kontakt" not in page.url, page.url)
             udfyld_og_send(page, "#send")
