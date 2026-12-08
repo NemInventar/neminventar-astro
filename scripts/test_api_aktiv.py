@@ -43,6 +43,20 @@ STOP_EVENTS = """(() => { const f = window.fetch; window.__events = []; window._
     return f.apply(this, arguments); }; })();"""
 
 
+def til_trin(page, sel):
+    """contact-form v14: formularen spørger ét trin ad gangen. Klik første svar (eller Videre), til `sel` ses."""
+    for _ in range(10):
+        if page.locator(sel).count() > 0:
+            return
+        page.wait_for_timeout(450)  # klik spærres 400 ms efter et trinskift (dobbeltklik)
+        videre = page.locator("form.form .trin button.btn-primary[type=button]")
+        if videre.count() > 0:
+            videre.first.click()
+        else:
+            page.locator("form.form .trin .valg").first.click()
+    raise AssertionError(f"{sel} kom aldrig frem")
+
+
 def ny(b):
     ctx = b.new_context()
     ctx.add_init_script(STOP_EVENTS)
@@ -134,13 +148,15 @@ with sync_playwright() as p:
         page.route("**/storage/v1/object/upload/sign/**", up)
 
         page.goto(SITE + "/kontakt/", wait_until="load")
-        page.wait_for_selector("#cf-name")
-        page.fill("#cf-name", "Test Testesen")
-        page.fill("#cf-company", "Test ApS")
-        page.fill("#cf-email", "test@example.com")
+        page.wait_for_selector("form.form .trin .valg")
+        til_trin(page, "#cf-message")  # contact-form v14: ét trin ad gangen
         page.fill("#cf-message", "E2E-test af API_AKTIV (opfanget, intet sendes)")
         if fil:
             page.set_input_files("#cf-files", files=[{"name": "test.txt", "mimeType": "text/plain", "buffer": b"test"}])
+        til_trin(page, "#cf-name")
+        page.fill("#cf-name", "Test Testesen")
+        page.fill("#cf-company", "Test ApS")
+        page.fill("#cf-email", "test@example.com")
         page.locator("form.form button[type=submit]").click()
         page.wait_for_selector(".form-done, .form-msg.err", timeout=15000)
         done = page.locator(".form-done").count() > 0

@@ -27,13 +27,68 @@ export function mapKanal(kildeSvar: string, referrerHost: string): string {
   return SVAR[String(kildeSvar ?? '').trim()] ?? kanalFraHost(referrerHost);
 }
 
+// v14 (08-12-2026, Joachim: "estimeret byggevindue og så bare sig Q1 osv · om det er til licitation eller et [direkte
+// tilbud] · hvad din rolle er — entreprenør, bygherre, arkitekt, andet"): formularen spørger ét trin ad gangen. Svarene
+// kommer som kvalifikation {rolle, fase, byggevindue, budget}; kun kendte værdier bruges, alt andet droppes stille.
+// Samme dag, budget: "også helt klart ind med et budget. under 100.000, 100-500, 500-1000, over 1000" (i tusind kr.).
+// Samme dag, fase: "hvad er det til. Er det til et udbud / licitation, er det til et igangværende projekt … Brug de
+// rigtige ord" → byggeprocessens faser, set fra den der køber inventaret.
+export const ROLLER: Record<string, string> = { entreprenoer: 'Entreprenør', bygherre: 'Bygherre', arkitekt: 'Arkitekt / rådgiver', andet: 'Andet' };
+export const FASE: Record<string, string> = {
+  projektering: 'Projektering (budgetpris)', udbud: 'Udbud / licitation', udfoerelse: 'Igangværende byggeri', drift: 'Eksisterende bygning (drift)',
+};
+export const BUDGET: Record<string, string> = {
+  under_100: 'Under 100.000 kr.', '100_500': '100.000-500.000 kr.', '500_1000': '500.000-1 mio. kr.', over_1000: 'Over 1 mio. kr.',
+};
+export type Kvalifikation = { rolle?: string; fase?: string; byggevindue?: string; budget?: string };
+
+const VINDUE_RE = /^20\d{2}-Q[1-4]$/;
+export function rensKvalifikation(x: unknown): Kvalifikation | null {
+  if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+  const o = x as Record<string, unknown>;
+  const k: Kvalifikation = {};
+  if (typeof o.rolle === 'string' && ROLLER[o.rolle]) k.rolle = o.rolle;
+  if (typeof o.fase === 'string' && FASE[o.fase]) k.fase = o.fase;
+  if (typeof o.byggevindue === 'string' && (VINDUE_RE.test(o.byggevindue) || o.byggevindue === 'senere' || o.byggevindue === 'ved_ikke')) k.byggevindue = o.byggevindue;
+  if (typeof o.budget === 'string' && BUDGET[o.budget]) k.budget = o.budget;
+  return Object.keys(k).length ? k : null;
+}
+
+// '2027-Q1' → 'Q1 2027' (samme ord, som formularen viser) · til crm_deals.timing
+export function vindueTekst(v?: string): string {
+  if (!v) return '';
+  if (v === 'senere') return 'Senere end det viste';
+  if (v === 'ved_ikke') return 'Ved ikke endnu';
+  const [aar, q] = v.split('-');
+  return `${q} ${aar}`;
+}
+
+// Til crm_deals.timing: kun et rigtigt kvartal. "Senere" og "Ved ikke" må ikke overskrive en kendt periode på leadet
+// (kolonnen rummer ellers fx "August 2026 – Juli 2027" fra Byggefakta); de står i beskrivelsen i stedet (Fable 08-12).
+export function vindueTiming(v?: string): string | null {
+  return v && VINDUE_RE.test(v) ? vindueTekst(v) : null;
+}
+
+// Én linje til leadet, mailen og Teams: "Entreprenør · udbud / licitation · byggevindue Q1 2027 · budget 100.000-500.000 kr."
+export function kvalTekst(k: Kvalifikation | null | undefined): string {
+  if (!k) return '';
+  return [
+    k.rolle ? ROLLER[k.rolle] : '',
+    k.fase ? FASE[k.fase].toLowerCase() : '',
+    k.byggevindue ? `byggevindue ${vindueTekst(k.byggevindue)}` : '',
+    k.budget ? `budget ${BUDGET[k.budget].replace(/^Under|^Over/, (m) => m.toLowerCase())}` : '',
+  ].filter(Boolean).join(' · ');
+}
+
 export type LeadInput = {
   name: string; company: string; email: string; phone: string; message: string; side: string;
   spor: string; kanal: string; landingsside: string; referrer_host: string; filer: number; permalink?: string;
+  kval?: Kvalifikation | null;
 };
 
 export function byggLead(i: LeadInput) {
   const who = i.company && i.company !== 'Privatkunde' ? i.company : i.name;
+  const kval = kvalTekst(i.kval);
   return {
     title: `Web: ${who}`.slice(0, 120),
     pipeline_stage: 'lead',
@@ -48,11 +103,14 @@ export function byggLead(i: LeadInput) {
       i.message.slice(0, 1500),
       '',
       `Spor: ${i.spor}${i.filer ? ` · ${i.filer} fil(er)` : ''}`,
+      kval ? `Kvalificering: ${kval}` : '',
       i.side ? `Sendt fra: neminventar.dk${i.side}` : '',
       i.landingsside ? `Landingsside: neminventar.dk${i.landingsside}` : '',
       i.referrer_host ? `Kom fra: ${i.referrer_host}` : '',
       i.permalink ? `Konfiguration: ${i.permalink}` : '',
     ].filter((x, n) => x !== '' || n === 1).join('\n'),
+    timing: vindueTiming(i.kval?.byggevindue),
+    budget_raw: i.kval?.budget ? BUDGET[i.kval.budget] : null,
     next_step: 'Svar inden for én arbejdsdag',
     tags: ['hjemmeside', 'formular', i.spor].filter(Boolean),
   };

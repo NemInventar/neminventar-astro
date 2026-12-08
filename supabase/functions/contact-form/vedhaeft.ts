@@ -92,7 +92,7 @@ export function odtXmlTilTekst(xml: string): string {
 // Ren tekst: UTF-8, ellers Windows-1252 (Excel og Notesblok gemmer ofte sådan på danske maskiner)
 export function txtTilTekst(b: Uint8Array): string {
   const utf = new TextDecoder('utf-8').decode(b);
-  if (!utf.includes('�')) return utf.replace(/^﻿/, '');
+  if (!utf.includes('\uFFFD')) return utf.replace(/^\uFEFF/, '');   // escapes her; MCP-deployet gemmer dem som selve tegnene (samme betydning)
   try { return new TextDecoder('windows-1252').decode(b); } catch { return utf; }
 }
 

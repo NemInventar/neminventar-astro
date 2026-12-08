@@ -1,7 +1,7 @@
 // node --test supabase/functions/contact-form/lead.test.ts  (Node 24: TypeScript køres direkte)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mapKanal, byggLead, erMistaenkelig, kanalFraHost } from './lead.ts';
+import { mapKanal, byggLead, erMistaenkelig, kanalFraHost, rensKvalifikation, vindueTekst, kvalTekst } from './lead.ts';
 
 const CHECK = ['ChatGPT/AI', 'Google', 'Bing', 'Byggefakta', 'Opsøgende', 'Anbefaling', 'Relation', 'Opfordret', 'LinkedIn', 'Andet', 'Ukendt'];
 
@@ -59,4 +59,46 @@ test('mistanke: for hurtig udfyldning eller mange links', () => {
   assert.equal(erMistaenkelig({ ms: 9000, message: 'Tegninger: https://dalux.com/x https://ibinder.com/y https://byggefakta.dk/z' }), false);
   assert.equal(erMistaenkelig({ ms: 9000, message: 'Vi skal bruge 12 lockers' }), false);
   assert.equal(erMistaenkelig({ ms: undefined, message: 'gammelt v5-kald' }), false);
+});
+
+test('v14 kvalifikation: kun kendte værdier, ellers null', () => {
+  assert.deepEqual(rensKvalifikation({ rolle: 'entreprenoer', fase: 'udbud', byggevindue: '2027-Q1' }), { rolle: 'entreprenoer', fase: 'udbud', byggevindue: '2027-Q1' });
+  assert.deepEqual(rensKvalifikation({ rolle: 'hacker', fase: 'udfoerelse', byggevindue: '2027-Q5' }), { fase: 'udfoerelse' });
+  assert.equal(rensKvalifikation({ fase: 'licitation' }), null);
+  assert.deepEqual(rensKvalifikation({ byggevindue: 'ved_ikke' }), { byggevindue: 'ved_ikke' });
+  assert.deepEqual(rensKvalifikation({ budget: '500_1000' }), { budget: '500_1000' });
+  assert.equal(rensKvalifikation({ budget: '1000000' }), null);
+  assert.equal(rensKvalifikation({ rolle: '<script>' }), null);
+  assert.equal(rensKvalifikation(null), null);
+  assert.equal(rensKvalifikation(['entreprenoer']), null);
+  assert.equal(rensKvalifikation('entreprenoer'), null);
+});
+
+test('v14 kvalifikation: tekst til lead, mail og Teams', () => {
+  assert.equal(vindueTekst('2027-Q3'), 'Q3 2027');
+  assert.equal(vindueTekst('senere'), 'Senere end det viste');
+  assert.equal(vindueTekst('ved_ikke'), 'Ved ikke endnu');
+  assert.equal(kvalTekst({ rolle: 'entreprenoer', fase: 'udbud', byggevindue: '2027-Q1' }), 'Entreprenør · udbud / licitation · byggevindue Q1 2027');
+  assert.equal(kvalTekst({ fase: 'projektering' }), 'projektering (budgetpris)');
+  assert.equal(kvalTekst({ fase: 'drift' }), 'eksisterende bygning (drift)');
+  assert.equal(kvalTekst({ byggevindue: '2027-Q2' }), 'byggevindue Q2 2027');
+  assert.equal(kvalTekst({ rolle: 'arkitekt', budget: 'over_1000' }), 'Arkitekt / rådgiver · budget over 1 mio. kr.');
+  assert.equal(kvalTekst({ budget: '100_500' }), 'budget 100.000-500.000 kr.');
+  assert.equal(kvalTekst(null), '');
+});
+
+test('v14 kvalifikation på leadet: timing og en linje i beskrivelsen', () => {
+  const base = { name: 'Asmus', company: 'JVST', email: 'a@jvst.dk', phone: '', message: 'Inventar til skole', side: '/kontakt/', spor: 'besked', kanal: 'Google', landingsside: '/', referrer_host: '', filer: 0 };
+  const r = byggLead({ ...base, kval: { rolle: 'bygherre', fase: 'udfoerelse', byggevindue: '2027-Q2', budget: 'under_100' } });
+  assert.equal(r.timing, 'Q2 2027');
+  assert.equal(r.budget_raw, 'Under 100.000 kr.');
+  assert.match(r.description, /Kvalificering: Bygherre · igangværende byggeri · byggevindue Q2 2027 · budget under 100\.000 kr\./);
+  // "Ved ikke endnu" står i beskrivelsen, men skriver ikke i timing (overskriver aldrig en kendt periode)
+  const vedIkke = byggLead({ ...base, kval: { byggevindue: 'ved_ikke' } });
+  assert.equal(vedIkke.timing, null);
+  assert.match(vedIkke.description, /byggevindue Ved ikke endnu/);
+  const uden = byggLead(base);
+  assert.equal(uden.timing, null);
+  assert.equal(uden.budget_raw, null);
+  assert.doesNotMatch(uden.description, /Kvalificering/);
 });

@@ -46,16 +46,22 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //     kan kommunikere om opgaven"): Teams-beskeden går som ÉN besked i gruppechatten "Henvendelser" (Joachim, Milot og
 //     botten Claude; post-teams {chat:"henvendelser"}). Botten kan ikke skrive i en 1:1 mellem to personer. Fejler
 //     chatten, sendes v12's 1:1 til hver som reserve. Ellers uændret.
+//   v14 (08-12-2026, Joachim: "estimeret byggevindue og så bare sig Q1 osv · om det er til licitation eller et [direkte
+//     tilbud] · hvad din rolle er · det skal laves sådan at man svarer på lidt af gangen"): formularen spørger ét trin ad
+//     gangen og sender kvalifikation {rolle, fase (projektering/udbud/udførelse/drift), byggevindue, budget}. Svarene renses i lead.ts (rensKvalifikation),
+//     gemmes i web_henvendelser.kvalifikation, byggevinduet i leadets timing ("Q1 2027"), budgettet i budget_raw
+//     ("100.000-500.000 kr."; Joachim samme dag: "også helt klart ind med et budget"), og én linje står i leadets beskrivelse,
+//     i mailen og i Teams. Et kald uden feltet virker som v13.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
 // Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + vedhaeft.ts).
 // Denne fil er kilden.
-import { byggLead, erMistaenkelig, kanalFraHost, mapKanal } from "./lead.ts";
+import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, rensKvalifikation, vindueTiming } from "./lead.ts";
 import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
 
-const VERSION = 13;
+const VERSION = 14;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
@@ -493,6 +499,8 @@ Deno.serve(async (req: Request) => {
   const ms = typeof body?.ms === "number" && Number.isFinite(body.ms) ? body.ms : undefined;
   const dryRun = body?.dry_run === true;
   const kanal = mapKanal(kildeSvar, referrerHost);
+  const kval = rensKvalifikation(body?.kvalifikation);   // v14
+  const kvalLinje = kvalTekst(kval);
 
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!name || !emailRe.test(email) || !message) {
@@ -531,10 +539,10 @@ Deno.serve(async (req: Request) => {
 
   // Lead i CRM (v6). Artefaktet er leadet; mailen og huskelisten peger derhen. Best effort: fejler det, sendes
   // mailen stadig med en note. Mistænkelige beskeder (for hurtigt udfyldt, mange links) får ingen lead.
-  const leadRow = byggLead({ name, company, email, phone, message, side, spor, kanal, landingsside, referrer_host: referrerHost, filer: files.length, permalink });
+  const leadRow = byggLead({ name, company, email, phone, message, side, spor, kanal, landingsside, referrer_host: referrerHost, filer: files.length, permalink, kval });
   const mistanke = erMistaenkelig({ ms, message });
   if (dryRun) {
-    return new Response(JSON.stringify({ success: true, dry_run: true, version: VERSION, kanal, spor, mistanke, lead: mistanke ? null : leadRow }), { headers: json });
+    return new Response(JSON.stringify({ success: true, dry_run: true, version: VERSION, kanal, spor, mistanke, kvalifikation: kval, lead: mistanke ? null : leadRow }), { headers: json });
   }
   let leadId: string | null = null;
   let leadNote = "";
@@ -552,7 +560,12 @@ Deno.serve(async (req: Request) => {
       if (prev?.length) {
         leadId = prev[0].id;
         const desc = `${prev[0].description ?? ""}\n\n— Ny henvendelse ${todayCopenhagen()} —\n${leadRow.description}`.slice(0, 8000);
-        const { error: uerr } = await sb.from("crm_deals_2026_04_12").update({ description: desc }).eq("id", leadId);
+        // v14: et nyt byggevindue erstatter det gamle på leadet; uden svar røres timing ikke
+        const opd: Record<string, unknown> = { description: desc };
+        const timing = vindueTiming(kval?.byggevindue);
+        if (timing) opd.timing = timing;
+        if (kval?.budget) opd.budget_raw = BUDGET[kval.budget];
+        const { error: uerr } = await sb.from("crm_deals_2026_04_12").update(opd).eq("id", leadId);
         if (uerr) throw uerr;
         leadNote = "føjet til eksisterende lead";
         tagetAf = prev[0].claimed_by ?? null;
@@ -596,6 +609,7 @@ Deno.serve(async (req: Request) => {
       ].filter(Boolean).join(" · ");
       await teamsTilOs(String(leadId), `${kendt ? "Ny besked fra" : "Ny henvendelse:"} ${teamsTekst(who, 140)}`, [
         hvorfra,
+        ...(kvalLinje ? [teamsTekst(kvalLinje, 140)] : []),
         `"${teamsTekst(message, 220)}"`,
         ...(tagetAf ? [`✋ ${NAVN[tagetAf] ?? tagetAf.split("@")[0]} har sagen`] : []),
       ]);
@@ -612,7 +626,7 @@ Deno.serve(async (req: Request) => {
       upload_id: rawFiles.length ? uploadId : null,
       files: files.map((f) => ({ name: f.name, size: f.size, path: f.path })),
       spor, kilde_svar: kildeSvar || null, referrer_host: referrerHost || null, landingsside: landingsside || null,
-      utm, konfiguration, permalink: permalink || null, lead_kanal: kanal, crm_deal_id: leadId,
+      utm, konfiguration, permalink: permalink || null, lead_kanal: kanal, crm_deal_id: leadId, kvalifikation: kval,
       notes: leadNote || null,
     }).select("id").single();
     if (error) throw error;
@@ -642,6 +656,7 @@ Deno.serve(async (req: Request) => {
     (landingsside && landingsside !== side ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Landingsside</td><td>neminventar.dk${esc(landingsside)}</td></tr>` : "") +
     (spor !== "besked" ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Spor</td><td>${esc(spor)}</td></tr>` : "") +
     (permalink ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Konfiguration</td><td><a href="${esc(permalink)}">Åbn i designeren</a></td></tr>` : "") +
+    (kvalLinje ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Kvalificering</td><td><strong>${esc(kvalLinje)}</strong></td></tr>` : "") +
     `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Lead i CRM</td><td>${leadId ? esc(String(leadId).slice(0, 8)) + (leadNote ? ` (${esc(leadNote)})` : "") + " · på Milots huskeliste" : esc(leadNote || "—")}</td></tr>` +
     `</table>` +
     `<p style="margin:16px 0 6px;color:#6b6253">Besked</p>` +
@@ -670,7 +685,7 @@ Deno.serve(async (req: Request) => {
     const m = bygMail({
       name, company, email, phone, message, side, spor, kanal, kildeSvar, referrerHost, landingsside,
       konfiguration, permalink, files, valgteFiler: rawFiles.length, folder, bucket: BUCKET, linkDays: LINK_DAYS,
-      leadId, leadNote, rowId,
+      leadId, leadNote, rowId, kvalifikation: kvalLinje,
       variant: vj.status === "fulfilled" && vj.value ? variantInfo(vj.value, konfiguration) : null,
       udtraek: ud.status === "fulfilled" ? ud.value : {},
       historik,

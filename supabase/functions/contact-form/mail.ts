@@ -34,6 +34,7 @@ export type MailInput = {
   konfiguration: Record<string, unknown> | null; permalink: string;
   files: Fil[]; valgteFiler: number; folder: string; bucket: string; linkDays: number;
   leadId: string | null; leadNote: string; rowId: string | null;
+  kvalifikation?: string;                // v14: "Entreprenør · licitation · byggevindue Q1 2027" (kvalTekst i lead.ts)
   variant?: VariantInfo | null;
   udtraek?: Record<string, Udtraek>;     // pr. fil-sti
   historik?: Tidligere[] | null;         // null = kunne ikke slås op · undefined = ikke slået op
@@ -431,6 +432,7 @@ export function bygMail(i: MailInput): { subject: string; html: string } {
     ['E-mail', `<a href="mailto:${esc(i.email)}">${esc(i.email)}</a>`],
     ['Telefon', tlf ? `<a href="tel:${esc(cifre)}">${esc(tlf)}</a>` : '—'],
     ['Kilde', kilde],
+    ...(i.kvalifikation ? [['Kvalificering', `<strong>${esc(i.kvalifikation)}</strong>`] as [string, string]] : []),
     ...(i.side ? [['Sendt fra', `neminventar.dk${esc(i.side)}`] as [string, string]] : []),
     ...(i.landingsside && i.landingsside !== i.side ? [['Landingsside', `neminventar.dk${esc(i.landingsside)}`] as [string, string]] : []),
     ['Spor', esc(i.spor)],

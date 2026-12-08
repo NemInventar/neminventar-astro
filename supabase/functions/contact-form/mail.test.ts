@@ -104,6 +104,11 @@ test('varianten slås op i sitets varianter.json: navn, kulør, låger, designer
   assert.equal(variantInfo(null, { type: 'variant', produkt: 'hoejskab-krydsfiner', kuloer: 'natur' }), null);
 });
 
+test('v14: kvalificeringen står i mailens detaljer, og kun når den findes', () => {
+  assert.match(bygMail(basis({ kvalifikation: 'Entreprenør · udbud / licitation · byggevindue Q1 2027' })).html, /Kvalificering<\/td><td[^>]*><strong>Entreprenør · udbud \/ licitation · byggevindue Q1 2027<\/strong>/);
+  assert.doesNotMatch(bygMail(basis({})).html, /Kvalificering/);
+});
+
 test('resumé og emne: variant med docx', () => {
   const v = variantInfo(VJ, { type: 'variant', produkt: 'hoejskab-krydsfiner', kuloer: 'cotton-white' });
   const i = basis({
