@@ -75,6 +75,23 @@ const KILDE_DE: Record<string, string> = {
   'Google': 'Google', 'ChatGPT eller anden AI': 'ChatGPT oder eine andere KI', 'Anbefaling': 'Empfehlung',
   'LinkedIn': 'LinkedIn', 'Vi har arbejdet sammen før': 'Wir haben schon zusammengearbeitet', 'Andet': 'Sonstiges',
 };
+// Sporet fra adressen (?spor=skitse|udbud, fra "Send mål" og "Send udbud" i ContactCta, 04-12-2026): en kort overskrift og
+// én hjælpelinje over felterne. Vises kun, når sporet kommer fra adressen — forsidens SendPanel har sine egne faner.
+type UrlSpor = 'skitse' | 'udbud';
+const SPORTXT: Record<'da' | 'en' | 'de', Record<UrlSpor, { h: string; p: string }>> = {
+  da: {
+    skitse: { h: 'Send mål eller en skitse', p: 'Skriv mål, antal og materiale. Et foto af rummet eller en skitse kan vedhæftes herunder.' },
+    udbud: { h: 'Send tegninger eller udbud', p: 'Vedhæft tegninger, beskrivelse og tilbudsliste herunder. Ligger udbuddet i Dalux eller iBinder, så skriv linket i beskeden, eller inviter tilbud@neminventar.dk.' },
+  },
+  en: {
+    skitse: { h: 'Send measurements or a sketch', p: 'Write the measurements, the number and the material. A photo of the room or a sketch can be attached below.' },
+    udbud: { h: 'Send drawings or tender documents', p: 'Attach drawings, specifications and the bill of quantities below. If the tender is in Dalux or iBinder, paste the link in the message or invite tilbud@neminventar.dk.' },
+  },
+  de: {
+    skitse: { h: 'Maße oder eine Skizze senden', p: 'Schreiben Sie Maße, Stückzahl und Material. Ein Foto des Raums oder eine Skizze können Sie unten anhängen.' },
+    udbud: { h: 'Zeichnungen oder Ausschreibung senden', p: 'Hängen Sie Zeichnungen, Leistungsverzeichnis und Ausschreibung unten an, oder schreiben Sie den Link zur Projektplattform in die Nachricht.' },
+  },
+};
 const TXT = {
   da: {
     badEmail: 'Indtast venligst en gyldig e-mailadresse.', needPriv: 'Udfyld navn og en besked.', needBiz: 'Udfyld navn, virksomhed og en besked.',
@@ -225,13 +242,16 @@ function Valg({ q, hint, valg, valgt, tre, onPick, disabled }: { q: string; hint
   );
 }
 
-export default function ContactForm({ spor = 'besked', besked = '', konfiguration, lang = 'da' }: { spor?: Spor; besked?: string; konfiguration?: Record<string, string>; lang?: 'da' | 'en' | 'de' }) {
+export default function ContactForm({ spor, besked = '', konfiguration, lang = 'da' }: { spor?: Spor; besked?: string; konfiguration?: Record<string, string>; lang?: 'da' | 'en' | 'de' }) {
   const T = TXT[lang];
   const en = lang !== 'da';   // engelsk og tysk deler de faste valg (ingen danske pladsholdere, fast fejltekst)
   const [form, setForm] = useState({ name: '', company: '', phone: '', email: '', message: '', hp: '' });
   const [urlVariant, setUrlVariant] = useState<Record<string, string> | null>(null);
   const konf = konfiguration ?? urlVariant;
-  const sporNu: Spor = konfiguration ? spor : urlVariant ? 'variant' : spor;
+  // Sporet: det, siden har givet (prop), ellers varianten i adressen, ellers ?spor= fra "Send mål"/"Send udbud".
+  const [urlSpor, setUrlSpor] = useState<UrlSpor | null>(null);
+  const sporNu: Spor = konfiguration ? spor ?? 'besked' : urlVariant ? 'variant' : spor ?? urlSpor ?? 'besked';
+  const sporTekst = !spor && urlSpor ? SPORTXT[lang][urlSpor] : null;
   // "Hvor fandt I os?" — valgfrit. Besøgerens eget svar vinder over referreren i leadets lead_kanal.
   const [kilde, setKilde] = useState('');
   // Tidsfælde: en formular udfyldt på under 3 sekunder får ingen lead (edge-funktionen afgør det).
@@ -262,14 +282,19 @@ export default function ContactForm({ spor = 'besked', besked = '', konfiguratio
   // Kommer man fra en produkt- eller landingsside ("Få pris på denne"), står emnet i ?emne=… og skrives
   // øverst i beskeden, så vi ved, hvad henvendelsen handler om. Sættes efter mount, så server og klient er ens.
   useEffect(() => {
-    const emne = new URLSearchParams(location.search).get('emne');
+    const q = new URLSearchParams(location.search);
+    const emne = q.get('emne');
+    // efter mount, så server- og klient-HTML er ens
+    const us = spor ? null : q.get('spor');
+    if (us === 'skitse' || us === 'udbud') setUrlSpor(us);
     if (besked) setForm((f) => ({ ...f, message: `${besked}\n\n` }));
     else if (emne) setForm((f) => (f.message ? f : { ...f, message: `${lang === 'de' ? 'Betreff:' : en ? 'Re:' : 'Vedr.'} ${emne}\n\n` }));
     setUrlVariant(variantFraUrl(location.search));
     // fra en side til private eller en annonce til private: start på Privat (starterPrivat, 22-10-2026). v14: spring
     // spørgsmålet over; "Tilbage" fører stadig til det.
-    if (starterPrivat(location.search)) { setKundetype('privat'); setTrin('vindue'); }
-  }, [besked, en]);
+    // … men aldrig på udbudssporet: et udbud er erhverv, også fra en side med et privat emne ("Bænk", "Garderobeskab")
+    if (us !== 'udbud' && starterPrivat(location.search)) { setKundetype('privat'); setTrin('vindue'); }
+  }, [besked, en, spor]);
 
   // Nyt trin: fokus på trinnet (skærmlæsere), og ligger formularens top over skærmen, rulles den frem. Ikke ved første visning.
   useEffect(() => {
@@ -398,7 +423,7 @@ export default function ContactForm({ spor = 'besked', besked = '', konfiguratio
 
   if (status === 'ok') {
     return (
-      <div className="form">
+      <div className="form" id="formular">
         <div className="form-done">
           <h3>{T.thanks(sentFiles)}</h3>
           <p>{T.thanksP}</p>
@@ -432,7 +457,14 @@ export default function ContactForm({ spor = 'besked', besked = '', konfiguratio
   ].filter(Boolean).join(' · ');
 
   return (
-    <form className="form" onSubmit={submit} noValidate ref={formRef}>
+    <form className="form" id="formular" onSubmit={submit} noValidate ref={formRef}>
+      {/* Overskriften følger hele vejen; hjælpelinjen ("vedhæft herunder") kun på trinnet med filfeltet */}
+      {sporTekst && (
+        <div className="form-spor">
+          <h2>{sporTekst.h}</h2>
+          {trin === 'projekt' && <p>{sporTekst.p}</p>}
+        </div>
+      )}
       {/* Honeypot — usynligt for mennesker; bots udfylder det og afvises server-side */}
       <input type="text" name="hp" tabIndex={-1} autoComplete="off" aria-hidden="true"
         value={form.hp} onChange={update}

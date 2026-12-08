@@ -236,7 +236,10 @@ try:
             t.wait_for_selector("#hpStage.is-3d", timeout=20000); tjek("telefon: 3D'en kommer af sig selv", True)
         except Exception as e:
             tjek("telefon: 3D'en kommer af sig selv", False, str(e)[:120])
-        tjek("telefon: 3D'en står over de tre veje", t.locator("#hpStage").bounding_box()["y"] < t.locator(".hp-paths").bounding_box()["y"])
+        # 04-12-2026: de to veje (.hp-quick) står på første skærm over 3D'en, og de tre faner er skjult på telefon
+        qb, stb = t.locator(".hp-quick").bounding_box(), t.locator("#hpStage").bounding_box()
+        tjek("telefon: de to veje står over 3D'en på første skærm", bool(qb and stb) and qb["y"] + qb["height"] <= stb["y"] and qb["y"] + qb["height"] < 844, (qb, stb))
+        tjek("telefon: de tre faner er skjult", not t.locator(".hp-paths").is_visible())
         tjek("telefon: permalink med p=hoejskab", "p=hoejskab" in href(t))
         tjek("telefon: hint og tekst vises i 3D", t.locator("#hpHint").is_visible() and t.locator("#hpRet").is_visible())
         tb, kb, sb = t.locator("#hpRet").bounding_box(), t.locator("#hpToggle").bounding_box(), t.locator("#hpStage").bounding_box()
