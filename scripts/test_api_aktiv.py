@@ -44,16 +44,19 @@ STOP_EVENTS = """(() => { const f = window.fetch; window.__events = []; window._
 
 
 def til_trin(page, sel):
-    """contact-form v14: formularen spørger ét trin ad gangen. Klik første svar (eller Videre), til `sel` ses."""
-    for _ in range(10):
+    """Formularen i sider (v15): projektet først, så sider med op til to klik-spørgsmål. Svar første valg i hvert
+    ubesvaret spørgsmål (siden går selv videre, når alt er besvaret), ellers Videre, til `sel` ses."""
+    for _ in range(12):
         if page.locator(sel).count() > 0:
             return
-        page.wait_for_timeout(450)  # klik spærres 400 ms efter et trinskift (dobbeltklik)
-        videre = page.locator("form.form .trin button.btn-primary[type=button]")
-        if videre.count() > 0:
-            videre.first.click()
+        page.wait_for_timeout(750)  # klik spærres efter et svar og et sideskift (dobbeltklik)
+        if page.locator(sel).count() > 0:   # siden kan være gået videre af sig selv imens
+            return
+        aabne = page.locator("form.form .trin fieldset.trin-felt:not(:has(.valg.on)) .valg")
+        if aabne.count() > 0:
+            aabne.first.click()
         else:
-            page.locator("form.form .trin .valg").first.click()
+            page.locator("form.form .trin button.btn-primary[type=button]").first.click()
     raise AssertionError(f"{sel} kom aldrig frem")
 
 
@@ -148,8 +151,8 @@ with sync_playwright() as p:
         page.route("**/storage/v1/object/upload/sign/**", up)
 
         page.goto(SITE + "/kontakt/", wait_until="load")
-        page.wait_for_selector("form.form .trin .valg")
-        til_trin(page, "#cf-message")  # contact-form v14: ét trin ad gangen
+        page.wait_for_selector("form.form #cf-message")
+        til_trin(page, "#cf-message")  # beskeden står på første side (v15)
         page.fill("#cf-message", "E2E-test af API_AKTIV (opfanget, intet sendes)")
         if fil:
             page.set_input_files("#cf-files", files=[{"name": "test.txt", "mimeType": "text/plain", "buffer": b"test"}])

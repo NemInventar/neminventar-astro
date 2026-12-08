@@ -39,16 +39,19 @@ def fang_post(page, sendt):
 
 
 def til_trin(page, scope, sel):
-    """contact-form v14: formularen spørger ét trin ad gangen. Klik første svar (eller Videre), til `sel` ses."""
-    for _ in range(10):
+    """Formularen i sider (v15): projektet først, så sider med op til to klik-spørgsmål. Svar første valg i hvert
+    ubesvaret spørgsmål (siden går selv videre, når alt er besvaret), ellers Videre, til `sel` ses."""
+    for _ in range(12):
         if page.locator(f"{scope} {sel}").count() > 0:
             return
-        page.wait_for_timeout(450)  # klik spærres 400 ms efter et trinskift (dobbeltklik)
-        videre = page.locator(f"{scope} .trin button.btn-primary[type=button]")
-        if videre.count() > 0:
-            videre.first.click()
+        page.wait_for_timeout(750)  # klik spærres efter et svar og et sideskift (dobbeltklik)
+        if page.locator(f"{scope} {sel}").count() > 0:   # siden kan være gået videre af sig selv imens
+            return
+        aabne = page.locator(f"{scope} .trin fieldset.trin-felt:not(:has(.valg.on)) .valg")
+        if aabne.count() > 0:
+            aabne.first.click()
         else:
-            page.locator(f"{scope} .trin .valg").first.click()
+            page.locator(f"{scope} .trin button.btn-primary[type=button]").first.click()
     raise AssertionError(f"{sel} kom aldrig frem i {scope}")
 
 
@@ -142,7 +145,7 @@ try:
             # 4 · kontaktsiden med ?v= sender spor variant + konfiguration
             page.locator("#pris-knap").click()
             page.wait_for_url(re.compile(r"/kontakt/?\?"))  # serveren må gerne tilføje en skråstreg
-            page.wait_for_selector("form.form .trin .valg")
+            page.wait_for_selector("form.form #cf-message")
             til_trin(page, "body", "#cf-message")
             page.wait_for_function("document.querySelector('#cf-message') && document.querySelector('#cf-message').value.startsWith('Vedr. ')")
             udfyld_og_send(page, "body")
@@ -158,7 +161,7 @@ try:
             cta.scroll_into_view_if_needed()
             cta.hover()
             cta.click()
-            page.wait_for_selector("#send.on form.form .trin .valg")
+            page.wait_for_selector("#send.on form.form #cf-message")
             til_trin(page, "#send", "#cf-message")
             page.wait_for_function("document.querySelector('#send #cf-message').value.startsWith('Vedr. ')")
             tjek(f"[{tag}] forsiden: bliver på forsiden", "/kontakt" not in page.url, page.url)
