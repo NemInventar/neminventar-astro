@@ -102,7 +102,7 @@ const TXT = {
     send: (n: number) => (n ? `Send besked og ${n} ${n === 1 ? 'fil' : 'filer'}` : 'Send besked'),
     typeAria: 'Er du privat eller erhverv?', biz: 'Erhverv', priv: 'Privat',
     name: 'Navn *', phone: 'Telefon', company: 'Virksomhed *', email: 'E-mail *',
-    msgPriv: 'Hvad skal du have lavet? *', msgBiz: 'Besked / projektbeskrivelse *',
+    msgPriv: 'Hvad skal du have lavet?', msgBiz: 'Hvad skal laves?',
     phPriv: 'Fx en reol på mål til stuen eller skabe til entréen — gerne med mål. Et foto af rummet kan vedhæftes herunder.',
     phBiz: 'Beskriv kort jeres projekt og behov. Tegninger, beskrivelse eller tilbudsliste kan vedhæftes herunder.',
     filesPriv: 'Fotos, skitser eller tegninger (valgfrit)', filesBiz: 'Tegninger, beskrivelse eller tilbudsliste (valgfrit)',
@@ -110,8 +110,8 @@ const TXT = {
     dzSmall: `PDF, DWG, DXF, IFC, billeder, Excel, Word, ZIP · højst ${MAX_FILES} filer à ${MAX_MB} MB`,
     filesAria: 'Valgte filer', remove: 'Fjern', kilde: 'Hvor fandt I os?', optional: '(valgfrit)', choose: 'Vælg',
     fileFail: (n: string) => `${n} kunne ikke sendes. Prøv igen — eller send filerne i en mail til tilbud@neminventar.dk.`,
-    trinAf: (i: number, n: number) => `Trin ${i} af ${n}`, tilbage: 'Tilbage', videre: 'Videre',
-    qType: 'Er det til erhverv eller privat?', subBiz: 'Virksomhed, skole eller institution', subPriv: 'Til dit hjem',
+    sidste: 'Sidste trin', tilbage: 'Tilbage', videre: 'Videre', needSvar: 'Vælg et svar for at gå videre.',
+    filSenere: 'Ikke ved hånden? Send dem bagefter til tilbud@neminventar.dk.',
     qRolle: 'Hvad er din rolle i projektet?',
     roller: { entreprenoer: 'Entreprenør', bygherre: 'Bygherre', arkitekt: 'Arkitekt / rådgiver', andet: 'Andet' },
     qFase: 'Hvad er det til?',
@@ -122,7 +122,7 @@ const TXT = {
     qVindueBiz: 'Hvornår er det estimerede byggevindue?', hVindueBiz: 'Det kvartal, inventaret skal monteres i. Et skøn er fint.',
     qVinduePriv: 'Hvornår skal det være klar?', hVinduePriv: 'Et skøn er fint.',
     mdr: ['jan.-mar.', 'apr.-jun.', 'jul.-sep.', 'okt.-dec.'], senere: 'Senere', efter: 'Efter', vedIkke: 'Ved ikke endnu',
-    qBudgetBiz: 'Hvad er budgettet for inventaret?', qBudgetPriv: 'Hvad er dit budget?', hBudget: 'Et skøn er fint.',
+    qBudgetBiz: 'Hvad er budgettet for inventaret?', qBudgetPriv: 'Hvad er dit budget?',
     budgetter: { under_100: 'Under 100.000 kr.', '100_500': '100.000-500.000 kr.', '500_1000': '500.000-1 mio. kr.', over_1000: 'Over 1 mio. kr.' },
     qKontakt: 'Hvem skal vi svare?', needMsg: 'Skriv kort, hvad det drejer sig om.',
   },
@@ -135,7 +135,7 @@ const TXT = {
     send: (n: number) => (n ? `Send message and ${n} ${n === 1 ? 'file' : 'files'}` : 'Send message'),
     typeAria: 'Business or private?', biz: 'Business', priv: 'Private',
     name: 'Name *', phone: 'Phone', company: 'Company *', email: 'Email *',
-    msgPriv: 'What would you like us to make? *', msgBiz: 'Message / project description *',
+    msgPriv: 'What would you like us to make?', msgBiz: 'What needs to be made?',
     phPriv: 'For example a wardrobe for the hallway, with the measurements of the wall. A photo of the room can be attached below.',
     phBiz: 'Tell us briefly about the project: building type, quantities and timing. Drawings, specifications or the bill of quantities can be attached below.',
     filesPriv: 'Photos, sketches or drawings (optional)', filesBiz: 'Drawings, specifications or bill of quantities (optional)',
@@ -143,8 +143,8 @@ const TXT = {
     dzSmall: `PDF, DWG, DXF, IFC, images, Excel, Word, ZIP · up to ${MAX_FILES} files of ${MAX_MB} MB`,
     filesAria: 'Selected files', remove: 'Remove', kilde: 'How did you find us?', optional: '(optional)', choose: 'Choose',
     fileFail: (n: string) => `${n} could not be sent. Try again, or email the files to tilbud@neminventar.dk.`,
-    trinAf: (i: number, n: number) => `Step ${i} of ${n}`, tilbage: 'Back', videre: 'Next',
-    qType: 'Is it for a business or a private home?', subBiz: 'Company, school or institution', subPriv: 'For your home',
+    sidste: 'Last step', tilbage: 'Back', videre: 'Next', needSvar: 'Choose an answer to continue.',
+    filSenere: 'Not at hand? Send them afterwards to tilbud@neminventar.dk.',
     qRolle: 'What is your role in the project?',
     roller: { entreprenoer: 'Contractor', bygherre: 'Client', arkitekt: 'Architect / consultant', andet: 'Other' },
     qFase: 'What is it for?',
@@ -155,7 +155,7 @@ const TXT = {
     qVindueBiz: 'When is the estimated build window?', hVindueBiz: 'The quarter the furniture is to be installed. An estimate is fine.',
     qVinduePriv: 'When would you like it ready?', hVinduePriv: 'An estimate is fine.',
     mdr: ['Jan-Mar', 'Apr-Jun', 'Jul-Sep', 'Oct-Dec'], senere: 'Later', efter: 'After', vedIkke: 'Not sure yet',
-    qBudgetBiz: 'What is the budget for the furniture?', qBudgetPriv: 'What is your budget?', hBudget: 'An estimate is fine.',
+    qBudgetBiz: 'What is the budget for the furniture?', qBudgetPriv: 'What is your budget?',
     budgetter: { under_100: 'Under DKK 100,000', '100_500': 'DKK 100,000-500,000', '500_1000': 'DKK 500,000-1 million', over_1000: 'Over DKK 1 million' },
     qKontakt: 'Who should we reply to?', needMsg: 'Please describe briefly what you need.',
   },
@@ -168,7 +168,7 @@ const TXT = {
     send: (n: number) => (n ? `Nachricht und ${n} ${n === 1 ? 'Datei' : 'Dateien'} senden` : 'Nachricht senden'),
     typeAria: 'Gewerblich oder privat?', biz: 'Gewerblich', priv: 'Privat',
     name: 'Name *', phone: 'Telefon', company: 'Firma / Schule *', email: 'E-Mail *',
-    msgPriv: 'Was sollen wir für Sie bauen? *', msgBiz: 'Nachricht / Projektbeschreibung *',
+    msgPriv: 'Was sollen wir für Sie bauen?', msgBiz: 'Was soll gebaut werden?',
     phPriv: 'Zum Beispiel ein Schrank für den Flur, mit den Maßen der Wand. Ein Foto des Raums können Sie unten anhängen.',
     phBiz: 'Beschreiben Sie kurz das Projekt: Gebäude, Stückzahlen und Zeitplan. Zeichnungen, Leistungsverzeichnis oder Ausschreibung können Sie unten anhängen.',
     filesPriv: 'Fotos, Skizzen oder Zeichnungen (optional)', filesBiz: 'Zeichnungen, Leistungsverzeichnis oder Ausschreibung (optional)',
@@ -176,8 +176,8 @@ const TXT = {
     dzSmall: `PDF, DWG, DXF, IFC, Bilder, Excel, Word, ZIP · bis zu ${MAX_FILES} Dateien à ${MAX_MB} MB`,
     filesAria: 'Ausgewählte Dateien', remove: 'Entfernen', kilde: 'Wie haben Sie uns gefunden?', optional: '(optional)', choose: 'Auswählen',
     fileFail: (n: string) => `${n} konnte nicht gesendet werden. Bitte erneut versuchen oder die Dateien per E-Mail an tilbud@neminventar.dk senden.`,
-    trinAf: (i: number, n: number) => `Schritt ${i} von ${n}`, tilbage: 'Zurück', videre: 'Weiter',
-    qType: 'Gewerblich oder privat?', subBiz: 'Firma, Schule oder Einrichtung', subPriv: 'Für Ihr Zuhause',
+    sidste: 'Letzter Schritt', tilbage: 'Zurück', videre: 'Weiter', needSvar: 'Bitte wählen Sie eine Antwort, um fortzufahren.',
+    filSenere: 'Nicht zur Hand? Senden Sie sie später an tilbud@neminventar.dk.',
     qRolle: 'Welche Rolle haben Sie im Projekt?',
     roller: { entreprenoer: 'Bauunternehmen', bygherre: 'Bauherr', arkitekt: 'Architekt / Planer', andet: 'Sonstiges' },
     qFase: 'Wofür ist es?',
@@ -188,28 +188,26 @@ const TXT = {
     qVindueBiz: 'Wann ist das geplante Bauzeitfenster?', hVindueBiz: 'Das Quartal, in dem die Einrichtung montiert wird. Eine Schätzung reicht.',
     qVinduePriv: 'Wann soll es fertig sein?', hVinduePriv: 'Eine Schätzung reicht.',
     mdr: ['Jan.-März', 'Apr.-Juni', 'Juli-Sep.', 'Okt.-Dez.'], senere: 'Später', efter: 'Nach', vedIkke: 'Noch offen',
-    qBudgetBiz: 'Wie hoch ist das Budget für die Einrichtung?', qBudgetPriv: 'Wie hoch ist Ihr Budget?', hBudget: 'Eine Schätzung reicht.',
+    qBudgetBiz: 'Wie hoch ist das Budget für die Einrichtung?', qBudgetPriv: 'Wie hoch ist Ihr Budget?',
     budgetter: { under_100: 'Unter 100.000 DKK', '100_500': '100.000-500.000 DKK', '500_1000': '500.000-1 Mio. DKK', over_1000: 'Über 1 Mio. DKK' },
     qKontakt: 'Wem sollen wir antworten?', needMsg: 'Bitte beschreiben Sie kurz, was Sie brauchen.',
   },
 };
 
-// v14 (08-12-2026, Joachim: "det skal laves sådan at man svarer på lidt af gangen ikke det hele på en gang"): formularen
-// spørger ét trin ad gangen. Erhverv: rolle, hvad det er til (byggeprocessens fase), estimeret byggevindue i kvartaler og
-// budget. Privat: byggevindue og budget. Så projektet og til sidst kontaktoplysningerne. Svarene følger med som
-// kvalifikation {rolle, fase, byggevindue, budget}; contact-form v14 renser dem og lægger dem på leadet (timing, budget_raw).
-// Værdierne skal matche ROLLER/FASE/BUDGET i supabase/functions/contact-form/lead.ts.
-type Trin = 'type' | 'rolle' | 'fase' | 'vindue' | 'budget' | 'projekt' | 'kontakt';
+// Formularen i sider (v14 08-12-2026, v15 09-12-2026). Joachim 08-12: "det skal laves sådan at man svarer på lidt af gangen".
+// Joachim 09-12: "starte med beskrivelsen og tegninger, og så liiige et par hurtige spørgsmål. og så et par flere. Og så skal
+// det afsted" og "kan heller ikke så godt lide at der står 6/7". Derfor:
+//   Erhverv: projektet (beskrivelse og tegninger) · hvad det er til + rolle · byggevindue + budget · kontakt.
+//   Privat:  projektet · hvornår + budget · kontakt.
+// To klik-spørgsmål pr. side, der hører sammen. Ingen tæller og ingen statusbjælke: en bjælke, der ser langsom ud i starten,
+// får flere til at give op (Villar, Callegaro & Yang 2013). Kun den sidste side siger "Sidste trin", og kun den har "Send".
+// Svar givet på forhånd vises ikke: fanen "Udbud og tegninger" (spor udbud) har svaret på fase, designeren har prisen.
+// Svarene følger med som kvalifikation {rolle, fase, byggevindue, budget}; contact-form v14 renser dem og lægger dem på
+// leadet (timing, budget_raw). Værdierne skal matche ROLLER/FASE/BUDGET i supabase/functions/contact-form/lead.ts.
+type Side = 'projekt' | 'rolle' | 'tid' | 'kontakt';
 type Kundetype = 'erhverv' | 'privat';
-// Rækkefølgen (Joachim 08-12-2026 "hvilke spørgsmål anbefaler du og i hvilken rækkefølge"): projektet før personen,
-// budgettet sidst af klik-spørgsmålene, kontaktoplysningerne til allersidst. Svaret givet på forhånd springes over:
-// fanen "Udbud og tegninger" (spor udbud) har svaret på fase, og designeren (spor designer/variant) har prisen.
-function trinFor(k: Kundetype, spring: Trin[] = []): Trin[] {
-  const alle: Trin[] = k === 'privat'
-    ? ['type', 'vindue', 'budget', 'projekt', 'kontakt']
-    : ['type', 'fase', 'rolle', 'vindue', 'budget', 'projekt', 'kontakt'];
-  return alle.filter((t) => !spring.includes(t));
-}
+type Spg = 'fase' | 'rolle' | 'vindue' | 'budget';
+const siderFor = (k: Kundetype): Side[] => (k === 'privat' ? ['projekt', 'tid', 'kontakt'] : ['projekt', 'rolle', 'tid', 'kontakt']);
 const ROLLE_V = ['entreprenoer', 'bygherre', 'arkitekt', 'andet'] as const;
 const FASE_V = ['projektering', 'udbud', 'udfoerelse', 'drift'] as const;
 const BUDGET_V = ['under_100', '100_500', '500_1000', 'over_1000'] as const;
@@ -224,7 +222,7 @@ function kvartalerFra(nu: Date, antal = 4) {
 }
 
 type Mulighed = { v: string; label: string; sub?: string };
-// Ét spørgsmål med store knapper. Et klik vælger og går videre.
+// Et spørgsmål med store knapper. Et klik vælger; er sidens andet spørgsmål også besvaret, går siden selv videre.
 function Valg({ q, hint, valg, valgt, tre, onPick, disabled }: { q: string; hint?: string; valg: Mulighed[]; valgt: string; tre?: boolean; onPick: (v: string) => void; disabled?: boolean }) {
   return (
     <fieldset className="trin-felt">
@@ -260,8 +258,10 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
   // Edge-funktionen kræver ikke virksomhed, så private sendes som "Privatkunde" i det felt.
   const [kundetype, setKundetype] = useState<Kundetype>('erhverv');
   const privat = kundetype === 'privat';
-  // v14: trinnene og svarene
-  const [trin, setTrin] = useState<Trin>('type');
+  // siden og svarene
+  const [trin, setTrin] = useState<Side>('projekt');
+  const trinNu = useRef<Side>('projekt');
+  trinNu.current = trin;
   const [rolle, setRolle] = useState('');
   const [fase, setFase] = useState('');
   const [vindue, setVindue] = useState('');
@@ -290,10 +290,9 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     if (besked) setForm((f) => ({ ...f, message: `${besked}\n\n` }));
     else if (emne) setForm((f) => (f.message ? f : { ...f, message: `${lang === 'de' ? 'Betreff:' : en ? 'Re:' : 'Vedr.'} ${emne}\n\n` }));
     setUrlVariant(variantFraUrl(location.search));
-    // fra en side til private eller en annonce til private: start på Privat (starterPrivat, 22-10-2026). v14: spring
-    // spørgsmålet over; "Tilbage" fører stadig til det.
+    // fra en side til private eller en annonce til private: start på Privat (starterPrivat, 22-10-2026)
     // … men aldrig på udbudssporet: et udbud er erhverv, også fra en side med et privat emne ("Bænk", "Garderobeskab")
-    if (us !== 'udbud' && starterPrivat(location.search)) { setKundetype('privat'); setTrin('vindue'); }
+    if (us !== 'udbud' && spor !== 'udbud' && starterPrivat(location.search)) setKundetype('privat');
   }, [besked, en, spor]);
 
   // Nyt trin: fokus på trinnet (skærmlæsere), og ligger formularens top over skærmen, rulles den frem. Ikke ved første visning.
@@ -305,26 +304,46 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
   }, [trin]);
 
   // Svar, der er givet på forhånd: fanen "Udbud og tegninger" er et udbud, og designeren har prisen
-  const spring: Trin[] = sporNu === 'udbud' ? ['fase'] : sporNu === 'designer' || sporNu === 'variant' ? ['budget'] : [];
-  const faseSvar = fase || (sporNu === 'udbud' ? 'udbud' : '');
+  const udenFase = sporNu === 'udbud';
+  const udenBudget = sporNu === 'designer' || sporNu === 'variant';
+  const faseSvar = fase || (udenFase ? 'udbud' : '');
+  const spgPaa = (s: Side): Spg[] =>
+    s === 'rolle' ? (udenFase ? ['rolle'] : ['fase', 'rolle']) : s === 'tid' ? (udenBudget ? ['vindue'] : ['vindue', 'budget']) : [];
+  const svarPaa: Record<Spg, string> = { fase, rolle, vindue, budget };
+  const saetSvar: Record<Spg, (v: string) => void> = { fase: setFase, rolle: setRolle, vindue: setVindue, budget: setBudget };
 
-  function gaaTil(t: Trin, k: Kundetype = kundetype) {
+  function gaaTil(t: Side, k: Kundetype = kundetype) {
     flyttet.current = true;
     laas.current = Date.now() + 400;
     setTrin(t);
     if (status === 'error') { setStatus('idle'); setErrMsg(''); }
-    // Hvor langt kommer folk (friktionen er ny): Plausible-målet "Formular trin" skal findes under Goals for at blive vist
+    // Hvor langt kommer folk: Plausible-målet "Formular trin" med egenskaberne trin og kundetype (oprettet 09-12-2026)
     try { window.plausible?.('Formular trin', { props: { trin: t, kundetype: k } }); } catch { /* statistik er valgfri */ }
   }
   function naeste(k: Kundetype = kundetype) {
-    const l = trinFor(k, spring);
+    const l = siderFor(k);
     gaaTil(l[Math.min(l.indexOf(trin) + 1, l.length - 1)], k);
   }
   function tilbage() {
-    const l = trinFor(kundetype, spring);
+    const l = siderFor(kundetype);
     gaaTil(l[Math.max(l.indexOf(trin) - 1, 0)]);
   }
-  const vaelg = (set: (v: string) => void) => (v: string) => { if (Date.now() < laas.current) return; set(v); naeste(); };
+  // Et klik vælger. Er resten af siden besvaret, går den videre efter et kort øjeblik, så valget nås at blive set.
+  // Låsen spærrer imens, så et dobbeltklik ikke også svarer på næste side (Fable 08-12).
+  function svar(q: Spg, v: string) {
+    if (Date.now() < laas.current) return;
+    saetSvar[q](v);
+    if (status === 'error') { setStatus('idle'); setErrMsg(''); }
+    const her = trin;
+    if (spgPaa(her).every((s) => s === q || svarPaa[s])) {
+      laas.current = Date.now() + 700;
+      setTimeout(() => { if (trinNu.current === her) naeste(); }, 280);
+    }
+  }
+  function videre() {
+    if (!spgPaa(trin).every((s) => svarPaa[s])) { setStatus('error'); setErrMsg(T.needSvar); return; }
+    naeste();
+  }
   function videreFraProjekt() {
     if (!form.message.trim()) { setStatus('error'); setErrMsg(T.needMsg); return; }
     naeste();
@@ -437,10 +456,8 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     ? (progress ? T.sendingFile(progress.i + 1, files.length, progress.pct) : T.sending)
     : T.send(files.length);
 
-  // v14: trinnene
-  const liste = trinFor(kundetype, spring);
-  const nr = Math.max(0, liste.indexOf(trin));
-  const kvartaler = trin === 'vindue' || vindue ? kvartalerFra(new Date()) : [];
+  // siderne
+  const kvartaler = trin === 'tid' || vindue ? kvartalerFra(new Date()) : [];
   const sidste = kvartaler[kvartaler.length - 1];
   const vindueValg: Mulighed[] = [
     ...kvartaler.map((k) => ({ v: k.v, label: `Q${k.q} ${k.aar}`, sub: T.mdr[k.q - 1] })),
@@ -469,37 +486,40 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
       <input type="text" name="hp" tabIndex={-1} autoComplete="off" aria-hidden="true"
         value={form.hp} onChange={update}
         style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }} />
-      <div className="trin-top">
-        <span>{T.trinAf(nr + 1, liste.length)}</span>
-        {nr > 0 && <button type="button" className="trin-tilbage" onClick={tilbage} disabled={sending}>← {T.tilbage}</button>}
-      </div>
-      <div className="trin-bar" aria-hidden="true"><i style={{ width: `${((nr + 1) / liste.length) * 100}%` }} /></div>
+      {trin !== 'projekt' && (
+        <div className="trin-top">
+          <button type="button" className="trin-tilbage" onClick={tilbage} disabled={sending}>← {T.tilbage}</button>
+          {trin === 'kontakt' && <span className="trin-sidste">{T.sidste}</span>}
+        </div>
+      )}
       <div className="trin" ref={trinRef} tabIndex={-1}>
-      {trin === 'type' && (
-        <Valg q={T.qType} valgt={flyttet.current || kundetype === 'privat' ? kundetype : ''} disabled={sending}
-          valg={[{ v: 'erhverv', label: T.biz, sub: T.subBiz }, { v: 'privat', label: T.priv, sub: T.subPriv }]}
-          onPick={(v) => { if (Date.now() < laas.current) return; const k = v as Kundetype; setKundetype(k); naeste(k); }} />
-      )}
-      {trin === 'rolle' && (
-        <Valg q={T.qRolle} valgt={rolle} onPick={vaelg(setRolle)}
+      {trin === 'rolle' && (<div className="trin-par">
+        {!udenFase && <Valg q={T.qFase} valgt={fase} onPick={(v) => svar('fase', v)}
+          valg={FASE_V.map((v) => ({ v, label: T.faser[v][0], sub: T.faser[v][1] }))} />}
+        <Valg q={T.qRolle} valgt={rolle} onPick={(v) => svar('rolle', v)}
           valg={ROLLE_V.map((v) => ({ v, label: T.roller[v] }))} />
-      )}
-      {trin === 'fase' && (
-        <Valg q={T.qFase} valgt={fase} onPick={vaelg(setFase)}
-          valg={FASE_V.map((v) => ({ v, label: T.faser[v][0], sub: T.faser[v][1] }))} />
-      )}
-      {trin === 'vindue' && (
+        <button type="button" className="btn btn-primary" onClick={videre}>{T.videre} <span className="arr">→</span></button>
+      </div>)}
+      {trin === 'tid' && (<div className="trin-par">
         <Valg q={privat ? T.qVinduePriv : T.qVindueBiz} hint={privat ? T.hVinduePriv : T.hVindueBiz} valgt={vindue} tre
-          onPick={vaelg(setVindue)} valg={vindueValg} />
-      )}
-      {trin === 'budget' && (
-        <Valg q={privat ? T.qBudgetPriv : T.qBudgetBiz} hint={T.hBudget} valgt={budget} onPick={vaelg(setBudget)}
-          valg={BUDGET_V.map((v) => ({ v, label: T.budgetter[v] }))} />
-      )}
-      {(trin === 'projekt' || trin === 'kontakt') && <p className="trin-resume">{resume}</p>}
+          onPick={(v) => svar('vindue', v)} valg={vindueValg} />
+        {!udenBudget && <Valg q={privat ? T.qBudgetPriv : T.qBudgetBiz} valgt={budget} onPick={(v) => svar('budget', v)}
+          valg={BUDGET_V.map((v) => ({ v, label: T.budgetter[v] }))} />}
+        <button type="button" className="btn btn-primary" onClick={videre}>{T.videre} <span className="arr">→</span></button>
+      </div>)}
+      {trin === 'kontakt' && <p className="trin-resume">{resume}</p>}
       {trin === 'projekt' && (<>
+      {/* Erhverv eller privat: en lille vælger øverst, ikke sin egen side. Et udbud er altid erhverv. */}
+      {!udenFase && (
+        <div className="kundetype" role="group" aria-label={T.typeAria}>
+          {(['erhverv', 'privat'] as const).map((k) => (
+            <button key={k} type="button" className={kundetype === k ? 'on' : ''} aria-pressed={kundetype === k}
+              onClick={() => setKundetype(k)}>{k === 'privat' ? T.priv : T.biz}</button>
+          ))}
+        </div>
+      )}
       <div className="field">
-        <label htmlFor="cf-message">{privat ? T.msgPriv : T.msgBiz}</label>
+        <label htmlFor="cf-message" className="trin-q">{privat ? T.msgPriv : T.msgBiz}</label>
         <textarea id="cf-message" name="message" required rows={5} value={form.message} onChange={update}
           disabled={sending} placeholder={privat ? T.phPriv : (en ? undefined : PLACEHOLDER[sporNu]) ?? T.phBiz} />
       </div>
@@ -529,6 +549,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
             ))}
           </ul>
         )}
+        {files.length === 0 && <p className="fil-senere">{T.filSenere}</p>}
       </div>
       <button type="button" className="btn btn-primary" onClick={videreFraProjekt}>
         {T.videre} <span className="arr">→</span>
