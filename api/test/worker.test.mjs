@@ -154,13 +154,38 @@ test('alt andet er 404, og upstream kaldes ikke', async () => {
     ['/storage/v1/object/upload/sign/a/b.pdf?token=t', 'GET'], ['/storage/v1/object/upload/sign/a/b.pdf', 'POST'],
     ['/storage/v1/object/public/a/b.png', 'GET'], ['/storage/v1/object/web-henvendelser/a.pdf', 'PUT'],
     ['/js/script.js', 'POST'], ['/js/pa-HNaluSTt8ee5v0U7h3J8z.js', 'GET'], ['/api/event', 'GET'], ['/api/event/', 'POST'],
-    ['/rest/v1/projects', 'GET'],
+    ['/rest/v1/projects', 'GET'], ['/moede-booking', 'GET'], ['/moede-booking', 'PUT'], ['/moede-booking/', 'POST'],
+    ['/functions/v1/moede-booking', 'POST'],
   ];
   for (const [sti, method] of forkerte) {
     const r = await req(sti, { method, ...(method === 'GET' || method === 'HEAD' ? {} : { body: 'x' }) });
     assert.equal(r.status, 404, `${method} ${sti}`);
   }
   assert.equal(kald.length, 0);
+});
+
+test('POST /moede-booking → funktionen moede-booking med body, content-type, origin og IP; ingen cookie', async () => {
+  const body = '{"action":"ledige","token":"abc"}';
+  const r = await req('/moede-booking', { method: 'POST', headers: { ...BESOEG, 'content-type': 'application/json' }, body });
+  assert.equal(kald.length, 1);
+  assert.equal(kald[0].url, `${S}/functions/v1/moede-booking`);
+  assert.equal(kald[0].method, 'POST');
+  assert.equal(kald[0].body, body);
+  assert.equal(kald[0].headers.get('content-type'), 'application/json');
+  assert.equal(kald[0].headers.get('origin'), 'https://neminventar.dk');
+  assert.equal(kald[0].headers.get('x-forwarded-for'), '203.0.113.7');
+  assert.equal(kald[0].headers.get('cookie'), null);
+  assert.equal(r.status, 200);
+});
+
+test('OPTIONS /moede-booking → preflight videre til funktionen', async () => {
+  svar = () => new Response(null, { status: 204, headers: { 'access-control-allow-origin': 'https://neminventar.dk', 'access-control-allow-methods': 'POST, OPTIONS' } });
+  const r = await req('/moede-booking', { method: 'OPTIONS', headers: { origin: 'https://neminventar.dk', 'access-control-request-method': 'POST', 'access-control-request-headers': 'content-type' } });
+  assert.equal(kald[0].url, `${S}/functions/v1/moede-booking`);
+  assert.equal(kald[0].method, 'OPTIONS');
+  assert.equal(kald[0].headers.get('access-control-request-method'), 'POST');
+  assert.equal(r.status, 204);
+  assert.equal(r.headers.get('access-control-allow-origin'), 'https://neminventar.dk');
 });
 
 test('upstream kan ikke nås → 502 uden CORS (browseren falder selv tilbage til supabase.co)', async () => {

@@ -15,23 +15,32 @@ const UPLOAD = '/storage/v1/object/upload/sign/';
 
 export type Via = 'api' | 'direkte';
 
+/** De edge functions, proxyen sender videre (api/public/_worker.js). moede-booking: takkesidens møde (09-12-2026). */
+export type Funktion = 'contact-form' | 'moede-booking';
+export const direkte = (navn: Funktion) => `${SUPABASE}/functions/v1/${navn}`;
+
 /**
- * Kald til contact-form. Med flaget går kaldet via proxyen. Kaster fetch en TypeError (DNS, blokeret, netværk),
+ * Kald til en af funktionerne. Med flaget går kaldet via proxyen. Kaster fetch en TypeError (DNS, blokeret, netværk),
  * prøves supabase.co én gang. Et HTTP-svar (også 4xx/5xx) prøves aldrig igen, så intet sendes to gange.
  */
-export async function formularFetch(
+export async function funktionFetch(
+  navn: Funktion,
   init: RequestInit,
   aktiv: boolean = API_AKTIV,
   f: typeof fetch = (u, o) => fetch(u, o),
 ): Promise<{ res: Response; via: Via }> {
-  if (!aktiv) return { res: await f(FORMULAR_DIREKTE, init), via: 'direkte' };
+  if (!aktiv) return { res: await f(direkte(navn), init), via: 'direkte' };
   try {
-    return { res: await f(`${API_BASE}/contact-form`, init), via: 'api' };
+    return { res: await f(`${API_BASE}/${navn}`, init), via: 'api' };
   } catch (e) {
     if (!(e instanceof TypeError)) throw e;
-    return { res: await f(FORMULAR_DIREKTE, init), via: 'direkte' };
+    return { res: await f(direkte(navn), init), via: 'direkte' };
   }
 }
+
+/** Kald til contact-form (formularen og "Bestil et opkald"). */
+export const formularFetch = (init: RequestInit, aktiv: boolean = API_AKTIV, f: typeof fetch = (u, o) => fetch(u, o)) =>
+  funktionFetch('contact-form', init, aktiv, f);
 
 /** Funktionens signerede upload-adresse peger på supabase.co. Gik kaldet via proxyen, går filen samme vej. */
 export function uploadAdresse(url: string, via: Via): string {

@@ -52,6 +52,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //     gemmes i web_henvendelser.kvalifikation, byggevinduet i leadets timing ("Q1 2027"), budgettet i budget_raw
 //     ("100.000-500.000 kr."; Joachim samme dag: "også helt klart ind med et budget"), og én linje står i leadets beskrivelse,
 //     i mailen og i Teams. Et kald uden feltet virker som v13.
+//   v15 (09-12-2026, Joachim: "når de har sendt tegningerne skal vi prøve at få dem til at booke et 15 minutters møde"):
+//     bliver henvendelsen et lead, får rækken en engangsnøgle (web_henvendelser.moede_token), og svaret har den som
+//     `moede`. Takkesiden bruger den til edge fn moede-booking (ledige tider og booking). Ellers uændret.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
@@ -61,7 +64,7 @@ import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, re
 import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
 
-const VERSION = 14;
+const VERSION = 15;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
@@ -620,8 +623,11 @@ Deno.serve(async (req: Request) => {
 
   // Gem henvendelsen (best effort) — filstierne gør, at filerne kan findes, når mail-linkene er udløbet.
   let rowId: string | null = null;
+  // v15: engangsnøgle til mødebookingen, kun når henvendelsen er blevet et lead
+  const moedeToken = leadId ? crypto.randomUUID().replace(/-/g, "") : null;
   try {
     const { data: row, error } = await admin().from(TABLE).insert({
+      moede_token: moedeToken,
       kind: "besked", name, company: company || null, email, phone: phone || null, message, side: side || null,
       upload_id: rawFiles.length ? uploadId : null,
       files: files.map((f) => ({ name: f.name, size: f.size, path: f.path })),
@@ -726,7 +732,7 @@ Deno.serve(async (req: Request) => {
         console.error("contact-form: kopi til afsender fejlede", e);
       }
     }
-    return new Response(JSON.stringify({ success: true, files: files.length }), { headers: json });
+    return new Response(JSON.stringify({ success: true, files: files.length, ...(rowId && moedeToken ? { moede: moedeToken } : {}) }), { headers: json });
   } catch (e) {
     console.error("contact-form error:", e);
     return new Response(JSON.stringify({ error: "Kunne ikke sende beskeden." }), { status: 500, headers: json });
