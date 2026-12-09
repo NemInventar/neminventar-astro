@@ -7,6 +7,7 @@
 //
 // Ruter — alt andet (også forkert metode) er 404:
 //   GET|POST|OPTIONS /contact-form                     → Supabase edge function contact-form. CORS styres af funktionen.
+//   POST|OPTIONS     /moede-booking                    → Supabase edge function moede-booking (takkesidens møde, 09-12-2026).
 //   PUT|OPTIONS      /storage/v1/object/upload/sign/*  → Supabase Storage: filupload, token i query-strengen.
 //   GET              /js/script.js                     → Plausible-scriptet (cache 1 dag).
 //   POST             /api/event                        → Plausible (deres proxy-vejledning for Cloudflare).
@@ -51,14 +52,14 @@ function streamBody(req) {
   return req.body;
 }
 
-async function kontaktformular(req) {
+async function funktion(req, navn) {
   const preflight = req.method === 'OPTIONS';
   const init = {
     method: req.method,
     headers: headere(req, ['content-type', 'origin', ...(preflight ? PREFLIGHT : [])]),
   };
   if (req.method === 'POST') init.body = req.body;
-  return videre(await fetch(`${SUPABASE}/functions/v1/contact-form`, init));
+  return videre(await fetch(`${SUPABASE}/functions/v1/${navn}`, init));
 }
 
 async function upload(req, url) {
@@ -124,7 +125,8 @@ export default {
     const p = url.pathname;
     const m = req.method;
     try {
-      if (p === '/contact-form' && (m === 'GET' || m === 'POST' || m === 'OPTIONS')) return await kontaktformular(req);
+      if (p === '/contact-form' && (m === 'GET' || m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'contact-form');
+      if (p === '/moede-booking' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'moede-booking');
       if (p.startsWith(UPLOAD) && p.length > UPLOAD.length && (m === 'PUT' || m === 'OPTIONS')) return await upload(req, url);
       if (p === '/js/script.js' && m === 'GET') return await script(req, ctx);
       if (p === '/api/event' && m === 'POST') return await event(req);

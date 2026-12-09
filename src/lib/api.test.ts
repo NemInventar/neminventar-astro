@@ -1,7 +1,7 @@
 // node --test src/lib/api.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { API_AKTIV, API_BASE, FORMULAR_DIREKTE, PLAUSIBLE_SCRIPT, formularFetch, uploadAdresse, plausibleViaApi } from './api.ts';
+import { API_AKTIV, API_BASE, FORMULAR_DIREKTE, PLAUSIBLE_SCRIPT, direkte, formularFetch, funktionFetch, uploadAdresse, plausibleViaApi } from './api.ts';
 
 const S = 'https://guhbrpektblabndqttgp.supabase.co';
 const init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"dry_run":true}' };
@@ -63,6 +63,14 @@ test('flag sandt + HTTP-svar (også 5xx): ingen nyt forsøg', async () => {
     assert.equal(res.status, status);
     assert.equal(via, 'api');
   }
+});
+
+test('moede-booking: samme vej, egen sti på proxyen og på supabase.co', async () => {
+  assert.equal(direkte('moede-booking'), `${S}/functions/v1/moede-booking`);
+  const m = mock(new TypeError('Failed to fetch'), new Response('{"success":true}'));
+  const { via } = await funktionFetch('moede-booking', init, true, m.f);
+  assert.deepEqual(m.kald, [`${API_BASE}/moede-booking`, `${S}/functions/v1/moede-booking`]);
+  assert.equal(via, 'direkte');
 });
 
 test('flag sandt + anden fejl end TypeError: kastes uden nyt forsøg', async () => {

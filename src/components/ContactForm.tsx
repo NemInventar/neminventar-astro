@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { KILDE_SVAR, hentKilde, starterPrivat } from '../lib/kilde';
 import { variantFraUrl } from '../lib/varianter';
 import { formularFetch, uploadAdresse, type Via } from '../lib/api';
+import MoedeBooking from './MoedeBooking';
 
 // Poster til contact-form edge function på ERP-projektet (guhbrpektblabndqttgp).
 // Adressen vælges i src/lib/api.ts: supabase.co direkte, eller api.neminventar.dk, når API_AKTIV er sat.
@@ -96,7 +97,7 @@ const TXT = {
   da: {
     badEmail: 'Indtast venligst en gyldig e-mailadresse.', needPriv: 'Udfyld navn og en besked.', needBiz: 'Udfyld navn, virksomhed og en besked.',
     fail: 'Der opstod en fejl ved afsendelse. Prøv igen, eller ring til os på +45 42 42 26 84.',
-    thanks: (n: number) => `Tak — beskeden${n ? ` og ${n} ${n === 1 ? 'fil' : 'filer'}` : ''} er sendt.`,
+    thanks: (n: number) => `Tak, beskeden${n ? ` og ${n} ${n === 1 ? 'fil' : 'filer'}` : ''} er sendt.`,
     thanksP: 'Vi vender tilbage hurtigst muligt. Haster det, så ring på +45 42 42 26 84.',
     sendingFile: (i: number, n: number, pct: number) => `Sender fil ${i} af ${n} · ${pct} %`, sending: 'Sender…',
     send: (n: number) => (n ? `Send besked og ${n} ${n === 1 ? 'fil' : 'filer'}` : 'Send besked'),
@@ -276,6 +277,8 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
   const [files, setFiles] = useState<File[]>([]);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [sentFiles, setSentFiles] = useState(0);
+  // contact-form v15: engangsnøglen til mødet på takkesiden (MoedeBooking). Kommer kun, når henvendelsen er blevet et lead.
+  const [moede, setMoede] = useState('');
   const [drag, setDrag] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -425,6 +428,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
       const data = await res.json().catch(() => ({}));
       if (res.ok && data?.success) {
         setSentFiles(Number(data.files ?? sent.length));
+        if (typeof data.moede === 'string' && /^[a-f0-9]{32}$/.test(data.moede)) setMoede(data.moede);
         setStatus('ok');
         try { window.plausible?.('Henvendelse sendt', { props: { spor: sporNu, kilde: kilde || 'ikke oplyst' } }); } catch { /* statistik er valgfri */ }
       } else {
@@ -447,6 +451,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
           <h3>{T.thanks(sentFiles)}</h3>
           <p>{T.thanksP}</p>
         </div>
+        {moede && <MoedeBooking token={moede} email={form.email} lang={lang} />}
       </div>
     );
   }
