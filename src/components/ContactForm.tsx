@@ -125,6 +125,9 @@ const TXT = {
     mdr: ['jan.-mar.', 'apr.-jun.', 'jul.-sep.', 'okt.-dec.'], senere: 'Senere', efter: 'Efter', vedIkke: 'Ved ikke endnu',
     qBudgetBiz: 'Hvad er budgettet for inventaret?', qBudgetPriv: 'Hvad er dit budget?',
     budgetter: { under_100: 'Under 100.000 kr.', '100_500': '100.000-500.000 kr.', '500_1000': '500.000-1 mio. kr.', over_1000: 'Over 1 mio. kr.' },
+    qLevetidBiz: 'Hvor længe skal inventaret holde?', qLevetidPriv: 'Hvor længe skal det holde?',
+    hLevetid: 'Det afgør, hvilket materiale vi foreslår. Et skøn er fint.',
+    levetider: { under_5: 'Under 5 år', '5_10': '5-10 år', '10_20': '10-20 år', over_20: 'Over 20 år' },
     qKontakt: 'Hvem skal vi svare?', needMsg: 'Skriv kort, hvad det drejer sig om.',
   },
   en: {
@@ -158,6 +161,9 @@ const TXT = {
     mdr: ['Jan-Mar', 'Apr-Jun', 'Jul-Sep', 'Oct-Dec'], senere: 'Later', efter: 'After', vedIkke: 'Not sure yet',
     qBudgetBiz: 'What is the budget for the furniture?', qBudgetPriv: 'What is your budget?',
     budgetter: { under_100: 'Under DKK 100,000', '100_500': 'DKK 100,000-500,000', '500_1000': 'DKK 500,000-1 million', over_1000: 'Over DKK 1 million' },
+    qLevetidBiz: 'How long should the furniture last?', qLevetidPriv: 'How long should it last?',
+    hLevetid: 'It decides which material we suggest. An estimate is fine.',
+    levetider: { under_5: 'Under 5 years', '5_10': '5-10 years', '10_20': '10-20 years', over_20: 'Over 20 years' },
     qKontakt: 'Who should we reply to?', needMsg: 'Please describe briefly what you need.',
   },
   de: {
@@ -191,6 +197,9 @@ const TXT = {
     mdr: ['Jan.-März', 'Apr.-Juni', 'Juli-Sep.', 'Okt.-Dez.'], senere: 'Später', efter: 'Nach', vedIkke: 'Noch offen',
     qBudgetBiz: 'Wie hoch ist das Budget für die Einrichtung?', qBudgetPriv: 'Wie hoch ist Ihr Budget?',
     budgetter: { under_100: 'Unter 100.000 DKK', '100_500': '100.000-500.000 DKK', '500_1000': '500.000-1 Mio. DKK', over_1000: 'Über 1 Mio. DKK' },
+    qLevetidBiz: 'Wie lange soll die Einrichtung halten?', qLevetidPriv: 'Wie lange soll es halten?',
+    hLevetid: 'Davon hängt ab, welches Material wir vorschlagen. Eine Schätzung reicht.',
+    levetider: { under_5: 'Unter 5 Jahre', '5_10': '5-10 Jahre', '10_20': '10-20 Jahre', over_20: 'Über 20 Jahre' },
     qKontakt: 'Wem sollen wir antworten?', needMsg: 'Bitte beschreiben Sie kurz, was Sie brauchen.',
   },
 };
@@ -198,20 +207,25 @@ const TXT = {
 // Formularen i sider (v14 08-12-2026, v15 09-12-2026). Joachim 08-12: "det skal laves sådan at man svarer på lidt af gangen".
 // Joachim 09-12: "starte med beskrivelsen og tegninger, og så liiige et par hurtige spørgsmål. og så et par flere. Og så skal
 // det afsted" og "kan heller ikke så godt lide at der står 6/7". Derfor:
-//   Erhverv: projektet (beskrivelse og tegninger) · hvad det er til + rolle · byggevindue + budget · kontakt.
-//   Privat:  projektet · hvornår + budget · kontakt.
+// Joachim 10-12: levetiden skal med ("i hvert fald det med hvor lang tid de håber det skal holde"). Den står ved siden af
+// budgettet, fordi de to sammen afgør materialet, og byggevinduet får sin egen side lige før kontakt. Derfor:
+//   Erhverv: projektet (beskrivelse og tegninger) · hvad det er til + rolle · budget + levetid · byggevindue · kontakt.
+//   Privat:  projektet · budget + levetid · hvornår · kontakt.
 // To klik-spørgsmål pr. side, der hører sammen. Ingen tæller og ingen statusbjælke: en bjælke, der ser langsom ud i starten,
 // får flere til at give op (Villar, Callegaro & Yang 2013). Kun den sidste side siger "Sidste trin", og kun den har "Send".
 // Svar givet på forhånd vises ikke: fanen "Udbud og tegninger" (spor udbud) har svaret på fase, designeren har prisen.
-// Svarene følger med som kvalifikation {rolle, fase, byggevindue, budget}; contact-form v14 renser dem og lægger dem på
-// leadet (timing, budget_raw). Værdierne skal matche ROLLER/FASE/BUDGET i supabase/functions/contact-form/lead.ts.
-type Side = 'projekt' | 'rolle' | 'tid' | 'kontakt';
+// Levetiden spørges heller ikke på udbud (beskrivelsen afgør materialet) eller fra designeren (materialet er valgt). Så står
+// budgettet ved byggevinduet som før (udbud: rolle · byggevindue + budget · kontakt), og en side uden spørgsmål springes over.
+// Svarene følger med som kvalifikation {rolle, fase, byggevindue, budget, levetid}; contact-form renser dem og lægger dem på
+// leadet (timing, budget_raw). Værdierne skal matche ROLLER/FASE/BUDGET/LEVETID i supabase/functions/contact-form/lead.ts.
+type Side = 'projekt' | 'rolle' | 'pris' | 'tid' | 'kontakt';
 type Kundetype = 'erhverv' | 'privat';
-type Spg = 'fase' | 'rolle' | 'vindue' | 'budget';
-const siderFor = (k: Kundetype): Side[] => (k === 'privat' ? ['projekt', 'tid', 'kontakt'] : ['projekt', 'rolle', 'tid', 'kontakt']);
+type Spg = 'fase' | 'rolle' | 'vindue' | 'budget' | 'levetid';
+const alleSider = (k: Kundetype): Side[] => (k === 'privat' ? ['projekt', 'pris', 'tid', 'kontakt'] : ['projekt', 'rolle', 'pris', 'tid', 'kontakt']);
 const ROLLE_V = ['entreprenoer', 'bygherre', 'arkitekt', 'andet'] as const;
 const FASE_V = ['projektering', 'udbud', 'udfoerelse', 'drift'] as const;
 const BUDGET_V = ['under_100', '100_500', '500_1000', 'over_1000'] as const;
+const LEVETID_V = ['under_5', '5_10', '10_20', 'over_20'] as const;
 
 // Fire kvartaler fra det kvartal, man er i om 30 dage (8. december → Q1 næste år). Værdien er '2027-Q1'.
 function kvartalerFra(nu: Date, antal = 4) {
@@ -267,6 +281,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
   const [fase, setFase] = useState('');
   const [vindue, setVindue] = useState('');
   const [budget, setBudget] = useState('');
+  const [levetid, setLevetid] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
   const trinRef = useRef<HTMLDivElement>(null);
   const flyttet = useRef(false);
@@ -309,11 +324,17 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
   // Svar, der er givet på forhånd: fanen "Udbud og tegninger" er et udbud, og designeren har prisen
   const udenFase = sporNu === 'udbud';
   const udenBudget = sporNu === 'designer' || sporNu === 'variant';
+  const udenLevetid = udenFase || udenBudget;
   const faseSvar = fase || (udenFase ? 'udbud' : '');
   const spgPaa = (s: Side): Spg[] =>
-    s === 'rolle' ? (udenFase ? ['rolle'] : ['fase', 'rolle']) : s === 'tid' ? (udenBudget ? ['vindue'] : ['vindue', 'budget']) : [];
-  const svarPaa: Record<Spg, string> = { fase, rolle, vindue, budget };
-  const saetSvar: Record<Spg, (v: string) => void> = { fase: setFase, rolle: setRolle, vindue: setVindue, budget: setBudget };
+    s === 'rolle' ? (udenFase ? ['rolle'] : ['fase', 'rolle'])
+      // uden levetid står budgettet ved byggevinduet som før (udbud: rolle · byggevindue + budget · kontakt)
+      : s === 'pris' ? (udenLevetid ? [] : ['budget', 'levetid'])
+      : s === 'tid' ? (udenLevetid && !udenBudget ? ['vindue', 'budget'] : ['vindue']) : [];
+  const svarPaa: Record<Spg, string> = { fase, rolle, vindue, budget, levetid };
+  const saetSvar: Record<Spg, (v: string) => void> = { fase: setFase, rolle: setRolle, vindue: setVindue, budget: setBudget, levetid: setLevetid };
+  // en side uden spørgsmål (fx budget + levetid fra designeren) springes over
+  const siderFor = (k: Kundetype): Side[] => alleSider(k).filter((s) => s === 'projekt' || s === 'kontakt' || spgPaa(s).length > 0);
 
   function gaaTil(t: Side, k: Kundetype = kundetype) {
     flyttet.current = true;
@@ -422,7 +443,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
         body: JSON.stringify({
           ...form, company: privat ? 'Privatkunde' : form.company, side: location.pathname, upload_id, files: sent,
           spor: sporNu, ...(konf ? { konfiguration: konf } : {}), kilde_svar: kilde, ...hentKilde(), ms: Date.now() - t0.current,
-          kvalifikation: { ...(privat ? {} : { rolle: rolle || undefined, fase: faseSvar || undefined }), byggevindue: vindue || undefined, budget: budget || undefined },
+          kvalifikation: { ...(privat ? {} : { rolle: rolle || undefined, fase: faseSvar || undefined }), byggevindue: vindue || undefined, budget: budget || undefined, levetid: levetid || undefined },
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -474,8 +495,9 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     privat ? T.priv : T.biz,
     !privat && faseSvar ? T.faser[faseSvar as keyof typeof T.faser][0] : '',
     !privat && rolle ? T.roller[rolle as keyof typeof T.roller] : '',
-    vindueNavn,
     budget ? T.budgetter[budget as keyof typeof T.budgetter] : '',
+    levetid ? T.levetider[levetid as keyof typeof T.levetider] : '',
+    vindueNavn,
   ].filter(Boolean).join(' · ');
 
   return (
@@ -505,10 +527,17 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
           valg={ROLLE_V.map((v) => ({ v, label: T.roller[v] }))} />
         <button type="button" className="btn btn-primary" onClick={videre}>{T.videre} <span className="arr">→</span></button>
       </div>)}
+      {trin === 'pris' && (<div className="trin-par">
+        <Valg q={privat ? T.qBudgetPriv : T.qBudgetBiz} valgt={budget} onPick={(v) => svar('budget', v)}
+          valg={BUDGET_V.map((v) => ({ v, label: T.budgetter[v] }))} />
+        <Valg q={privat ? T.qLevetidPriv : T.qLevetidBiz} hint={T.hLevetid} valgt={levetid}
+          onPick={(v) => svar('levetid', v)} valg={LEVETID_V.map((v) => ({ v, label: T.levetider[v] }))} />
+        <button type="button" className="btn btn-primary" onClick={videre}>{T.videre} <span className="arr">→</span></button>
+      </div>)}
       {trin === 'tid' && (<div className="trin-par">
         <Valg q={privat ? T.qVinduePriv : T.qVindueBiz} hint={privat ? T.hVinduePriv : T.hVindueBiz} valgt={vindue} tre
           onPick={(v) => svar('vindue', v)} valg={vindueValg} />
-        {!udenBudget && <Valg q={privat ? T.qBudgetPriv : T.qBudgetBiz} valgt={budget} onPick={(v) => svar('budget', v)}
+        {spgPaa('tid').includes('budget') && <Valg q={privat ? T.qBudgetPriv : T.qBudgetBiz} valgt={budget} onPick={(v) => svar('budget', v)}
           valg={BUDGET_V.map((v) => ({ v, label: T.budgetter[v] }))} />}
         <button type="button" className="btn btn-primary" onClick={videre}>{T.videre} <span className="arr">→</span></button>
       </div>)}
