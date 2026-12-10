@@ -40,7 +40,12 @@ export const FASE: Record<string, string> = {
 export const BUDGET: Record<string, string> = {
   under_100: 'Under 100.000 kr.', '100_500': '100.000-500.000 kr.', '500_1000': '500.000-1 mio. kr.', over_1000: 'Over 1 mio. kr.',
 };
-export type Kvalifikation = { rolle?: string; fase?: string; byggevindue?: string; budget?: string };
+// v16 (10-12-2026, Joachim: "i hvert fald det med hvor lang tid de håber det skal holde"): levetiden står ved siden af
+// budgettet, fordi de to sammen afgør materialet ("under 100.000 kr. og over 20 år" er en snak om krydsfiner/HPL og pris).
+export const LEVETID: Record<string, string> = {
+  under_5: 'Under 5 år', '5_10': '5-10 år', '10_20': '10-20 år', over_20: 'Over 20 år',
+};
+export type Kvalifikation = { rolle?: string; fase?: string; byggevindue?: string; budget?: string; levetid?: string };
 
 const VINDUE_RE = /^20\d{2}-Q[1-4]$/;
 export function rensKvalifikation(x: unknown): Kvalifikation | null {
@@ -51,6 +56,7 @@ export function rensKvalifikation(x: unknown): Kvalifikation | null {
   if (typeof o.fase === 'string' && FASE[o.fase]) k.fase = o.fase;
   if (typeof o.byggevindue === 'string' && (VINDUE_RE.test(o.byggevindue) || o.byggevindue === 'senere' || o.byggevindue === 'ved_ikke')) k.byggevindue = o.byggevindue;
   if (typeof o.budget === 'string' && BUDGET[o.budget]) k.budget = o.budget;
+  if (typeof o.levetid === 'string' && LEVETID[o.levetid]) k.levetid = o.levetid;
   return Object.keys(k).length ? k : null;
 }
 
@@ -69,14 +75,17 @@ export function vindueTiming(v?: string): string | null {
   return v && VINDUE_RE.test(v) ? vindueTekst(v) : null;
 }
 
-// Én linje til leadet, mailen og Teams: "Entreprenør · udbud / licitation · byggevindue Q1 2027 · budget 100.000-500.000 kr."
+// Én linje til leadet, mailen og Teams:
+// "Entreprenør · udbud / licitation · byggevindue Q1 2027 · budget 100.000-500.000 kr. · skal holde 10-20 år"
 export function kvalTekst(k: Kvalifikation | null | undefined): string {
   if (!k) return '';
+  const lille = (s: string) => s.replace(/^Under|^Over/, (m) => m.toLowerCase());
   return [
     k.rolle ? ROLLER[k.rolle] : '',
     k.fase ? FASE[k.fase].toLowerCase() : '',
     k.byggevindue ? `byggevindue ${vindueTekst(k.byggevindue)}` : '',
-    k.budget ? `budget ${BUDGET[k.budget].replace(/^Under|^Over/, (m) => m.toLowerCase())}` : '',
+    k.budget ? `budget ${lille(BUDGET[k.budget])}` : '',
+    k.levetid ? `skal holde ${lille(LEVETID[k.levetid])}` : '',
   ].filter(Boolean).join(' · ');
 }
 

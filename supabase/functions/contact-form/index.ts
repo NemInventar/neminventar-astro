@@ -55,6 +55,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //   v15 (09-12-2026, Joachim: "når de har sendt tegningerne skal vi prøve at få dem til at booke et 15 minutters møde"):
 //     bliver henvendelsen et lead, får rækken en engangsnøgle (web_henvendelser.moede_token), og svaret har den som
 //     `moede`. Takkesiden bruger den til edge fn moede-booking (ledige tider og booking). Ellers uændret.
+//   v16 (10-12-2026, Joachim: "i hvert fald det med hvor lang tid de håber det skal holde"): kvalifikationen kan have
+//     levetid (under_5, 5_10, 10_20, over_20). Den gemmes i web_henvendelser.kvalifikation og står i linjen i leadets
+//     beskrivelse, mailen og Teams ("skal holde 10-20 år"). Ingen ny kolonne. Ellers uændret.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
@@ -64,7 +67,7 @@ import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, re
 import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
 
-const VERSION = 15;
+const VERSION = 16;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.

@@ -102,3 +102,15 @@ test('v14 kvalifikation på leadet: timing og en linje i beskrivelsen', () => {
   assert.equal(uden.budget_raw, null);
   assert.doesNotMatch(uden.description, /Kvalificering/);
 });
+
+test('v16 levetid: kun kendte værdier, og den står efter budgettet', () => {
+  assert.deepEqual(rensKvalifikation({ budget: 'under_100', levetid: 'over_20' }), { budget: 'under_100', levetid: 'over_20' });
+  assert.deepEqual(rensKvalifikation({ levetid: '10_20' }), { levetid: '10_20' });
+  assert.equal(rensKvalifikation({ levetid: '25' }), null);
+  assert.equal(rensKvalifikation({ levetid: 'evigt' }), null);
+  assert.equal(kvalTekst({ levetid: 'under_5' }), 'skal holde under 5 år');
+  assert.equal(kvalTekst({ budget: '100_500', levetid: '5_10' }), 'budget 100.000-500.000 kr. · skal holde 5-10 år');
+  const base = { name: 'Asmus', company: 'JVST', email: 'a@jvst.dk', phone: '', message: 'Inventar til skole', side: '/kontakt/', spor: 'besked', kanal: 'Google', landingsside: '/', referrer_host: '', filer: 0 };
+  const r = byggLead({ ...base, kval: { rolle: 'bygherre', budget: 'under_100', levetid: 'over_20' } });
+  assert.match(r.description, /Kvalificering: Bygherre · budget under 100\.000 kr\. · skal holde over 20 år/);
+});
