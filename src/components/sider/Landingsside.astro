@@ -10,6 +10,7 @@ import ProductCard from '../ProductCard.astro';
 import ProjectCard from '../ProjectCard.astro';
 import ProcessSteps from '../ProcessSteps.astro';
 import ContactCta from '../ContactCta.astro';
+import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
 import EKS from '../../data/designer-eksempler.json';
@@ -200,7 +201,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         {page.lead && <p class="lead">{page.lead}</p>}
       </div>
       {hero && (
-        <figure class="guide-hero">
+        <figure class="guide-hero" data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
           <img class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1600)} alt={hero.alt} fetchpriority="high" />
           <figcaption class="img-tag"><b>{label(hero.kind)}</b>{hero.caption}</figcaption>
         </figure>
@@ -237,7 +238,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       {images.length > 1 && (
         <div class="cd-gallery rv" style="margin-top:48px">
           {images.slice(1).map((im) => (
-            <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} style="cursor:default">
+            <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={im.caption ?? undefined}>
               <img src={cdn(im.src, 800)} alt={im.alt} loading="lazy" decoding="async" />
               <figcaption class="img-tag"><b>{label(im.kind)}</b>{im.caption}</figcaption>
             </figure>
@@ -252,7 +253,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       <div class="pd-grid">
         <div class="gallery">
           {hero && (
-            <figure class="pd-main lp-fig">
+            <figure class="pd-main lp-fig" data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
               <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} alt={hero.alt} fetchpriority="high" />
               <span class="ptag" id="main-tag">{label(hero.kind)}</span>
               <figcaption id="main-cap" class="img-tag">{hero.caption}</figcaption>
@@ -281,7 +282,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       {images.length > 1 && (
         <div class="cd-gallery lp-billeder rv">
           {images.slice(1).map((im) => { const ex = eksAf(im); return (
-            <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`}>
+            <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={[im.caption, im.pris].filter(Boolean).join(' · ') || undefined}>
               <img src={cdn(im.src, 800)} alt={im.alt} loading="lazy" decoding="async" />
               {ex && <a class="ptag lp-byg" href={ex.href} data-geks={ex.id} data-produkt={ex.produkt} data-side={sideNavn}>{T.aabn}</a>}
               {im.pris && im.href && <a class="ptag lp-byg" href={im.href} data-geks="annoncebillede" data-side={sideNavn}>{T.tilsvarende}</a>}
@@ -429,6 +430,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
 
   <ContactCta subject={page.nav_label} lang={lang} />
 
+  <Lysboks lang={lang} />
+
   <script>
     // Billeder fra designeren ("Byg videre på denne", "Åbn i designeren") tælles som "Eksempel valgt" (kilde galleri), ligesom kortene længere nede.
     document.querySelectorAll<HTMLAnchorElement>('a[data-geks]').forEach((a) => a.addEventListener('click', () => {
@@ -457,7 +460,6 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .pd-main{aspect-ratio:16/10}
     .detail-body .detail-cta{margin-top:28px}
     .lp-billeder{margin-top:28px}
-    .lp-billeder .gfig{cursor:default}
     .lp-note{margin-top:16px;font-size:15px;color:var(--muted);max-width:80ch}
     .lp-note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     @media(max-width:680px){.lp-billeder .img-tag span{display:none}.lp-billeder .img-tag b{margin-right:0}.lp-byg{display:none}}

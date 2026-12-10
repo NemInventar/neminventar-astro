@@ -1,0 +1,52 @@
+---
+// Lysboks: tryk på et billede, så åbner det stort (Joachim 10-12-2026: "kan man ikke se billederne som store på
+// hjemmesiden? Jeg trykker på billederne og så åbner de ikke op").
+// Et element med data-lb="<stor url>" kan åbnes. Billederne samles fra siden i rækkefølge, pilene og piletasterne
+// bladrer, og et tryk på et link i billedet (fx "Få pris på denne") følger linket i stedet. Samme udseende som
+// sagssidernes lysboks (site.css .lightbox). data-lb-tag = mærket (Foto / Visualisering), data-lb-cap = teksten.
+interface Props { lang?: 'da' | 'en' }
+const { lang = 'da' } = Astro.props;
+const T = lang === 'en'
+  ? { lb: 'Pictures', luk: 'Close', forrige: 'Previous', naeste: 'Next' }
+  : { lb: 'Billeder', luk: 'Luk', forrige: 'Forrige', naeste: 'Næste' };
+---
+<dialog class="lightbox" id="lbx" aria-label={T.lb}>
+  <span class="lb-count" id="lbxCount"></span>
+  <button type="button" class="lb-btn lb-x" id="lbxX" aria-label={T.luk}>✕</button>
+  <button type="button" class="lb-btn lb-prev" id="lbxPrev" aria-label={T.forrige}>←</button>
+  <button type="button" class="lb-btn lb-next" id="lbxNext" aria-label={T.naeste}>→</button>
+  <figure><img id="lbxImg" alt="" /><figcaption id="lbxCap"></figcaption></figure>
+</dialog>
+<script>
+  const dlg = document.getElementById('lbx') as HTMLDialogElement | null;
+  const els = Array.from(document.querySelectorAll<HTMLElement>('[data-lb]'));
+  if (dlg && els.length && typeof dlg.showModal === 'function') {
+    const img = document.getElementById('lbxImg') as HTMLImageElement;
+    const cap = document.getElementById('lbxCap')!, cnt = document.getElementById('lbxCount')!;
+    const prev = document.getElementById('lbxPrev')!, next = document.getElementById('lbxNext')!;
+    if (els.length < 2) { prev.hidden = true; next.hidden = true; }
+    let i = 0;
+    const show = (k: number) => {
+      i = (k + els.length) % els.length;
+      const el = els[i], lille = el.querySelector('img');
+      img.src = el.dataset.lb!; img.alt = lille?.alt ?? '';
+      cap.textContent = '';
+      if (el.dataset.lbTag) { const b = document.createElement('b'); b.textContent = el.dataset.lbTag; cap.append(b); }
+      cap.append(el.dataset.lbCap || lille?.alt || '');
+      cnt.textContent = els.length > 1 ? `${String(i + 1).padStart(2, '0')} / ${String(els.length).padStart(2, '0')}` : '';
+      const n = els[(i + 1) % els.length]; if (n && n !== el) { const pre = new Image(); pre.src = n.dataset.lb!; }
+    };
+    els.forEach((el, k) => el.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a, button')) return;
+      show(k); dlg.showModal();
+    }));
+    document.getElementById('lbxX')!.addEventListener('click', () => dlg.close());
+    prev.addEventListener('click', () => show(i - 1));
+    next.addEventListener('click', () => show(i + 1));
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(i + 1); if (e.key === 'ArrowLeft') show(i - 1); });
+  }
+</script>
+<style is:global>
+  [data-lb]{cursor:zoom-in}
+</style>
