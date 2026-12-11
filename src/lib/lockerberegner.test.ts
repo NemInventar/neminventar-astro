@@ -1,7 +1,7 @@
 // node --test src/lib/lockerberegner.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { beregn, laesValg, skrivValg, designerUrl, vaegBreddeCm, opstilling, type Data } from './lockerberegner.ts';
+import { beregn, laesValg, skrivValg, designerUrl, vaegBreddeCm, opstilling, overslagTekst, type Data } from './lockerberegner.ts';
 
 const data: Data = {
   rum: {
@@ -52,4 +52,25 @@ test('adressen: valgene læses og skrives, ukendt falder tilbage til standarden'
   assert.deepEqual(laesValg(skrivValg(v)), v);
   assert.deepEqual(laesValg('?brugere=-3&rum=x&mat=y&laas=z'), { brugere: 24, rum: 'standard', mat: 'kryds', laas: 'noegle' });
   assert.equal(laesValg('?brugere=999999').brugere, 5000);
+});
+
+test('overslaget som tekst til mailen: valgene, rummene, væggen og prisen som på siden', () => {
+  const v = { brugere: 23, rum: 'standard', mat: 'kryds', laas: 'noegle' } as const;
+  const t = overslagTekst(v, beregn(v, data)!);
+  const linjer = t.split('\n');
+  assert.equal(linjer[0], 'Overslag fra lockerberegneren');
+  assert.equal(linjer[1], 'Antal brugere: 23');
+  assert.equal(linjer[2], 'Rumtype: Standard, 30 × 50 × 45 cm');
+  assert.equal(linjer[3], 'Materiale: Krydsfiner');
+  assert.equal(linjer[4], 'Lås: Nøglelås');
+  assert.equal(linjer[5], 'Antal rum: 24, 12 søjler i 2 rækker (1 ekstra, så søjlerne er fyldt)');
+  assert.match(linjer[6], /^Væg: ca\. [\d.]+ cm(, \d elementer)?$/);
+  // 24 rum × 2.875 kr. og × 2.300 kr. (testdataene ovenfor)
+  assert.equal(linjer[7], 'Prisoverslag: 69.000 kr. inkl. moms (55.200 kr. ekskl. moms)');
+  assert.equal(linjer.at(-1), 'Efter designerens priser, til privat, ekskl. levering og montage.');
+  // uden væg-data: ingen væglinje, og intet "ekstra", når brugerne fylder søjlerne
+  const e = { brugere: 24, rum: 'elev', mat: 'kryds', laas: 'kode' } as const;
+  const te = overslagTekst(e, beregn(e, { ...data, vaeg: {} })!);
+  assert.doesNotMatch(te, /Væg:|ekstra/);
+  assert.match(te, /Antal rum: 24, 8 søjler i 3 rækker\n/);
 });

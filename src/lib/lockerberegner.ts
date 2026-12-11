@@ -87,3 +87,23 @@ export const opstilling = (soejler: number, raekker: number) =>
   `${soejler} ${soejler === 1 ? 'søjle' : 'søjler'} i ${raekker} rækker`;
 
 // Overslaget skrives som det udregnede tal, ikke rundet (Joachim 13-10-2026: ingen runde beløb ud af døren).
+
+// Overslaget som tekst til "Få overslaget på mail" (OverslagPaaMail → contact-form, spor 'beregner', 11-12-2026). Teksten
+// står i leadet, i vores mail og i kopien til kunden, så den skal kunne læses alene: valgene, resultatet og prisen som på siden.
+export function overslagTekst(valg: Valg, r: Resultat): string {
+  const kr = (n: number) => new Intl.NumberFormat('da-DK', { maximumFractionDigits: 0 }).format(n);
+  const brugere = Math.min(Math.max(1, Math.floor(valg.brugere) || 1), MAX_BRUGERE);
+  const rum = RUM_VALG.find((x) => x.v === valg.rum);
+  const ekstra = r.antalRum - brugere;
+  return [
+    'Overslag fra lockerberegneren',
+    `Antal brugere: ${kr(brugere)}`,
+    `Rumtype: ${rum ? `${rum.t}, ${rum.maal.replace(/, [0-9] rækker/, '')}` : valg.rum}`,
+    `Materiale: ${MAT_VALG.find((x) => x.v === valg.mat)?.t ?? valg.mat}`,
+    `Lås: ${LAAS_VALG.find((x) => x.v === valg.laas)?.t ?? valg.laas}`,
+    `Antal rum: ${kr(r.antalRum)}, ${opstilling(r.soejler, r.raekker)}${ekstra > 0 ? ` (${kr(ekstra)} ekstra, så søjlerne er fyldt)` : ''}`,
+    ...(r.vaegCm != null ? [`Væg: ca. ${kr(Math.round(r.vaegCm / 10) * 10)} cm${r.elementer > 1 ? `, ${r.elementer} elementer` : ''}`] : []),
+    `Prisoverslag: ${kr(r.inkl)} kr. inkl. moms (${kr(r.ex)} kr. ekskl. moms)`,
+    'Efter designerens priser, til privat, ekskl. levering og montage.',
+  ].join('\n');
+}
