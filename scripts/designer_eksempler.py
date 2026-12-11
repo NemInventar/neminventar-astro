@@ -9,6 +9,10 @@ designerens EGEN prismodel (produkter/<p>/pris.js + prisgitteret, samme som pris
 moms, ekskl. levering — og skrives i src/data/designer-eksempler-priser.json (alle eksempler, også dem der ikke blev
 valgt). Ændres priserne i designeren (prisgitteret regnet om), køres scriptet igen: --kun-priser springer billederne over.
 
+Billedet på kortene er fra 11-12-2026 et AI-rumbillede (scripts/designer_eksempler_rum.py): et eksempel med "rum" i
+designer-eksempler.json får kun sin pris regnet her, aldrig et nyt studiebillede. Studiebilledet laves kun til et nyt
+eksempel uden "rum", til det har fået sit rumbillede.
+
 Kør: python scripts/designer_eksempler.py [id …] [--kun-priser]   (kræver playwright + Pillow)
 """
 import base64, io, json, sys
@@ -79,8 +83,10 @@ with sync_playwright() as p:
         pris = pg.evaluate(PRIS_JS, e["produkt"])
         if pris: priser[e["id"]] = pris
         else: priser.pop(e["id"], None)
-        if KUN_PRISER:
-            print(f"{'OK  ' if ok else 'FEJL'} {e['id']}: {pris['inkl'] if pris else 'ingen pris'}")
+        # Et eksempel med "rum" har et AI-rumbillede (scripts/designer_eksempler_rum.py, Joachim 11-12-2026: "hellere flotte
+        # renderinger end tegninger fra designeren") — studiebilledet må aldrig skrive oven i det
+        if KUN_PRISER or e.get("rum"):
+            print(f"{'OK  ' if ok else 'FEJL'} {e['id']}: {pris['inkl'] if pris else 'ingen pris'}{' · rumbillede, ikke rørt' if e.get('rum') and not KUN_PRISER else ''}")
             pg.close(); continue
         pg.evaluate(SKJUL); pg.wait_for_timeout(400)
         box = pg.locator("#canvasWrap").bounding_box()   # et fast udsnit: scenen tegner hele tiden (pendul), så "stabil" kommer aldrig

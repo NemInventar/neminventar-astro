@@ -5,6 +5,7 @@
     "gruppe": "Højskabe",
     "titel": "Ét højskab i egefinér",
     "tekst": "60 × 210 × 60 cm med fire løse hylder og klar olie. Det enkleste skab, og det, de fleste starter med.",
+    "rum": "kontor",
     "st": {
       "n": 1,
       "b": 60,
@@ -21,6 +22,7 @@
     "gruppe": "Højskabe",
     "titel": "Ét skab i bøg med blå, indeliggende låge",
     "tekst": "60 × 210 × 60 cm i bøgefinér med klar olie. Lågen er olieret blå og sidder plant i skabet. Den åbner med et tryk, så der ikke er noget greb. Fire løse hylder.",
+    "rum": "kontor",
     "st": {
       "n": 1,
       "b": 60,
@@ -43,6 +45,7 @@
     "gruppe": "Højskabe",
     "titel": "Ét skab i ask med grøn, indeliggende låge",
     "tekst": "60 × 210 × 60 cm i askefinér med klar olie. Lågen er olieret i Fern og sidder plant i skabet, med fingergreb fræset i kanten. Hattehylde og bøjlestang.",
+    "rum": "kontor",
     "st": {
       "n": 1,
       "b": 60,
@@ -64,6 +67,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobeskab i krydsfiner med tyrolerblå låge",
     "tekst": "60 × 210 × 60 cm i fyrrekrydsfiner med klar olie. Lågen er tyrolerblå laminat, sidder plant i skabet og åbner med et tryk. Hattehylde og bøjlestang.",
+    "rum": "klasselokale",
     "st": {
       "n": 1,
       "b": 60,
@@ -86,6 +90,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobeskab i birk med grafitgrå låge",
     "tekst": "60 × 210 × 60 cm i birkekrydsfiner med klar olie. Lågen er grafitgrå laminat, sidder plant i skabet og har fingergreb fræset i kanten. Hattehylde, bøjlestang og to skuffer.",
+    "rum": "kontor",
     "st": {
       "n": 1,
       "b": 60,
@@ -107,6 +112,7 @@
     "gruppe": "Højskabe",
     "titel": "To skabe i birk med skovgrønne låger",
     "tekst": "To skabe på 50 cm i birkekrydsfiner med klar olie. Lågerne er skovgrøn laminat, sidder plant i skabene og åbner med et tryk. Hattehylde, bøjlestang og to skuffer i hvert.",
+    "rum": "klasselokale",
     "st": {
       "n": 2,
       "b": 50,
@@ -128,6 +134,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobeskab i eg, 120 cm",
     "tekst": "To skabe på 60 cm i egefinér med klar olie og fingergreb fræset i lågen. Hattehylde og bøjlestang i begge. 120 cm bred og 210 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 2,
       "b": 60,
@@ -144,6 +151,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobeskab med hvide låger",
     "tekst": "To skabe på 50 cm i birkekrydsfiner med låger i alpinhvid laminat uden greb. Hattehylde, bøjlestang og to skuffer i hvert skab. 100 cm bred.",
+    "rum": "bolig",
     "st": {
       "n": 2,
       "b": 50,
@@ -164,6 +172,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg til soveværelset",
     "tekst": "Fire skabe på 60 cm i askefinér olieret i Cotton White med slidsede greb. To med bøjlestang, ét med fire hylder og ét med bøjlestang og skuffer. 240 cm bred og 240 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 4,
       "b": 60,
@@ -193,6 +202,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg til soveværelset i eg med indeliggende låger",
     "tekst": "Fire skabe på 60 cm i egefinér med klar olie. Lågerne sidder plant i skabene og har fingergreb fræset i kanten. To med bøjlestang, ét med fire hylder og ét med bøjlestang og skuffer. 240 cm bred og 240 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 4,
       "b": 60,
@@ -220,6 +230,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobeskabe i massiv eg med fingertappede skuffer",
     "tekst": "Tre skabe på 60 cm i massiv eg med klar olie og indeliggende låger, og det midterste står åbent. Hattehylde, bøjlestang og to skuffer forneden i hvert skab. Skufferne er fingertappede, så samlingerne ses på frontens kanter. 180 cm bred og 210 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 3,
       "b": 60,
@@ -242,6 +253,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobeskab i massiv valnød",
     "tekst": "To skabe på 50 cm i massiv valnød med klar olie og uden greb, så lågen åbner, når du trykker. Hattehylde og bøjlestang i begge.",
+    "rum": "bolig",
     "st": {
       "n": 2,
       "b": 50,
@@ -258,6 +270,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg til soveværelset i bøg med grønne låger",
     "tekst": "Fire skabe på 60 cm i bøgefinér med klar olie. Lågerne er olieret i Fern, sidder plant i skabene og åbner med et tryk. To med bøjlestang, ét med fire hylder og ét med bøjlestang og skuffer. 240 cm bred og 240 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 4,
       "b": 60,
@@ -289,6 +302,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg på 180 cm i krydsfiner med fjordgrønne låger",
     "tekst": "Tre skabe på 60 cm i fyrrekrydsfiner med klar olie. Lågerne er fjordgrøn laminat, sidder plant i skabene og åbner med et tryk. To med bøjlestang og ét med bøjlestang og skuffer. 180 cm bred og 220 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 3,
       "b": 60,
@@ -317,6 +331,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg i mørk eg med bænk",
     "tekst": "Seks skabe på 60 cm i egefinér olieret i Dark Roast: to lukkede skabe med indeliggende låger, et åbent garderobeskab med hattehylde, bøjlestang og to skuffer, og en bænk over tre skabes bredde med en skuffe pr. skab og hynde. 360 cm bred og 200 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 6,
       "b": 60,
@@ -361,6 +376,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg med overskabe",
     "tekst": "Fire skabe på 60 cm i fyrrekrydsfiner med klar olie og et overskab på 40 cm oven på hvert. Overskabene tager det, man sjældent bruger. 240 cm bred og 250 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 4,
       "b": 60,
@@ -378,6 +394,7 @@
     "gruppe": "Højskabe",
     "titel": "Entré med bænk, åben garderobe og skab",
     "tekst": "En bænk på 100 cm med to skuffer og hynde, et åbent garderobeskab med hattehylde, bøjlestang og skuffer forneden og et lukket skab med låge uden greb. Egefinér olieret i Cocoa.",
+    "rum": "bolig",
     "st": {
       "n": 3,
       "b": 60,
@@ -410,6 +427,7 @@
     "gruppe": "Højskabe",
     "titel": "Entré med bænk mellem to åbne garderober",
     "tekst": "Fem skabe i egefinér med klar olie. Et lukket skab i hver ende med indeliggende låge uden greb, to åbne garderober med hattehylde, bøjlestang og to skuffer forneden, og i midten en bænk på 100 cm med to skuffer og hynde, med fri væg over til et spejl. 340 cm bred og 210 cm høj.",
+    "rum": "bolig",
     "st": {
       "n": 5,
       "b": 60,
@@ -445,6 +463,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobevæg med bænk",
     "tekst": "To garderobeskabe på 60 cm og imellem dem en bænk på 100 cm med to skuffer, hynde og overskab. Over bænken er der plads til jakkerne.",
+    "rum": "bolig",
     "st": {
       "n": 3,
       "b": 60,
@@ -467,6 +486,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabe til en smal entré",
     "tekst": "Tre skabe på 50 cm, der kun er 40 cm dybe. De to yderste har låger, fingergreb og seks hylder, det midterste er åbent. Egefinér med klar olie.",
+    "rum": "bolig",
     "st": {
       "n": 3,
       "b": 50,
@@ -490,6 +510,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobe til børneværelset",
     "tekst": "To skabe på 50 cm og 180 cm høje i birkekrydsfiner. Lågerne er olieret i blå og har trægreb i eg. Hattehylde, bøjlestang og to skuffer i hvert skab.",
+    "rum": "bolig",
     "st": {
       "n": 2,
       "b": 50,
@@ -510,6 +531,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg i grøn olie",
     "tekst": "Fem skabe på 60 cm i fyrrekrydsfiner olieret i Fern, uden greb. Fire med hattehylde og bøjlestang, ét med fire hylder. 300 cm bred.",
+    "rum": "kontor",
     "st": {
       "n": 5,
       "b": 60,
@@ -535,6 +557,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobevæg i Shinnoki",
     "tekst": "5 meter garderobevæg i Shinnoki Natural Oak: tre skabe på 100 cm og ét på 50 med overskab ovenpå, og en bænk på 150 cm med tre skuffer, hynde og overskabe. Dækplade og ramme samler overskabene. Lavet efter en garderobe, vi har bygget til en bolig i København.",
+    "rum": "kontor",
     "st": {
       "n": 6,
       "b": 100,
@@ -576,6 +599,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabsvæg med en åben sektion",
     "tekst": "Fire skabe i fyrrekrydsfiner med fjordgrønne laminatlåger uden greb. Det tredje skab er 40 cm bredt og åbent til bøger og kurve.",
+    "rum": "kontor",
     "st": {
       "n": 4,
       "b": 60,
@@ -603,6 +627,7 @@
     "gruppe": "Højskabe",
     "titel": "Garderobevæg med åbne skabe i midten",
     "tekst": "Fem skabe på 76 cm i bøgefinér med klar olie, kun 40 cm dybe. De tre i midten er åbne med fire hylder. De to yderste har indeliggende låger olieret i Fern, der åbner med et tryk. 380 cm bred.",
+    "rum": "kontor",
     "st": {
       "n": 5,
       "b": 76,
@@ -639,6 +664,7 @@
     "gruppe": "Højskabe",
     "titel": "Indeliggende låger i egefinér",
     "tekst": "To garderobeskabe på 50 cm i egefinér. Lågerne sidder plant i skabet og har fingergreb fræset i kanten. Hattehylde, bøjlestang og to skuffer i hvert.",
+    "rum": "bolig",
     "st": {
       "n": 2,
       "b": 50,
@@ -656,6 +682,7 @@
     "gruppe": "Højskabe",
     "titel": "Krydsfiner med rødbrun olie",
     "tekst": "Tre skabe i fyrrekrydsfiner, olieret i en af vores otte lagerfarver. Åren ses gennem farven, og kanten viser lagene.",
+    "rum": "klasselokale",
     "st": {
       "n": 3,
       "b": 60,
@@ -675,6 +702,7 @@
     "gruppe": "Højskabe",
     "titel": "To højskabe i eg med Cocoa-olie",
     "tekst": "To skabe på 60 cm i egefinér olieret i Cocoa med sorte bøjlegreb og fire løse hylder i hvert. 120 cm bred og 210 cm høj.",
+    "rum": "kontor",
     "st": {
       "n": 2,
       "b": 60,
@@ -695,6 +723,7 @@
     "gruppe": "Højskabe",
     "titel": "To skabe med låger og ét åbent i krydsfiner",
     "tekst": "Tre skabe på 50 cm i fyrrekrydsfiner med klar olie og fire løse hylder i hvert. De to har låger og standardgreb i børstet stål, det tredje er åbent, så lagene ses i hyldernes kant. 150 cm bred, 200 cm høj og 55 cm dyb.",
+    "rum": "klasselokale",
     "st": {
       "n": 3,
       "b": 50,
@@ -719,6 +748,7 @@
     "gruppe": "Højskabe",
     "titel": "Højskab med hylder i birk",
     "tekst": "Ét skab på 60 cm i birkekrydsfiner, kun 40 cm dybt, med fem løse hylder og trægreb i eg. Til bøger, service eller ringbind.",
+    "rum": "klasselokale",
     "st": {
       "n": 1,
       "b": 60,
@@ -736,6 +766,7 @@
     "gruppe": "Højskabe",
     "titel": "Åben reol i birkekrydsfiner",
     "tekst": "Fire åbne sektioner på 80 cm i birkekrydsfiner med klar olie og fem løse hylder i hver. Uden låger går hylderne helt frem, og kanten viser lagene.",
+    "rum": "klasselokale",
     "st": {
       "n": 4,
       "b": 80,
@@ -753,6 +784,7 @@
     "gruppe": "Højskabe",
     "titel": "Skabe i kompaktlaminat til omklædning",
     "tekst": "Tre garderobeskabe i kompaktlaminat i lys beton med hattehylde, bøjlestang og greb i børstet stål. Kompaktlaminat tåler vand og slid, så skabene kan stå i omklædningsrum og vaskerum.",
+    "rum": "omklaedning",
     "st": {
       "n": 3,
       "b": 60,
@@ -772,6 +804,7 @@
     "gruppe": "Højskabe",
     "titel": "Lys ask med sorte greb og overskab",
     "tekst": "To garderobeskabe på 50 cm i askefinér olieret i Cotton White med sorte bøjlegreb. Garderobe med to skuffer forneden og et overskab på 40 cm ovenpå.",
+    "rum": "kontor",
     "st": {
       "n": 2,
       "b": 50,
@@ -792,6 +825,7 @@
     "gruppe": "Højskabe",
     "titel": "Birk med hvide laminatlåger og trægreb",
     "tekst": "Tre skabe i birkekrydsfiner med låger i alpinhvid laminat og trægreb i massiv eg. Birkekanten ses i lågernes kant.",
+    "rum": "klasselokale",
     "st": {
       "n": 3,
       "b": 60,
@@ -813,6 +847,7 @@
     "gruppe": "Bænke",
     "titel": "Bænkerække med skuffer og skohylde",
     "tekst": "Tre bænke på 80 cm i egefinér under én gennemgående sædeplade: to skuffer i hver ende, en skohylde med to etager i midten og én lang hynde i gråt møbelstof.",
+    "rum": "bolig",
     "st": {
       "n": 3,
       "b": 80,
@@ -836,6 +871,7 @@
     "gruppe": "Bænke",
     "titel": "Smal bænkerække i krydsfiner",
     "tekst": "To bænke på 80 cm og kun 30 cm dybe, så de passer i en smal entré: en skohylde med to etager og to skuffer under én sædeplade med hynde i gråt møbelstof.",
+    "rum": "skolegang",
     "st": {
       "n": 2,
       "b": 80,
@@ -859,6 +895,7 @@
     "gruppe": "Bænke",
     "titel": "Opbevaringsbænk med to skuffer",
     "tekst": "100 cm bænk i birkekrydsfiner med to skuffer side om side under sædet, slidsede greb og hynde i gråt møbelstof.",
+    "rum": "bolig",
     "st": {
       "b": 100,
       "d": 40,
@@ -874,6 +911,7 @@
     "gruppe": "Bænke",
     "titel": "Bænk med tre skuffer",
     "tekst": "120 cm bred bænk i egefinér med tre skuffer side om side under sædet og en hynde i gråt møbelstof.",
+    "rum": "skolegang",
     "st": {
       "b": 120,
       "d": 40,
@@ -888,6 +926,7 @@
     "gruppe": "Bænke",
     "titel": "Lang skobænk i hvid ask",
     "tekst": "160 cm skobænk i askefinér olieret i Cotton White med skohylde under sædet og hynde ovenpå.",
+    "rum": "omklaedning",
     "st": {
       "b": 160,
       "d": 40,
@@ -906,6 +945,7 @@
     "gruppe": "Bænke",
     "titel": "Lang bænk med tre skuffer i mørk eg",
     "tekst": "160 cm bænk i egefinér olieret i Dark Roast med tre skuffer uden greb og hynde i gråt møbelstof.",
+    "rum": "kontor",
     "st": {
       "b": 160,
       "d": 40,
@@ -924,6 +964,7 @@
     "gruppe": "Bænke",
     "titel": "Bænk i massiv eg med fingertappede skuffer",
     "tekst": "120 cm bænk i massiv eg med klar olie. De to skuffer er fingertappede, så samlingerne ses på frontens kanter, og har en slids fræset i fronten. Hynde i gråt møbelstof.",
+    "rum": "kontor",
     "st": {
       "b": 120,
       "d": 40,
@@ -938,6 +979,7 @@
     "gruppe": "Bænke",
     "titel": "Bænk i massiv valnød",
     "tekst": "100 cm bænk i massiv valnød med klar olie og to fingertappede skuffer. Uden hynde, så sædet også er valnød.",
+    "rum": "kontor",
     "st": {
       "b": 100,
       "d": 40,
@@ -952,6 +994,7 @@
     "gruppe": "Bænke",
     "titel": "Omklædningsbænk i kompaktlaminat",
     "tekst": "160 cm bænk i kompaktlaminat i lys grå, åben under sædet og uden hynde, så den kan tørres af efter hver brug.",
+    "rum": "omklaedning",
     "st": {
       "b": 160,
       "d": 40,
@@ -969,6 +1012,7 @@
     "gruppe": "Lockers",
     "titel": "Lockers i krydsfiner",
     "tekst": "12 rum i fyrrekrydsfiner med blå olie på lågerne, på sokkel og med nøglelås.",
+    "rum": "skolegang",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -986,6 +1030,7 @@
     "gruppe": "Lockers",
     "titel": "Elevskabe til skolen",
     "tekst": "24 rum på 30 × 40 cm i fyrrekrydsfiner med grønne låger, institutionshængsler og nøglelås. Væggen er ca. 130 cm høj, så de mindste elever kan nå.",
+    "rum": "skolegang",
     "st": {
       "soejler": 8,
       "raekker": 3,
@@ -1008,6 +1053,7 @@
     "gruppe": "Lockers",
     "titel": "Personaleskabe med kodelås",
     "tekst": "Otte skabe på 40 × 90 cm i birkekrydsfiner med kodelås, rustfrie greb og en krog til jakken i hvert.",
+    "rum": "kontor",
     "st": {
       "soejler": 4,
       "raekker": 2,
@@ -1026,6 +1072,7 @@
     "gruppe": "Lockers",
     "titel": "Kontorlockers i birk med brune låger",
     "tekst": "Ti rum på 35 × 45 cm i birkekrydsfiner med låger olieret i Cocoa, institutionshængsler og nøglelås.",
+    "rum": "kontor",
     "st": {
       "soejler": 5,
       "raekker": 2,
@@ -1047,6 +1094,7 @@
     "gruppe": "Lockers",
     "titel": "Lockers i kompaktlaminat til omklædning",
     "tekst": "15 rum i kompaktlaminat i lys grå, fem søjler og tre rækker, med institutionshængsler og beslag til brugerens egen hængelås.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 5,
       "raekker": 3,
@@ -1067,6 +1115,7 @@
     "gruppe": "Lockers",
     "titel": "Omklædningsskabe til fitness",
     "tekst": "12 skabe på 30 × 90 cm i kompaktlaminat i lys beton med kodelås og institutionshængsler. Kompaktlaminat tåler vand og slid.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -1087,6 +1136,7 @@
     "gruppe": "Lockers",
     "titel": "Lockers i sort kompaktlaminat",
     "tekst": "18 rum på 30 × 50 cm i sort kompaktlaminat, seks søjler og tre rækker, med nøglelås.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 6,
       "raekker": 3,
@@ -1106,6 +1156,7 @@
     "gruppe": "Lockers",
     "titel": "Mobil-lockers til telefoner",
     "tekst": "30 små rum i fyrrekrydsfiner, tre søjler og ti rækker, uden sokkel og med hængelås. De hænger på væggen, fx ved indgangen til klassen.",
+    "rum": "skolegang",
     "st": {
       "soejler": 3,
       "raekker": 10,
@@ -1123,6 +1174,7 @@
     "gruppe": "Lockers",
     "titel": "Kontorlockers med elektronisk lås",
     "tekst": "Otte høje rum i birkekrydsfiner med låger olieret i Charcoal, designgreb i bronze, frakkekrog i hvert rum og elektronisk lås, der åbnes med brik eller kort.",
+    "rum": "kontor",
     "st": {
       "soejler": 4,
       "raekker": 2,
@@ -1146,6 +1198,7 @@
     "gruppe": "Lockers",
     "titel": "Skolegang med siddepladser",
     "tekst": "48 rum i fyrrekrydsfiner i to elementer med en ramme i 35 mm krydsfiner om hvert og en bænk på 150 cm med ryg og hynde efter hvert element. Kodelås og institutionshængsler.",
+    "rum": "skolegang",
     "st": {
       "soejler": 16,
       "raekker": 3,
@@ -1169,6 +1222,7 @@
     "gruppe": "Lockers",
     "titel": "Omklædning med en bænk efter hvert element",
     "tekst": "32 rum i birkekrydsfiner i to elementer, hver med en bænk på 120 cm med ryg ved siden af. Institutionshængsler og beslag til brugerens egen hængelås.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 16,
       "raekker": 2,
@@ -1189,6 +1243,7 @@
     "gruppe": "Lockers",
     "titel": "Åbne garderoberum til børnehaven",
     "tekst": "12 åbne rum uden låger i blå krydsfiner med en hylde og en frakkekrog i hvert rum. Foran står en bænk med to skorum under sædet pr. søjle.",
+    "rum": "skolegang",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -1211,6 +1266,7 @@
     "gruppe": "Lockers",
     "titel": "Lockers med ramme og rødbrune låger",
     "tekst": "24 rum i fyrrekrydsfiner i to elementer med en ramme i 35 mm krydsfiner om hvert, låger olieret i rødbrun og kodelås.",
+    "rum": "skolegang",
     "st": {
       "soejler": 12,
       "raekker": 2,
@@ -1234,6 +1290,7 @@
     "gruppe": "Lockers",
     "titel": "Sportshal med ventilerede låger og bænk",
     "tekst": "32 rum i fyrrekrydsfiner med huller over hele lågen, så rummene er ventilerede. Mellem de to elementer står en bænk på 200 cm med ryg og hynde.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 16,
       "raekker": 2,
@@ -1256,6 +1313,7 @@
     "gruppe": "Lockers",
     "titel": "Elevskabe med bænke og grønne låger",
     "tekst": "18 rum på 30 × 40 cm i fyrrekrydsfiner i tre elementer. Lågerne er olieret i Fern, og efter hvert element står en bænk på 100 cm med ryg og hynde. Institutionshængsler og nøglelås.",
+    "rum": "skolegang",
     "st": {
       "soejler": 9,
       "raekker": 2,
@@ -1282,6 +1340,7 @@
     "gruppe": "Lockers",
     "titel": "Hvide kontorlockers med indeliggende låger",
     "tekst": "18 rum i fyrrekrydsfiner olieret i Cotton White. Lågerne ligger inde i rammen, uden greb, med kodelås og hængsler, der åbner helt til side og lukker blødt.",
+    "rum": "kontor",
     "st": {
       "soejler": 6,
       "raekker": 3,
@@ -1304,6 +1363,7 @@
     "gruppe": "Lockers",
     "titel": "Mørk væg med lyse låger",
     "tekst": "24 rum i fyrrekrydsfiner, hvor skabet er olieret i Charcoal og lågerne i klar olie. Uden greb, med kodelås. Hænger på væggen uden sokkel.",
+    "rum": "kontor",
     "st": {
       "soejler": 6,
       "raekker": 4,
@@ -1327,6 +1387,7 @@
     "gruppe": "Lockers",
     "titel": "Høje skabe i mørk sten til spa og wellness",
     "tekst": "Seks skabe i fuld højde i kompaktlaminat i Terra, en mørk stenfarve. Elektronisk lås, krog og en hylde i hvert. Kompaktlaminat tåler vand og damp.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 6,
       "raekker": 1,
@@ -1349,6 +1410,7 @@
     "gruppe": "Lockers",
     "titel": "Lockers med ramme og låger i Dark Roast",
     "tekst": "20 rum i fyrrekrydsfiner med låger olieret i Dark Roast, en ramme i krydsfiner om hvert element, designgreb, hængsler med blød lukning og elektronisk lås.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 10,
       "raekker": 2,
@@ -1373,6 +1435,7 @@
     "gruppe": "Lockers",
     "titel": "Omklædning med ventilerede låger og skorum",
     "tekst": "12 rum i fyrrekrydsfiner med huller i toppen af lågen, to hylder i rummet og skorum under. Dæksider i begge ender, institutionshængsler og kodelås.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -1395,6 +1458,7 @@
     "gruppe": "Lockers",
     "titel": "Elevskabe i rødbrun med hvide låger",
     "tekst": "24 rum på 30 × 40 cm i fyrrekrydsfiner. Skabet er olieret rødbrunt og lågerne i Cotton White, hængt skiftevis til venstre og højre, så lågerne åbner parvis. Nøglelås.",
+    "rum": "skolegang",
     "st": {
       "soejler": 8,
       "raekker": 3,
@@ -1418,6 +1482,7 @@
     "gruppe": "Lockers",
     "titel": "Mobilskab i Fern med 32 rum",
     "tekst": "32 små rum i fyrrekrydsfiner olieret i Fern, fire søjler og otte rækker, med hængelås. Hænger på væggen ved klassens dør.",
+    "rum": "skolegang",
     "st": {
       "soejler": 4,
       "raekker": 8,
@@ -1438,6 +1503,7 @@
     "gruppe": "Lockers",
     "titel": "Personaleskabe i hvid kompaktlaminat",
     "tekst": "Ti skabe på 40 × 90 cm i alpinhvid kompaktlaminat med kodelås, krog og en hylde i hvert. Til personalerum på hospitaler og plejecentre, hvor der gøres grundigt rent. Kompaktlaminat tåler vand og slid.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 5,
       "raekker": 2,
@@ -1460,6 +1526,7 @@
     "gruppe": "Lockers",
     "titel": "Golfskabe til tasken",
     "tekst": "Fem høje rum på 50 × 130 cm og 60 cm dybe, så en golftaske står oprejst. Birkekrydsfiner med låger i Dark Roast, designgreb, hængsler med blød lukning og kodelås.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 5,
       "raekker": 1,
@@ -1483,6 +1550,7 @@
     "gruppe": "Lockers",
     "titel": "Lav lockerrække i vindueshøjde",
     "tekst": "Ti rum på 40 × 45 cm på én række i birkekrydsfiner med låger olieret i Cocoa, uden greb og med kodelås. Toppen kan bruges som hylde under vinduet.",
+    "rum": "kontor",
     "st": {
       "soejler": 10,
       "raekker": 1,
@@ -1505,6 +1573,7 @@
     "gruppe": "Lockers",
     "titel": "Rødbrune låger med huller over skorum",
     "tekst": "16 rum i fyrrekrydsfiner med låger olieret rødbrunt og huller over hele lågen, uden greb og med kodelås. Under rummene står skorum. Institutionshængsler.",
+    "rum": "skolegang",
     "st": {
       "soejler": 8,
       "raekker": 2,
@@ -1531,6 +1600,7 @@
     "gruppe": "Lockers",
     "titel": "Skolegang i blåt med bænke imellem",
     "tekst": "48 rum på 30 × 40 cm i fyrrekrydsfiner med blå låger, delt i elementer med en ramme om hvert og en bænk på 150 cm med hynde imellem. Nøglelås og institutionshængsler.",
+    "rum": "skolegang",
     "st": {
       "soejler": 16,
       "raekker": 3,
@@ -1558,6 +1628,7 @@
     "gruppe": "Lockers",
     "titel": "Åbne spillerpladser til klubhuset",
     "tekst": "Seks åbne rum på 50 × 150 cm uden låger, med en hylde og en krog i hvert og en bænk med skorum foran. Som i et professionelt omklædningsrum, hvor tøjet hænger til tørre.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 6,
       "raekker": 1,
@@ -1577,6 +1648,7 @@
     "gruppe": "Lockers",
     "titel": "Hvid kompaktlaminat med skorum til svømmehal",
     "tekst": "12 rum i alpinhvid kompaktlaminat på skorum, med kodelås og krog. Kompaktlaminat tåler vand og slid, så skabene kan stå tæt på bruserne.",
+    "rum": "vaadrum",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -1600,6 +1672,7 @@
     "gruppe": "Lockers",
     "titel": "Personaleskabe i Dark Roast med lyse låger",
     "tekst": "12 skabe på 40 × 90 cm. Skabet er olieret i Dark Roast og lågerne i klar olie, med designgreb, hængsler med blød lukning, kodelås og en krog i hvert.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -1624,6 +1697,7 @@
     "gruppe": "Lockers",
     "titel": "Udstyrsskabe med ventilation til sejl- og spejderklub",
     "tekst": "Fire høje rum på 50 × 160 cm og 60 cm dybe i fyrrekrydsfiner med huller over hele lågen, så vådt tøj og udstyr kan tørre. En hylde og en krog i hvert, dæksider og beslag til hængelås.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 4,
       "raekker": 1,
@@ -1645,6 +1719,7 @@
     "gruppe": "Lockers",
     "titel": "Kontorlockers i birk med Charcoal-låger og elektronisk lås",
     "tekst": "24 rum på 35 × 40 cm i birkekrydsfiner med låger olieret i Charcoal, uden greb, hængt skiftevis til venstre og højre og med elektronisk lås, der åbnes med brik eller kort.",
+    "rum": "kontor",
     "st": {
       "soejler": 8,
       "raekker": 3,
@@ -1668,6 +1743,7 @@
     "gruppe": "Lockers",
     "titel": "Børnehavens garderobe i Fern på bænk",
     "tekst": "Otte åbne garderoberum på 30 × 100 cm i fyrrekrydsfiner olieret i Fern, med hylde og krog, på en bænk med skorum under sædet.",
+    "rum": "skolegang",
     "st": {
       "soejler": 8,
       "raekker": 1,
@@ -1690,6 +1766,7 @@
     "gruppe": "Lockers",
     "titel": "Høje lockers med ramme og hvide låger til gymnasiet",
     "tekst": "24 rum på 30 × 90 cm i fyrrekrydsfiner i to elementer med en ramme om hvert og låger olieret i Cotton White. Uden greb, med kodelås og institutionshængsler.",
+    "rum": "skolegang",
     "st": {
       "soejler": 12,
       "raekker": 2,
@@ -1715,6 +1792,7 @@
     "gruppe": "Lockers",
     "titel": "Mobilskab i Cotton White til lærerværelset",
     "tekst": "20 små rum i fyrrekrydsfiner olieret i Cotton White, fire søjler og fem rækker, med nøglelås. Hænger på væggen.",
+    "rum": "kontor",
     "st": {
       "soejler": 4,
       "raekker": 5,
@@ -1735,6 +1813,7 @@
     "gruppe": "Lockers",
     "titel": "Elevskabe på bænk med blå låger",
     "tekst": "16 rum på 30 × 40 cm i fyrrekrydsfiner med blå låger, der står på en bænk med skorum under sædet. Eleverne kan sidde og skifte sko foran deres eget skab. Nøglelås og institutionshængsler.",
+    "rum": "skolegang",
     "st": {
       "soejler": 8,
       "raekker": 2,
@@ -1760,6 +1839,7 @@
     "gruppe": "Lockers",
     "titel": "Elevskabe i Cocoa med en bænk efter hvert element",
     "tekst": "36 rum på 30 × 40 cm i fyrrekrydsfiner med låger olieret i Cocoa, delt i elementer med en bænk på 120 cm med hynde efter hvert. Uden greb, med kodelås og institutionshængsler.",
+    "rum": "skolegang",
     "st": {
       "soejler": 12,
       "raekker": 3,
@@ -1787,6 +1867,7 @@
     "gruppe": "Lockers",
     "titel": "Charcoal-skab med indeliggende lyse låger",
     "tekst": "15 rum i fyrrekrydsfiner, hvor skabet er olieret i Charcoal og lågerne i klar olie ligger inde i rammen. Uden greb, med kodelås og hængsler, der lukker blødt.",
+    "rum": "kontor",
     "st": {
       "soejler": 5,
       "raekker": 3,
@@ -1811,6 +1892,7 @@
     "gruppe": "Lockers",
     "titel": "Grønne klublockers med huller i toppen",
     "tekst": "12 rum i fyrrekrydsfiner olieret i Fern, med huller i toppen af lågen, så luften kan komme ind, en krog i hvert og beslag til hængelås. Institutionshængsler.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -1833,6 +1915,7 @@
     "gruppe": "Lockers",
     "titel": "Mobilskab i Charcoal med 40 rum",
     "tekst": "40 små rum i fyrrekrydsfiner olieret i Charcoal, fem søjler og otte rækker, med hængelås. Til en årgang, der afleverer telefonerne om morgenen.",
+    "rum": "skolegang",
     "st": {
       "soejler": 5,
       "raekker": 8,
@@ -1853,6 +1936,7 @@
     "gruppe": "Lockers",
     "titel": "Høje udstyrsskabe til værksted og depot",
     "tekst": "Fire rum på 50 × 180 cm og 60 cm dybe i fyrrekrydsfiner med to hylder og en krog i hvert, dæksider og beslag til hængelås. Til arbejdstøj, sikkerhedsudstyr og værktøj.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 4,
       "raekker": 1,
@@ -1873,6 +1957,7 @@
     "gruppe": "Lockers",
     "titel": "Personaleskabe i birk med hvide låger",
     "tekst": "12 skabe på 35 × 90 cm i birkekrydsfiner med låger olieret i Cotton White, rustfrie greb, nøglelås og en krog i hvert. Lågerne er hængt skiftevis til venstre og højre.",
+    "rum": "kontor",
     "st": {
       "soejler": 6,
       "raekker": 2,
@@ -1896,6 +1981,7 @@
     "gruppe": "Lockers",
     "titel": "Lave skabe i mørk sten til spa og wellness",
     "tekst": "Otte rum på 40 × 45 cm på én række i kompaktlaminat i Terra, en mørk stenfarve, med kodelås. Toppen kan bruges som hylde til håndklæder. Kompaktlaminat tåler vand og damp.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 8,
       "raekker": 1,
@@ -1916,6 +2002,7 @@
     "gruppe": "Lockers",
     "titel": "Rødbrun lockervæg uden greb",
     "tekst": "18 rum på 35 × 45 cm i fyrrekrydsfiner olieret rødbrunt på hele skabet. Uden greb, med kodelås og institutionshængsler.",
+    "rum": "skolegang",
     "st": {
       "soejler": 6,
       "raekker": 3,
@@ -1937,6 +2024,7 @@
     "gruppe": "Lockers",
     "titel": "Smalle høje skabe i birk med Charcoal-låger",
     "tekst": "Otte skabe på 30 × 180 cm i birkekrydsfiner med låger olieret i Charcoal, designgreb, hængsler med blød lukning, elektronisk lås og en krog i hvert.",
+    "rum": "omklaedning",
     "st": {
       "soejler": 8,
       "raekker": 1,
@@ -1960,6 +2048,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikvæg i birkekrydsfiner",
     "tekst": "302 × 240 cm perforerede paneler. Hullerne dæmper efterklangen i fx et klasselokale eller et mødelokale.",
+    "rum": "reception",
     "st": {
       "b": 302,
       "h": 240
@@ -1971,6 +2060,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikvæg i grøn olie",
     "tekst": "Fem paneler på 60 × 240 cm i fyrrekrydsfiner olieret i Fern med jævnt fordelte huller. 302 cm bred.",
+    "rum": "moedelokale",
     "st": {
       "b": 302,
       "h": 240,
@@ -1986,6 +2076,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikpaneler over sofaen",
     "tekst": "Tre paneler på 60 × 120 cm i birkekrydsfiner med klar olie, 90 cm over gulvet. Feltet er 181 cm bredt.",
+    "rum": "reception",
     "st": {
       "b": 181,
       "h": 120,
@@ -2001,6 +2092,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikpaneler i mørk olie til mødelokalet",
     "tekst": "Fire paneler på 60 × 120 cm i krydsfiner olieret i Charcoal med et tæt hulmønster, sat kant i kant over mødebordet.",
+    "rum": "moedelokale",
     "st": {
       "b": 240,
       "h": 120,
@@ -2023,6 +2115,7 @@
     "gruppe": "Akustik",
     "titel": "Brandimprægneret akustikvæg til klasselokalet",
     "tekst": "Ti paneler på 60 × 120 cm i brandimprægneret fyrrekrydsfiner, sat kant i kant 110 cm over gulvet. 600 cm bred.",
+    "rum": "klasselokale",
     "st": {
       "b": 600,
       "h": 120,
@@ -2039,6 +2132,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikvæg med bølgemotiv",
     "tekst": "Seks paneler på 60 × 240 cm i birkekrydsfiner med klar olie, hvor hullerne danner bølger. Til fx en daginstitution, hvor væggen også skal være pæn at se på.",
+    "rum": "klasselokale",
     "st": {
       "b": 365,
       "h": 240,
@@ -2055,6 +2149,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikvæg med trekantmotiv",
     "tekst": "Fem paneler på 60 × 240 cm i birkekrydsfiner, hvor hullerne danner trekanter. 302 cm bred.",
+    "rum": "moedelokale",
     "st": {
       "b": 302,
       "h": 240,
@@ -2069,6 +2164,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikvæg med striber i Cocoa",
     "tekst": "Fire paneler på 60 × 240 cm i fyrrekrydsfiner olieret i Cocoa, hvor hullerne danner striber. 240 cm bred.",
+    "rum": "reception",
     "st": {
       "b": 240,
       "h": 240,
@@ -2086,6 +2182,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikvæg med fine huller",
     "tekst": "Fem paneler på 60 × 240 cm i birkekrydsfiner med mange små huller tæt sammen. 302 cm bred.",
+    "rum": "moedelokale",
     "st": {
       "b": 302,
       "h": 240,
