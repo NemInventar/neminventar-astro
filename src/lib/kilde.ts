@@ -95,14 +95,6 @@ export function sideMedKilde(pathname: string, search: string): string {
   return (q ? `${pathname}?${q}` : pathname).slice(0, 200);
 }
 
-// Kontaktformularen starter på Privat, når besøgeren kommer fra en side til private (emnet i ?emne=) eller fra en
-// annoncekampagne til private (utm_campaign privat-…) — ellers mødte privatkunden "Virksomhed *" (22-10-2026).
-export const PRIVATE_EMNER = ['Garderobeskab', 'Bænk', 'Overskabe', 'Skobænk'] as const;
-export function starterPrivat(search: string): boolean {
-  const s = new URLSearchParams(search);
-  return (PRIVATE_EMNER as readonly string[]).includes(s.get('emne') || '') || /^privat/i.test(s.get('utm_campaign') || '');
-}
-
 // Browser: kilden for den side, formularen står på (læses ved afsendelse). Intet gemmes.
 export function hentKilde(): Attribution {
   return foersteBesoeg({ referrer: document.referrer, href: location.href, host: location.hostname });

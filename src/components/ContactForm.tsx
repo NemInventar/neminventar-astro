@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { KILDE_SVAR, hentKilde, starterPrivat } from '../lib/kilde';
+import { KILDE_SVAR, hentKilde } from '../lib/kilde';
 import { variantFraUrl } from '../lib/varianter';
 import { formularFetch, uploadAdresse, type Via } from '../lib/api';
 import MoedeBooking from './MoedeBooking';
@@ -102,6 +102,7 @@ const TXT = {
     sendingFile: (i: number, n: number, pct: number) => `Sender fil ${i} af ${n} · ${pct} %`, sending: 'Sender…',
     send: (n: number) => (n ? `Send besked og ${n} ${n === 1 ? 'fil' : 'filer'}` : 'Send besked'),
     typeAria: 'Er du privat eller erhverv?', biz: 'Erhverv', priv: 'Privat',
+    privNej: 'Vi laver inventar til virksomheder, institutioner og boligbyggeri og tager ikke opgaver for private.',
     name: 'Navn *', phone: 'Telefon', company: 'Virksomhed *', email: 'E-mail *',
     msgPriv: 'Hvad skal du have lavet?', msgBiz: 'Hvad skal laves?',
     phPriv: 'Fx en reol på mål til stuen eller skabe til entréen — gerne med mål. Et foto af rummet kan vedhæftes herunder.',
@@ -138,6 +139,7 @@ const TXT = {
     sendingFile: (i: number, n: number, pct: number) => `Sending file ${i} of ${n} · ${pct} %`, sending: 'Sending…',
     send: (n: number) => (n ? `Send message and ${n} ${n === 1 ? 'file' : 'files'}` : 'Send message'),
     typeAria: 'Business or private?', biz: 'Business', priv: 'Private',
+    privNej: 'We make furniture for companies, institutions and housing projects, and we do not take on work for private customers.',
     name: 'Name *', phone: 'Phone', company: 'Company *', email: 'Email *',
     msgPriv: 'What would you like us to make?', msgBiz: 'What needs to be made?',
     phPriv: 'For example a wardrobe for the hallway, with the measurements of the wall. A photo of the room can be attached below.',
@@ -174,6 +176,7 @@ const TXT = {
     sendingFile: (i: number, n: number, pct: number) => `Sende Datei ${i} von ${n} · ${pct} %`, sending: 'Wird gesendet…',
     send: (n: number) => (n ? `Nachricht und ${n} ${n === 1 ? 'Datei' : 'Dateien'} senden` : 'Nachricht senden'),
     typeAria: 'Gewerblich oder privat?', biz: 'Gewerblich', priv: 'Privat',
+    privNej: 'Wir fertigen Einrichtungen für Unternehmen, Institutionen und den Wohnungsbau und übernehmen keine Aufträge von Privatpersonen.',
     name: 'Name *', phone: 'Telefon', company: 'Firma / Schule *', email: 'E-Mail *',
     msgPriv: 'Was sollen wir für Sie bauen?', msgBiz: 'Was soll gebaut werden?',
     phPriv: 'Zum Beispiel ein Schrank für den Flur, mit den Maßen der Wand. Ein Foto des Raums können Sie unten anhängen.',
@@ -308,9 +311,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     if (besked) setForm((f) => ({ ...f, message: `${besked}\n\n` }));
     else if (emne) setForm((f) => (f.message ? f : { ...f, message: `${lang === 'de' ? 'Betreff:' : en ? 'Re:' : 'Vedr.'} ${emne}\n\n` }));
     setUrlVariant(variantFraUrl(location.search));
-    // fra en side til private eller en annonce til private: start på Privat (starterPrivat, 22-10-2026)
-    // … men aldrig på udbudssporet: et udbud er erhverv, også fra en side med et privat emne ("Bænk", "Garderobeskab")
-    if (us !== 'udbud' && spor !== 'udbud' && starterPrivat(location.search)) setKundetype('privat');
+    // Erhverv er altid forvalgt (11-12-2026, Joachim: "Bare luk for private. Det er aftalen") — også fra en side med et privat emne
   }, [besked, en, spor]);
 
   // Nyt trin: fokus på trinnet (skærmlæsere), og ligger formularens top over skærmen, rulles den frem. Ikke ved første visning.
@@ -395,7 +396,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (trin !== 'kontakt') return;   // Enter før sidste trin sender ikke
+    if (trin !== 'kontakt' || privat) return;   // Enter før sidste trin sender ikke · private sender aldrig (11-12-2026)
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRe.test(form.email)) {
       setStatus('error');
@@ -552,6 +553,8 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
           ))}
         </div>
       )}
+      {/* Privat: beskeden i stedet for felterne, ingen videre (11-12-2026: vi sælger ikke til private) */}
+      {privat ? <p className="privat-nej" role="status">{T.privNej}</p> : (<>
       <div className="field">
         <label htmlFor="cf-message" className="trin-q">{privat ? T.msgPriv : T.msgBiz}</label>
         <textarea id="cf-message" name="message" required rows={5} value={form.message} onChange={update}
@@ -588,6 +591,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
       <button type="button" className="btn btn-primary" onClick={videreFraProjekt}>
         {T.videre} <span className="arr">→</span>
       </button>
+      </>)}
       </>)}
       {trin === 'kontakt' && (<>
       <p className="trin-q">{T.qKontakt}</p>
@@ -648,9 +652,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
       </p>
       ) : (
       <p className="callback-note">
-        Oplysninger og filer gemmes hos vores databehandler og bruges kun til at svare dig — se vores <a href={`${import.meta.env.BASE_URL}privatlivspolitik`}>privatlivspolitik</a>.
-        {privat && <> Som privat handler du efter vores <a href={`${import.meta.env.BASE_URL}handelsbetingelser`}>handelsbetingelser for private</a>.</>}
-      </p>
+        Oplysninger og filer gemmes hos vores databehandler og bruges kun til at svare dig — se vores <a href={`${import.meta.env.BASE_URL}privatlivspolitik`}>privatlivspolitik</a>.      </p>
       )}
     </form>
   );

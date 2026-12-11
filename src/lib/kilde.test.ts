@@ -1,7 +1,7 @@
 // node --test src/lib/kilde.test.ts  (Node 24: TypeScript køres direkte)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { foersteBesoeg, mailtoMedEmne, medKilde, medKildeTilKontakt, sideMedKilde, starterPrivat, KILDE_SVAR } from './kilde.ts';
+import { foersteBesoeg, mailtoMedEmne, medKilde, medKildeTilKontakt, sideMedKilde, KILDE_SVAR } from './kilde.ts';
 
 function lager() {
   const m = new Map<string, string>();
@@ -115,15 +115,6 @@ test('sideMedKilde: siden med utm først og klik-id sidst, højst 200 tegn', () 
   assert.equal(lang.length, 200);
   assert.ok(lang.startsWith('/garderobeskab/?utm_source=google_ads&utm_term=skab%20p%C3%A5%20m%C3%A5l&gclid='), lang);
 });
-test('starterPrivat: sider til private og privatkampagner', () => {
-  assert.equal(starterPrivat('?emne=Garderobeskab'), true);
-  assert.equal(starterPrivat('?emne=B%C3%A6nk'), true);
-  assert.equal(starterPrivat('?utm_campaign=privat-skabe'), true);
-  assert.equal(starterPrivat('?emne=Toiletb%C3%A5se'), false);
-  assert.equal(starterPrivat('?utm_campaign=erhverv-toiletbaase'), false);
-  assert.equal(starterPrivat(''), false);
-});
-
 test('svarmulighederne er de seks fra spec §4', () => {
   assert.deepEqual([...KILDE_SVAR], ['Google', 'ChatGPT eller anden AI', 'Anbefaling', 'LinkedIn', 'Vi har arbejdet sammen før', 'Andet']);
 });
