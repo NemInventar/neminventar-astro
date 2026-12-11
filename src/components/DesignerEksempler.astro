@@ -32,8 +32,8 @@ const FILTRE: { p: string; titel: string; anker: string }[] = en ? [
   { p: 'locker', titel: 'Lockers', anker: 'lockers' }, { p: 'akustik', titel: 'Akustik', anker: 'akustik' },
 ];
 const T = en
-  ? { vis: 'Show examples', alle: 'All', pris: 'incl. VAT, excl. delivery', byg: 'Build on this one' }
-  : { vis: 'Vis eksempler', alle: 'Alle', pris: 'ekskl. moms og levering', byg: 'Byg videre på den' };
+  ? { vis: 'Show examples', alle: 'All', pris: 'plus VAT and delivery', byg: 'Build on this one' }
+  : { vis: 'Vis eksempler', alle: 'Alle', pris: 'plus moms og levering', byg: 'Byg videre på den' };
 const PRIS = PRISER.priser as Record<string, { inkl: number; ex: number } | undefined>;
 // Udvalgte i den rækkefølge, siden angiver (redaktionel); ukendte id'er springes over. Alle (galleriet): produkterne i
 // samme rækkefølge som i filen, og inden for hvert produkt de dyreste først (Joachim 05-11-2026: "vi skal ikke reklamere
@@ -65,7 +65,7 @@ const antal = (p: string) => liste.filter((e) => e.produkt === p).length;
       <H>{e.titel}</H>
       {PRIS[e.id] && (en
         ? <p class="dds-pris"><strong>DKK {kr.format(PRIS[e.id]!.ex)}</strong> {T.pris}</p>
-        : <p class="dds-pris"><strong>{kr.format(PRIS[e.id]!.ex)} kr.</strong> ekskl. moms og levering</p>)}
+        : <p class="dds-pris"><strong>{kr.format(PRIS[e.id]!.ex)} kr.</strong> {T.pris}</p>)}
       <p>{e.tekst}</p>
       <a class="dds-cta" href={eksempelLink(e)} data-eks={e.id} data-produkt={e.produkt} data-side={side}>{T.byg} <span aria-hidden="true">→</span></a>
     </article>

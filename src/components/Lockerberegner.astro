@@ -50,8 +50,7 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
         <div><dt>Antal rum</dt><dd id="lb-rum-n">–</dd></div>
         <div><dt>Opstilling</dt><dd id="lb-opst">–</dd></div>
         <div id="lb-vaeg-r" hidden><dt>Væg</dt><dd id="lb-vaeg">–</dd></div>
-        <div class="lb-pris"><dt>Prisoverslag ekskl. moms</dt><dd id="lb-ex">–</dd></div>
-        <div><dt>Prisoverslag inkl. moms</dt><dd id="lb-inkl">–</dd></div>
+        <div class="lb-pris"><dt>Prisoverslag plus moms</dt><dd id="lb-ex">–</dd></div>
       </dl>
       <p class="lb-note" id="lb-note"></p>
       <a id="lb-knap" class="btn btn-primary" href="#beregner" target="_blank" rel="noopener" data-side="lockerberegner">Åbn væggen i designeren <span class="arr">→</span></a>
@@ -85,7 +84,7 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
     const r = ok ? beregn(valg, DATA as unknown as Data) : null;
     const knap = $<HTMLAnchorElement>('lb-knap');
     if (!r) {
-      for (const id of ['lb-rum-n', 'lb-opst', 'lb-inkl', 'lb-ex']) $(id).textContent = '–';
+      for (const id of ['lb-rum-n', 'lb-opst', 'lb-ex']) $(id).textContent = '–';
       $('lb-vaeg-r').hidden = true;
       $('lb-note').textContent = 'Skriv et antal brugere på mindst 1.';
       knap.setAttribute('aria-disabled', 'true'); knap.removeAttribute('href');
@@ -94,7 +93,6 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
     }
     $('lb-rum-n').textContent = `${kr.format(r.antalRum)} rum`;
     $('lb-opst').textContent = opstilling(r.soejler, r.raekker);
-    $('lb-inkl').textContent = `${kr.format(r.inkl)} kr.`;
     $('lb-ex').textContent = `${kr.format(r.ex)} kr.`;
     $('lb-vaeg-r').hidden = r.vaegCm == null;
     if (r.vaegCm != null) $('lb-vaeg').textContent = `ca. ${kr.format(Math.round(r.vaegCm / 10) * 10)} cm${r.elementer > 1 ? `, ${r.elementer} elementer` : ''}`;

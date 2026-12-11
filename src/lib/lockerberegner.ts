@@ -103,7 +103,7 @@ export function overslagTekst(valg: Valg, r: Resultat): string {
     `Lås: ${LAAS_VALG.find((x) => x.v === valg.laas)?.t ?? valg.laas}`,
     `Antal rum: ${kr(r.antalRum)}, ${opstilling(r.soejler, r.raekker)}${ekstra > 0 ? ` (${kr(ekstra)} ekstra, så søjlerne er fyldt)` : ''}`,
     ...(r.vaegCm != null ? [`Væg: ca. ${kr(Math.round(r.vaegCm / 10) * 10)} cm${r.elementer > 1 ? `, ${r.elementer} elementer` : ''}`] : []),
-    `Prisoverslag: ${kr(r.ex)} kr. ekskl. moms (${kr(r.inkl)} kr. inkl. moms)`,
+    `Prisoverslag: ${kr(r.ex)} kr. plus moms`,
     'Efter designerens priser, ekskl. levering og montage.',
   ].join('\n');
 }
