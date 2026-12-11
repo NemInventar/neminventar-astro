@@ -73,26 +73,6 @@
    "ex": 31240,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
-  "baenk": {
-   "inkl": 10575,
-   "ex": 8460,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
-  "baenk-lang-moerk-eg": {
-   "inkl": 13100,
-   "ex": 10480,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
-  "baenkeraekke-skuffer-skohylde": {
-   "inkl": 19925,
-   "ex": 15940,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
-  "baenkeraekke-smal-krydsfiner": {
-   "inkl": 10600,
-   "ex": 8480,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
   "birk-cotton-white-personale": {
    "inkl": 66900,
    "ex": 53520,
@@ -343,20 +323,10 @@
    "ex": 51840,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
-  "omklaedningsbaenk-kompakt": {
-   "inkl": 6800,
-   "ex": 5440,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
   "omklaedningsskabe-fitness": {
    "inkl": 65700,
    "ex": 52560,
    "gitter": "2026-11-08T10:23:18+00:00"
-  },
-  "opbevaringsbaenk-to-skuffer": {
-   "inkl": 8750,
-   "ex": 7000,
-   "gitter": "2026-11-20T20:42:23+00:00"
   },
   "personale-hvid-kompakt": {
    "inkl": 71000,
@@ -421,11 +391,6 @@
   "skabsvaeg-sovevaerelse-eg-indeliggende": {
    "inkl": 55450,
    "ex": 44360,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
-  "skobaenk-hvid-ask": {
-   "inkl": 9475,
-   "ex": 7580,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "skolegang-siddepladser": {
