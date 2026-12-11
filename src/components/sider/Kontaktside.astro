@@ -1,5 +1,5 @@
 ---
-// Kontakt på begge sprog: /kontakt og /en/contact/. Formular (erhverv/privat), telefon, "bestil et opkald" og hvem man
+// Kontakt på begge sprog: /kontakt og /en/contact/. Formular (erhverv; Privat viser, at vi ikke tager opgaver for private, 11-12-2026), telefon, "bestil et opkald" og hvem man
 // taler med. ?emne=<produkt eller side> forudfylder beskeden (ContactForm). Et engelsk lead lander i CRM som alle andre
 // web-henvendelser; at det kom på engelsk, ses på "Sendt fra: neminventar.dk/en/contact/".
 import Base from '../../layouts/Base.astro';
@@ -23,13 +23,13 @@ const alternates = [
 ---
 {en ? (
 <Base lang="en" title="Contact | Nem Inventar"
-  description="Send us drawings, tender documents or the measurements of the room. We deliver to construction projects and private customers, and we reply in English."
+  description="Send us drawings, tender documents or the measurements of the room. We deliver to construction projects, institutions and businesses, and we reply in English."
   alternates={alternates}>
   <section class="contact"><div class="wrap contact-grid">
     <div class="contact-info">
       <span class="label">Contact</span>
       <h1>Let's talk about <em>your project.</em></h1>
-      <p class="lead">Write a measurement, a type from the catalogue or the whole tender. Drawings and tender documents can be attached directly in the form. We come back with the next step, and a first meeting to clarify the project is free and without obligation. We reply in English, and documents in Danish or English are both fine. We also deliver to private customers.</p>
+      <p class="lead">Write a measurement, a type from the catalogue or the whole tender. Drawings and tender documents can be attached directly in the form. We come back with the next step, and a first meeting to clarify the project is free and without obligation. We reply in English, and documents in Danish or English are both fine.</p>
       <a href={`tel:${PHONE_TEL}`} class="contact-tel">{PHONE}</a>
       <div class="ksteps">
         <div class="step"><span class="sn">1</span><div><b>We read the material</b><p>Measurements, drawings, specifications or the bill of quantities, attached here or as an invitation to the tender in <a href="https://www.dalux.com/" target="_blank" rel="noopener">Dalux</a> or <a href="https://ibinder.com/en/" target="_blank" rel="noopener">iBinder</a>, which we work in from start to handover. We ask the questions that need answering before the price.</p></div></div>
@@ -79,13 +79,13 @@ const alternates = [
 ) : (
 <Base
   title="Kontakt — Nem Inventar"
-  description="Send os jeres mål eller hele udbuddet. Vi leverer til byggeri og til private og vender hurtigt tilbage med næste skridt."
+  description="Send os jeres mål eller hele udbuddet. Vi leverer til byggeri, institutioner og virksomheder og vender hurtigt tilbage med næste skridt."
   alternates={alternates}>
   <section class="contact"><div class="wrap contact-grid">
     <div class="contact-info">
       <span class="label">Kontakt</span>
       <h1>Lad os tale om <em>jeres projekt.</em></h1>
-      <p class="lead">Skriv et mål, en type fra kataloget eller hele udbuddet — tegninger og udbudsmateriale kan vedhæftes direkte i formularen. Vi vender tilbage med næste skridt; et indledende afklaringsmøde er gratis og uforpligtende. Vi leverer også til private.</p>
+      <p class="lead">Skriv et mål, en type fra kataloget eller hele udbuddet — tegninger og udbudsmateriale kan vedhæftes direkte i formularen. Vi vender tilbage med næste skridt; et indledende afklaringsmøde er gratis og uforpligtende.</p>
       <a href={`tel:${PHONE_TEL}`} class="contact-tel">{PHONE}</a>
       <div class="ksteps">
         <div class="step"><span class="sn">1</span><div><b>Vi læser materialet</b><p>Mål, tegninger, beskrivelse eller tilbudsliste — vedhæftet her, eller som invitation til udbuddet i <a href="https://www.dalux.com/da/" target="_blank" rel="noopener">Dalux</a> eller <a href="https://ibinder.com/da/" target="_blank" rel="noopener">iBinder</a>, hvor vi arbejder med fra start til aflevering. Vi stiller de spørgsmål, der skal afklares før prisen.</p></div></div>
