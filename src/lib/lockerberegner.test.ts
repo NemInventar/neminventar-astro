@@ -66,8 +66,8 @@ test('overslaget som tekst til mailen: valgene, rummene, væggen og prisen som p
   assert.equal(linjer[5], 'Antal rum: 24, 12 søjler i 2 rækker (1 ekstra, så søjlerne er fyldt)');
   assert.match(linjer[6], /^Væg: ca\. [\d.]+ cm(, \d elementer)?$/);
   // 24 rum × 2.875 kr. og × 2.300 kr. (testdataene ovenfor)
-  assert.equal(linjer[7], 'Prisoverslag: 69.000 kr. inkl. moms (55.200 kr. ekskl. moms)');
-  assert.equal(linjer.at(-1), 'Efter designerens priser, til privat, ekskl. levering og montage.');
+  assert.equal(linjer[7], 'Prisoverslag: 55.200 kr. ekskl. moms (69.000 kr. inkl. moms)');
+  assert.equal(linjer.at(-1), 'Efter designerens priser, ekskl. levering og montage.');
   // uden væg-data: ingen væglinje, og intet "ekstra", når brugerne fylder søjlerne
   const e = { brugere: 24, rum: 'elev', mat: 'kryds', laas: 'kode' } as const;
   const te = overslagTekst(e, beregn(e, { ...data, vaeg: {} })!);

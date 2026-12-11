@@ -33,8 +33,8 @@ const FILTRE: { p: string; titel: string; anker: string }[] = en ? [
 ];
 const T = en
   ? { vis: 'Show examples', alle: 'All', pris: 'incl. VAT, excl. delivery', byg: 'Build on this one' }
-  : { vis: 'Vis eksempler', alle: 'Alle', pris: 'inkl. moms, ekskl. levering', byg: 'Byg videre på den' };
-const PRIS = PRISER.priser as Record<string, { inkl: number } | undefined>;
+  : { vis: 'Vis eksempler', alle: 'Alle', pris: 'ekskl. moms og levering', byg: 'Byg videre på den' };
+const PRIS = PRISER.priser as Record<string, { inkl: number; ex: number } | undefined>;
 // Udvalgte i den rækkefølge, siden angiver (redaktionel); ukendte id'er springes over. Alle (galleriet): produkterne i
 // samme rækkefølge som i filen, og inden for hvert produkt de dyreste først (Joachim 05-11-2026: "vi skal ikke reklamere
 // med for billige bænke") — hele entréer og skabsvægge øverst. Eksempler uden pris står sidst i deres produkt.
@@ -42,7 +42,7 @@ const PRODUKTER = [...new Set(EKS.map((e) => e.produkt))];
 const alleEks = en ? EKS.filter((e) => EKSEMPEL_EN[e.id]).map((e) => ({ ...e, ...EKSEMPEL_EN[e.id] })) : EKS;
 const liste = ids
   ? ids.map((id) => alleEks.find((e) => e.id === id)).filter((e): e is (typeof EKS)[number] => Boolean(e))
-  : [...alleEks].sort((a, b) => PRODUKTER.indexOf(a.produkt) - PRODUKTER.indexOf(b.produkt) || (PRIS[b.id]?.inkl ?? 0) - (PRIS[a.id]?.inkl ?? 0));
+  : [...alleEks].sort((a, b) => PRODUKTER.indexOf(a.produkt) - PRODUKTER.indexOf(b.produkt) || (PRIS[b.id]?.ex ?? 0) - (PRIS[a.id]?.ex ?? 0));
 const billede = (id: string) => `${base}billeder/designer-eksempler/${id}.jpg`;
 const kr = new Intl.NumberFormat(en ? 'en-GB' : 'da-DK', { maximumFractionDigits: 0 });
 const antal = (p: string) => liste.filter((e) => e.produkt === p).length;
@@ -64,8 +64,8 @@ const antal = (p: string) => liste.filter((e) => e.produkt === p).length;
       <span class="dds-tag">{NAVN[e.produkt]}</span>
       <H>{e.titel}</H>
       {PRIS[e.id] && (en
-        ? <p class="dds-pris"><strong>DKK {kr.format(PRIS[e.id]!.inkl)}</strong> {T.pris}</p>
-        : <p class="dds-pris"><strong>{kr.format(PRIS[e.id]!.inkl)} kr.</strong> inkl. moms, ekskl. levering</p>)}
+        ? <p class="dds-pris"><strong>DKK {kr.format(PRIS[e.id]!.ex)}</strong> {T.pris}</p>
+        : <p class="dds-pris"><strong>{kr.format(PRIS[e.id]!.ex)} kr.</strong> ekskl. moms og levering</p>)}
       <p>{e.tekst}</p>
       <a class="dds-cta" href={eksempelLink(e)} data-eks={e.id} data-produkt={e.produkt} data-side={side}>{T.byg} <span aria-hidden="true">→</span></a>
     </article>

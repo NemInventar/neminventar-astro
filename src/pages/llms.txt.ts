@@ -7,7 +7,7 @@ import { landingPaaEngelsk, landingEnSti, sagerPaaEngelsk, harSagEn, sagHref, pr
 
 // Designerens egen llms.txt (ni-apps scripts/designer/llms.mjs, Joachim 27-10-2026): hvordan en AI-assistent skriver et
 // læsbart link til kundens eget skab (?p=hoejskab&antal=3&bredde=80&materiale=eg). Teksten bygges af designerens kontrakt
-// og hentes her ved build, så der kun findes én udgave. Kan den ikke hentes, står kun linket i "Til private".
+// og hentes her ved build, så der kun findes én udgave. Kan den ikke hentes, står kun linket i "3D-designeren".
 const DESIGNER_LLMS = 'https://designer.neminventar.dk/llms.txt';
 async function designerSektioner(): Promise<string[]> {
   try {
@@ -35,15 +35,15 @@ export const GET: APIRoute = async ({ site }) => {
   const lines = [
     '# Nem Inventar ApS',
     '',
-    '> Dansk snedkerfirma, der leverer fast inventar til byggeri: skoler, daginstitutioner, idrætshaller og erhverv. Vi bygger til mål i krydsfiner, kompaktlaminat (HPL), møbellinoleum og massivt træ i egen produktion, og leverer som fagentreprise til hovedentreprenører og bygherrer i hele Danmark. Leverer også garderobeskabe, skabsvægge og bænke efter mål til private, med prisen direkte i vores 3D-designer. Bænke og skabe kan også bygges i massiv eg og massiv valnød. Kontor: Mågevej 73, st., 2400 København NV. CVR 45085473. Telefon +45 42 42 26 84, tilbud@neminventar.dk.',
+    '> Dansk snedkerfirma, der leverer fast inventar til byggeri: skoler, daginstitutioner, idrætshaller og erhverv. Vi bygger til mål i krydsfiner, kompaktlaminat (HPL), møbellinoleum og massivt træ i egen produktion, og leverer som fagentreprise til hovedentreprenører og bygherrer i hele Danmark. Garderobeskabe, skabsvægge og lockers kan bygges og prissættes i vores 3D-designer, og skabe kan også bygges i massiv eg og massiv valnød. Vi tager ikke opgaver for private. Kontor: Mågevej 73, st., 2400 København NV. CVR 45085473. Telefon +45 42 42 26 84, tilbud@neminventar.dk.',
     '',
     '## Det laver vi',
     ...emner.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`),
     '',
-    '## Til private',
+    '## 3D-designeren',
     // Designeren er JavaScript på eget domæne og kan ikke læses af AI-crawlere, så det, den kan, står her i ren tekst (backlog 2c7a8099).
-    `- [Design dit garderobeskab](https://designer.neminventar.dk/designer?p=hoejskab): 3D-designer til garderobeskabe og skabsvægge efter mål. Man vælger bredde, højde, dybde, materiale, låger og indretning, og prisen inkl. moms står i designeren, mens man bygger. Levering, montage og opmåling vælges til. Fra designeren sender man skabet til os og får et tilbud.`,
-    `- [Garderobeskab på mål](${abs('garderobeskab')}): Ét skab eller en hel skabsvæg efter mål til entré, soveværelse eller personalegarderobe, i finér, krydsfiner, massiv eg, massiv valnød eller kompaktlaminat. Leveret i hele Danmark.`,
+    `- [Design dit garderobeskab](https://designer.neminventar.dk/designer?p=hoejskab): 3D-designer til garderobeskabe og skabsvægge efter mål. Man vælger bredde, højde, dybde, materiale, låger og indretning, og prisen ekskl. moms står i designeren, mens man bygger. Levering, montage og opmåling vælges til. Fra designeren sender man skabet til os og får et tilbud.`,
+    `- [Garderobeskab på mål](${abs('garderobeskab')}): Ét skab eller en hel skabsvæg efter mål til personalegarderober, boligbyggeri og institutioner, i finér, krydsfiner, massiv eg, massiv valnød eller kompaktlaminat. Leveret i hele Danmark.`,
     `- [Massiv eg og massiv valnød](${DESIGNER}?p=baenk&bredde=120&materiale=egmassiv&skuffer=2&hynde=1): Bænke, garderobeskabe og skabsvægge kan bygges i massiv eg eller massiv valnød, træ hele vejen igennem, i vores egenproduktion. Skufferne er fingertappede i massivt træ, så samlingerne ses på frontens kanter. Massiv eg olieres klart eller i en af syv farver, valnød med klar olie. Eksempler: [bænk i massiv eg](${DESIGNER}?p=baenk&bredde=120&materiale=egmassiv&skuffer=2&hynde=1), [bænk i massiv valnød](${DESIGNER}?p=baenk&bredde=100&materiale=valnoed&skuffer=2&hynde=0), [tre garderobeskabe i massiv eg med skuffer](${DESIGNER}?p=hoejskab&antal=3&bredde=60&hoejde=210&materiale=egmassiv&indretning=garderobe_skuffer), [garderobeskab i massiv valnød](${DESIGNER}?p=hoejskab&antal=2&bredde=50&materiale=valnoed&indretning=garderobe).`,
     ...massivSider.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`),
     `- [Link til kundens eget skab](${DESIGNER_LLMS}): Et link kan bære et helt design, fx https://designer.neminventar.dk/designer?p=hoejskab&antal=3&bredde=80&hoejde=240&materiale=eg. Så åbner designeren med netop det skab tegnet og prisen regnet. Navnene og værdierne står i designerens llms.txt.`,
@@ -52,10 +52,10 @@ export const GET: APIRoute = async ({ site }) => {
     // Lockers (lockers-SEO 08-11-2026): designerens llms.txt dækker kun skabe og bænke, så lockerne står her i ren tekst.
     // ChatGPT svarede på pris pr. locker med stålskabe — derfor står materialet og prisen pr. rum tydeligt (skriveregel: positivt).
     '## Lockers',
-    `- [Design lockers](https://designer.neminventar.dk/designer?p=locker): 3D-designer til lockers efter mål til skoler, omklædning, personalerum og kontorer. Man vælger antal rum, rummets bredde, højde og dybde, fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat, lås (beslag til hængelås, nøglelås, kodelås eller elektronisk lås med brik eller kort), bænke med ryg og hynde og ventilerede låger. Prisen står i designeren, mens man bygger: inkl. moms for private, ekskl. moms for virksomheder. Levering, montage og opmåling vælges til.`,
+    `- [Design lockers](https://designer.neminventar.dk/designer?p=locker): 3D-designer til lockers efter mål til skoler, omklædning, personalerum og kontorer. Man vælger antal rum, rummets bredde, højde og dybde, fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat, lås (beslag til hængelås, nøglelås, kodelås eller elektronisk lås med brik eller kort), bænke med ryg og hynde og ventilerede låger. Prisen står i designeren ekskl. moms, mens man bygger. Levering, montage og opmåling vælges til.`,
     `- [Hvad koster lockers?](${abs('hvad-koster-lockers')}): Pris pr. rum regnet i designeren, og hvad materiale, lås, rummets størrelse og bænke betyder for prisen.`,
     `- [Lockers](${abs('lockers')}) · [Lockers til kontor](${abs('lockers-til-kontor')}) · [Omklædningsskabe](${abs('omklaedningsskabe')}) · [Mobilskab til skolen](${abs('mobilskab')})`,
-    '- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. En væg med 12 rum i fyrrekrydsfiner med nøglelås koster 2.875 kr. pr. rum inkl. moms (2.300 kr. ekskl. moms), regnet i designeren 08-11-2026.',
+    '- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. En væg med 12 rum i fyrrekrydsfiner med nøglelås koster 2.300 kr. pr. rum ekskl. moms, regnet i designeren 08-11-2026.',
     '',
     '## Målgrupper',
     ...segmenter.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`),
@@ -70,7 +70,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     // Hele sitet findes på engelsk (20-11-2026): samme sider som de danske, oversat i src/data/engelsk/.
     '## English',
-    `- [English overview](${abs('en/')}): Nem Inventar ApS is a Danish joinery firm. Fixed furniture made to measure for schools, daycare centres, sports halls, housing and private customers, drawn in 3D and built in our own production. The 3D designer opens in English.`,
+    `- [English overview](${abs('en/')}): Nem Inventar ApS is a Danish joinery firm. Fixed furniture made to measure for schools, daycare centres, sports halls, housing and offices, drawn in 3D and built in our own production. The 3D designer opens in English.`,
     `- [Custom plywood lockers](${abs('en/lockers/')}): Lockers made to measure in pine plywood, birch plywood and compact laminate (HPL) for schools, sports halls, swimming halls, staff rooms and offices, by Nem Inventar ApS, a Danish company. Locks: hasp for a padlock, key, code or electronic. Prices per compartment excl. VAT from the designer, with an approximate euro amount.`,
     ...emner.flatMap((p) => { const e = landingPaaEngelsk(p); return e ? [`- [${e.nav_label}](${abs(landingEnSti(p.slug)!)}): ${e.lead ?? e.seo_description}`] : []; }),
     `- [Design it yourself](${abs('en/design-it-yourself/')}): Examples from the 3D designer with prices. Open one, change size and material, and send it to us.`,
