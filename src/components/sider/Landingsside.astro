@@ -165,7 +165,7 @@ const jsonLd = [
         publisher: { '@id': new URL(base, site).href + '#virksomhed' },
         dateModified: page.updated_at,
         inLanguage: lang,
-        ...(hero ? { image: cdn(hero.src, 1200) } : {}),
+        ...(hero ? { image: new URL(cdn(hero.src, 1200), site).href } : {}),
         mainEntityOfPage: url,
       }
     : {
@@ -177,6 +177,7 @@ const jsonLd = [
         provider: { '@id': new URL(base, site).href + '#virksomhed' },
         areaServed: { '@type': 'Country', name: T.land },
         url,
+        ...(hero ? { image: new URL(cdn(hero.src, 1200), site).href } : {}),
       },
   ...(page.faq?.length
     ? [{

@@ -31,7 +31,8 @@ interface Props {
 
 const { title, description, image, jsonLd = [], lang = 'da', alternates = [], foraeldet } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = image ?? new URL(import.meta.env.BASE_URL + 'og-default.png', Astro.site).href;
+// Altid en fuld adresse: et lokalt billede (/billeder/…) kommer relativt fra cdn(), og og:image og JSON-LD kræver absolut
+const ogImage = new URL(image ?? import.meta.env.BASE_URL + 'og-default.png', Astro.site).href;
 const base = import.meta.env.BASE_URL;
 const home = new URL(base, Astro.site).href;
 
@@ -70,7 +71,19 @@ const organization = {
     'Garderobeskabe efter mål', 'Bænke efter mål', 'Møbler i massiv eg', 'Møbler i massiv valnød', 'Fingertappede skuffer',
   ],
 };
-const ld = [organization, ...jsonLd];
+// Sidens eget billede (heroen) som sidens hovedbillede i den strukturerede data, så Google ikke tager virksomhedens
+// standardbillede eller et lille kort længere nede (Joachim 11-12-2026: "hellere flotte renderinger end tegninger fra designeren")
+const webpage = image ? {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  name: title,
+  inLanguage: lang,
+  primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
+  image: ogImage,
+} : null;
+const ld = [organization, ...(webpage ? [webpage] : []), ...jsonLd];
 ---
 <!doctype html>
 <html lang={lang}>
