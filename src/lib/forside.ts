@@ -52,11 +52,6 @@ export const kod = (st: unknown) => {
 };
 // Link til designeren med et eksempels konfiguration (src/data/designer-eksempler.json).
 export const eksempelLink = (e: { produkt: string; st: unknown }) => `${DESIGNER_URL}?p=${e.produkt}&t=${kod(e.st)}`;
-// Produkter, den offentlige designer ikke længere har (ni-apps scripts/designer/offentlig.mjs OFFENTLIGE_PRODUKTER). Deres
-// eksempler og links vises ingen steder på sitet. Bænken alene fra 11-12-2026 (Joachim: "Luk også for bænke i designeren,
-// de er alt for billige") — en bænk i en skabsvæg er et højskab og står stadig.
-export const LUKKEDE_PRODUKTER: ReadonlySet<string> = new Set(['baenk']);
-export const aabentProdukt = (produkt: string) => !LUKKEDE_PRODUKTER.has(produkt);
 // Link til designeren for en type, evt. i en kulør og med IFC-download. null, hvis designeren ikke har typen.
 export function designerLink(slug: string, kuloer?: string, hent?: 'ifc' | 'dxf'): string | null {
   const p = DESIGNER_AF[slug];

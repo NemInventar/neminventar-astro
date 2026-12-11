@@ -30,7 +30,8 @@ DESIGNER = "https://designer.neminventar.dk/designer.html"
 # Eksemplets pris med designerens egen prismodel (kun produkter med prisModul — ellers None, og ingen 404 på pris.js)
 PRIS_JS = """async (p) => {
   const P = (await import(new URL(`produkter/${p}/produkt.js`, location.href).href)).default;
-  if (!P.prisModul) return null;
+  // prisOffentlig: false = ingen pris offentligt (bænken fra 11-12-2026, ni-apps core/ui.js MED_PRIS) — heller ikke her
+  if (!P.prisModul || P.prisOffentlig === false) return null;
   const base = new URL(`produkter/${p}/pris.js`, location.href), m = await import(base.href);
   const k = await import(new URL('core/pris.js', location.href).href);
   const D = await (await fetch(new URL(m.GITTER, base), { cache: 'no-cache' })).json();

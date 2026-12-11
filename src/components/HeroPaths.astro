@@ -23,7 +23,7 @@ const en = lang === 'en';
 const T = en ? {
   kick: 'Fixed furniture for construction', h1a: 'See it before we', h1em: 'build', h1b: 'it.',
   lead: 'Lockers, wardrobes, tall cabinets and benches for schools, institutions, sports halls and homes. Modelled in 3D by engineers and built in our own production.',
-  veje: 'Three ways in', design: 'Design it yourself', designS: 'Lockers, tall cabinets and acoustic walls in 3D. Size, colour and quantity.',
+  veje: 'Three ways in', design: 'Design it yourself', designS: 'Lockers, tall cabinets, benches and acoustic walls in 3D. Size, colour and quantity.',
   katalog: 'Choose from the catalogue', katalogS: 'Types from our deliveries, built to measure for your rooms.',
   send: 'Send us the material', sendS: 'A sketch, the tender or just an email. Reply within one working day.',
   assure: ['Installed by us', 'Delivered to the site schedule', 'Supplies certified buildings'],
@@ -41,7 +41,7 @@ const T = en ? {
 } : {
   kick: 'Fast inventar til byggeri', h1a: 'Se det, før vi', h1em: 'bygger', h1b: 'det.',
   lead: 'Lockers, garderober, højskabe og bænke til skoler, institutioner, idrætshaller og boliger. Tegnet i 3D af ingeniører og bygget i vores egenproduktion.',
-  veje: 'Tre veje ind', design: 'Design det selv', designS: 'Lockers, højskabe og akustikvægge i 3D. Mål, kulør og antal.',
+  veje: 'Tre veje ind', design: 'Design det selv', designS: 'Lockers, højskabe, bænke og akustikvægge i 3D. Mål, kulør og antal.',
   katalog: 'Vælg fra kataloget', katalogS: 'Typer fra vores leverancer, bygget på mål til jeres rum.',
   send: 'Send os materialet', sendS: 'En skitse, udbuddet eller bare en mail. Svar inden for én arbejdsdag.',
   assure: ['Monteret af os', 'Leveret efter byggepladsens tidsplan', 'Leverer til certificeret byggeri'],
@@ -140,6 +140,7 @@ const katalog = KATALOG_TOP.map((k) => {
         <div class="hp-seg" id="hpProd" role="group" aria-label={T.produkt}>
           <button type="button" aria-pressed="false" data-k="locker">{T.locker}</button>
           <button type="button" aria-pressed="true" data-k="hoejskab">{T.hoejskab}</button>
+          <button type="button" aria-pressed="false" data-k="baenk">{T.baenk}</button>
           <button type="button" aria-pressed="false" data-k="akustik">{T.akustik}</button>
         </div>
         <span class="hp-note">{T.note}</span>
@@ -191,8 +192,13 @@ const katalog = KATALOG_TOP.map((k) => {
               <button type="button" data-h="1.8" aria-pressed="false">180</button><button type="button" data-h="2.1" aria-pressed="true">210</button><button type="button" data-h="2.4" aria-pressed="false">240</button>
             </div>
           </div>
-          {/* Bænken alene var en fane her 27-10 til 11-12-2026 — lukket i designeren (Joachim: "de er alt for billige").
-              Bænke i en skabsvæg viser højskabets fremvisning stadig. */}
+          <!-- bænk (27-10-2026): bredden og skufferne under sædet -->
+          <div class="hp-steps" data-for="baenk" hidden>
+            <div class="hp-seg sm" id="hpBw" role="group" aria-label={T.bredde}>
+              <button type="button" data-bw="100" aria-pressed="true">100</button><button type="button" data-bw="120" aria-pressed="false">120</button><button type="button" data-bw="160" aria-pressed="false">160</button>
+            </div>
+            <div class="hp-step"><button type="button" data-d="r,-1" aria-label={T.faerreSkuffer}>−</button><output data-o="r">2</output><button type="button" data-d="r,1" aria-label={T.flereSkuffer}>+</button></div>
+          </div>
           <!-- akustik: bredder, der går op i hele paneler à 60 cm med 5 mm fuge (3, 5, 7 og 9 paneler), og de fire hulmønstre -->
           <div class="hp-steps stak" data-for="akustik" hidden>
             <div class="hp-seg sm" id="hpB" role="group" aria-label={T.bredde}>

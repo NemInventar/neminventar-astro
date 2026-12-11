@@ -14,7 +14,7 @@ import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
 import EKS from '../../data/designer-eksempler.json';
-import { DESIGNER_URL, eksempelLink, aabentProdukt } from '../../lib/forside';
+import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
 import type { WebLanding, WebCase, WebProduct, WebColor, WebImage } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
@@ -128,15 +128,14 @@ const related = pick(pages, page.related_slugs ?? []);
 const kontaktHref = `${base}${kontaktMedEmne(lang, page.nav_label)}`;
 // Eksempler fra designeren (landing_web.designer_eksempler): det første er hovedknappen øverst, alle vises som kort under teksten.
 // På engelsk kun eksempler med engelsk tekst.
-// Et lukket produkt (bænken alene fra 11-12-2026) vises ikke — heller ikke når siden har valgt dets eksempel.
-const eks = DESIGNER_URL ? (page.designer_eksempler ?? []).filter((id) => EKS.some((e) => e.id === id && aabentProdukt(e.produkt)) && (!en || EKSEMPEL_EN[id])) : [];
+const eks = DESIGNER_URL ? (page.designer_eksempler ?? []).filter((id) => EKS.some((e) => e.id === id) && (!en || EKSEMPEL_EN[id])) : [];
 const eks0 = EKS.find((e) => e.id === eks[0]);
 const eLink = (e: Parameters<typeof eksempelLink>[0]) => designerSprog(eksempelLink(e), lang);
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede
 // fra /billeder/designer-eksempler/<id>.jpg. Knappen under hovedbilledet følger med, når man skifter billede.
 const eksAf = (im?: { src: string; eks?: string | null }) => {
   const id = im ? im.eks ?? im.src.match(/\/billeder\/designer-eksempler\/([a-z0-9-]+)\.jpg$/)?.[1] : undefined;
-  const e = DESIGNER_URL && id ? EKS.find((x) => x.id === id && aabentProdukt(x.produkt)) : undefined;
+  const e = DESIGNER_URL && id ? EKS.find((x) => x.id === id) : undefined;
   return e ? { id: e.id, produkt: e.produkt, href: eLink(e) } : null;
 };
 const heroEks = eksAf(hero);

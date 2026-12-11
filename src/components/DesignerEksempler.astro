@@ -9,7 +9,7 @@
 // filtrere på lockers, osv."); valget står i adressen (#lockers), så et link kan pege direkte på fx lockerne.
 import EKS from '../data/designer-eksempler.json';
 import PRISER from '../data/designer-eksempler-priser.json';
-import { eksempelLink as eksempelLinkDa, aabentProdukt } from '../lib/forside';
+import { eksempelLink as eksempelLinkDa } from '../lib/forside';
 import { designerSprog } from '../lib/stier';
 import { EKSEMPEL_EN } from '../lib/engelsk';
 
@@ -25,10 +25,10 @@ const NAVN: Record<string, string> = en
   : { hoejskab: 'Højskab', baenk: 'Bænk', locker: 'Lockers', akustik: 'Akustik' };
 // filterknapperne: produkt-id → knaptekst og ankeret i adressen
 const FILTRE: { p: string; titel: string; anker: string }[] = en ? [
-  { p: 'hoejskab', titel: 'Tall cabinets', anker: 'tall-cabinets' },
+  { p: 'hoejskab', titel: 'Tall cabinets', anker: 'tall-cabinets' }, { p: 'baenk', titel: 'Benches', anker: 'benches' },
   { p: 'locker', titel: 'Lockers', anker: 'lockers' }, { p: 'akustik', titel: 'Acoustics', anker: 'acoustics' },
 ] : [
-  { p: 'hoejskab', titel: 'Højskabe', anker: 'hoejskabe' },
+  { p: 'hoejskab', titel: 'Højskabe', anker: 'hoejskabe' }, { p: 'baenk', titel: 'Bænke', anker: 'baenke' },
   { p: 'locker', titel: 'Lockers', anker: 'lockers' }, { p: 'akustik', titel: 'Akustik', anker: 'akustik' },
 ];
 const T = en
@@ -38,11 +38,8 @@ const PRIS = PRISER.priser as Record<string, { inkl: number } | undefined>;
 // Udvalgte i den rækkefølge, siden angiver (redaktionel); ukendte id'er springes over. Alle (galleriet): produkterne i
 // samme rækkefølge som i filen, og inden for hvert produkt de dyreste først (Joachim 05-11-2026: "vi skal ikke reklamere
 // med for billige bænke") — hele entréer og skabsvægge øverst. Eksempler uden pris står sidst i deres produkt.
-// lukkede produkter (bænken alene fra 11-12-2026, lib/forside LUKKEDE_PRODUKTER) vises ingen steder — heller ikke dem, en
-// landingsside har valgt. Bænke i en skabsvæg er et højskab og står stadig.
-const AABNE = EKS.filter((e) => aabentProdukt(e.produkt));
-const PRODUKTER = [...new Set(AABNE.map((e) => e.produkt))];
-const alleEks = en ? AABNE.filter((e) => EKSEMPEL_EN[e.id]).map((e) => ({ ...e, ...EKSEMPEL_EN[e.id] })) : AABNE;
+const PRODUKTER = [...new Set(EKS.map((e) => e.produkt))];
+const alleEks = en ? EKS.filter((e) => EKSEMPEL_EN[e.id]).map((e) => ({ ...e, ...EKSEMPEL_EN[e.id] })) : EKS;
 const liste = ids
   ? ids.map((id) => alleEks.find((e) => e.id === id)).filter((e): e is (typeof EKS)[number] => Boolean(e))
   : [...alleEks].sort((a, b) => PRODUKTER.indexOf(a.produkt) - PRODUKTER.indexOf(b.produkt) || (PRIS[b.id]?.inkl ?? 0) - (PRIS[a.id]?.inkl ?? 0));
