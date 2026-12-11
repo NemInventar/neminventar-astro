@@ -26,6 +26,20 @@ export default defineConfig({
     '/produkter/skohylde-med-locker': '/produkter/lockers-krydsfiner/',
     // Joachim 08-11-2026: "Lad være med at kalde det en bank" — typen hedder nu Lockerskab til omklædning
     '/produkter/lockerbank-omklaedning': '/produkter/lockerskab-omklaedning/',
+    // Joachim 11-12-2026: "Bare luk for private. Det er aftalen." Siderne til private er afpubliceret
+    // (landing_web is_web_published = false, kan fortrydes) og peger videre til den nærmeste side for erhverv.
+    '/opbevaringsbaenk': '/siddenicher-og-baenke/',
+    '/baenk-i-egetrae': '/siddenicher-og-baenke/',
+    '/skohylde-og-skoreol': '/skohylder/',
+    '/garderobeskabe-efter-maal-koebenhavn': '/inventar-til-boligbyggeri/',
+    '/hvad-koster-et-garderobeskab': '/garderobeskab/',
+    '/overskabe': '/garderobeskab/',
+    '/en/storage-bench': '/en/seating-niches-and-benches/',
+    '/en/shoe-storage': '/en/shoe-racks/',
+    '/en/fitted-wardrobes-copenhagen': '/en/furniture-for-housing/',
+    '/en/overhead-cabinets': '/en/wardrobes/',
+    '/en/guides/fitted-wardrobe-cost': '/en/wardrobes/',
+    '/de/ratgeber/einbauschrank-kosten': '/de/ratgeber/',
   },
 
   // Build-time secrets. SUPABASE_ANON_KEY er KRÆVET (ingen default => ligger aldrig i koden).

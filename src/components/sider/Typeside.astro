@@ -44,7 +44,7 @@ const T = en ? {
   fotoAlt: (navn: string) => `${navn}, photo from a delivery`, fotoTaet: 'From a delivery, close up.', fotoRum: 'From a delivery: what the type looks like in a real room.',
   materialer: 'Materials', overflade: 'Finish', velegnet: 'Suitable for',
   farveFaq: { q: 'Can I get other colours?', a: 'Yes, of course. Here we show the colours we keep in stock. The oil, the laminate and the fabric come in many more colours, and from a sample or a RAL or NCS code we find the closest match. Write the colour in your enquiry.' },
-  prisLinje: (link: string, inkl: string, ex: string) => `<b>The standard version in the designer: <a href="${link}">DKK ${ex}</a></b> excl. VAT and delivery · change the size and number, and the price follows · drawn in 3D for approval before we build · prices for delivery in Denmark`,
+  prisLinje: (link: string, inkl: string, ex: string) => `<b>The standard version in the designer: <a href="${link}">DKK ${ex}</a></b> plus VAT and delivery · change the size and number, and the price follows · drawn in 3D for approval before we build · prices for delivery in Denmark`,
   tilMaal: '<b>Made to measure</b> · priced from a site survey · drawn in 3D for approval before we build',
   prisKnap: 'Get a quote for this', ring: 'Call us',
   designer: (locker: boolean) => `Build the ${locker ? 'lockers' : 'cabinets'} yourself in 3D: size, colour and number. Architects can download the model as IFC for Revit and ArchiCAD.`,
@@ -194,7 +194,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         {en
           ? (pris ? <p class="pd-made" id="pris" set:html={T.prisLinje!(designerSprog(pris.link, lang), kr(pris.inkl), kr(pris.ex))} /> : <p class="pd-made" set:html={T.tilMaal!} />)
           : pris
-          ? <p class="pd-made" id="pris"><b>Standardudgaven i designeren: <a href={pris.link}>{kr(pris.ex)} kr.</a></b> ekskl. moms og levering · ændr mål og antal, så følger prisen med · tegnet i 3D til godkendelse, før vi bygger</p>
+          ? <p class="pd-made" id="pris"><b>Standardudgaven i designeren: <a href={pris.link}>{kr(pris.ex)} kr.</a></b> plus moms og levering · ændr mål og antal, så følger prisen med · tegnet i 3D til godkendelse, før vi bygger</p>
           : <p class="pd-made"><b>Til mål</b> · pris efter opmåling · tegnet i 3D til godkendelse, før vi bygger</p>}
         <div class="detail-cta">
           <a id="pris-knap" href={pHref(v0 ?? { slug: product.slug, navn: product.name })} class="btn btn-primary">{T.prisKnap}<span id="pris-label">{v0 && varianter.length > 1 ? ` · ${v0.label}` : ''}</span> <span class="arr">→</span></a>
