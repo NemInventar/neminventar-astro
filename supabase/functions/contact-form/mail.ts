@@ -295,6 +295,12 @@ export function resumeAf(i: MailInput): string {
     if (vedr.rest) s.push(`Skriver også: ${citat(vedr.rest)}.`);
   } else if (i.spor === 'designer') {
     s.push(`${hvem} har bygget noget i designeren.`);
+  } else if (i.spor === 'beregner') {
+    // v17: "Få overslaget på mail" (OverslagPaaMail). Første linje navngiver beregneren, prislinjen er det vigtigste tal.
+    const fra = foersteLinje(i.message, 80).replace(/^Overslag fra /, '');
+    const pris = String(i.message).split('\n').map((l) => l.trim()).find((l) => /^Prisoverslag:/.test(l));
+    s.push(`${hvem} bad om overslaget fra ${fra || 'beregneren'} på mail.`);
+    if (pris) s.push(`${pris.replace(/[.]$/, '')}.`);
   } else {
     s.push(`${hvem} skriver: ${citat(i.message)}.`);
   }
@@ -433,6 +439,8 @@ export function bygMail(i: MailInput): { subject: string; html: string } {
     ['Telefon', tlf ? `<a href="tel:${esc(cifre)}">${esc(tlf)}</a>` : '—'],
     ['Kilde', kilde],
     ...(i.kvalifikation ? [['Kvalificering', `<strong>${esc(i.kvalifikation)}</strong>`] as [string, string]] : []),
+    // v17: beregnerens link til designeren (designerens eget link står allerede i afsnittet om det byggede)
+    ...(i.permalink && i.spor !== 'designer' ? [['Designeren', link(i.permalink, 'Åbn i designeren')] as [string, string]] : []),
     ...(i.side ? [['Sendt fra', `neminventar.dk${esc(i.side)}`] as [string, string]] : []),
     ...(i.landingsside && i.landingsside !== i.side ? [['Landingsside', `neminventar.dk${esc(i.landingsside)}`] as [string, string]] : []),
     ['Spor', esc(i.spor)],

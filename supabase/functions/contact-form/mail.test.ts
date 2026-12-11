@@ -109,6 +109,20 @@ test('v14: kvalificeringen står i mailens detaljer, og kun når den findes', ()
   assert.doesNotMatch(bygMail(basis({})).html, /Kvalificering/);
 });
 
+test('v17: overslag fra beregneren, resuméet nævner beregneren og prisen, og linket til designeren står i detaljerne', () => {
+  const overslag = 'Overslag fra lockerberegneren\nAntal brugere: 23\nAntal rum: 24, 12 søjler i 2 rækker\n' +
+    'Prisoverslag: 69.000 kr. inkl. moms (55.200 kr. ekskl. moms)\nEfter designerens priser, til privat, ekskl. levering og montage.';
+  const link = 'https://designer.neminventar.dk/designer.html?p=locker&t=abc';
+  const m = bygMail(basis({ spor: 'beregner', company: 'Skolen', message: overslag, permalink: link }));
+  assert.match(m.html, /Mette Hansen fra Skolen bad om overslaget fra lockerberegneren på mail\. Prisoverslag: 69\.000 kr\. inkl\. moms \(55\.200 kr\. ekskl\. moms\)\./);
+  assert.match(m.html, /Designeren<\/td><td[^>]*><a href="https:\/\/designer\.neminventar\.dk\/designer\.html\?p=locker&amp;t=abc">Åbn i designeren<\/a>/);
+  assert.match(m.subject, /^Web-henvendelse: Mette Hansen · Skolen · Overslag fra lockerberegneren/);
+  // linjeskiftene i overslaget bliver til <br> i beskeden (Outlook)
+  assert.match(m.html, /Antal brugere: 23<br>Antal rum: 24/);
+  // designerens eget spor får ikke linket to gange
+  assert.doesNotMatch(bygMail(basis({ spor: 'designer', permalink: link })).html, /Designeren<\/td>/);
+});
+
 test('resumé og emne: variant med docx', () => {
   const v = variantInfo(VJ, { type: 'variant', produkt: 'hoejskab-krydsfiner', kuloer: 'cotton-white' });
   const i = basis({

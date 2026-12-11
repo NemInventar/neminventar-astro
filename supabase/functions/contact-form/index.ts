@@ -58,6 +58,10 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //   v16 (10-12-2026, Joachim: "i hvert fald det med hvor lang tid de håber det skal holde"): kvalifikationen kan have
 //     levetid (under_5, 5_10, 10_20, over_20). Den gemmes i web_henvendelser.kvalifikation og står i linjen i leadets
 //     beskrivelse, mailen og Teams ("skal holde 10-20 år"). Ingen ny kolonne. Ellers uændret.
+//   v17 (11-12-2026, Joachim 10-12: "Vi skal have mere af det på vores hjemmeside" om lead magnets): spor 'beregner' =
+//     "Få overslaget på mail" under en beregner (src/components/OverslagPaaMail.tsx, først lockerberegneren). Beskeden er
+//     overslaget, permalink er linket til designeren. Bliver det et lead, får afsenderen "Dit overslag fra Nem Inventar" med
+//     overslaget og linket i stedet for "Vi har fået din henvendelse", og svaret har `moede` som altid. Ellers uændret.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
@@ -67,8 +71,8 @@ import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, re
 import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
 
-const VERSION = 16;
-const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant"]);
+const VERSION = 17;
+const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
 // v13: i gruppechatten med begge (kanal_noegle i teams_conversations); NOTIFY er kun reserven, hvis chatten fejler.
@@ -76,7 +80,7 @@ const TEAMS_CHAT = "henvendelser";
 const NOTIFY = ["js@neminventar.dk", "kontakt@neminventar.dk"];
 const HENVENDELSE_URL = "https://ni-apps.pages.dev/henvendelser/";
 const TEAMS_TABLE = "henvendelse_teams_2026_11_24";
-const SPOR_NAVN: Record<string, string> = { besked: "Formularen", skitse: "Skitse", udbud: "Udbud", designer: "Designeren", variant: "Variant" };
+const SPOR_NAVN: Record<string, string> = { besked: "Formularen", skitse: "Skitse", udbud: "Udbud", designer: "Designeren", variant: "Variant", beregner: "Beregneren" };
 const NAVN: Record<string, string> = { "js@neminventar.dk": "Joachim", "kontakt@neminventar.dk": "Milot" };
 
 const TENANT_ID = Deno.env.get("MS_GRAPH_TENANT_ID") || "";
@@ -719,7 +723,18 @@ Deno.serve(async (req: Request) => {
     // formularen ikke kan bruges til at sende mail til fremmede. Best effort: fejler kopien, er vores mail og leadet sendt.
     if (leadId) {
       try {
-        const kopi = `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` +
+        // v17: et overslag fra en beregner er det, de bad om. Det er selve leverancen, ikke en kvittering.
+        const erOverslag = spor === "beregner";
+        const overslagMail = `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` +
+          `<p>Hej ${esc(name.split(" ")[0])},</p>` +
+          `<p>Her er overslaget fra beregneren på neminventar.dk.</p>` +
+          `<div style="border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${esc(message).replace(/\r?\n/g, "<br>")}</div>` +
+          (permalink ? `<p><a href="${esc(permalink)}">Åbn det i designeren</a>, hvis du vil ændre noget.</p>` : "") +
+          `<p>Vil I have et tilbud, så svar på denne mail med mål eller tegninger. Vi kontakter dig inden for én arbejdsdag, og du er altid velkommen til at ringe på <a href="tel:+4542422684">+45 42 42 26 84</a>.</p>` +
+          `<p>Mvh<br>Nem Inventar</p>` +
+          `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
+          `</div>`;
+        const kopi = erOverslag ? overslagMail : `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` +
           `<p>Hej ${esc(name.split(" ")[0])},</p>` +
           `<p>Tak for din henvendelse. Vi har fået den og svarer inden for én arbejdsdag.</p>` +
           (permalink ? `<p><a href="${esc(permalink)}">Se dit design i designeren</a></p>` : "") +
@@ -730,7 +745,7 @@ Deno.serve(async (req: Request) => {
           `<p>Mvh<br>Nem Inventar</p>` +
           `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
           `</div>`;
-        await sendMail([email], "Vi har fået din henvendelse", kopi, FROM);
+        await sendMail([email], erOverslag ? "Dit overslag fra Nem Inventar" : "Vi har fået din henvendelse", kopi, FROM);
       } catch (e) {
         console.error("contact-form: kopi til afsender fejlede", e);
       }

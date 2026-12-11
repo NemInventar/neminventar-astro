@@ -3,8 +3,10 @@
 // knap, der åbner væggen i designeren. Logikken står i src/lib/lockerberegner.ts, priserne i src/data/locker-beregner.json
 // (scripts/locker_beregner_priser.py). Valgene står i adressen (?brugere=24&rum=elev&mat=kryds&laas=kode#beregner), så et
 // resultat kan deles. Uden JavaScript står standardvalget og en tekst om, at beregneren kræver JavaScript.
+// Under resultatet: "Få overslaget på mail" (OverslagPaaMail, 11-12-2026). Scriptet melder overslaget med 'ni:overslag'.
 import DATA from '../data/locker-beregner.json';
 import { RUM_VALG, MAT_VALG, LAAS_VALG, STANDARD } from '../lib/lockerberegner';
+import OverslagPaaMail from './OverslagPaaMail';
 
 const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
@@ -53,6 +55,7 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
       </dl>
       <p class="lb-note" id="lb-note"></p>
       <a id="lb-knap" class="btn btn-primary" href="#beregner" target="_blank" rel="noopener" data-side="lockerberegner">Åbn væggen i designeren <span class="arr">→</span></a>
+      <OverslagPaaMail client:visible />
       <p class="lb-fod">Overslag efter designerens priser pr. {dato}, til privat, ekskl. levering og montage. Størrelsen af væggen kan ændre prisen pr. rum lidt. Send mål eller tegninger, så får I et tilbud.</p>
     </div>
   </div>
@@ -60,9 +63,14 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
 
 <script>
   import DATA from '../data/locker-beregner.json';
-  import { laesValg, skrivValg, beregn, designerUrl, opstilling, type Data } from '../lib/lockerberegner';
+  import { laesValg, skrivValg, beregn, designerUrl, opstilling, overslagTekst, type Data, type Valg } from '../lib/lockerberegner';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  // Til "Få overslaget på mail" (OverslagPaaMail): det seneste overslag, også hvis blokken hydreres efter beregningen
+  const meld = (o: { tekst: string; link: string } | null) => {
+    (window as Window & { __niOverslag?: typeof o }).__niOverslag = o;
+    window.dispatchEvent(new CustomEvent('ni:overslag', { detail: o }));
+  };
   const form = $<HTMLFormElement>('lb-form');
   const felt = { brugere: $<HTMLInputElement>('lb-brugere'), rum: $<HTMLSelectElement>('lb-rum'), mat: $<HTMLSelectElement>('lb-mat'), laas: $<HTMLSelectElement>('lb-laas') };
   const kr = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 0 });
@@ -81,6 +89,7 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
       $('lb-vaeg-r').hidden = true;
       $('lb-note').textContent = 'Skriv et antal brugere på mindst 1.';
       knap.setAttribute('aria-disabled', 'true'); knap.removeAttribute('href');
+      meld(null);
       return;
     }
     $('lb-rum-n').textContent = `${kr.format(r.antalRum)} rum`;
@@ -93,6 +102,7 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
     $('lb-note').textContent = overskud > 0
       ? `${kr.format(overskud)} ekstra rum, så søjlerne er fyldt.` : '';
     knap.href = designerUrl(r.tilstand); knap.removeAttribute('aria-disabled');
+    meld({ tekst: overslagTekst(valg as Valg, r), link: knap.href });
     if (skrivAdresse) {
       const url = `${location.pathname}?${skrivValg(valg)}#beregner`;
       try { history.replaceState(null, '', url); } catch { /* ingen adresse at opdatere */ }
