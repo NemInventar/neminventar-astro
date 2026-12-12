@@ -76,7 +76,7 @@ const ogImage = all[0]?.img ? new URL(cdn(all[0].img, 1200), site).href : undefi
       {FAM_ORDER.filter((f) => famCount(f) > 0).map((f) => <button type="button" class="fchip" data-f={f} aria-pressed="false">{famNavn(f, lang)}<small>{famCount(f)}</small></button>)}
     </div>
     <div class="types expanded" id="types">
-      {all.map((c) => <ProductCard name={c.name} href={c.href} img={c.img} pos={c.pos} tag={fotoTag(c.foto, lang)} fam={famNavn(c.fam, lang)} desc={c.desc} dataFam={c.fam} lang={lang} slug={c.slug} />)}
+      {all.map((c) => <ProductCard name={c.name} href={c.href} img={c.img} pos={c.pos} foto={c.foto} fam={famNavn(c.fam, lang)} desc={c.desc} dataFam={c.fam} lang={lang} slug={c.slug} />)}
     </div>
   </div></section>
 

@@ -5,6 +5,7 @@ import type { WebCase } from '../lib/supabase';
 import { cdn } from '../lib/img';
 import { caseMeta, isPhoto } from '../lib/catalog';
 import { sagHref } from '../lib/engelsk';
+import AiMaerke from './AiMaerke.astro';
 // lang 'en': de engelske sider (sagen kommer på engelsk fra lib/engelsk.ts, og kortet fører til den engelske projektside).
 interface Props { c: WebCase; compact?: boolean; lang?: 'da' | 'en' }
 const { c, compact = false, lang = 'da' } = Astro.props;
@@ -15,7 +16,7 @@ const en = lang === 'en';
 <article class={`pcard${compact ? ' compact' : ''}`}>
   <a class="ph" href={href} aria-label={c.name}>
     {c.hero_image_url && <img src={cdn(c.hero_image_url, compact ? 800 : 1000)} alt={c.name} loading="lazy" decoding="async" />}
-    <span class="ptag">{isPhoto(c.hero_image_url) ? (en ? 'Photo from the delivery' : 'Foto fra leverancen') : (en ? 'Visualisation' : 'Visualisering')}</span>
+    {isPhoto(c.hero_image_url) ? <span class="ptag">{en ? 'Photo from the delivery' : 'Foto fra leverancen'}</span> : <AiMaerke lang={lang} />}
   </a>
   <div class="body">
     <span class="status">{c.status_live && <span class="dot"></span>}{c.status_label}</span>
