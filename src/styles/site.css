@@ -949,6 +949,7 @@ footer a:hover{color:var(--ink)}
 
 /* ---------- fælles på undersider ---------- */
 .cta2-actions{display:flex;gap:12px;flex-wrap:wrap}
+.cta2-grund{margin:18px 0 0;max-width:60ch;font-size:15px;color:var(--dark-muted)}
 .crumbrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:30px}
 .crumbrow .crumb{margin:0}
 .sec-head .lede.wide{max-width:60ch}

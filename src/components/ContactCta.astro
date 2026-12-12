@@ -1,6 +1,9 @@
 ---
 // Kontakt-afsnittet nederst på siderne. `full` (forsiden) har de to kort; `short` (undersider) har to knapper.
 // `subject` forudfylder emnet på kontaktsiden (?emne=…), så vi ved, hvad henvendelsen handler om.
+// Under knapperne står en grund til at sende nu (12-12-2026, lead magnet-planen nr. 4): svartid og leveringstid, begge
+// med kilde (forsiden, om-virksomheden: 60-80 dage fra vundet til levering). Ingen kunstig knaphed. Forsidens kort har
+// leveringstiden i forvejen, så linjen står kun i den korte udgave og på engelsk.
 import { PHONE, PHONE_TEL } from '../lib/contact';
 interface Props { variant?: 'full' | 'short'; subject?: string; lang?: 'da' | 'en' }
 const { variant = 'short', subject, lang = 'da' } = Astro.props;
@@ -24,6 +27,7 @@ const maal = medSpor('kontakt', 'skitse');
       <a href={medSpor('en/contact/', 'udbud')} class="btn btn-light">Send drawings or tender documents <span class="arr">→</span></a>
       <a href={`tel:${PHONE_TEL}`} class="btn btn-dark-ghost">{PHONE}</a>
     </div>
+    <p class="cta2-grund rv">We reply within one working day. Delivery is typically 8–12 weeks from order, so send what you have today.</p>
     <div class="clines rv">
       <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
       <span>Nem Inventar ApS · Mågevej 73, st. · 2400 Copenhagen NV · Denmark · VAT DK45085473</span>
@@ -58,6 +62,9 @@ const maal = medSpor('kontakt', 'skitse');
         <a href={udbud} class="btn btn-light">Send udbud <span class="arr">→</span></a>
         <a href={maal} class="btn btn-dark-ghost">Send mål <span class="arr">→</span></a>
       </div>
+    )}
+    {variant !== 'full' && (
+      <p class="cta2-grund rv">Vi svarer inden for én arbejdsdag. Der går typisk 8–12 uger fra ordre til levering, så send det, I har, i dag.</p>
     )}
     <div class="clines rv">
       <a href={`tel:${PHONE_TEL}`} class="tel">{PHONE}</a>
