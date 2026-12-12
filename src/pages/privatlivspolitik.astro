@@ -1,4 +1,6 @@
 ---
+// 12-12-2026 (Joachim "2 ja" til konverteringer i Google Ads): annoncens klik-id sendes tilbage til Google via planlagt upload
+// (edge fn google-konvertering, v_google_konverteringer); navn, e-mail, telefon og tekst sendes ikke. Meta: intet.
 // Mariannes gennemlæsning 26-10-2026 + Joachims svar 27-10-2026: "Kort fortalt" øverst, mellemoverskrifter i punkt 2,
 // køb i designeren (designer_ordrer_2026_10_24, Stripe), private kunder i formålene og faste frister i punkt 5
 // (designerens tegninger, billeder og e-mails slettes efter 12 måneder; bogføringslovens 5 år for ordrer og fakturaer).
@@ -11,14 +13,15 @@ const base = import.meta.env.BASE_URL;
 ]}>
   <article class="legal wrap">
     <h1>Privatlivspolitik</h1>
-    <p class="upd">Sidst opdateret: oktober 2026</p>
+    <p class="upd">Sidst opdateret: december 2026</p>
 
     <section class="kort">
       <h2>Kort fortalt</h2>
       <ul>
         <li>Vi gemmer det, du selv skriver til os, og hvor du fandt os, fx hvilken side eller annonce du kom fra.</li>
-        <li>Vi bruger alene oplysningerne til at svare dig, give dig et tilbud og levere det, du har købt.</li>
-        <li>Vi sender ikke dine oplysninger tilbage til Google eller Meta, og vi har ingen Meta-pixel på siden.</li>
+        <li>Vi bruger oplysningerne til at svare dig, give dig et tilbud og levere det, du har købt.</li>
+        <li>Kom du via en annonce hos Google, fortæller vi Google med annoncens klik-id, at du skrev til os eller købte, men ikke hvem du er.</li>
+        <li>Til Meta sender vi intet, og vi har ingen Meta-pixel på siden.</li>
         <li>Vi bruger ikke cookies til analyse, markedsføring eller sporing.</li>
         <li>Vi bruger ikke din mail til nyhedsbreve eller markedsføring.</li>
         <li>Du kan altid få at vide, hvad vi har gemt om dig, og få det rettet eller slettet.</li>
@@ -49,7 +52,8 @@ const base = import.meta.env.BASE_URL;
     <h3>Hvor du fandt os, hjælper os til at finde flere gode kunder</h3>
     <p>Skriver du til os gennem kontaktformularen, gemmer vi det, du skriver, sammen med de filer, du eventuelt vedhæfter (fx tegninger, udbudsmateriale eller fotos), hos vores databehandler, så vi kan læse dem og svare dig. Vi gemmer også, hvor du fandt os: dit svar på "Hvor fandt I os?", den af vores sider, du skrev fra, og hvilken hjemmeside der eventuelt sendte dig til den (kun navnet, fx google.com).</p>
     <p>Kom du via en annonce hos Google eller Meta (Facebook og Instagram), gemmer vi også annoncens kampagnenavn og det klik-id, annoncen satte på linket, så vi kan se, hvilke annoncer der giver henvendelser.</p>
-    <p>Vi sender dem ikke tilbage til Google eller Meta. Intet af det gemmes på din enhed. Henvendelsen lægges i vores kundesystem, og vi bruger alene oplysningerne til at behandle din henvendelse og en eventuel aftale.</p>
+    <p>Kom du via en annonce hos Google, og skriver du til os, køber i designeren eller lægger noget i kurven, sender vi klik-id'et tilbage til Google (Google Ireland Ltd.) sammen med, hvad du gjorde og hvornår, og ved et køb beløbet. Dit navn, din e-mail, dit telefonnummer og det, du har skrevet, sender vi ikke. Google bruger det til at vise os, hvilke annoncer der giver henvendelser, og til at vise vores annoncer der, hvor de gør mest gavn. Google behandler oplysningerne efter sin egen privatlivspolitik. Vil du ikke have det, så skriv til os, så sender vi det ikke.</p>
+    <p>Til Meta sender vi intet. Intet af det gemmes på din enhed. Henvendelsen lægges i vores kundesystem, og ud over det ovenfor bruger vi kun oplysningerne til at behandle din henvendelse og en eventuel aftale.</p>
     <p>Bestiller du et opkald på siden, gemmer vi dit navn og dit telefonnummer og, hvis du skriver det, din virksomhed og hvad det drejer sig om. Vi noterer også, hvilken af vores sider du bestilte fra, og hvilken hjemmeside der eventuelt sendte dig til os, fx en søgemaskine, så vi ved, hvor henvendelsen kom fra. Oplysningerne lægges i vores kundesystem, og vi bruger dem kun til at ringe dig op og følge op på din forespørgsel.</p>
 
     <h3>Vi gemmer dit design til dig</h3>
@@ -93,7 +97,7 @@ const base = import.meta.env.BASE_URL;
     <p>Vi behandler dine personoplysninger baseret på følgende retsgrundlag i databeskyttelsesforordningen (forordning (EU) 2016/679):</p>
     <ul>
       <li>Indgåelse og opfyldelse af aftale, herunder besvarelse af din forespørgsel og tilbudsgivning (artikel 6, stk. 1, litra b)</li>
-      <li>Vores berettigede interesse i at besvare henvendelser og drive virksomheden (artikel 6, stk. 1, litra f)</li>
+      <li>Vores berettigede interesse i at besvare henvendelser, drive virksomheden og vide, hvilke annoncer der giver kunder (artikel 6, stk. 1, litra f)</li>
       <li>Overholdelse af lovpligtige forpligtelser, fx bogføringsloven (artikel 6, stk. 1, litra c)</li>
     </ul>
 
