@@ -12,7 +12,8 @@ import ContactCta from '../ContactCta.astro';
 import type { WebProduct, WebCase, WebLanding, WebColor } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
 import { chipLabels } from '../../lib/labels';
-import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto } from '../../lib/catalog';
+import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto, AI_TITEL } from '../../lib/catalog';
+import AiMaerke from '../../components/AiMaerke.astro';
 import { DESIGNER_AF, designerLink } from '../../lib/forside';
 import { varianterAf, prisHref } from '../../lib/varianter';
 import { side, designerSprog } from '../../lib/stier';
@@ -156,13 +157,13 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         {mainImg && (
           <figure class="pd-main">
             <img id="main-img" src={cdn(mainImg, 1200)} alt={altAf(v0?.label)} style={v0 ? undefined : `--pos:${pi.pos}`} fetchpriority="high" />
-            <span class="ptag" id="main-tag">{fotoTag(v0 ? isPhoto(v0.img) : pi.foto, lang)}</span>
+            {(v0 ? isPhoto(v0.img) : pi.foto) ? <span class="ptag" id="main-tag" data-ai-titel={AI_TITEL[lang]}>{fotoTag(true, lang)}</span> : <AiMaerke lang={lang} id="main-tag" />}
           </figure>
         )}
         {varianter.length > 1 && (
           <div class="vtiles" role="group" aria-label={T.vaelg}>
             {varianter.map((v, i) => (
-              <a class={`vtile${i === 0 ? ' active' : ''}`} href={`#${v.id}`} data-v={v.id} data-src={cdn(v.img, 1200)} data-tag={fotoTag(isPhoto(v.img), lang)}
+              <a class={`vtile${i === 0 ? ' active' : ''}`} href={`#${v.id}`} data-v={v.id} data-src={cdn(v.img, 1200)} data-tag={fotoTag(true, lang)} data-ai={isPhoto(v.img) ? undefined : '1'}
                  data-alt={altAf(v.label)} data-label={v.label} data-pris={pHref(v)} data-designer={dLink(v.kuloer)} data-ifc={ifcLink(v.kuloer)}
                  aria-current={i === 0 ? 'true' : undefined}>
                 <img src={cdn(v.img, 480)} alt={altAf(v.label)} loading="lazy" decoding="async" />
@@ -237,7 +238,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
       </div>
       <div class="types all rv">
         {others.map((p) => { const im = typeBillede(p, colors); return (
-          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} tag={fotoTag(im.foto, lang)} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} slug={p.slug} />
+          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} foto={im.foto} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} slug={p.slug} />
         ); })}
       </div>
       {relLanding.length > 0 && (
@@ -277,8 +278,14 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
     const ifcKnap = document.getElementById('ifc-knap') as HTMLAnchorElement | null;
     const tag = document.getElementById('main-tag');
     const vaelg = (t: HTMLAnchorElement) => {
-      const { src, alt, label: l, pris, designer, ifc, tag: mærke } = t.dataset;
-      if (tag && mærke) tag.textContent = mærke;   // foto eller visualisering følger det valgte billede
+      const { src, alt, label: l, pris, designer, ifc, tag: mærke, ai } = t.dataset;
+      if (tag && mærke) {   // foto ("Foto fra leverancen") eller AI-mærket følger det valgte billede
+        const titel = tag.dataset.aiTitel ?? '';
+        tag.classList.toggle('ai-mark', ai === '1');
+        tag.textContent = ai === '1' ? 'AI' : mærke;
+        if (ai === '1') { tag.setAttribute('role', 'img'); tag.setAttribute('aria-label', titel); tag.title = titel; }
+        else { tag.removeAttribute('role'); tag.removeAttribute('aria-label'); tag.removeAttribute('title'); }
+      }
       if (dKnap && designer) dKnap.href = designer;
       if (ifcKnap && ifc) ifcKnap.href = ifc;
       if (main && src) { main.style.opacity = '0'; main.onload = () => { main.style.opacity = '1'; }; main.src = src; if (alt) main.alt = alt; if (main.complete) main.style.opacity = '1'; }

@@ -112,7 +112,7 @@ test('lokaliser: 429 fra Supabase venter (Retry-After) og prøver igen', async (
   assert.equal(n, 3);
   assert.ok(urler.every((u) => u.includes('/storage/v1/object/public/') && !u.includes('?')), 'kun originalen hentes');
   assert.equal(r.hentet, 1);
-  assert.match(await fs.readFile(path.join(dist, 'index.html'), 'utf8'), /src="\/_b\/travl-[0-9a-f]{8}-w640\.webp"/);
+  assert.match(await fs.readFile(path.join(dist, 'index.html'), 'utf8'), /src="\/_b\/forside-[0-9a-f]{8}-w640\.webp"/);
   await fs.rm(tmp, { recursive: true, force: true });
 });
 
@@ -147,16 +147,16 @@ test('lokaliser: henter originalen, peger på originalen ved fejl, genbruger cac
   assert.equal(r1.fejl, 1);
   assert.equal(kald.filter((k) => k.url.includes('mangler')).length, 1, '404 prøves ikke igen');
   const html = await fs.readFile(path.join(dist, 'p', 'index.html'), 'utf8');
-  assert.match(html, /content="https:\/\/neminventar\.dk\/_b\/god-[0-9a-f]{8}-w800\.jpg"/);
-  assert.match(html, /<img src="\/_b\/god-[0-9a-f]{8}-w800\.webp">/);
+  assert.match(html, /content="https:\/\/neminventar\.dk\/_b\/p-[0-9a-f]{8}-w800\.jpg"/);
+  assert.match(html, /<img src="\/_b\/p-[0-9a-f]{8}-w800\.webp">/);
   assert.ok(html.includes(`<img src="${kildeAf(daarlig)}">`), 'fejlet billede peger på originalen, ikke render/image');
   assert.ok(!html.includes('/render/image/'), 'ingen render/image-URL tilbage på siden');
   assert.ok(html.includes(FORM), 'formular-endpointet er urørt');
   assert.ok(kald.every((k) => !k.url.includes('/render/image/')), 'buildet kalder aldrig render/image');
   const json = JSON.parse(await fs.readFile(path.join(dist, 'data.json'), 'utf8'));
-  assert.match(json.img, /^https:\/\/neminventar\.dk\/_b\/god-[0-9a-f]{8}-w800\.webp$/);
+  assert.match(json.img, /^https:\/\/neminventar\.dk\/_b\/p-[0-9a-f]{8}-w800\.webp$/);
   assert.deepEqual(await maal(await fs.readFile(path.join(dist, '_b', path.basename(json.img)))), ['webp', 800, 400]);
-  const ogFil = html.match(/content="https:\/\/neminventar\.dk\/_b\/(god-[0-9a-f]{8}-w800\.jpg)"/)[1];
+  const ogFil = html.match(/content="https:\/\/neminventar\.dk\/_b\/(p-[0-9a-f]{8}-w800\.jpg)"/)[1];
   assert.deepEqual(await maal(await fs.readFile(path.join(dist, '_b', ogFil))), ['jpeg', 800, 400]);
 
   // nyt build med samme dist-indhold og varm cache: 304, ingen nye bytes
@@ -165,7 +165,7 @@ test('lokaliser: henter originalen, peger på originalen ved fejl, genbruger cac
   const r2 = await lokaliser(opts);
   assert.equal(r2.uaendret, 2);
   assert.equal(r2.hentet, 0);
-  assert.match(await fs.readFile(path.join(dist, 'p', 'index.html'), 'utf8'), /<img src="\/_b\/god-[0-9a-f]{8}-w800\.webp">/);
+  assert.match(await fs.readFile(path.join(dist, 'p', 'index.html'), 'utf8'), /<img src="\/_b\/p-[0-9a-f]{8}-w800\.webp">/);
 
   // Supabase nede: gemt kopi bruges, buildet fortsætter
   await fs.rm(path.join(dist, '_b'), { recursive: true });
@@ -175,8 +175,8 @@ test('lokaliser: henter originalen, peger på originalen ved fejl, genbruger cac
   assert.equal(r3.cacheUdenTjek, 2);
   assert.equal(r3.fejl, 1);
   const h3 = await fs.readFile(path.join(dist, 'p', 'index.html'), 'utf8');
-  assert.match(h3, /<img src="\/_b\/god-[0-9a-f]{8}-w800\.webp">/);
+  assert.match(h3, /<img src="\/_b\/p-[0-9a-f]{8}-w800\.webp">/);
   const filer = await fs.readdir(path.join(dist, '_b'));
-  assert.equal(filer.length, 2);
+  assert.equal(filer.length, 4, "to navne pr. billede: beskrivende + gammelt");
   await fs.rm(tmp, { recursive: true, force: true });
 });

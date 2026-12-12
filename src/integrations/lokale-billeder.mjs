@@ -14,8 +14,13 @@
 //        og søgemaskiner, der ikke læser webp
 //      Supabase' render/image kaldes ALDRIG herfra (09-11-2026): hver unik original, der går gennem den, tæller
 //      i Pro-planens kvote på 100 billedtransformationer pr. måned, og buildet alene brugte ~200.
-//   3. Filnavnet er <originalnavn>-<kilde-id>-<bredde>.<ext>, fx 33_lockere-roede-ved-doer-til-klasserum-1a2b3c4d-w800.webp.
-//      Kilde-id'et er det samme for alle bredder af ét billede (testen "kortbillede = hovedbillede" bygger på det).
+//   3. Filnavnet er <beskrivelse>-<kilde-id>-<bredde>.<ext>, fx lockers-blaa-olierede-laager-birkekanter-1a2b3c4d-w800.webp
+//      (12-12-2026: beskrivelsen er billedets alt-tekst, ellers sidens adresse, så Google Billeder kan læse hvad billedet viser;
+//      ASCII, højst 60 tegn, stabilt mellem builds). Kilde-id'et er det samme for alle bredder af ét billede (testen
+//      "kortbillede = hovedbillede" bygger på det). De GAMLE navne <originalnavn>-<kilde-id>-<bredde>.<ext> skrives stadig
+//      ved siden af: de er indekseret i Google Billeder, og GitHub Pages kan ikke omdirigere en fil — siderne peger kun på de nye.
+//      AI-renders (bucket quote-renders) får IPTC DigitalSourceType = trainedAlgorithmicMedia i filen (billed-xmp.mjs);
+//      sidens billed-sitemap får de nye navne (billed-sitemap.mjs).
 //   4. Cache mellem builds i .cache/lokale-billeder (actions/cache i CI). Hvert billede genvalideres med ETag
 //      (Supabase svarer 304), så et udskiftet billede kommer med ved næste build.
 //
@@ -26,8 +31,14 @@ import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { maerkAi } from './billed-xmp.mjs';
+import { tilfoejBilledSitemap } from './billed-sitemap.mjs';
 
 export const MAPPE = '_b';
+// Alle Supabase-billeder på sitet ligger i quote-renders = AI-renders (rigtige fotos ligger i public/ og går ikke herigennem).
+// Lokale AI-renders i public/ (designer-eksempler, forsidens stills) mærkes i dist.
+const AI_BUCKET_RE = /\/storage\/v1\/(?:render\/image|object)\/public\/quote-renders\//;
+const AI_LOKALE = ['billeder/designer-eksempler', 'forside'];
 const SAMTIDIGE = 6;
 const TIMEOUT_MS = 30_000;
 const FORSOEG = 3; // ved netværks- og serverfejl
@@ -72,6 +83,7 @@ export function slug(s) {
     .replace(/[^a-z0-9_]+/g, '-').replace(/^-+|-+$/g, '').replace(/-{2,}/g, '-');
 }
 
+const TYPE_AF_EXT = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
 const EXT = { 'image/webp': 'webp', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/avif': 'avif', 'image/gif': 'gif', 'image/svg+xml': 'svg', 'video/mp4': 'mp4', 'video/webm': 'webm' };
 
 /** Filnavn for et hentet billede: <originalnavn>-<kilde-id>-<variant>.<ext>. */
@@ -94,6 +106,61 @@ export function filnavn(url, contentType) {
   const type = (contentType || '').split(';')[0].trim().toLowerCase();
   const ext = EXT[type] || (navn.match(/\.([a-z0-9]{2,5})$/i)?.[1] ?? 'bin').toLowerCase();
   return `${stem}-${id}-${variant}.${ext}`;
+}
+
+export const erAiKilde = (url) => AI_BUCKET_RE.test(url);
+
+const ENT = { '&amp;': '&', '&quot;': '"', '&#39;': "'", '&apos;': "'", '&lt;': '<', '&gt;': '>', '&nbsp;': ' ' };
+const afkod = (s) => s
+  .replace(/&(?:amp|quot|#39|apos|lt|gt|nbsp);/g, (m) => ENT[m])
+  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)));
+
+/** Alt-teksten på det <img>, som teksten på position start–end ligger i (src, srcset). null uden <img> eller alt. */
+export function altVed(tekst, start, end) {
+  const a = tekst.lastIndexOf('<', start), b = tekst.indexOf('>', end);
+  if (a < 0 || b < 0) return null;
+  const tag = tekst.slice(a, b + 1);
+  if (!/^<img\b/i.test(tag)) return null;
+  const m = tag.match(/\salt=(?:"([^"]*)"|'([^']*)')/i);
+  return m ? afkod(m[1] ?? m[2]) : null;
+}
+
+/** Filnavnsdelen for en beskrivelse (alt-tekst eller sidenavn): ASCII, bindestreger, højst 60 tegn. '' hvis intet bruges. */
+export const beskrivStem = (tekst) => slug(tekst).replace(/_/g, '-').replace(/-{2,}/g, '-').slice(0, 60).replace(/^-+|-+$/g, '');
+
+/** Sidens navn til et filnavn: garderobeskab/index.html → garderobeskab, en/lockers/index.html → en-lockers, index.html → forside. */
+export function sideNavn(rel) {
+  const p = rel.replace(/\\/g, '/').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '');
+  return p ? p.replace(/\//g, '-') : 'forside';
+}
+
+/**
+ * Beskrivelser pr. billede (kilde-URL uden parametre). `filer` skal være sorteret (stabile navne mellem builds).
+ * Forrang: alt-tekst på en dansk side, alt-tekst på en engelsk/tysk side, sidens navn (dansk), sidens navn (engelsk/tysk).
+ * Billeder, der kun står i data (json, xml) uden for en side, får ingen beskrivelse (gammelt navn bruges).
+ */
+export function beskrivelser(filer) {
+  const best = new Map(); // kilde → { rang, stem }
+  for (const { rel, tekst, fund } of filer) {
+    if (path.extname(rel).toLowerCase() !== '.html') continue;
+    const fremmed = /^(?:en|de)\//.test(rel.replace(/\\/g, '/')) ? 1 : 0;
+    for (const x of fund) {
+      const kilde = kildeAf(x.url);
+      const alt = beskrivStem(altVed(tekst, x.start, x.end) ?? '');
+      const kandidat = alt.length >= 8 ? { rang: fremmed, stem: alt } : { rang: 2 + fremmed, stem: beskrivStem(sideNavn(rel)) };
+      if (!kandidat.stem) continue;
+      const g = best.get(kilde);
+      if (!g || kandidat.rang < g.rang) best.set(kilde, kandidat);
+    }
+  }
+  return new Map([...best].map(([k, v]) => [k, v.stem]));
+}
+
+/** Det gamle filnavn med en ny beskrivelse: <stem>-<id>-<variant>.<ext> → <ny stem>-<id>-<variant>.<ext>. */
+export function medStem(gammelt, stem) {
+  const m = gammelt.match(/-([0-9a-f]{8}-(?:w\d+|x|orig)(?:-[0-9a-f]{6})?\.[a-z0-9]+)$/);
+  return m && stem ? `${stem}-${m[1]}` : gammelt;
 }
 
 /** Originalen bag en Supabase-URL: render/image → object, uden transform-parametre. */
@@ -216,13 +283,16 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
     const tekst = await fs.readFile(f, 'utf8');
     const fund = findUrler(tekst, ext);
     if (!fund.length) continue;
-    filer.push({ f, tekst, fund });
+    filer.push({ f, rel: path.relative(dist, f), tekst, fund });
     for (const x of fund) {
       const k = `${x.format}|${x.url}`;
       if (!jobs.has(k)) jobs.set(k, { url: x.url, format: x.format });
     }
   }
-  if (!jobs.size) { log.info('lokale-billeder: ingen Supabase-billeder i dist'); return { jobs: 0 }; }
+  filer.sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0)); // stabile filnavne, uanset readdir-rækkefølgen
+  const maerkede = await maerkLokaleAi(dist);
+  if (!jobs.size) { log.info('lokale-billeder: ingen Supabase-billeder i dist'); return { jobs: 0, lokaleAi: maerkede }; }
+  const beskr = beskrivelser(filer);
 
   const filmappe = path.join(cache, 'filer');
   await fs.mkdir(filmappe, { recursive: true });
@@ -232,7 +302,7 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
 
   const ud = path.join(dist, MAPPE);
   await fs.mkdir(ud, { recursive: true });
-  const tal = { hentet: 0, uaendret: 0, cacheUdenTjek: 0, fejl: 0, bytes: 0 };
+  const tal = { hentet: 0, uaendret: 0, cacheUdenTjek: 0, fejl: 0, bytes: 0, aiMaerket: 0 };
   const fejlede = [];
 
   await pulje([...jobs.entries()], SAMTIDIGE, async ([k, job]) => {
@@ -267,7 +337,13 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
       log.warn(`lokale-billeder: kunne ikke genvalidere, bruger gemt kopi (${e?.message ?? e}): ${job.url}`);
     }
     try {
-      await fs.copyFile(path.join(filmappe, fil), path.join(ud, fil));
+      // To navne, samme bytes: det beskrivende (siderne peger på det) og det gamle (indekseret i Google Billeder).
+      let data = await fs.readFile(path.join(filmappe, fil));
+      if (erAiKilde(job.url)) { data = maerkAi(data, TYPE_AF_EXT[path.extname(fil).slice(1).toLowerCase()]); tal.aiMaerket++; }
+      const nyFil = medStem(fil, beskr.get(kildeAf(job.url)));
+      await fs.writeFile(path.join(ud, fil), data);
+      if (nyFil !== fil) await fs.writeFile(path.join(ud, nyFil), data);
+      job.nyFil = nyFil;
       job.fil = fil; // først nu må URL'en skrives om
     } catch (e) {
       tal.fejl++;
@@ -293,10 +369,11 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
         return org;
       }
       omskrevet++;
-      return (x.absolut && absRod ? absRod : rod) + MAPPE + '/' + job.fil;
+      return (x.absolut && absRod ? absRod : rod) + MAPPE + '/' + job.nyFil;
     });
     if (ny !== tekst) { await fs.writeFile(f, ny); filerRettet++; }
   }
+  const sitemap = site ? await tilfoejBilledSitemap({ dist, site, base: rod }) : null;
 
   // Ryd op i cachen: filer, der ikke er brugt i RYD_EFTER_DAGE
   const graense = Date.now() - RYD_EFTER_DAGE * 864e5;
@@ -311,9 +388,31 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
   const sek = ((Date.now() - t0) / 1000).toFixed(1);
   log.info(`lokale-billeder: ${jobs.size} billeder på ${sek}s — ${tal.hentet} hentet, ${tal.uaendret} uændrede (304), ` +
     `${tal.cacheUdenTjek} fra cache uden tjek, ${tal.fejl} fejlede · ${omskrevet} URL'er omskrevet i ${filerRettet} filer · ` +
-    `dist/${MAPPE} ${(tal.bytes / 1048576).toFixed(1)} MB`);
+    `dist/${MAPPE} ${(tal.bytes / 1048576).toFixed(1)} MB (hvert billede under to navne: beskrivende + gammelt)`);
+  log.info(`lokale-billeder: ${tal.aiMaerket} filer + ${maerkede} lokale AI-billeder mærket med IPTC DigitalSourceType` +
+    (sitemap ? ` · billed-sitemap: ${sitemap.billeder} billeder på ${sitemap.sider} sider i ${sitemap.filer} sitemap-filer` : ''));
   if (fejlede.length) log.warn(`lokale-billeder: ${fejlede.length} billeder bliver hentet fra Supabase (se ADVAR ovenfor)`);
-  return { jobs: jobs.size, ...tal, omskrevet, filerRettet, fejlede };
+  return { jobs: jobs.size, ...tal, omskrevet, filerRettet, fejlede, lokaleAi: maerkede, sitemap };
+}
+
+/** Mærker lokale AI-renders i dist (public/billeder/designer-eksempler, forside/) — lossless. Returnerer antal filer. */
+export async function maerkLokaleAi(dist) {
+  let n = 0;
+  const gaa = async (mappe) => {
+    let poster;
+    try { poster = await fs.readdir(mappe, { withFileTypes: true }); } catch { return; }
+    for (const e of poster) {
+      const p = path.join(mappe, e.name);
+      if (e.isDirectory()) { await gaa(p); continue; }
+      const type = TYPE_AF_EXT[path.extname(e.name).slice(1).toLowerCase()];
+      if (!type) continue;
+      const data = await fs.readFile(p);
+      const ny = maerkAi(data, type);
+      if (ny !== data) { await fs.writeFile(p, ny); n++; }
+    }
+  };
+  for (const m of AI_LOKALE) await gaa(path.join(dist, m));
+  return n;
 }
 
 /** Astro-integration. */

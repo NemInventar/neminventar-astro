@@ -59,7 +59,7 @@ export const typeBillede = (p: WebProduct, colors: WebColor[]) => {
 };
 // Uden sagsnavn (Joachim 05-10-2026: vis produktet, ikke sagen — navnet står på projektkortet).
 export const fotoTag = (foto: boolean, lang: 'da' | 'en' = 'da') =>
-  lang === 'en' ? (foto ? 'Photo from the delivery' : '3D visualisation') : foto ? 'Foto fra leverancen' : '3D-visualisering';
+  lang === 'en' ? (foto ? 'Photo from the delivery' : AI_TITEL.en) : foto ? 'Foto fra leverancen' : AI_TITEL.da;
 
 // ---------- Tal fra leverancen ----------
 // "342 lockers" → 342 + lockers; "ca. 300 m² akustik" → "ca. 300 m²" + akustik. Ingen match → null.
@@ -88,8 +88,16 @@ export const caseMeta = (c: WebCase, lang: 'da' | 'en' = 'da') => [
 
 export const imgLabel = (kind: string, lang: 'da' | 'en' = 'da') =>
   lang === 'en'
-    ? kind === 'foto' ? 'Photo from the delivery' : kind === 'tegning' ? 'Drawing' : kind === 'video' ? 'Video' : 'Visualisation'
-    : kind === 'foto' ? 'Foto fra leverancen' : kind === 'tegning' ? 'Tegning' : kind === 'video' ? 'Video' : 'Visualisering';
+    ? kind === 'foto' ? 'Photo from the delivery' : kind === 'tegning' ? 'Drawing' : kind === 'video' ? 'Video' : AI_TITEL.en
+    : kind === 'foto' ? 'Foto fra leverancen' : kind === 'tegning' ? 'Tegning' : kind === 'video' ? 'Video' : AI_TITEL.da;
+
+// ---------- AI-mærke (12-12-2026) ----------
+// Alle visualiseringer er AI-renders. EU's AI-forordning art. 50(4) (gælder fra 2. august 2026) kræver en synlig, tydelig og
+// tilgængelig oplysning ved første møde med billedet — ikke en stor boks. Mærket er derfor to bogstaver, "AI", i en lille pille
+// i billedets hjørne (components/AiMaerke.astro, .ai-mark i site.css), med aria-label og title "AI-genereret visualisering".
+// Billedfilen bærer desuden IPTC DigitalSourceType (integrations/billed-xmp.mjs). Fotos, tegninger og video får ikke mærket.
+export const AI_TITEL = { da: 'AI-genereret visualisering', en: 'AI-generated visualisation', de: 'KI-generierte Visualisierung' } as const;
+export const erAi = (kind: string | null | undefined) => !['foto', 'tegning', 'video'].includes(kind ?? '');
 
 // ---------- Partnere på tværs af sager: arkitekter og entreprenører ----------
 // Navn og link kommer kun med, når sagen tillader det (show_customer_name / show_architect_name i case_web);

@@ -6,9 +6,12 @@
 // Billede og titel fører altid til typesiden. slug = den danske slug (også på engelsk).
 import { cdn } from '../lib/img';
 import { kontaktMedEmne } from '../lib/stier';
+import { fotoTag } from '../lib/catalog';
+import AiMaerke from './AiMaerke.astro';
 import produktPriser from '../data/produkt-priser.json';
-interface Props { name: string; href: string; img: string; pos?: string; tag: string; fam: string; desc: string; dataFam?: string; lang?: 'da' | 'en'; slug?: string }
-const { name, href, img, pos = '50% 60%', tag, fam, desc, dataFam, lang = 'da', slug } = Astro.props;
+// foto = billedet er et foto fra en leverance (mærket "Foto fra leverancen"); ellers en AI-render (lille AI-mærke)
+interface Props { name: string; href: string; img: string; pos?: string; foto: boolean; fam: string; desc: string; dataFam?: string; lang?: 'da' | 'en'; slug?: string }
+const { name, href, img, pos = '50% 60%', foto, fam, desc, dataFam, lang = 'da', slug } = Astro.props;
 const en = lang === 'en';
 const harPris = !!slug && slug in (produktPriser.priser as Record<string, unknown>);
 const T = en
@@ -19,7 +22,7 @@ const knap = harPris ? { href: `${href}#pris`, t: T.sePris } : { href: `${import
 <article class="tcard" data-fam={dataFam}>
   <a class="ph" href={href} aria-label={name}>
     {img && <img src={cdn(img, 800)} alt={name} style={`--pos:${pos}`} loading="lazy" decoding="async" />}
-    <span class="ptag">{tag}</span>
+    {foto ? <span class="ptag">{fotoTag(true, lang)}</span> : <AiMaerke lang={lang} />}
   </a>
   <div class="body">
     <span class="kicker">{fam}</span>

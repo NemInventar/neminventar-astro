@@ -7,7 +7,7 @@
 // "Byg selv i designeren" og "Hent IFC" følger det, man har sat sammen.
 import type { WebProduct, WebColor } from '../lib/supabase';
 import { cdn } from '../lib/img';
-import { isPhoto, morkhoj, productImage } from '../lib/catalog';
+import { isPhoto, morkhoj, productImage, AI_TITEL } from '../lib/catalog';
 import { KATALOG_TOP, DESIGNER_URL, designerLink, billedeAf } from '../lib/forside';
 import { varianterAf, prisHref, variantTilbud, typeTilbud } from '../lib/varianter';
 import SendPanel from './SendPanel';
@@ -20,6 +20,9 @@ interface Props { products: WebProduct[]; colors: WebColor[]; lang?: 'da' | 'en'
 const { products, colors, lang = 'da' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const en = lang === 'en';
+// AI-mærket (12-12-2026): visualiseringer får en lille "AI"-pille (aria-label og title: AI-genereret visualisering) i stedet for teksten "Visualisering"
+const AI_TAG = 'AI';
+const AI_T = AI_TITEL[lang];
 const T = en ? {
   kick: 'Fixed furniture for construction', h1a: 'See it before we', h1em: 'build', h1b: 'it.',
   lead: 'Lockers, wardrobes, tall cabinets and benches for schools, institutions, sports halls and homes. Modelled in 3D by engineers and built in our own production.',
@@ -67,12 +70,12 @@ const kulStart = kul.find((c) => c.slug === 'blaa') ?? kul[0];
 const hoejskabRender = products.find((p) => p.slug === 'hoejskab-krydsfiner');
 const STILL = {
   locker: { src: cdn(morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), 1400), tag: en ? 'Photo from a delivery' : 'Foto fra en leverance', alt: en ? 'Red lockers with perforated doors and code locks over a bench with shoe shelves' : 'Røde lockers med perforerede låger og kodelås over en bænk med skohylder', pos: '50% 58%' },
-  hoejskab: { src: cdn(hoejskabRender ? billedeAf(hoejskabRender, 'blaa') : '', 1400), tag: T.vis, alt: en ? 'Plywood tall cabinets with blue doors, one cabinet open with shelves' : 'Højskabe i krydsfiner med blå låger, ét skab åbent med hylder', pos: '50% 50%' },
+  hoejskab: { src: cdn(hoejskabRender ? billedeAf(hoejskabRender, 'blaa') : '', 1400), tag: AI_TAG, alt: en ? 'Plywood tall cabinets with blue doors, one cabinet open with shelves' : 'Højskabe i krydsfiner med blå låger, ét skab åbent med hylder', pos: '50% 50%' },
   // bænken (Milot 27-10-2026: "Sørg også for, at bænke er vist i den øverste bjælke af designeren på forsiden"): designerens egen
   // 3D af bænken, som indlejringen starter den (100 cm egefinér, to skuffer og hynde) — så skiftet til 3D'en ikke springer
-  baenk: { src: `${base}forside/baenk-eg.jpg`, tag: T.vis, alt: en ? 'Bench in oak veneer with two drawers and a cushion' : 'Bænk i egefinér med to skuffer og hynde', pos: '50% 50%' },
+  baenk: { src: `${base}forside/baenk-eg.jpg`, tag: AI_TAG, alt: en ? 'Bench in oak veneer with two drawers and a cushion' : 'Bænk i egefinér med to skuffer og hynde', pos: '50% 50%' },
   // samme visualisering som landingssiden /akustikvaegge-perforeret-krydsfiner (landing_web_2026_09_24)
-  akustik: { src: cdn('https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790250138590.png', 1400), tag: T.vis, alt: en ? 'Acoustic wall in perforated birch plywood in a music room' : 'Akustikvæg i perforeret birkekrydsfiner i et musiklokale', pos: '50% 40%' },
+  akustik: { src: cdn('https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790250138590.png', 1400), tag: AI_TAG, alt: en ? 'Acoustic wall in perforated birch plywood in a music room' : 'Akustikvæg i perforeret birkekrydsfiner i et musiklokale', pos: '50% 40%' },
 };
 // Telefon (Joachim 18-10-2026: "man skal wowes"): start på højskabet med et rumbillede, der står med det samme. Fra 23-10-2026
 // står det kun, til 3D'en med fremvisningen er klar (den bygger netop denne væg); uden 3D af sig selv (intet grafikkort eller
@@ -81,7 +84,7 @@ const STILL = {
 // så "Prøv det selv i 3D" åbner den samme skabsvæg, man lige har set — til man selv ændrer kulør eller antal.
 const STILL_M = {
   hoejskab: {
-    src: `${base}forside/skabsvaeg-aften-telefon.jpg`, tag: en ? 'AI illustration' : 'AI-illustration', alt: en ? 'Wall of cabinets in dark oak with a wardrobe and a bench in a hallway in the evening' : 'Skabsvæg i mørk eg med garderobe og bænk i en entré om aftenen', pos: '50% 50%',
+    src: `${base}forside/skabsvaeg-aften-telefon.jpg`, tag: AI_TAG, alt: en ? 'Wall of cabinets in dark oak with a wardrobe and a bench in a hallway in the evening' : 'Skabsvæg i mørk eg med garderobe og bænk i en entré om aftenen', pos: '50% 50%',
     t: { n: 6, b: 60, h: 200, d: 60, montering: 'fri', mat: 'eg', fmat: 'eg', front: 'som', farve: { eg: 'dark-roast', kryds: 'natur' }, t: 'skab', inde: 'hylder', hy: 4, so: 1, haengsel: 'v', greb: 'std', hng: 0, skuffe: 'standard', indl: 0, bsk: 2, hynde: 1, ob: 1, top: 0,
       m: [{ i: 2, t: 'aaben', inde: 'garderobe_skuffer' }, { i: 3, t: 'baenk', bsk: 1, ob: 0 }, { i: 4, t: 'baenk', bsk: 1, ob: 0 }, { i: 5, t: 'baenk', bsk: 1, ob: 0 }] },
   },
@@ -152,7 +155,9 @@ const katalog = KATALOG_TOP.map((k) => {
             <source id="hpStillSrc" media="(max-width: 980px)" srcset={STILL_M.hoejskab.src} />
             <img id="hpStillImg" src={STILL.hoejskab.src} alt={STILL.hoejskab.alt} style={`object-position:${STILL.hoejskab.pos}`} fetchpriority="high" decoding="async" />
           </picture>
-          <span class="hp-tag" id="hpStillTag">{STILL.hoejskab.tag}</span>
+          {STILL.hoejskab.tag === AI_TAG
+            ? <span class="hp-tag ai-mark" id="hpStillTag" role="img" aria-label={AI_T} title={AI_T} data-ai-titel={AI_T}>{AI_TAG}</span>
+            : <span class="hp-tag" id="hpStillTag" data-ai-titel={AI_T}>{STILL.hoejskab.tag}</span>}
         </figure>
         <div class="hp-canvas" id="hpCanvas" aria-hidden="true"></div>
         <span class="hp-hint" id="hpHint" hidden><i></i>{T.hint}</span>
@@ -226,7 +231,7 @@ const katalog = KATALOG_TOP.map((k) => {
       <div class="hp-cgrid">
         {katalog.map((k) => (
           <article class="hp-cc">
-            <a class="im" href={k.href} aria-label={k.name}><img src={cdn(k.img, 640)} alt={k.name} loading="lazy" decoding="async" /><span class="hp-tag">{k.foto ? T.foto : T.vis}</span></a>
+            <a class="im" href={k.href} aria-label={k.name}><img src={cdn(k.img, 640)} alt={k.name} loading="lazy" decoding="async" />{k.foto ? <span class="hp-tag">{T.foto}</span> : <span class="hp-tag ai-mark" role="img" aria-label={AI_T} title={AI_T}>{AI_TAG}</span>}</a>
             <div class="tx">
               <h3><a href={k.href}>{k.name}</a></h3>
               <a class="hp-cta" href={k.cta.href} data-variant={k.cta.variant}>{k.cta.l} <span aria-hidden="true">→</span></a>
@@ -580,7 +585,13 @@ const katalog = KATALOG_TOP.map((k) => {
     // <source> vinder over img.src på telefon, så den følger produktet
     if (stillSrc && stillSrc.srcset !== (STILL_M[cur] ?? st)?.src) stillSrc.srcset = (STILL_M[cur] ?? st).src;
     if (stillImg && st && stillImg.getAttribute('src') !== st.src) { stillImg.src = st.src; stillImg.style.objectPosition = st.pos; }
-    if (stillImg && sm) { stillImg.alt = sm.alt; stillTag!.textContent = sm.tag; }
+    if (stillImg && sm) {
+      stillImg.alt = sm.alt; stillTag!.textContent = sm.tag;
+      const ai = sm.tag === 'AI', titel = stillTag!.dataset.aiTitel ?? '';   // AI-mærket: lille pille med aria-label og title
+      stillTag!.classList.toggle('ai-mark', ai);
+      if (ai) { stillTag!.setAttribute('role', 'img'); stillTag!.setAttribute('aria-label', titel); stillTag!.title = titel; }
+      else { stillTag!.removeAttribute('role'); stillTag!.removeAttribute('aria-label'); stillTag!.removeAttribute('title'); }
+    }
     stage?.classList.toggle('wow', wow && !!STILL_M[cur]);
     links();
   }

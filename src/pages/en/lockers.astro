@@ -10,6 +10,7 @@
 // Sagsnavne højst 3 gange i den synlige tekst (scripts/lint-web-copy.py --dist): billedtekster bærer ikke sagsnavnet.
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import AiMaerke from '../../components/AiMaerke.astro';
 import { cdn } from '../../lib/img';
 import { morkhoj } from '../../lib/catalog';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
@@ -307,9 +308,9 @@ const jsonLd = [
       </div>
       <div class="cd-gallery rv">
         {visuals.map((v) => v.href ? (
-          <a class="gfig" href={v.href} style="cursor:pointer"><img src={cdn(v.src, 800)} alt={v.alt} loading="lazy" decoding="async" /><span class="img-tag"><b>3D visualisation</b>{v.cap}</span></a>
+          <a class="gfig" href={v.href} style="cursor:pointer"><img src={cdn(v.src, 800)} alt={v.alt} loading="lazy" decoding="async" /><AiMaerke lang="en" />{v.cap && <span class="img-tag">{v.cap}</span>}</a>
         ) : (
-          <figure class="gfig" style="cursor:default"><img src={cdn(v.src, 800)} alt={v.alt} loading="lazy" decoding="async" /><figcaption class="img-tag"><b>3D visualisation</b>{v.cap}</figcaption></figure>
+          <figure class="gfig" style="cursor:default"><img src={cdn(v.src, 800)} alt={v.alt} loading="lazy" decoding="async" /><AiMaerke lang="en" />{v.cap && <figcaption class="img-tag">{v.cap}</figcaption>}</figure>
         ))}
       </div>
     </div></section>

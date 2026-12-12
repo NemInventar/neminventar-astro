@@ -18,7 +18,8 @@ import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
 import type { WebLanding, WebCase, WebProduct, WebColor, WebImage } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
-import { famOf, famNavn, typeBillede, fotoTag, imgLabel } from '../../lib/catalog';
+import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi } from '../../lib/catalog';
+import AiMaerke from '../AiMaerke.astro';
 import { translationsOf } from '../../lib/guides-i18n';
 import { side, kontaktMedEmne, designerSprog } from '../../lib/stier';
 import {
@@ -210,7 +211,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       {hero && (
         <figure class="guide-hero" data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
           <img class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1600)} alt={hero.alt} fetchpriority="high" />
-          <figcaption class="img-tag"><b>{label(hero.kind)}</b>{hero.caption}</figcaption>
+          {erAi(hero.kind) && <AiMaerke lang={lang} />}
+          {(!erAi(hero.kind) || hero.caption) && <figcaption class="img-tag">{!erAi(hero.kind) && <b>{label(hero.kind)}</b>}{hero.caption}</figcaption>}
         </figure>
       )}
       {page.highlights?.length > 0 && (
@@ -247,7 +249,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {images.slice(1).map((im) => (
             <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={im.caption ?? undefined}>
               <img src={cdn(im.src, 800)} alt={im.alt} loading="lazy" decoding="async" />
-              <figcaption class="img-tag"><b>{label(im.kind)}</b>{im.caption}</figcaption>
+              {erAi(im.kind) && <AiMaerke lang={lang} />}
+              {(!erAi(im.kind) || im.caption) && <figcaption class="img-tag">{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}</figcaption>}
             </figure>
           ))}
         </div>
@@ -262,7 +265,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {hero && (
             <figure class="pd-main lp-fig" data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
               <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} alt={hero.alt} fetchpriority="high" />
-              <span class="ptag" id="main-tag">{label(hero.kind)}</span>
+              {erAi(hero.kind) ? <AiMaerke lang={lang} id="main-tag" /> : <span class="ptag" id="main-tag">{label(hero.kind)}</span>}
               <figcaption id="main-cap" class="img-tag">{hero.caption}</figcaption>
             </figure>
           )}
@@ -295,7 +298,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               {im.pris && im.href && <a class="ptag lp-byg" href={im.href} data-geks="annoncebillede" data-side={sideNavn}>{T.tilsvarende}</a>}
               {/* Joachim 13-11-2026: billeder uden pris skal sige, at man beder om en pris */}
               {!ex && !im.pris && im.kind === 'visualisering' && <a class="ptag lp-byg" href={`${base}${kontaktMedEmne(lang, `${page.nav_label}: ${im.caption ?? ''}`)}`}>{T.faaPris}</a>}
-              <figcaption class="img-tag"><b>{label(im.kind)}</b><span>{im.caption}{im.pris && <em> · {im.pris}</em>}</span></figcaption>
+              {erAi(im.kind) && <AiMaerke lang={lang} />}
+              {(!erAi(im.kind) || im.caption || im.pris) && <figcaption class="img-tag">{!erAi(im.kind) && <b>{label(im.kind)}</b>}<span>{im.caption}{im.pris && <em> · {im.pris}</em>}</span></figcaption>}
             </figure>
           ); })}
         </div>
@@ -389,7 +393,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       </div>
       <div class="types all rv">
         {relProducts.map((p) => { const im = typeBillede(p, colors); return (
-          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} tag={fotoTag(im.foto, lang)} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} slug={p.slug} />
+          <ProductCard name={p.name} href={`${base}${typeHref(lang, p.slug)}`} img={im.img} pos={im.pos} foto={im.foto} fam={famNavn(famOf(p), lang)} desc={p.intro ?? p.short_description ?? ''} lang={lang} slug={p.slug} />
         ); })}
       </div>
     </div></section>
@@ -469,7 +473,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-billeder{margin-top:28px}
     .lp-note{margin-top:16px;font-size:15px;color:var(--muted);max-width:80ch}
     .lp-note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
-    @media(max-width:680px){.lp-billeder .img-tag span{display:none}.lp-billeder .img-tag b{margin-right:0}.lp-byg{display:none}}
+    @media(max-width:680px){.lp-billeder .img-tag span{display:none}.lp-billeder .img-tag b{margin-right:0}.lp-billeder .img-tag:not(:has(b)){display:none}.lp-byg{display:none}}
     .lp-byg{left:auto;right:12px;color:var(--ink);pointer-events:auto}
     .lp-facts.three{margin-top:28px}
     .lp-tekst{padding-top:0}
