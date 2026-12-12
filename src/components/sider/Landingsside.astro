@@ -37,6 +37,12 @@ const cases = en ? sagerPaaEngelsk(Astro.props.cases).filter((c) => harSagEn(c.s
 const products = en ? produkterPaaEngelsk(Astro.props.products).filter((p) => harTypeEn(p.slug)) : Astro.props.products;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
+// Lockerberegneren med "Få overslaget på mail" står på alle sider, hvor beregnerens rumtyper (elev, standard, høj,
+// personale) passer (12-12-2026, lead magnet-planen nr. 3). Kun dansk, indtil beregneren og overslaget er oversat.
+const LOCKERBEREGNER_SIDER = new Set([
+  'lockers', 'hvad-koster-lockers', 'omklaedningsskabe', 'omklaedning', 'lockers-til-kontor',
+  'lockers-til-hotel-spa-og-fitness', 'lockers-til-arkitekter',
+]);
 // hreflang: den engelske udgave (oversat, håndskrevet eller guide) og guidernes tyske udgave.
 const enSti = landingEnSti(daPage.slug);
 const sprog = [
@@ -318,7 +324,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
-  {!en && (page.slug === 'lockers' || page.slug === 'hvad-koster-lockers') && <Lockerberegner />}
+  {!en && LOCKERBEREGNER_SIDER.has(daPage.slug) && <Lockerberegner />}
 
   {eks.length > 0 && (
     <section class="sec" id="designer"><div class="wrap">
