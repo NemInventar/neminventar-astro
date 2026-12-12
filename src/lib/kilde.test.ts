@@ -1,7 +1,7 @@
 // node --test src/lib/kilde.test.ts  (Node 24: TypeScript køres direkte)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { foersteBesoeg, mailtoMedEmne, medKilde, medKildeTilKontakt, sideMedKilde, KILDE_SVAR } from './kilde.ts';
+import { foersteBesoeg, mailtoMedEmne, medKilde, medKildeTilSide, sideMedKilde, KILDE_SVAR } from './kilde.ts';
 
 function lager() {
   const m = new Map<string, string>();
@@ -94,19 +94,37 @@ test('mailto får emne, eksisterende emne bevares', () => {
 
 // 22-10-2026: annonceklikkeren, der går fra en landingsside videre til /kontakt/, skal have kilden med
 const SIDE = 'https://neminventar.dk/garderobeskab/';
-test('medKildeTilKontakt: links til /kontakt på sitet får annoncens utm_* og klik-id\'er', () => {
-  assert.equal(medKildeTilKontakt('/kontakt?emne=Garderobeskab', ANNONCE, SIDE), '/kontakt?emne=Garderobeskab&utm_source=google_ads&utm_medium=cpc&utm_campaign=skoler&gclid=EAIaIQ');
-  assert.equal(medKildeTilKontakt('/kontakt/', '?utm_source=google_ads', SIDE), '/kontakt/?utm_source=google_ads');
-  assert.equal(medKildeTilKontakt('https://neminventar.dk/kontakt', '?gclid=a', SIDE), 'https://neminventar.dk/kontakt?gclid=a');
-  assert.equal(medKildeTilKontakt('/kontakt?utm_source=mail', ANNONCE, SIDE), '/kontakt?utm_source=mail&utm_medium=cpc&utm_campaign=skoler&gclid=EAIaIQ', 'eksisterende parametre røres ikke');
-  assert.equal(medKildeTilKontakt('/kontakt#send', '?gclid=a', SIDE), '/kontakt?gclid=a#send', 'før ankeret');
+const AD = 'utm_source=google_ads&utm_medium=cpc&utm_campaign=skoler&gclid=EAIaIQ';
+test('medKildeTilSide: links til /kontakt på sitet får annoncens utm_* og klik-id\'er', () => {
+  assert.equal(medKildeTilSide('/kontakt?emne=Garderobeskab', ANNONCE, SIDE), `/kontakt?emne=Garderobeskab&${AD}`);
+  assert.equal(medKildeTilSide('/kontakt/', '?utm_source=google_ads', SIDE), '/kontakt/?utm_source=google_ads');
+  assert.equal(medKildeTilSide('https://neminventar.dk/kontakt', '?gclid=a', SIDE), 'https://neminventar.dk/kontakt?gclid=a');
+  assert.equal(medKildeTilSide('/kontakt#send', '?gclid=a', SIDE), '/kontakt?gclid=a#send', 'før ankeret');
 });
-test('medKildeTilKontakt lader alt andet være', () => {
-  for (const h of ['/garderobeskab/', '/kontakt-os/', '/kontakter', 'mailto:tilbud@neminventar.dk', 'tel:+4542422684', '#send', '',
-    'https://evil.example/kontakt', 'https://neminventar.dk.evil.example/kontakt', 'kontakt', `${D}?p=locker`])
-    assert.equal(medKildeTilKontakt(h, ANNONCE, SIDE), h, h);
-  assert.equal(medKildeTilKontakt('/kontakt', '', SIDE), '/kontakt', 'ingen kilde på siden');
-  assert.equal(medKildeTilKontakt('/kontakt', '?foo=1', SIDE), '/kontakt');
+test('medKildeTilSide: ALLE interne sidelinks får kilden med (12-12-2026)', () => {
+  assert.equal(medKildeTilSide('/omklaedningsskabe/', ANNONCE, SIDE), `/omklaedningsskabe/?${AD}`, 'rod-relativt');
+  assert.equal(medKildeTilSide('../projekter/hou/', '?gclid=a', SIDE), '../projekter/hou/?gclid=a', 'relativt regnet fra siden');
+  assert.equal(medKildeTilSide('https://neminventar.dk/', '?gclid=a', SIDE), 'https://neminventar.dk/?gclid=a', 'forsiden');
+  assert.equal(medKildeTilSide('/en/lockers/', '?gclid=a', SIDE), '/en/lockers/?gclid=a');
+  assert.equal(medKildeTilSide('/lockers/?t=1', '?gclid=a&utm_source=x', SIDE), '/lockers/?t=1&gclid=a&utm_source=x');
+  assert.equal(medKildeTilSide('/lockers/#beregner', '?gclid=a', SIDE), '/lockers/?gclid=a#beregner', 'ankeret bliver bagest');
+  assert.equal(medKildeTilSide('/garderobeskab/?x=1#top', '?gclid=a', SIDE), '/garderobeskab/?x=1&gclid=a#top', 'anden query på samme sti er ikke et rent anker');
+});
+test('medKildeTilSide: eksisterende parametre beholder deres egen værdi', () => {
+  assert.equal(medKildeTilSide('/lockers/?utm_source=mail', ANNONCE, SIDE), '/lockers/?utm_source=mail&utm_medium=cpc&utm_campaign=skoler&gclid=EAIaIQ');
+  assert.equal(medKildeTilSide('/lockers/?gclid=egen&utm_source=mail&utm_medium=x&utm_campaign=y', ANNONCE, SIDE), '/lockers/?gclid=egen&utm_source=mail&utm_medium=x&utm_campaign=y');
+});
+test('medKildeTilSide lader mailto, tel, javascript, andre domæner og rene anker være', () => {
+  for (const h of ['mailto:tilbud@neminventar.dk', 'tel:+4542422684', 'javascript:void(0)', '#send', '#', '', '/garderobeskab/#beregner', 'https://neminventar.dk/garderobeskab/#x',
+    'https://evil.example/kontakt', 'https://neminventar.dk.evil.example/kontakt', '//evil.example/x', 'http://neminventar.dk/lockers/', `${D}?p=locker`, 'https://neminventar.dk:8443/x'])
+    assert.equal(medKildeTilSide(h, ANNONCE, SIDE), h, h);
+  assert.equal(medKildeTilSide('/kontakt', '', SIDE), '/kontakt', 'ingen kilde på siden');
+  assert.equal(medKildeTilSide('/lockers/', '?foo=1&sporing=2', SIDE), '/lockers/', 'kun utm_* og klik-id');
+});
+test('designer-links opfører sig som før i den samlede kæde', () => {
+  const kaede = (h: string) => medKildeTilSide(medKilde(h, ANNONCE), ANNONCE, SIDE);
+  assert.equal(kaede(`${D}?p=locker#t`), `${D}?p=locker&${AD}#t`);
+  assert.equal(kaede(`${D}?utm_source=eget`), `${D}?utm_source=eget&utm_medium=cpc&utm_campaign=skoler&gclid=EAIaIQ`);
 });
 test('sideMedKilde: siden med utm først og klik-id sidst, højst 200 tegn', () => {
   assert.equal(sideMedKilde('/garderobeskab/', ''), '/garderobeskab/');

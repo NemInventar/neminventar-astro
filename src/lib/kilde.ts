@@ -3,8 +3,10 @@
 // samtykke-banner; samme beslutning som i CallbackForm). Browseren kalder derfor foersteBesoeg() UDEN lager:
 // kilden er den eksterne side, der sendte besøgeren til den side, formularen står på. Kom de via en intern
 // side, er den tom, og "Hvor fandt I os?" (KILDE_SVAR) er reserven. Lager-parameteren findes kun til test.
-// Annoncer (Google Ads, Meta): utm_* og klik-id'erne bæres videre til designeren (designer.neminventar.dk) i selve
-// linket (medKilde), ikke på enheden — ellers er de væk, når besøgeren åbner designeren.
+// Annoncer (Google Ads, Meta): utm_* og klik-id'erne bæres videre i selve det link, besøgeren klikker på, ikke på
+// enheden — ellers er de væk ved næste side. Det gælder links til designeren (designer.neminventar.dk, medKilde) og
+// til HVER side på sitet selv (medKildeTilSide): en annonceklikker bladrer ofte (landingsside → anden side → /kontakt/),
+// og formularen læser kun sin egen adresse. Linket rettes i klik-øjeblikket; intet skrives til enheden.
 // Ingen Astro-imports: testes med node --test.
 
 export const KILDE_SVAR = ['Google', 'ChatGPT eller anden AI', 'Anbefaling', 'LinkedIn', 'Vi har arbejdet sammen før', 'Andet'] as const;
@@ -74,14 +76,17 @@ function tilfoej(href: string, u: URL, search: string): string {
   return foer + sep + nye.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&') + efter;
 }
 
-// Kontaktsiden på samme site (22-10-2026): går en annonceklikker fra en landingsside videre til /kontakt/ ("send os en
-// skitse", "Få en pris"), skal annoncens utm_* og klik-id'er med i linket — ellers står henvendelsen uden kilde, for
-// formularen læser kun sin egen adresse. Kun links til /kontakt på samme origin (også relative, regnet fra siden =
-// location.href); alt andet uændret.
-export function medKildeTilKontakt(href: string, search: string, side: string): string {
-  let u: URL, origin: string;
-  try { origin = new URL(side).origin; u = new URL(href, side); } catch { return href; }
-  if (!href || u.origin !== origin || !/^\/kontakt\/?$/.test(u.pathname)) return href;   // også mailto:, tel:, andre domæner
+// Alle sider på samme site (12-12-2026; først kun /kontakt, 22-10-2026): en annonceklikker går sjældent direkte fra
+// landingssiden til /kontakt/ — de bladrer først (anden landingsside, menuen, en case). Formularen læser kun sin egen
+// adresse, så utm_* og klik-id'erne skal følge med på HVERT led af vejen, ellers står henvendelsen uden kilde. Gælder
+// ethvert link til en side på samme origin (også relative, regnet fra siden = location.href). Uændret: mailto:, tel:,
+// javascript:, andre domæner, rene anker på samme side ("#x") og parametre, linket allerede har. Ankeret bliver bagest.
+export function medKildeTilSide(href: string, search: string, side: string): string {
+  let u: URL, s: URL;
+  try { s = new URL(side); u = new URL(href, side); } catch { return href; }
+  if (!href || u.origin !== s.origin || !/^https?:$/.test(u.protocol)) return href; // også mailto:, tel:, javascript:, andre domæner
+  if (href.startsWith('#')) return href; // rent anker ("#x", "#")
+  if (u.pathname === s.pathname && u.search === s.search && href.includes('#')) return href; // rent anker, skrevet med stien
   return tilfoej(href, u, search);
 }
 
@@ -103,13 +108,13 @@ export function hentKilde(): Attribution {
 // Browser: retter href på et link til designeren i klik-øjeblikket. Det skal ske her og ikke ved indlæsning, fordi
 // linkene skifter undervejs ([slug].astro skifter hovedknappens href, når man skifter billede, og HeroPaths sætter
 // designerens permalink). Browseren læser href, når klikket er færdigbehandlet, så rettelsen når med.
-// Også links til /kontakt på sitet selv (medKildeTilKontakt, 22-10-2026).
+// Også links til alle andre sider på sitet selv (medKildeTilSide, 12-12-2026), så kilden overlever hele vejen til formularen.
 function rettDesignerLink(e: Event): void {
   if (!location.search) return;
   const a = (e.target as Element | null)?.closest?.('a[href]');
   if (!a) return;
   const href = a.getAttribute('href') || '';
-  const ny = medKildeTilKontakt(medKilde(href, location.search), location.search, location.href);
+  const ny = medKildeTilSide(medKilde(href, location.search), location.search, location.href);
   if (ny !== href) a.setAttribute('href', ny);
 }
 
