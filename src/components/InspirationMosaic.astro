@@ -11,6 +11,7 @@ import { INSPIRATION, designerLink } from '../lib/forside';
 import { varianterAf, prisHref, variantTilbud } from '../lib/varianter';
 import { typeHref, kuloerNavn } from '../lib/engelsk';
 import { designerSprog } from '../lib/stier';
+import AiMaerke from './AiMaerke.astro';   // lille "AI" i hjørnet (12-12-2026), afløser "Visualisering"-boksen
 // lang: den engelske forside (typer og kulører kommer på engelsk fra Forside.astro)
 interface Props { products: WebProduct[]; colors: WebColor[]; lang?: 'da' | 'en' }
 const { products, colors, lang = 'da' } = Astro.props;
@@ -32,7 +33,7 @@ const tiles = INSPIRATION.map((t) => {
   {tiles.map((t) => (
     <figure class={`mt w${t.w}`}>
       <a class="mt-img" href={t.href} aria-label={`${t.navn}, ${t.label.toLowerCase()}`}><img src={cdn(t.img, t.w === 8 ? 1400 : 800)} alt={`${t.navn} ${en ? 'in' : 'i'} ${t.label.toLowerCase()}`} loading="lazy" decoding="async" /></a>
-      <span class="tagv">{en ? 'Visualisation' : 'Visualisering'}</span>
+      <AiMaerke lang={lang} />
       <figcaption>
         <div><b>{t.navn}</b><span>{t.label}</span></div>
         <a class="mt-cta" href={t.cta.href} data-variant={t.cta.variant}>{t.cta.l} <span aria-hidden="true">→</span></a>
@@ -48,7 +49,6 @@ const tiles = INSPIRATION.map((t) => {
   .mt-img{position:absolute;inset:0;display:block}
   .mt-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .mt:hover .mt-img img{transform:scale(1.035)}
-  .tagv{position:absolute;left:12px;top:12px;font-size:11px;font-weight:600;letter-spacing:.06em;background:rgba(250,248,243,.92);color:var(--ink);border-radius:999px;padding:4px 10px;pointer-events:none}
   figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(180deg,rgba(23,20,14,0),rgba(23,20,14,.72));color:#F7F2E8;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;pointer-events:none}
   figcaption b{font-family:'Archivo',sans-serif;font-size:17px;font-weight:700;display:block}
   figcaption span{font-size:13px;color:#E3D9C7}
