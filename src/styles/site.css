@@ -981,6 +981,7 @@ footer a:hover{color:var(--ink)}
 .pd-spec .chips span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;background:#fff;color:var(--ink)}
 .pd-made{margin-top:22px;font-size:14px;color:var(--muted)}
 .pd-made b{color:var(--ink);font-weight:600}
+.pd-made .pd-ex{font-size:12.5px;color:var(--muted)}
 .pd .detail-cta{margin-top:16px}
 .pd-designer{margin-top:28px;display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px dashed #CDC3AE;border-radius:14px;font-size:14px;color:var(--muted)}
 .pd-designer .soon{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);border:1px solid rgba(162,101,42,.4);border-radius:999px;padding:3px 8px;flex:none}
