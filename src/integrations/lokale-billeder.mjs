@@ -24,8 +24,15 @@
 //   4. Cache mellem builds i .cache/lokale-billeder (actions/cache i CI). Hvert billede genvalideres med ETag
 //      (Supabase svarer 304), så et udskiftet billede kommer med ved næste build.
 //
+//   5. Lokale billeder (13-12-2026): fotos i public/ (Mørkhøj, mobilskabet, designerens eksempler …) blev serveret som
+//      originaler på op til 730 KB og trak mobilhastigheden ned på annoncesiderne (/mobilskab/: LCP 6,2 s i Lighthouse).
+//      cdn() sætter ?w=<bredde> på en lokal sti; her skaleres filen fra dist med de samme regler (webp på siden,
+//      originalformat i meta og JSON-LD) til dist/_b/<beskrivelse>-<id>-w<bredde>.<ext>. Originalen bliver liggende på
+//      sin gamle adresse. Lokale AI-renders (AI_LOKALE) mærkes også i den skalerede fil; rigtige fotos mærkes aldrig.
+//      Cache i .cache/lokale-billeder/lokal efter filens indhold.
+//
 // Fejler en hentning, peger URL'en på originalen hos Supabase (object, aldrig render/image), og der skrives en
-// advarsel. Buildet fejler ALDRIG på grund af et billede.
+// advarsel. Fejler et lokalt billede, bliver ?w=-adressen stående (originalen vises). Buildet fejler ALDRIG på grund af et billede.
 // Slå det hele fra med LOKALE_BILLEDER=0.
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
@@ -75,6 +82,55 @@ export function findUrler(tekst, ext) {
 }
 
 const sha1 = (s) => createHash('sha1').update(s).digest('hex');
+
+// Lokal billedsti med bredde fra cdn(): /billeder/x.jpg?w=800 (evt. &q=60), relativ eller med sitets domæne foran.
+// Supabase' ?width= matches ikke (kræver ?w=). Andre domæner springes over i findLokale.
+const LOKAL_RE = /(?:https?:\/\/[a-z0-9.-]+(?::\d+)?)?\/(?:[A-Za-z0-9_.~%-]+\/)*[A-Za-z0-9_.~%-]+\.(?:jpe?g|png|webp)\?w=\d+(?:&(?:amp;|#38;)?q=\d+)?/gi;
+
+/**
+ * Finder lokale billedstier med ?w= i en tekst. Returnerer [{ start, end, raa, sti, width, quality, kilde, absolut, format }];
+ * sti er relativ til dist (uden base), kilde = 'lokal:<sti>'. Samme regler for absolut/format som findUrler.
+ */
+export function findLokale(tekst, ext, { site, base = '/' } = {}) {
+  const html = ext === '.html';
+  const absOmraader = [];
+  if (html) for (const m of tekst.matchAll(ABS_RE)) absOmraader.push([m.index, m.index + m[0].length]);
+  const data = ext === '.json' || ext === '.xml' || ext === '.txt' || ext === '.webmanifest';
+  const rod = base.endsWith('/') ? base : base + '/';
+  const vaert = site ? new URL(site).host : null;
+  const fund = [];
+  for (const m of tekst.matchAll(LOKAL_RE)) {
+    const raa = m[0];
+    let u;
+    try { u = new URL(raa.replace(/&amp;|&#38;/g, '&'), site ?? 'http://lokal.invalid'); } catch { continue; }
+    if (/^https?:/i.test(raa) && (!vaert || u.host !== vaert)) continue; // andre domæner røres ikke
+    if (!u.pathname.startsWith(rod)) continue;
+    let sti;
+    try { sti = decodeURIComponent(u.pathname.slice(rod.length)); } catch { continue; }
+    if (!sti || sti.split('/').some((d) => d === '..' || d === '.') || sti.startsWith(MAPPE + '/')) continue;
+    const width = Number(u.searchParams.get('w'));
+    if (!(width > 0)) continue;
+    const quality = Math.min(100, Number(u.searchParams.get('q')) || 72);
+    const start = m.index;
+    const iAbs = absOmraader.some(([a, b]) => start >= a && start < b);
+    fund.push({
+      start, end: start + raa.length, raa, sti, width, quality, kilde: `lokal:${sti}`,
+      absolut: iAbs || data,
+      format: iAbs || ext === '.xml' || ext === '.txt' ? 'org' : 'web',
+    });
+  }
+  return fund;
+}
+
+/** Filnavn for et skaleret lokalt billede: <beskrivelse>-<id>-w<bredde>[-<q-hash>].<ext>, id fra stien (stabilt). */
+export function lokaltFilnavn(sti, width, quality, ext, stem) {
+  const id = sha1(`lokal:${sti}`).slice(0, 8);
+  const s = stem || beskrivStem(path.posix.basename(sti).replace(/\.[^.]+$/, '')) || 'billede';
+  return `${s}-${id}-w${width}${quality === 72 ? '' : '-' + sha1(`quality=${quality}`).slice(0, 6)}.${ext}`;
+}
+
+const erAiLokal = (sti) => AI_LOKALE.some((m) => sti.startsWith(m + '/'));
+const lokalNoegle = (x) => `${x.format}|${x.sti}|${x.width}|${x.quality}`;
 
 export function slug(s) {
   return s.toLowerCase()
@@ -142,14 +198,15 @@ export function sideNavn(rel) {
  */
 export function beskrivelser(filer) {
   const best = new Map(); // kilde → { rang, stem }
-  for (const { rel, tekst, fund } of filer) {
+  for (const { rel, tekst, fund, lokal = [] } of filer) {
     if (path.extname(rel).toLowerCase() !== '.html') continue;
     const fremmed = /^(?:en|de)\//.test(rel.replace(/\\/g, '/')) ? 1 : 0;
-    for (const x of fund) {
-      const kilde = kildeAf(x.url);
+    for (const x of [...fund, ...lokal]) {
+      const kilde = x.kilde ?? kildeAf(x.url);
       const alt = beskrivStem(altVed(tekst, x.start, x.end) ?? '');
-      const kandidat = alt.length >= 8 ? { rang: fremmed, stem: alt } : { rang: 2 + fremmed, stem: beskrivStem(sideNavn(rel)) };
-      if (!kandidat.stem) continue;
+      // Lokale billeder uden brugbar alt beholder deres eget filnavn (allerede beskrivende), ikke sidens navn.
+      const kandidat = alt.length >= 8 ? { rang: fremmed, stem: alt } : x.sti ? null : { rang: 2 + fremmed, stem: beskrivStem(sideNavn(rel)) };
+      if (!kandidat?.stem) continue;
       const g = best.get(kilde);
       if (!g || kandidat.rang < g.rang) best.set(kilde, kandidat);
     }
@@ -278,20 +335,26 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
   const nu = new Date().toISOString();
   const filer = [];
   const jobs = new Map(); // `${format}|${url}` → { url, format, fil? }
+  const lokaleJobs = new Map(); // lokalNoegle → { sti, width, quality, format, nyFil? }
   for await (const f of filerI(dist)) {
     const ext = path.extname(f).toLowerCase();
     const tekst = await fs.readFile(f, 'utf8');
     const fund = findUrler(tekst, ext);
-    if (!fund.length) continue;
-    filer.push({ f, rel: path.relative(dist, f), tekst, fund });
+    const lokal = findLokale(tekst, ext, { site, base });
+    if (!fund.length && !lokal.length) continue;
+    filer.push({ f, rel: path.relative(dist, f), tekst, fund, lokal });
     for (const x of fund) {
       const k = `${x.format}|${x.url}`;
       if (!jobs.has(k)) jobs.set(k, { url: x.url, format: x.format });
     }
+    for (const x of lokal) {
+      const k = lokalNoegle(x);
+      if (!lokaleJobs.has(k)) lokaleJobs.set(k, { sti: x.sti, width: x.width, quality: x.quality, format: x.format });
+    }
   }
   filer.sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0)); // stabile filnavne, uanset readdir-rækkefølgen
   const maerkede = await maerkLokaleAi(dist);
-  if (!jobs.size) { log.info('lokale-billeder: ingen Supabase-billeder i dist'); return { jobs: 0, lokaleAi: maerkede }; }
+  if (!jobs.size && !lokaleJobs.size) { log.info('lokale-billeder: ingen Supabase-billeder i dist'); return { jobs: 0, lokaleAi: maerkede }; }
   const beskr = beskrivelser(filer);
 
   const filmappe = path.join(cache, 'filer');
@@ -352,14 +415,56 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
     }
   });
 
+  // Lokale billeder (public/ → dist/<sti>): skaleres fra filen i dist, cache efter indhold + bredde + format.
+  const lokalCache = path.join(cache, 'lokal');
+  await fs.mkdir(lokalCache, { recursive: true });
+  const lokalBrugt = new Set();
+  const tl = { jobs: lokaleJobs.size, skaleret: 0, fraCache: 0, fejl: 0, foer: 0, efter: 0 };
+  await pulje([...lokaleJobs.values()], SAMTIDIGE, async (job) => {
+    try {
+      const ext0 = path.extname(job.sti).slice(1).toLowerCase();
+      const type0 = TYPE_AF_EXT[ext0];
+      if (!type0) throw new Error(`ukendt billedtype .${ext0}`);
+      const org = await fs.readFile(path.join(dist, ...job.sti.split('/')));
+      const ai = erAiLokal(job.sti);
+      const outExt = job.format === 'web' ? 'webp' : ext0 === 'jpeg' ? 'jpg' : ext0;
+      const cfil = `${sha1(org)}-w${job.width}-q${job.quality}-${job.format}${ai ? '-ai' : ''}.${outExt}`;
+      let data;
+      try { data = await fs.readFile(path.join(lokalCache, cfil)); tl.fraCache++; }
+      catch {
+        const s = await skaler(org, type0, { width: job.width, resize: 'contain', quality: job.quality }, job.format);
+        data = ai ? maerkAi(s.data, s.type) : s.data;
+        const tmp = path.join(lokalCache, `${cfil}.${process.pid}.${Math.random().toString(36).slice(2)}.tmp`);
+        await fs.writeFile(tmp, data);
+        await fs.rename(tmp, path.join(lokalCache, cfil));
+        tl.skaleret++;
+      }
+      lokalBrugt.add(cfil);
+      const nyFil = lokaltFilnavn(job.sti, job.width, job.quality, outExt, beskr.get(`lokal:${job.sti}`));
+      await fs.writeFile(path.join(ud, nyFil), data);
+      tl.foer += org.length; tl.efter += data.length;
+      job.nyFil = nyFil; // først nu må adressen skrives om
+    } catch (e) {
+      tl.fejl++;
+      log.warn(`lokale-billeder: ADVAR lokalt billede beholder ?w=-adressen, originalen vises (${e?.message ?? e}): /${job.sti}`);
+    }
+  });
+  for (const e of await fs.readdir(lokalCache)) if (!lokalBrugt.has(e)) await fs.rm(path.join(lokalCache, e), { force: true });
+
   // Størrelse af det, der ligger i dist/_b
   for (const e of await fs.readdir(ud)) tal.bytes += (await fs.stat(path.join(ud, e))).size;
 
   const rod = base.endsWith('/') ? base : base + '/';
   const absRod = site ? new URL(rod, site).href : null;
   let omskrevet = 0, filerRettet = 0;
-  for (const { f, tekst, fund } of filer) {
-    const ny = erstat(tekst, fund, (x) => {
+  for (const { f, tekst, fund, lokal } of filer) {
+    const ny = erstat(tekst, [...fund, ...lokal], (x) => {
+      if (x.sti) {
+        const lj = lokaleJobs.get(lokalNoegle(x));
+        if (!lj?.nyFil) return null;
+        omskrevet++;
+        return (x.absolut && absRod ? absRod : rod) + MAPPE + '/' + lj.nyFil;
+      }
       const job = jobs.get(`${x.format}|${x.url}`);
       if (!job?.fil) {
         // Fejlet: originalen hos Supabase frem for render/image, så ingen besøgende bruger af transform-kvoten
@@ -391,8 +496,10 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
     `dist/${MAPPE} ${(tal.bytes / 1048576).toFixed(1)} MB (hvert billede under to navne: beskrivende + gammelt)`);
   log.info(`lokale-billeder: ${tal.aiMaerket} filer + ${maerkede} lokale AI-billeder mærket med IPTC DigitalSourceType` +
     (sitemap ? ` · billed-sitemap: ${sitemap.billeder} billeder på ${sitemap.sider} sider i ${sitemap.filer} sitemap-filer` : ''));
+  log.info(`lokale-billeder: ${tl.jobs} lokale billedvarianter (public/) — ${tl.skaleret} skaleret, ${tl.fraCache} fra cache, ` +
+    `${tl.fejl} fejlede · ${(tl.foer / 1048576).toFixed(1)} MB originaler → ${(tl.efter / 1048576).toFixed(1)} MB`);
   if (fejlede.length) log.warn(`lokale-billeder: ${fejlede.length} billeder bliver hentet fra Supabase (se ADVAR ovenfor)`);
-  return { jobs: jobs.size, ...tal, omskrevet, filerRettet, fejlede, lokaleAi: maerkede, sitemap };
+  return { jobs: jobs.size, ...tal, omskrevet, filerRettet, fejlede, lokaleAi: maerkede, sitemap, lokale: tl };
 }
 
 /** Mærker lokale AI-renders i dist (public/billeder/designer-eksempler, forside/) — lossless. Returnerer antal filer. */

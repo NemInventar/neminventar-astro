@@ -13,6 +13,7 @@ import PRISER from '../data/designer-eksempler-priser.json';
 import { eksempelLink as eksempelLinkDa } from '../lib/forside';
 import { designerSprog } from '../lib/stier';
 import { EKSEMPEL_EN } from '../lib/engelsk';
+import { cdn } from '../lib/img';
 
 // lang 'en': titel og tekst fra src/data/engelsk/eksempler.json; et eksempel uden engelsk tekst vises ikke på engelsk.
 // sted = knapper efter rummet i stedet for produktet ("rum" i designer-eksempler.json: skolegang, kontor, omklædning …),
@@ -21,7 +22,6 @@ interface Props { ids?: string[]; side?: string; overskrift?: 'h2' | 'h3'; filte
 const { ids, side, overskrift = 'h2', filter = false, sted = false, lang = 'da' } = Astro.props;
 const en = lang === 'en';
 const H = overskrift;
-const base = import.meta.env.BASE_URL;
 const eksempelLink = (e: Parameters<typeof eksempelLinkDa>[0]) => designerSprog(eksempelLinkDa(e), lang);
 const NAVN: Record<string, string> = en
   ? { hoejskab: 'Tall cabinet', baenk: 'Bench', locker: 'Lockers', akustik: 'Acoustics' }
@@ -46,7 +46,8 @@ const alleEks = en ? EKS.filter((e) => EKSEMPEL_EN[e.id]).map((e) => ({ ...e, ..
 const liste = ids
   ? ids.map((id) => alleEks.find((e) => e.id === id)).filter((e): e is (typeof EKS)[number] => Boolean(e))
   : [...alleEks].sort((a, b) => PRODUKTER.indexOf(a.produkt) - PRODUKTER.indexOf(b.produkt) || (PRIS[b.id]?.ex ?? 0) - (PRIS[a.id]?.ex ?? 0));
-const billede = (id: string) => `${base}billeder/designer-eksempler/${id}.jpg`;
+// Kortene er 300–420 px brede: 800 px webp fra buildet (lib/img.ts cdn), ikke originalen på 1200 px (13-12-2026).
+const billede = (id: string) => cdn(`/billeder/designer-eksempler/${id}.jpg`, 800);
 const kr = new Intl.NumberFormat(en ? 'en-GB' : 'da-DK', { maximumFractionDigits: 0 });
 const antal = (p: string) => liste.filter((e) => e.produkt === p).length;
 // rummene i den rækkefølge, de først optræder på siden; knaptekst og anker pr. rum
