@@ -25,7 +25,7 @@ import { translationsOf } from '../../lib/guides-i18n';
 import { side, kontaktMedEmne, designerSprog } from '../../lib/stier';
 import {
   landingPaaEngelsk, sagerPaaEngelsk, produkterPaaEngelsk, landingHref, landingEnSti, typeHref, harTypeEn, harSagEn,
-  enHref, enHrefErDansk, EKSEMPEL_EN, type LandingPaaEngelsk,
+  enHref, enHrefErDansk, EKSEMPEL_EN, sagHref, type LandingPaaEngelsk,
 } from '../../lib/engelsk';
 
 interface Props { page: WebLanding; pages: WebLanding[]; cases: WebCase[]; products: WebProduct[]; colors: WebColor[]; lang?: 'da' | 'en' }
@@ -67,6 +67,7 @@ const T = en ? {
   hele: 'The whole catalogue →', saadan: 'How we work', saadanH: ['From 3D model to', 'finished room.'],
   saadanLede: 'We are a joinery firm, and the team are engineers. Every cabinet, bench and niche is built as a 3D model first; the same model gives the drawing for your approval and the parts list for production.',
   tegninger: 'What the drawings look like →', faq: 'Questions and answers', faqH: ['What people often', 'ask us.'], seOgsaa: 'See also:', dansk: '(in Danish)', land: 'Denmark',
+  svar: 'We reply within one working day.',
 } : {
   alt: '← Alt vi laver', konkret: 'Står I med et konkret rum?', konkretP: 'Send tegninger eller mål, så vælger vi materialet sammen med jer og vender tilbage med pris.',
   send: 'Send tegninger eller mål', bygTilsvarende: 'Byg en tilsvarende i designeren →', bygVidere: 'Byg videre på denne i designeren', bygSelv: 'Byg den selv i designeren',
@@ -78,6 +79,7 @@ const T = en ? {
   hele: 'Hele kataloget →', saadan: 'Sådan arbejder vi', saadanH: ['Fra 3D-model til', 'færdigt rum.'],
   saadanLede: 'Vi er et snedkerfirma, og holdet er ingeniører. Hvert skab, hver bænk og hver niche bygges først som 3D-model; samme model giver tegningen til jeres godkendelse og styklisten til produktionen.',
   tegninger: 'Sådan ser tegningerne ud →', faq: 'Spørgsmål og svar', faqH: ['Det bliver vi ofte', 'spurgt om.'], seOgsaa: 'Se også:', dansk: '', land: 'Danmark',
+  svar: 'Vi svarer inden for én arbejdsdag.',
 };
 const label = (kind: string) => imgLabel(kind, lang);
 
@@ -131,6 +133,14 @@ const isSegment = page.kind === 'segment';
 const pick = <X extends { slug: string }>(all: X[], slugs: string[]) =>
   slugs.map((s) => all.find((x) => x.slug === s)).filter((x): x is X => Boolean(x));
 const relCases = pick(cases, page.case_slugs ?? []);
+// Fakta øverst (handoff fd557a2a punkt 3, 13-12-2026): nævner et faktum en sag ("342 lockers … til Mørkhøj Skole"),
+// bliver sagens navn et link til projektsiden, så leverancen kan efterprøves fra første skærm.
+const faktum = (v: string) => {
+  const c = cases.filter((x) => x.name && v.includes(x.name)).sort((a, b) => b.name.length - a.name.length)[0];
+  if (!c) return [{ t: v }];
+  const i = v.indexOf(c.name);
+  return [{ t: v.slice(0, i) }, { t: c.name, href: `${base}${sagHref(lang, c.slug)}` }, { t: v.slice(i + c.name.length) }].filter((g) => g.t);
+};
 const relProducts = pick(products, page.product_slugs ?? []);
 // Billedkort til stederne lige under toppen (src/data/landing-steder.json, Milot 13-12-2026: siderne var svære at finde,
 // når de kun stod som tekstknapper under "Se også"). Titlen er sidens egen nav_label; på engelsk kun sider med engelsk udgave.
@@ -296,6 +306,12 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
             {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
           </div>
+          <p class="lp-svar">{T.svar}</p>
+          {page.highlights?.length > 0 && (
+            <dl class="lp-facts lp-facts-top">
+              {page.highlights.map((h) => (<div><dt>{h.k}</dt><dd>{faktum(h.v).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</dd></div>))}
+            </dl>
+          )}
         </div>
       </div>
 
@@ -335,12 +351,6 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       {images.slice(1).some((im) => im.kind === 'visualisering') && (en
         ? <p class="lp-note" set:html={T.note!(kontaktHref)} />
         : <p class="lp-note">Billederne viser, hvad vi kan bygge. Prisen afhænger af mål, materiale og lås. Står der ingen pris ved et billede, så tryk på "Få pris på denne", eller <a href={kontaktHref}>send os jeres mål</a>.</p>
-      )}
-
-      {page.highlights?.length > 0 && (
-        <dl class="lp-facts three rv">
-          {page.highlights.map((h) => (<div><dt>{h.k}</dt><dd>{h.v}</dd></div>))}
-        </dl>
       )}
 
       {videos.length > 0 && (
@@ -513,6 +523,20 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       .pd .detail-body > h1{order:1}
       .pd .detail-body > .detail-cta{order:2;align-self:stretch;margin-top:20px}
       .pd .detail-body > .lead{order:3;margin-top:24px}
+      .pd .detail-body > .lp-svar{order:2;margin-top:10px}
+      .pd .detail-body > .lp-facts-top{order:4;align-self:stretch}
+    }
+    /* Tillid i første skærm (handoff fd557a2a punkt 3, 13-12-2026): svartiden lige under knapperne og sidens fakta
+       (leverancer, materialer, låse) ved siden af billedet i stedet for under galleriet. Sagens navn linker til projektet. */
+    .lp-svar{margin-top:12px;font-size:14.5px;color:var(--muted)}
+    .lp-facts.lp-facts-top{margin-top:24px}
+    .lp-facts-top div{padding:11px 14px}
+    .lp-facts-top dd{font-size:14px}
+    .lp-facts-top dd a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+    @media(max-width:680px){
+      .lp-facts.lp-facts-top{grid-template-columns:1fr 1fr}
+      .lp-facts.lp-facts-top div:nth-child(odd){border-right:1px solid var(--line)}
+      .lp-facts-top dt{font-size:10.5px}
     }
     .lp-byg{left:auto;right:12px;color:var(--ink);pointer-events:auto}
     .lp-steder{margin-top:56px}
