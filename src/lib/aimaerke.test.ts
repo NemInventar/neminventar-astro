@@ -40,6 +40,19 @@ test('AiMaerke.astro: "Visualisering" (AI_MAERKE) i en lille pille med role, ari
   for (const g of ['../components/HeroPaths.astro', '../components/sider/Typeside.astro']) assert.doesNotMatch(kilde(g), /=== 'AI'|\? 'AI' :|AI_TAG = 'AI'/, g);
 });
 
+test('små billeder (under 240 px): pillen viser kun "AI" (KI på tysk), men er altid synlig og har samme tilgængelige navn', () => {
+  // Joachim 13-12-2026: "Det skal bare ikke fylde hele billedet når det er de der mini ikoner" — mærket bliver mindre, aldrig væk
+  const css = kilde('../styles/site.css');
+  assert.match(css, /^\.ai-mark\.ai-smal\{font-size:0!important/m);
+  assert.match(css, /^\.ai-mark\.ai-smal::after\{content:'AI';font-size:9px/m);
+  assert.match(css, /^:lang\(de\) \.ai-mark\.ai-smal::after\{content:'KI'\}/m);
+  assert.doesNotMatch(css, /\.ai-smal\{[^}]*(display:none|visibility:hidden|opacity:0)/);
+  const base = kilde('../layouts/Base.astro');
+  assert.match(base, /const SMAL = 240;/);
+  assert.match(base, /querySelectorAll<HTMLElement>\('\.ai-mark, \[data-ai-titel\]'\)/);
+  assert.match(base, /classList\.toggle\('ai-smal', w < SMAL\)/);
+});
+
 test('den store "Visualisering"-boks er væk: ingen side skriver teksten som ptag eller img-tag-mærke for en visualisering', () => {
   for (const f of ['../components/ProductCard.astro', '../components/ProjectCard.astro', '../components/sider/Typeside.astro',
     '../components/sider/Landingsside.astro', '../components/sider/Sagsside.astro', '../pages/en/lockers.astro']) {
