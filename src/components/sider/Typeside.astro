@@ -12,7 +12,7 @@ import ContactCta from '../ContactCta.astro';
 import type { WebProduct, WebCase, WebLanding, WebColor } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
 import { chipLabels } from '../../lib/labels';
-import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto, AI_TITEL } from '../../lib/catalog';
+import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto, AI_TITEL, AI_MAERKE } from '../../lib/catalog';
 import AiMaerke from '../../components/AiMaerke.astro';
 import { DESIGNER_AF, designerLink } from '../../lib/forside';
 import { varianterAf, prisHref } from '../../lib/varianter';
@@ -164,7 +164,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         {mainImg && (
           <figure class="pd-main">
             <img id="main-img" src={cdn(mainImg, 1200)} alt={altAf(v0?.label)} style={v0 ? undefined : `--pos:${pi.pos}`} fetchpriority="high" />
-            {(v0 ? isPhoto(v0.img) : pi.foto) ? <span class="ptag" id="main-tag" data-ai-titel={AI_TITEL[lang]}>{fotoTag(true, lang)}</span> : <AiMaerke lang={lang} id="main-tag" />}
+            {(v0 ? isPhoto(v0.img) : pi.foto) ? <span class="ptag" id="main-tag" data-ai-titel={AI_TITEL[lang]} data-ai-maerke={AI_MAERKE[lang]}>{fotoTag(true, lang)}</span> : <AiMaerke lang={lang} id="main-tag" />}
           </figure>
         )}
         {varianter.length > 1 && (
@@ -296,7 +296,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
       if (tag && mærke) {   // foto ("Foto fra leverancen") eller AI-mærket følger det valgte billede
         const titel = tag.dataset.aiTitel ?? '';
         tag.classList.toggle('ai-mark', ai === '1');
-        tag.textContent = ai === '1' ? 'AI' : mærke;
+        tag.textContent = ai === '1' ? (tag.dataset.aiMaerke ?? '') : mærke;
         if (ai === '1') { tag.setAttribute('role', 'img'); tag.setAttribute('aria-label', titel); tag.title = titel; }
         else { tag.removeAttribute('role'); tag.removeAttribute('aria-label'); tag.removeAttribute('title'); }
       }
