@@ -2,7 +2,9 @@
 designeren"). Kortene "Eksempler fra designeren" (/design-det-selv/ og landingssiderne) viser et AI-rumbillede af præcis den
 konfiguration, kortet åbner — ikke designerens 3D i studiet. Billedet laves af designerens egen motor (render-studio Flow E,
 plugins/render-studio/scripts/designer_leverance.py --rum): forlægget er 3D'en af konfigurationen, så antal rum, låger og mål
-holder, og serveren mærker billedet "AI-illustration · kan afvige fra det leverede".
+holder. Serveren mærker kundens billede "AI-illustration · kan afvige fra det leverede", men internt gemmer den også en ren
+kopi uden mærker (designer-render v22, render_ren.jpg). Sitet bruger kun den rene kopi og viser selv "Visualisering"-pillen
+(Joachim 13-12-2026).
 
 Rummet står pr. eksempel i src/data/designer-eksempler.json ("rum") og skal være et af produktets egne rum
 (produkt.js rumbillede.rum). Et eksempel med "rum" springes over af scripts/designer_eksempler.py, så studiebilledet aldrig
@@ -47,15 +49,17 @@ def render(ud: Path, e: dict):
 
 
 def indsaet(ud: Path, e: dict):
-    f = ud / e["id"] / "render.jpg"
+    # den rene kopi (designer-render v22, 13-12-2026): uden de indbrændte mærker, for sitet viser selv "Visualisering"-pillen.
+    # render.jpg (med "AI-illustration" brændt ind) bruges aldrig på sitet.
+    f = ud / e["id"] / "render_ren.jpg"
     if not f.exists():
-        return "intet render"
+        return "ingen ren kopi"
     im = Image.open(f).convert("RGB")
     h = round(im.height * 1200 / im.width)
     if h < 800:
         return f"for lavt ({im.size})"
     im = im.resize((1200, h), Image.LANCZOS)
-    top = (h - 800) // 2   # lige meget top og bund: mærkaterne sidder ca. 25 px fra bunden og bevares
+    top = (h - 800) // 2   # lige meget top og bund
     im.crop((0, top, 1200, top + 800)).save(UD_SITE / f"{e['id']}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
     maerk(UD_SITE / f"{e['id']}.jpg")   # IPTC: AI-billede (scripts/ai_maerke.py, krav i Merchant Center fra 31-01-2027)
     return "indsat"
