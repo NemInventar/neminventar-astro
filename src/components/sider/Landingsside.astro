@@ -502,6 +502,18 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-note{margin-top:16px;font-size:15px;color:var(--muted);max-width:80ch}
     .lp-note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     @media(max-width:680px){.lp-billeder .img-tag span{display:none}.lp-billeder .img-tag b{margin-right:0}.lp-billeder .img-tag:not(:has(b)){display:none}.lp-byg{display:none}}
+    /* Første skærm på mobil (13-12-2026, handoff fd557a2a): annoncens klik lander her. Prisen under billedet og
+       "Send tegninger eller mål" skal kunne ses uden at scrolle på 390 × 844. Knapperne står lige under overskriften,
+       indledningen efter dem; HTML-rækkefølgen er uændret (læsere og søgemaskiner får overskrift, indledning, knapper). */
+    @media(max-width:1020px){
+      .pd{padding-top:20px}
+      .crumbrow{margin-bottom:14px}
+      .pd-grid{gap:22px}
+      .pd .detail-body{display:flex;flex-direction:column;align-items:flex-start}
+      .pd .detail-body > h1{order:1}
+      .pd .detail-body > .detail-cta{order:2;align-self:stretch;margin-top:20px}
+      .pd .detail-body > .lead{order:3;margin-top:24px}
+    }
     .lp-byg{left:auto;right:12px;color:var(--ink);pointer-events:auto}
     .lp-steder{margin-top:56px}
     .lp-steder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
