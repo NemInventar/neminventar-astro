@@ -23,6 +23,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from ai_maerke import maerk
+
 sys.stdout.reconfigure(encoding="utf-8")
 ROD = Path(__file__).resolve().parent.parent
 EKS = {e["id"]: e for e in json.loads((ROD / "src" / "data" / "designer-eksempler.json").read_text(encoding="utf-8"))}
@@ -55,6 +57,7 @@ def indsaet(ud: Path, e: dict):
     im = im.resize((1200, h), Image.LANCZOS)
     top = (h - 800) // 2   # lige meget top og bund: mærkaterne sidder ca. 25 px fra bunden og bevares
     im.crop((0, top, 1200, top + 800)).save(UD_SITE / f"{e['id']}.jpg", "JPEG", quality=84, optimize=True, progressive=True)
+    maerk(UD_SITE / f"{e['id']}.jpg")   # IPTC: AI-billede (scripts/ai_maerke.py, krav i Merchant Center fra 31-01-2027)
     return "indsat"
 
 
