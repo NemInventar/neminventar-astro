@@ -48,7 +48,7 @@ const T = en ? {
   prisLinje: (link: string, inkl: string, ex: string) => `<b>The standard version in the designer: <a href="${link}">DKK ${inkl}</a> incl. VAT</b> <span class="pd-ex">(DKK ${ex} plus VAT)</span> · excl. delivery · change the size and number, and the price follows · drawn in 3D for approval before we build · prices for delivery in Denmark`,
   tilMaal: '<b>Made to measure</b> · priced from a site survey · drawn in 3D for approval before we build',
   prisKnap: 'Get a quote for this', ring: 'Call us',
-  designerKnap: 'Edit it or build your own in our 3D designer',
+  designerKnap: 'Edit it or build your own in our 3D designer', eksKnap: 'See more examples',
   ifcTekst: 'Architects can download the model as IFC for Revit and ArchiCAD.', ifc: 'Download IFC →',
   projLabel: 'From our projects', projH: ['Projects with furniture from the same', 'family.'],
   projLede: (f: string) => `Projects where we have built ${f.toLowerCase()}, drawn for the room, built in our own production and installed by us.`,
@@ -66,7 +66,9 @@ const T = en ? {
   prisKnap: 'Få pris på denne', ring: 'Ring',
   // Designerknappen ved "Få pris på denne" (Milot 13-12-2026: der skal være en knap, hvor der står, at man kan redigere
   // typen eller lave sin egen i designeren). Skriveregler: "vores 3D-designer", og "design" byttes ud med "byg".
-  designerKnap: 'Rediger eller byg din egen i vores 3D-designer',
+  // "Se andre eksempler" (Milot samme dag: "man kan ikke rigtig komme videre fra den her landingsside") åbner galleriet
+  // på Inspiration (/design-det-selv/) filtreret på typens produkt (#lockers / #hoejskabe, DesignerEksempler.astro).
+  designerKnap: 'Rediger eller byg din egen i vores 3D-designer', eksKnap: 'Se andre eksempler',
   ifcTekst: 'Arkitekter kan hente modellen som IFC til Revit og ArchiCAD.', ifc: 'Hent IFC →',
   projLabel: 'Fra vores projekter', projH: ['Sager med inventar i samme', 'familie.'],
   projLede: (f: string) => `Projekter, hvor vi har bygget ${f.toLowerCase()} — tegnet til rummet, bygget i vores egenproduktion og monteret af os.`,
@@ -94,6 +96,9 @@ const designerProdukt = DESIGNER_AF[product.slug];
 const medSprog = (u: string | null) => (u ? designerSprog(u, lang) : u);
 const dLink = (k?: string) => medSprog(designerLink(product.slug, k)) ?? undefined;
 const ifcLink = (k?: string) => medSprog(designerLink(product.slug, k, 'ifc')) ?? undefined;
+// Galleriets filter-anker pr. designerprodukt (samme ankre som FILTRE i DesignerEksempler.astro).
+const EKS_ANKER: Record<'locker' | 'hoejskab', { da: string; en: string }> = { locker: { da: 'lockers', en: 'lockers' }, hoejskab: { da: 'hoejskabe', en: 'tall-cabinets' } };
+const eksHref = designerProdukt ? `${base}${side(lang, 'designDetSelv')}#${EKS_ANKER[designerProdukt][lang]}` : null;
 const kontaktSti = side(lang, 'kontakt');
 const pHref = (v: { slug: string; navn: string; kuloer?: string; label?: string }) => prisHref(base, v, kontaktSti);
 
@@ -204,6 +209,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
           {designerProdukt && dLink(v0?.kuloer) && (
             <a id="designer-knap" href={dLink(v0?.kuloer)} class="btn btn-ghost btn-designer">{T.designerKnap} <span class="arr">→</span></a>
           )}
+          {eksHref && dLink(v0?.kuloer) && <a href={eksHref} class="btn btn-ghost">{T.eksKnap} <span class="arr">→</span></a>}
           <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
           {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
         </div>
