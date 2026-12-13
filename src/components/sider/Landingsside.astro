@@ -337,7 +337,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         <div class="cd-gallery lp-billeder rv">
           {images.slice(1).map((im) => { const ex = eksAf(im); return (
             <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={[im.caption, im.pris].filter(Boolean).join(' · ') || undefined}>
-              <img src={cdn(im.src, 800)} alt={im.alt} loading="lazy" decoding="async" />
+              {/* 3 kolonner på desktop (~400 px), 2 på mobil (halv bredde): 400 px er nok uden retina (handoff fd557a2a, 13-12-2026) */}
+              <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 680px) 50vw, 400px" alt={im.alt} loading="lazy" decoding="async" />
               {ex && <a class="ptag lp-byg" href={ex.href} data-geks={ex.id} data-produkt={ex.produkt} data-side={sideNavn}>{T.aabn}</a>}
               {im.pris && im.href && <a class="ptag lp-byg" href={im.href} data-geks="annoncebillede" data-side={sideNavn}>{T.tilsvarende}</a>}
               {/* Joachim 13-11-2026: billeder uden pris skal sige, at man beder om en pris */}
