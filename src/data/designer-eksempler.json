@@ -1048,6 +1048,29 @@
     }
   },
   {
+    "id": "skolegang-fem-farver",
+    "produkt": "locker",
+    "gruppe": "Lockers",
+    "titel": "Skolegang med låger i fem farver",
+    "tekst": "60 rum på 40 × 50 cm i fyrrekrydsfiner på en bænk med skorum. Lågerne er olieret i fem farver skiftevis, søjle for søjle, og har kodelås i stedet for greb. Væggen er ca. 193 cm høj med bænken.",
+    "rum": "skolegang",
+    "st": {
+      "soejler": 20,
+      "raekker": 3,
+      "b": 40,
+      "h": 50,
+      "d": 40,
+      "mat": "kryds",
+      "front": "farve",
+      "laagefarver": "fem",
+      "placering": "inde",
+      "sokkel": "baenk",
+      "skohylder": "ingen",
+      "greb": "ingen",
+      "laas": "kode"
+    }
+  },
+  {
     "id": "personaleskabe",
     "produkt": "locker",
     "gruppe": "Lockers",

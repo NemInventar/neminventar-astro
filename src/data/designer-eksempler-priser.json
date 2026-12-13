@@ -1,5 +1,5 @@
 {
- "regnet": "2026-11-20T21:06:22+00:00",
+ "regnet": "2026-12-13T14:11:01+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "privat, inkl. moms, ekskl. levering — designerens egen prismodel (scripts/designer_eksempler.py)",
  "priser": {
@@ -392,6 +392,11 @@
    "inkl": 55450,
    "ex": 44360,
    "gitter": "2026-11-20T20:42:23+00:00"
+  },
+  "skolegang-fem-farver": {
+   "inkl": 282000,
+   "ex": 225600,
+   "gitter": "2026-11-08T10:23:18+00:00"
   },
   "skolegang-siddepladser": {
    "inkl": 178000,
