@@ -15,8 +15,10 @@ import { designerSprog } from '../lib/stier';
 import { EKSEMPEL_EN } from '../lib/engelsk';
 
 // lang 'en': titel og tekst fra src/data/engelsk/eksempler.json; et eksempel uden engelsk tekst vises ikke på engelsk.
-interface Props { ids?: string[]; side?: string; overskrift?: 'h2' | 'h3'; filter?: boolean; lang?: 'da' | 'en' }
-const { ids, side, overskrift = 'h2', filter = false, lang = 'da' } = Astro.props;
+// sted = knapper efter rummet i stedet for produktet ("rum" i designer-eksempler.json: skolegang, kontor, omklædning …),
+// til en side med ét produkt (Milot 13-12-2026, /lockers/: "Vis designs til" kontor, skole, omklædning).
+interface Props { ids?: string[]; side?: string; overskrift?: 'h2' | 'h3'; filter?: boolean; sted?: boolean; lang?: 'da' | 'en' }
+const { ids, side, overskrift = 'h2', filter = false, sted = false, lang = 'da' } = Astro.props;
 const en = lang === 'en';
 const H = overskrift;
 const base = import.meta.env.BASE_URL;
@@ -47,18 +49,33 @@ const liste = ids
 const billede = (id: string) => `${base}billeder/designer-eksempler/${id}.jpg`;
 const kr = new Intl.NumberFormat(en ? 'en-GB' : 'da-DK', { maximumFractionDigits: 0 });
 const antal = (p: string) => liste.filter((e) => e.produkt === p).length;
+// rummene i den rækkefølge, de først optræder på siden; knaptekst og anker pr. rum
+const RUM: Record<string, { titel: string; anker: string }> = en
+  ? { skolegang: { titel: 'Schools', anker: 'schools' }, kontor: { titel: 'Offices', anker: 'offices' }, omklaedning: { titel: 'Changing rooms', anker: 'changing-rooms' }, vaadrum: { titel: 'Wet rooms', anker: 'wet-rooms' } }
+  : { skolegang: { titel: 'Skole', anker: 'skole' }, kontor: { titel: 'Kontor', anker: 'kontor' }, omklaedning: { titel: 'Omklædning', anker: 'omklaedning' }, vaadrum: { titel: 'Vådrum', anker: 'vaadrum' } };
+const rumListe = [...new Set(liste.map((e) => (e as { rum?: string }).rum).filter((r): r is string => !!r && !!RUM[r]))];
+const stedKnapper = sted && rumListe.length >= 2;
+const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === r).length;
 ---
 {filter && (
-  <div class="dds-filter" role="group" aria-label={T.vis}>
+  <div class="dds-filter" role="group" aria-label={T.vis} data-noegle="produkt">
     <button type="button" data-filter="" data-anker="" aria-pressed="true">{`${T.alle} `}<span>{liste.length}</span></button>
     {FILTRE.filter((f) => antal(f.p)).map((f) => (
       <button type="button" data-filter={f.p} data-anker={f.anker} aria-pressed="false">{f.titel} <span>{antal(f.p)}</span></button>
     ))}
   </div>
 )}
+{!filter && stedKnapper && (
+  <div class="dds-filter" role="group" aria-label={T.vis} data-noegle="rum">
+    <button type="button" data-filter="" data-anker="" aria-pressed="true">{`${T.alle} `}<span>{liste.length}</span></button>
+    {rumListe.map((r) => (
+      <button type="button" data-filter={r} data-anker={RUM[r].anker} aria-pressed="false">{RUM[r].titel} <span>{iRum(r)}</span></button>
+    ))}
+  </div>
+)}
 <div class="dds-grid">
   {liste.map((e) => (
-    <article class="dds-kort" data-produkt={e.produkt}>
+    <article class="dds-kort" data-produkt={e.produkt} data-rum={(e as { rum?: string }).rum}>
       <a class="dds-img" href={eksempelLink(e)} data-eks={e.id} data-produkt={e.produkt} data-side={side} tabindex="-1" aria-hidden="true">
         <img src={billede(e.id)} alt="" width="1200" height="800" loading="lazy" decoding="async" />
       </a>
@@ -102,16 +119,18 @@ const antal = (p: string) => liste.filter((e) => e.produkt === p).length;
     if (a.dataset.side) props.side = a.dataset.side;
     plausible('Eksempel valgt', props);
   }));
-  // filteret: ét produkt ad gangen (eller alle); valget står i adressen (#lockers), så et link kan pege direkte på det
+  // filteret: ét produkt (eller ét rum) ad gangen, eller alle; valget står i adressen (#lockers, #kontor), så et link kan
+  // pege direkte på det. Gruppens data-noegle siger, om knapperne filtrerer på kortets produkt eller rum.
   const knapper = [...document.querySelectorAll<HTMLButtonElement>('.dds-filter button')];
   if (knapper.length) {
     const kort = [...document.querySelectorAll<HTMLElement>('.dds-kort')];
+    const noegle = (knapper[0].closest<HTMLElement>('.dds-filter')?.dataset.noegle ?? 'produkt') as 'produkt' | 'rum';
     const vis = (b: HTMLButtonElement, spor: boolean) => {
       const p = b.dataset.filter ?? '';
       knapper.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      kort.forEach((k) => { k.hidden = !!p && k.dataset.produkt !== p; });
+      kort.forEach((k) => { k.hidden = !!p && k.dataset[noegle] !== p; });
       history.replaceState(null, '', b.dataset.anker ? `#${b.dataset.anker}` : location.pathname + location.search);
-      if (spor) plausible('Eksempler filtreret', { produkt: p || 'alle' });
+      if (spor) plausible('Eksempler filtreret', { [noegle]: p || 'alle' });
     };
     knapper.forEach((b) => b.addEventListener('click', () => vis(b, true)));
     // et link med #lockers (også fra samme side): vis det produkt

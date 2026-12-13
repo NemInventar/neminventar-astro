@@ -1,0 +1,15 @@
+{
+  "_om": "Billedkort til stederne øverst på en landingsside (Milot 13-12-2026: siderne var svære at finde, fordi man kun kunne komme til dem via tekstlinks). Nøglen er sidens slug. Hvert kort åbner sin side, og titlen er den sides nav_label. En side, der står her, står ikke også under 'Se også'. Billederne er dem, Milot valgte til siderne i designforslag-runden lockers-2026-11. kind styrer AI-mærket.",
+  "lockers": {
+    "da": { "label": "Efter sted", "h": ["Find lockers til", "jeres sted."], "lede": "Designs, priser og projekter for den type sted, I bygger til." },
+    "en": { "label": "By building", "h": ["Find lockers for", "your building."], "lede": "Designs, prices and projects for the kind of building you are fitting out." },
+    "kort": [
+      { "slug": "lockers-til-kontor", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/_model-ab/2026-12-12/9bbf66ed-64d6-475c-836b-27881626198f_gemini-nano-banana-3_fix-lockers-B20_1797090096995.jpg", "da": "Personaleskabe, flexpladser og lounge", "en": "Staff lockers, hot desks and lounges" },
+      { "slug": "inventar-til-skoler", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794177287782.jpg", "da": "Elevskabe på gangen med skorum og kodelås", "en": "Pupil lockers in the corridor with shoe storage" },
+      { "slug": "lockers-til-hotel-spa-og-fitness", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794177347805.jpg", "da": "Omklædning og personaleskabe", "en": "Changing rooms and staff lockers" },
+      { "slug": "inventar-til-idraetshaller", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794167501212.jpg", "da": "Omklædning ved hallen", "en": "Changing rooms at the sports hall" },
+      { "slug": "inventar-til-daginstitutioner", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794203051144.jpg", "da": "Garderober i børnehøjde", "en": "Cloakrooms at children's height" },
+      { "slug": "lockers-til-arkitekter", "kind": "foto", "src": "/billeder/morkhoj/20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg", "da": "Til arkitekter og entreprenører", "en": "For architects and contractors" }
+    ]
+  }
+}
