@@ -1,4 +1,4 @@
-// AI-mærket (12-12-2026): visualiseringer er AI-renders og får en lille "AI"-pille (components/AiMaerke.astro) med
+// AI-mærket (12-12-2026, ordet 13-12-2026): visualiseringer er AI-renders og får en lille pille med ordet "Visualisering" (AI_MAERKE, components/AiMaerke.astro) med
 // aria-label/title "AI-genereret visualisering". Fotos, tegninger og video får det ikke.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,11 +24,20 @@ test('tilgængeligt navn på tre sprog, og lightboxens tekst bruger det', () => 
   assert.match(cat, /: kind === 'video' \? 'Video' : AI_TITEL\.da/);
 });
 
-test('AiMaerke.astro: "AI" i en lille pille med role, aria-label og title', () => {
+test('AiMaerke.astro: "Visualisering" (AI_MAERKE) i en lille pille med role, aria-label og title', () => {
   const k = kilde('../components/AiMaerke.astro');
   assert.match(k, /class="ptag ai-mark"/);
   assert.match(k, /role="img" aria-label=\{titel\} title=\{titel\}/);
-  assert.match(k, />AI<\/span>/);
+  assert.match(k, />\{AI_MAERKE\[lang\]\}<\/span>/);
+  const AI_MAERKE = new Function(`return ${cat.match(/export const AI_MAERKE = (\{[^}]*\})/)![1]}`)() as Record<string, string>;
+  assert.deepEqual(AI_MAERKE, { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' });
+  // Joachim 13-12-2026: "lidt mindre": pillen er mindre end den gamle .ptag-boks og uden versaler
+  const css = kilde('../styles/site.css');
+  const ai = css.match(/^\.ptag\.ai-mark\{([^}]*)\}/m)![1];
+  assert.match(ai, /text-transform:none/);
+  assert.ok(parseFloat(ai.match(/font-size:([\d.]+)px/)![1]) < 11, ai);
+  // ingen komponent skriver "AI" som synlig tekst på mærket
+  for (const g of ['../components/HeroPaths.astro', '../components/sider/Typeside.astro']) assert.doesNotMatch(kilde(g), /=== 'AI'|\? 'AI' :|AI_TAG = 'AI'/, g);
 });
 
 test('den store "Visualisering"-boks er væk: ingen side skriver teksten som ptag eller img-tag-mærke for en visualisering', () => {

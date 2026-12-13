@@ -11,7 +11,7 @@ import { INSPIRATION, designerLink } from '../lib/forside';
 import { varianterAf, prisHref, variantTilbud } from '../lib/varianter';
 import { typeHref, kuloerNavn } from '../lib/engelsk';
 import { designerSprog } from '../lib/stier';
-import AiMaerke from './AiMaerke.astro';   // lille "AI" i hjørnet (12-12-2026), afløser "Visualisering"-boksen
+import AiMaerke from './AiMaerke.astro';   // lille "Visualisering"-pille i hjørnet (12-12-2026 "AI", ordet 13-12-2026), afløser den store boks
 // lang: den engelske forside (typer og kulører kommer på engelsk fra Forside.astro)
 interface Props { products: WebProduct[]; colors: WebColor[]; lang?: 'da' | 'en' }
 const { products, colors, lang = 'da' } = Astro.props;

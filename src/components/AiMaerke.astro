@@ -1,10 +1,11 @@
 ---
-// Lille AI-mærke i billedets hjørne: "AI" i en pille. Tilgængeligt via aria-label og title ("AI-genereret visualisering").
-// Erstatter den store "Visualisering"/"3D-visualisering"-boks (12-12-2026, EU AI Act art. 50(4): synligt og tydeligt, men ikke større end nødvendigt).
+// Lille mærke i billedets hjørne: "Visualisering" i en lille pille (AI_MAERKE). Tilgængeligt via aria-label og title ("AI-genereret visualisering").
+// 12-12-2026 afløste det den store "Visualisering"/"3D-visualisering"-boks med "AI" (EU AI Act art. 50(4): synligt og tydeligt, men
+// ikke større end nødvendigt). 13-12-2026 (Joachim): ordet "Visualisering" igen, men i den lille pille.
 // Placeres i en positioneret beholder (.ph, .pd-main, figure) — samme plads som .ptag.
-import { AI_TITEL } from '../lib/catalog';
+import { AI_TITEL, AI_MAERKE } from '../lib/catalog';
 interface Props { lang?: 'da' | 'en' | 'de'; id?: string }
 const { lang = 'da', id } = Astro.props;
 const titel = AI_TITEL[lang];
 ---
-<span class="ptag ai-mark" id={id} role="img" aria-label={titel} title={titel} data-ai-titel={titel}>AI</span>
+<span class="ptag ai-mark" id={id} role="img" aria-label={titel} title={titel} data-ai-titel={titel} data-ai-maerke={AI_MAERKE[lang]}>{AI_MAERKE[lang]}</span>

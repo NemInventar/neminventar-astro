@@ -91,12 +91,14 @@ export const imgLabel = (kind: string, lang: 'da' | 'en' = 'da') =>
     ? kind === 'foto' ? 'Photo from the delivery' : kind === 'tegning' ? 'Drawing' : kind === 'video' ? 'Video' : AI_TITEL.en
     : kind === 'foto' ? 'Foto fra leverancen' : kind === 'tegning' ? 'Tegning' : kind === 'video' ? 'Video' : AI_TITEL.da;
 
-// ---------- AI-mærke (12-12-2026) ----------
+// ---------- AI-mærke (12-12-2026, ordet 13-12-2026) ----------
 // Alle visualiseringer er AI-renders. EU's AI-forordning art. 50(4) (gælder fra 2. august 2026) kræver en synlig, tydelig og
-// tilgængelig oplysning ved første møde med billedet — ikke en stor boks. Mærket er derfor to bogstaver, "AI", i en lille pille
-// i billedets hjørne (components/AiMaerke.astro, .ai-mark i site.css), med aria-label og title "AI-genereret visualisering".
+// tilgængelig oplysning ved første møde med billedet — ikke en stor boks. Mærket er en lille pille i billedets hjørne
+// (components/AiMaerke.astro, .ai-mark i site.css) med ordet "Visualisering" (Joachim 13-12-2026: "helst have visualisering i
+// stedet for ai stående ... lidt mindre"; 12-12 til 13-12 stod der "AI"), og aria-label og title "AI-genereret visualisering".
 // Billedfilen bærer desuden IPTC DigitalSourceType (integrations/billed-xmp.mjs). Fotos, tegninger og video får ikke mærket.
 export const AI_TITEL = { da: 'AI-genereret visualisering', en: 'AI-generated visualisation', de: 'KI-generierte Visualisierung' } as const;
+export const AI_MAERKE = { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' } as const;
 export const erAi = (kind: string | null | undefined) => !['foto', 'tegning', 'video'].includes(kind ?? '');
 
 // ---------- Partnere på tværs af sager: arkitekter og entreprenører ----------
