@@ -5,7 +5,8 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { findUrler, filnavn, erstat, lokaliser, slug, kildeAf, transformAf, skaler } from './lokale-billeder.mjs';
+import { findUrler, filnavn, erstat, lokaliser, slug, kildeAf, transformAf, skaler, findLokale, lokaltFilnavn } from './lokale-billeder.mjs';
+import { laesKildeType, AI_KILDE_TYPE } from './billed-xmp.mjs';
 
 const S = 'https://guhbrpektblabndqttgp.supabase.co';
 const R = (navn, w) => `${S}/storage/v1/render/image/public/quote-renders/a/${navn}?width=${w}&resize=contain&quality=72`;
@@ -179,4 +180,102 @@ test('lokaliser: henter originalen, peger på originalen ved fejl, genbruger cac
   const filer = await fs.readdir(path.join(dist, '_b'));
   assert.equal(filer.length, 4, "to navne pr. billede: beskrivende + gammelt");
   await fs.rm(tmp, { recursive: true, force: true });
+});
+
+// ---- Lokale billeder i public/ (13-12-2026) ----
+
+test('findLokale: ?w= på lokale stier; Supabase, andre domæner, /_b/ og stier uden ?w= røres ikke', () => {
+  const html = '<img src="/billeder/morkhoj/20_lockere.jpg?w=800" alt="x">' +
+    '<a data-lb="/billeder/morkhoj/20_lockere.jpg?w=1600"></a>' +
+    '<img srcset="/billeder/a.png?w=400 400w, /billeder/a.png?w=800&amp;q=60 800w">' +
+    `<img src="${R('x.jpg', 800)}">` + // Supabase: ?width=, ikke ?w=
+    '<img src="https://designer.neminventar.dk/billeder/b.jpg?w=800">' + // andet domæne
+    '<img src="/billeder/c.jpg"><img src="/_b/d-12345678-w800.webp?w=800"><img src="/billeder/e.svg?w=800">' +
+    '<meta property="og:image" content="https://neminventar.dk/billeder/mobil-lockers/foto.jpg?w=1200">' +
+    '<script type="application/ld+json">{"image":"https://neminventar.dk/billeder/mobil-lockers/foto.jpg?w=1200"}</script>';
+  const f = findLokale(html, '.html', { site: 'https://neminventar.dk', base: '/' });
+  assert.deepEqual(f.map((x) => [x.sti, x.width, x.quality, x.absolut, x.format]), [
+    ['billeder/morkhoj/20_lockere.jpg', 800, 72, false, 'web'],
+    ['billeder/morkhoj/20_lockere.jpg', 1600, 72, false, 'web'],
+    ['billeder/a.png', 400, 72, false, 'web'],
+    ['billeder/a.png', 800, 60, false, 'web'],
+    ['billeder/mobil-lockers/foto.jpg', 1200, 72, true, 'org'],
+    ['billeder/mobil-lockers/foto.jpg', 1200, 72, true, 'org'],
+  ]);
+  assert.equal(html.slice(f[3].start, f[3].end), '/billeder/a.png?w=800&amp;q=60');
+  assert.equal(f[0].kilde, 'lokal:billeder/morkhoj/20_lockere.jpg');
+  // json: absolut webp; base under en undermappe
+  const j = findLokale('{"img":"https://neminventar.dk/billeder/x.jpg?w=800"}', '.json', { site: 'https://neminventar.dk' });
+  assert.deepEqual(j.map((x) => [x.absolut, x.format]), [[true, 'web']]);
+  assert.equal(findLokale('<img src="/site/billeder/x.jpg?w=800">', '.html', { site: 'https://a.dk', base: '/site/' })[0].sti, 'billeder/x.jpg');
+  assert.equal(findLokale('<img src="/andet/billeder/x.jpg?w=800">', '.html', { site: 'https://a.dk', base: '/site/' }).length, 0);
+  // ../ lægges sammen af URL-parseren inden for roden: stien kan ikke pege uden for dist
+  assert.equal(findLokale('<img src="/billeder/../../x.jpg?w=800">', '.html', { site: 'https://a.dk' })[0].sti, 'x.jpg');
+});
+
+test('lokaltFilnavn: beskrivelse eller filnavn, id fra stien, kvalitet i navnet kun når den ikke er 72', () => {
+  const a = lokaltFilnavn('billeder/morkhoj/20_lockere-roede.jpg', 800, 72, 'webp', 'roede-lockers-med-perforerede-laager');
+  assert.match(a, /^roede-lockers-med-perforerede-laager-[0-9a-f]{8}-w800\.webp$/);
+  const b = lokaltFilnavn('billeder/morkhoj/20_lockere-roede.jpg', 1600, 72, 'webp');
+  assert.match(b, /^20-lockere-roede-[0-9a-f]{8}-w1600\.webp$/);
+  assert.equal(a.split('-').at(-2), b.split('-').at(-2), 'samme id for alle bredder af ét billede');
+  assert.match(lokaltFilnavn('billeder/x.png', 800, 60, 'png'), /^x-[0-9a-f]{8}-w800-[0-9a-f]{6}\.png$/);
+});
+
+test('lokaliser: lokale fotos skaleres til dist/_b, AI-renders mærkes, fotos ikke, cache genbruges, fejl beholder ?w=', async () => {
+  const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'lb-lokal-'));
+  const dist = path.join(tmp, 'dist'), cache = path.join(tmp, 'cache');
+  await fs.mkdir(path.join(dist, 'mobilskab'), { recursive: true });
+  await fs.mkdir(path.join(dist, 'billeder', 'mobil-lockers'), { recursive: true });
+  await fs.mkdir(path.join(dist, 'billeder', 'designer-eksempler'), { recursive: true });
+  const foto = await billede(2400, 1600);
+  await fs.writeFile(path.join(dist, 'billeder', 'mobil-lockers', 'foto.jpg'), foto);
+  await fs.writeFile(path.join(dist, 'billeder', 'designer-eksempler', 'mobilskab-fern.jpg'), await billede(1200, 800));
+  const side = '<meta property="og:image" content="https://neminventar.dk/billeder/mobil-lockers/foto.jpg?w=1200">' +
+    '<img src="/billeder/mobil-lockers/foto.jpg?w=1200" alt="Lockerskab i krydsfiner med 30 små rum">' +
+    '<figure data-lb="/billeder/mobil-lockers/foto.jpg?w=1600"></figure>' +
+    '<img src="/billeder/designer-eksempler/mobilskab-fern.jpg?w=800" alt="">' +
+    '<img src="/billeder/findes-ikke.jpg?w=800" alt="Mangler">';
+  await fs.writeFile(path.join(dist, 'mobilskab', 'index.html'), side);
+  // Supabase må ikke kaldes: der er ingen Supabase-billeder
+  const ægte = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error('fetch må ikke kaldes'); };
+  const advarsler = [];
+  const log = { info() {}, warn: (m) => advarsler.push(m) };
+  try {
+    const r = await lokaliser({ dist, cache, site: 'https://neminventar.dk', log });
+    assert.equal(r.lokale.jobs, 5);
+    assert.equal(r.lokale.skaleret, 4);
+    assert.equal(r.lokale.fejl, 1);
+    assert.ok(advarsler.some((m) => m.includes('/billeder/findes-ikke.jpg')));
+
+    const html = await fs.readFile(path.join(dist, 'mobilskab', 'index.html'), 'utf8');
+    const img = html.match(/<img src="\/_b\/([^"]+)" alt="Lockerskab/)[1];
+    assert.match(img, /^lockerskab-i-krydsfiner-med-30-smaa-rum-[0-9a-f]{8}-w1200\.webp$/);
+    const og = html.match(/og:image" content="https:\/\/neminventar\.dk\/_b\/([^"]+)"/)[1];
+    assert.match(og, /^lockerskab-i-krydsfiner-med-30-smaa-rum-[0-9a-f]{8}-w1200\.jpg$/, 'meta: absolut og jpg');
+    assert.match(html, /data-lb="\/_b\/lockerskab-i-krydsfiner-med-30-smaa-rum-[0-9a-f]{8}-w1600\.webp"/);
+    assert.ok(html.includes('src="/billeder/findes-ikke.jpg?w=800"'), 'fejl: ?w=-adressen bliver stående');
+
+    const b = (n) => fs.readFile(path.join(dist, '_b', n));
+    assert.deepEqual(await maal(await b(img)), ['webp', 1200, 800]);
+    assert.deepEqual(await maal(await b(og)), ['jpeg', 1200, 800]);
+    assert.ok((await b(img)).length < foto.length);
+    assert.equal(laesKildeType(await b(img)), null, 'rigtige fotos mærkes ikke som AI');
+    const ai = html.match(/<img src="\/_b\/([^"]+)" alt="">/)[1];
+    assert.match(ai, /^mobilskab-fern-[0-9a-f]{8}-w800\.webp$/, 'uden alt: filnavnet');
+    assert.equal(laesKildeType(await b(ai)), AI_KILDE_TYPE, 'designerens renders bærer AI-mærket i den skalerede fil');
+    // originalen ligger stadig på sin gamle adresse
+    assert.ok((await fs.readFile(path.join(dist, 'billeder', 'mobil-lockers', 'foto.jpg'))).equals(foto));
+
+    // andet build: alt fra cache
+    await fs.writeFile(path.join(dist, 'mobilskab', 'index.html'), side);
+    const r2 = await lokaliser({ dist, cache, site: 'https://neminventar.dk', log });
+    assert.equal(r2.lokale.skaleret, 0);
+    assert.equal(r2.lokale.fraCache, 4);
+    assert.equal(await fs.readFile(path.join(dist, 'mobilskab', 'index.html'), 'utf8'), html, 'samme adresser mellem builds');
+  } finally {
+    globalThis.fetch = ægte;
+    await fs.rm(tmp, { recursive: true, force: true });
+  }
 });
