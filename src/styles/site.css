@@ -614,9 +614,14 @@ footer a:hover{color:var(--ink)}
 @media(max-width:360px){.nav-links .nav-tel span{display:none}}
 /* ærlig mærkning af billeder: Foto · <sag> eller 3D-visualisering */
 .ptag{position:absolute;left:12px;top:12px;z-index:2;background:rgba(250,248,243,.92);backdrop-filter:blur(6px);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-/* AI-mærke (visualiseringer): to bogstaver i en lille pille. Mørk tekst på lys bund = høj kontrast; cursor:help viser title */
+/* AI-mærke (visualiseringer): "Visualisering" i en lille pille, kun "AI" på små billeder (.ai-smal). Mørk tekst på lys bund = høj kontrast; cursor:help viser title */
 .ptag.ai-mark{padding:2px 7px;font-size:10px;letter-spacing:.01em;text-transform:none;font-weight:500;color:var(--ink);cursor:help;line-height:1.5}   /* "Visualisering" i en lille pille (13-12-2026): mindre end den gamle .ptag-boks, ingen versaler */
 .hp-tag.ai-mark{letter-spacing:.01em;padding:2px 7px;font-size:10px;font-weight:500;cursor:help}
+/* små billeder (beholder under 240 px, sat af scriptet i Base.astro): kun "AI" i pillen, KI på tysk (Joachim 13-12-2026). Teksten
+   "Visualisering" står stadig i elementet (font-size 0); skærmlæsere bruger aria-label. Altid synlig, aldrig skjult. */
+.ai-mark.ai-smal{font-size:0!important;padding:2px 6px!important;letter-spacing:0}
+.ai-mark.ai-smal::after{content:'AI';font-size:9px;letter-spacing:.02em;line-height:1.5}
+:lang(de) .ai-mark.ai-smal::after{content:'KI'}
 /* afsnit glider ind, når de rulles frem — kun når JS kører, så crawlere og no-JS ser alt */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
