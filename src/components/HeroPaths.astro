@@ -32,12 +32,12 @@ const T = en ? {
   assure: ['Installed by us', 'Delivered to the site schedule', 'Supplies certified buildings'],
   produkt: 'Product', locker: 'Lockers', hoejskab: 'Cabinet', baenk: 'Bench', akustik: 'Acoustics',
   note: 'To measure · drawing and price within one working day',
-  hint: '3D · drag to rotate · tap a door', toggle: 'See in 3D', ret: 'Edit', retNavn: 'the cabinets', ret2: 'yourself in the designer', alle: 'See all examples',
-  kuloer: 'Colour', dim: 'Number and height',
+  hint: '3D · drag to rotate · tap a door', toggle: 'See in 3D', ret: 'Edit', retNavn: 'the lockers', ret2: 'yourself in the designer', alle: 'See all examples',
+  kuloer: 'Colour', dim: 'Number of compartments',
   faerreSoejler: 'Fewer columns', flereSoejler: 'More columns', faerreRum: 'Fewer compartments in height', flereRum: 'More compartments in height',
   faerreSkabe: 'Fewer cabinets', flereSkabe: 'More cabinets', hoejde: 'Height in cm', bredde: 'Width in cm', faerreSkuffer: 'Fewer drawers', flereSkuffer: 'More drawers',
   hul: 'Hole pattern', spredt: 'Sparse', standard: 'Standard', taet: 'Dense', fint: 'Fine',
-  spec: '4 tall cabinets · 240 × 210 × 60 cm', designer: 'Build it yourself in the designer', tilbud: 'Get a quote for this', eksempler: 'See examples →', ifc: 'Download IFC →',
+  spec: '12 lockers · 182 × 203 cm · with bench and shoe shelves', designer: 'Build it yourself in the designer', tilbud: 'Get a quote for this', eksempler: 'See examples →', ifc: 'Download IFC →',
   katalogT: 'The catalogue', katalogN: 'All types are built to measure', aabn: 'Open in the designer', pris: 'Get a price for this', foto: 'Photo', vis: 'Visualisation',
   seInventar: 'See the products', sendUdbud: 'Send drawings or tender documents', ring: 'Architect or contractor? Call',
   cfoot: 'Visualisations and photos of types we build.', alleTyper: 'See all types →', alleTyperHref: `${base}en/products/`,
@@ -50,22 +50,24 @@ const T = en ? {
   assure: ['Monteret af os', 'Leveret efter byggepladsens tidsplan', 'Leverer til certificeret byggeri'],
   produkt: 'Produkt', locker: 'Lockers', hoejskab: 'Højskab', baenk: 'Bænk', akustik: 'Akustik',
   note: 'Til mål · tegning og pris inden for én arbejdsdag',
-  hint: '3D · træk for at dreje · tryk på en låge', toggle: 'Se i 3D', ret: 'Du kan selv ændre', retNavn: 'skabene', ret2: 'i designeren', alle: 'Se alle eksempler',
-  kuloer: 'Kulør', dim: 'Antal og højde',
+  hint: '3D · træk for at dreje · tryk på en låge', toggle: 'Se i 3D', ret: 'Du kan selv ændre', retNavn: 'lockerne', ret2: 'i designeren', alle: 'Se alle eksempler',
+  kuloer: 'Kulør', dim: 'Antal rum',
   faerreSoejler: 'Færre søjler', flereSoejler: 'Flere søjler', faerreRum: 'Færre rum i højden', flereRum: 'Flere rum i højden',
   faerreSkabe: 'Færre skabe', flereSkabe: 'Flere skabe', hoejde: 'Højde i cm', bredde: 'Bredde i cm', faerreSkuffer: 'Færre skuffer', flereSkuffer: 'Flere skuffer',
   hul: 'Hulmønster', spredt: 'Spredt', standard: 'Standard', taet: 'Tæt', fint: 'Fint',
-  spec: '4 højskabe · 240 × 210 × 60 cm', designer: 'Byg selv i designeren', tilbud: 'Få et tilbud på denne', eksempler: 'Se eksempler →', ifc: 'Hent IFC →',
+  spec: '12 lockers · 182 × 203 cm · med bænk og skohylder', designer: 'Byg selv i designeren', tilbud: 'Få et tilbud på denne', eksempler: 'Se eksempler →', ifc: 'Hent IFC →',
   katalogT: 'Kataloget', katalogN: 'Alle typer bygges på mål', aabn: 'Åbn i designeren', pris: 'Få pris på denne', foto: 'Foto', vis: 'Visualisering',
   seInventar: 'Se inventar', sendUdbud: 'Send tegninger eller udbud', ring: 'Arkitekt eller entreprenør? Ring',
   cfoot: 'Visualiseringer og fotos af typer, vi bygger.', alleTyper: 'Se alle typer →', alleTyperHref: `${base}inventar`,
 };
 
 // Dark Roast med (Milot 23-10-2026): fremvisningen ender i rumbilledets mørke eg, og knapperne følger med. Højskabet starter i
-// blå (de 4 skabe), lockerne i rødbrun (S i scriptet) — den trykkede knap i HTML'en er højskabets.
+// blå (de 4 skabe), lockerne i rødbrun (S i scriptet) — den trykkede knap i HTML'en er lockerens, for forsiden starter på
+// lockers (Milot 14-12-2026: "gøre så designeren på fronten af hjemmesiden starter på lockers"; 19-10 til 14-12 var det højskabet).
+const START = 'locker' as const;
 const KUL = ['roedbrun', 'blaa', 'fern', 'natur', 'charcoal', 'dark-roast'];
 const kul = KUL.map((s) => colors.find((c) => c.slug === s)).filter((c): c is WebColor => !!c);
-const kulStart = kul.find((c) => c.slug === 'blaa') ?? kul[0];
+const kulStart = kul.find((c) => c.slug === 'roedbrun') ?? kul[0];
 
 const hoejskabRender = products.find((p) => p.slug === 'hoejskab-krydsfiner');
 const STILL = {
@@ -77,7 +79,8 @@ const STILL = {
   // samme visualisering som landingssiden /akustikvaegge-perforeret-krydsfiner (landing_web_2026_09_24)
   akustik: { src: cdn('https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790250138590.png', 1400), tag: AI_TAG, alt: en ? 'Acoustic wall in perforated birch plywood in a music room' : 'Akustikvæg i perforeret birkekrydsfiner i et musiklokale', pos: '50% 40%' },
 };
-// Telefon (Joachim 18-10-2026: "man skal wowes"): start på højskabet med et rumbillede, der står med det samme. Fra 23-10-2026
+// Telefon (Joachim 18-10-2026: "man skal wowes"): højskabet med et rumbillede, der står med det samme — siden 14-12-2026, når
+// man skifter til Højskab (forsiden starter på lockers med fotoet fra Mørkhøj, også på telefon). Fra 23-10-2026
 // står det kun, til 3D'en med fremvisningen er klar (den bygger netop denne væg); uden 3D af sig selv (intet grafikkort eller
 // datasparetilstand) er det som før: billedet og én knap ind i 3D. Billedet er designerens "Billede i et rum" (designer_renders
 // d39ed37a, lavet af Milot), beskåret uden de indbrændte mærkater. t = billedets konfiguration (designer_renders.konfiguration),
@@ -141,23 +144,24 @@ const katalog = KATALOG_TOP.map((k) => {
     <section class="hp-panel on" id="design" aria-label={T.design}>
       <div class="hp-phead">
         <div class="hp-seg" id="hpProd" role="group" aria-label={T.produkt}>
-          <button type="button" aria-pressed="false" data-k="locker">{T.locker}</button>
-          <button type="button" aria-pressed="true" data-k="hoejskab">{T.hoejskab}</button>
+          <button type="button" aria-pressed="true" data-k="locker">{T.locker}</button>
+          <button type="button" aria-pressed="false" data-k="hoejskab">{T.hoejskab}</button>
           <button type="button" aria-pressed="false" data-k="baenk">{T.baenk}</button>
           <button type="button" aria-pressed="false" data-k="akustik">{T.akustik}</button>
         </div>
         <span class="hp-note">{T.note}</span>
       </div>
-      {/* Højskabet er udgangspunktet på både telefon og computer (Joachim 19-10-2026) */}
-      <div class="hp-stage" id="hpStage" data-produkt="hoejskab">
+      {/* Lockers er udgangspunktet på både telefon og computer (Milot 14-12-2026; fra 19-10-2026 var det højskabet). Stillbilledet
+          er fotoet fra Mørkhøj, til 3D'en med fremvisningen er klar. <source> har samme billede som <img>, så det kun hentes én gang */}
+      <div class="hp-stage" id="hpStage" data-produkt={START}>
         <figure class="hp-still" id="hpStill">
           <picture>
-            <source id="hpStillSrc" media="(max-width: 980px)" srcset={STILL_M.hoejskab.src} />
-            <img id="hpStillImg" src={STILL.hoejskab.src} alt={STILL.hoejskab.alt} style={`object-position:${STILL.hoejskab.pos}`} fetchpriority="high" decoding="async" />
+            <source id="hpStillSrc" media="(max-width: 980px)" srcset={STILL[START].src} />
+            <img id="hpStillImg" src={STILL[START].src} alt={STILL[START].alt} style={`object-position:${STILL[START].pos}`} fetchpriority="high" decoding="async" />
           </picture>
-          {STILL.hoejskab.tag === AI_TAG
+          {STILL[START].tag === AI_TAG
             ? <span class="hp-tag ai-mark" id="hpStillTag" role="img" aria-label={AI_T} title={AI_T} data-ai-titel={AI_T} data-ai-maerke={AI_TAG}>{AI_TAG}</span>
-            : <span class="hp-tag" id="hpStillTag" data-ai-titel={AI_T} data-ai-maerke={AI_TAG}>{STILL.hoejskab.tag}</span>}
+            : <span class="hp-tag" id="hpStillTag" data-ai-titel={AI_T} data-ai-maerke={AI_TAG}>{STILL[START].tag}</span>}
         </figure>
         <div class="hp-canvas" id="hpCanvas" aria-hidden="true"></div>
         <span class="hp-hint" id="hpHint" hidden><i></i>{T.hint}</span>
@@ -168,7 +172,7 @@ const katalog = KATALOG_TOP.map((k) => {
             hjemmesiden i [eksempel- eller inspirationssiden]"): /design-det-selv/, alle produkterne bygget i designeren. Samme
             bånd som teksten, lyst, så designeren står forrest */}
         <div class="hp-band">
-          {DESIGNER_URL && <a class="hp-ret" id="hpRet" href={`${DESIGNER_URL}?p=hoejskab`}>
+          {DESIGNER_URL && <a class="hp-ret" id="hpRet" href={`${DESIGNER_URL}?p=${START}`}>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
             <span>{T.ret} <span id="hpRetNavn">{T.retNavn}</span> {T.ret2}</span><span class="arr" aria-hidden="true">→</span>
           </a>}
@@ -186,12 +190,12 @@ const katalog = KATALOG_TOP.map((k) => {
         </div>
         <div>
           <span class="hp-lbl" id="hpDimLbl">{T.dim}</span>
-          <div class="hp-steps" data-for="locker" hidden>
+          <div class="hp-steps" data-for="locker">
             <div class="hp-step"><button type="button" data-d="c,-1" aria-label={T.faerreSoejler}>−</button><output data-o="c">6</output><button type="button" data-d="c,1" aria-label={T.flereSoejler}>+</button></div>
             <span class="x" aria-hidden="true">×</span>
             <div class="hp-step"><button type="button" data-d="r,-1" aria-label={T.faerreRum}>−</button><output data-o="r">2</output><button type="button" data-d="r,1" aria-label={T.flereRum}>+</button></div>
           </div>
-          <div class="hp-steps" data-for="hoejskab">
+          <div class="hp-steps" data-for="hoejskab" hidden>
             <div class="hp-step"><button type="button" data-d="c,-1" aria-label={T.faerreSkabe}>−</button><output data-o="c">4</output><button type="button" data-d="c,1" aria-label={T.flereSkabe}>+</button></div>
             <div class="hp-seg sm" id="hpH" role="group" aria-label={T.hoejde}>
               <button type="button" data-h="1.8" aria-pressed="false">180</button><button type="button" data-h="2.1" aria-pressed="true">210</button><button type="button" data-h="2.4" aria-pressed="false">240</button>
@@ -218,10 +222,10 @@ const katalog = KATALOG_TOP.map((k) => {
       </div>
       <div class="hp-acts">
         {/* designeren er hovedknappen (Joachim 16-10-2026: "Åbn i designeren skal måske være større end få et tilbud … byg selv") */}
-        {DESIGNER_URL && <a class="btn btn-primary" href={`${DESIGNER_URL}?p=hoejskab`} id="hpDesigner">{T.designer} <span class="arr">→</span></a>}
+        {DESIGNER_URL && <a class="btn btn-primary" href={`${DESIGNER_URL}?p=${START}`} id="hpDesigner">{T.designer} <span class="arr">→</span></a>}
         <a class={DESIGNER_URL ? 'btn btn-ghost hp-tilbud' : 'btn btn-primary hp-tilbud'} href="#send" id="hpTilbud">{T.tilbud} <span class="arr">→</span></a>
         {DESIGNER_URL && <a class="hp-lnk" href={en ? `${base}en/design-it-yourself/` : '/design-det-selv/'}>{T.eksempler}</a>}
-        {DESIGNER_URL && <a class="hp-lnk hp-lnk2" href={`${DESIGNER_URL}?p=hoejskab&hent=ifc`} id="hpIfc">{T.ifc}</a>}
+        {DESIGNER_URL && <a class="hp-lnk hp-lnk2" href={`${DESIGNER_URL}?p=${START}&hent=ifc`} id="hpIfc">{T.ifc}</a>}
       </div>
     </section>
 
@@ -390,7 +394,9 @@ const katalog = KATALOG_TOP.map((k) => {
   // Eget domæne (07-10-2026): firmafiltre blokerer ofte *.pages.dev. ni-designer.pages.dev svarer stadig som reserve.
   import { INDLEJR_URL as INDLEJR } from '../lib/forside';
   type Indlejring = { saet(t: Record<string, unknown>): void; on(n: 'aendret', fn: (d: { spec: string; titel: string; linjer?: [string, string][] }) => void): () => void; permalink(): string; ryd(): void };
-  type Tilstand = { c: number; r: number; h: number; kuloer: string; t?: string; mat?: string; front?: 'farve' };
+  // laagefarver (lockers, 14-12-2026): designerens farve pr. søjle ('fem', 'lysmoerk' …) — fremvisningen ender i skolegangen med
+  // lågerne i fem farver; en kulør-knap giver igen én farve ('en')
+  type Tilstand = { c: number; r: number; h: number; kuloer: string; t?: string; mat?: string; front?: 'farve'; laagefarver?: string };
   const $ =<T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
   // Sidens sprog (<html lang>): den engelske forside har samme top. Designerens egen spec er dansk, så på engelsk skrives
   // læsefeltet altid ud fra knapperne — de følger designeren (fraDesigner).
@@ -452,8 +458,8 @@ const katalog = KATALOG_TOP.map((k) => {
   let vis3d = !wow;
   // Kulør = slug fra webpaletten (samme slugs som designerens lagerfarver). h = højskabets højde i meter (knapperne).
   // Akustik (Joachim 15-10-2026): c = feltets bredde i cm, t = hulmønstret; højden er designerens standard (240 cm).
-  // Højskabet (Milot 23-10-2026): computeren starter i de 4 blå skabe i krydsfiner, og fremvisningen ender i rumbilledets
-  // skabsvæg; telefonen starter i rumbilledets væg (6 skabe, 200 cm — ikke en højdeknap — Dark Roast på eg). mat = højskabets
+  // Højskabet (Milot 23-10-2026; fanen er ikke længere forsidens start, 14-12-2026): på computer de 4 blå skabe i krydsfiner, og
+  // fremvisningen ender i rumbilledets skabsvæg; på telefon rumbilledets væg (6 skabe, 200 cm — ikke en højdeknap — Dark Roast på eg). mat = højskabets
   // plade, så en kulør-knap farver det træ, man ser. Under fremvisningen følger knapperne designeren (fraDesigner).
   // front 'farve' (fremvisningens låge-akt, Joachim 25-10-2026): lågerne har deres egen farve på klar korpus — så er kuløren
   // lågernes, og en kulør-knap farver lågerne (som "Højskab med bejdsede krydsfinerlåger" i kataloget).
@@ -482,7 +488,10 @@ const katalog = KATALOG_TOP.map((k) => {
     // akustik og lockers (25-10-2026): pladen og lågerne, som fremvisningen efterlod dem — en kulør-knap farver det, man ser
     if (p === 'akustik') { const { navn, ...hul } = HUL[s.t || 'standard'], mat = s.mat || 'birk'; return { mat, b: s.c, ...hul, farve: { [mat]: s.kuloer } }; }
     if (p === 'baenk') { const mat = s.mat || 'eg'; return { mat, b: s.c, bsk: s.r, farve: { [mat]: s.kuloer } }; }
-    if (p === 'locker') return s.front === 'farve' ? { mat: 'kryds', soejler: s.c, raekker: s.r, front: 'farve', farve: { laage: s.kuloer } } : { mat: 'kryds', soejler: s.c, raekker: s.r, farve: { kryds: s.kuloer } };
+    if (p === 'locker') {
+      const lf = s.laagefarver ? { laagefarver: s.laagefarver } : {};
+      return s.front === 'farve' ? { mat: 'kryds', soejler: s.c, raekker: s.r, front: 'farve', farve: { laage: s.kuloer }, ...lf } : { mat: 'kryds', soejler: s.c, raekker: s.r, farve: { kryds: s.kuloer }, ...lf };
+    }
     const mat = s.mat || 'kryds';
     if (s.front === 'farve') return { mat, n: s.c, h: Math.round(s.h * 100), front: 'farve', farve: { laage: s.kuloer } };
     return { mat, n: s.c, h: Math.round(s.h * 100), farve: { [mat]: s.kuloer } };
@@ -506,6 +515,7 @@ const katalog = KATALOG_TOP.map((k) => {
     } else if (cur === 'locker') {
       if (Number.isFinite(t.soejler)) s.c = t.soejler;
       if (Number.isFinite(t.raekker)) s.r = t.raekker;
+      if (typeof t.laagefarver === 'string') s.laagefarver = t.laagefarver;
     } else {
       if (Number.isFinite(t.b)) s.c = t.b;
       const hul = Object.keys(HUL).find((n) => HUL[n].hul === t.hul && HUL[n].cc === t.cc && HUL[n].moenster === t.moenster);
@@ -515,7 +525,7 @@ const katalog = KATALOG_TOP.map((k) => {
   const PRODUKTNAVN: Record<Prod, string> = EN
     ? { locker: 'lockers', hoejskab: 'tall cabinets', akustik: 'acoustic panels', baenk: 'benches' }
     : { locker: 'lockers', hoejskab: 'højskabe', akustik: 'akustikpaneler', baenk: 'bænke' };
-  let cur: Prod = 'hoejskab';
+  let cur: Prod = 'locker';   // forsiden starter på lockers (Milot 14-12-2026) — som data-produkt på #hpStage
   let d3: Indlejring | null = null;
   let d3spec = '', loading = false;
 
@@ -525,6 +535,9 @@ const katalog = KATALOG_TOP.map((k) => {
     const s = S[cur];
     if (cur === 'locker') {
       const n = s.c * s.r, w = Math.round((s.c * 0.30 + 0.018) * 100), h = Math.round((0.43 + s.r * 0.80) * 100);
+      // med 3D'en (på engelsk, hvor designerens spec er dansk — eller før den kommer): kun antallet. Målene og bænken er
+      // fotoets, og fremvisningen skifter både mål og sokkel (14-12-2026)
+      if (d3) return EN ? `${n} ${n === 1 ? 'locker' : 'lockers'} · ${s.c} wide × ${s.r} high` : `${n} ${n === 1 ? 'locker' : 'lockers'} · ${s.c} i bredden × ${s.r} i højden`;
       return `${n} ${n === 1 ? 'locker' : 'lockers'} · ${w} × ${h} cm · ${EN ? 'with bench and shoe shelves' : 'med bænk og skohylder'}`;
     }
     if (EN) {
@@ -558,10 +571,13 @@ const katalog = KATALOG_TOP.map((k) => {
   const RET_NAVN = (p: Prod, s: Tilstand) => EN
     ? (p === 'akustik' ? 'the acoustic wall' : p === 'baenk' ? 'the bench' : p === 'locker' ? (s.c * s.r === 1 ? 'the locker' : 'the lockers') : s.c === 1 ? 'the cabinet' : 'the cabinets')
     : (p === 'akustik' ? 'akustikvæggen' : p === 'baenk' ? 'bænken' : p === 'locker' ? (s.c * s.r === 1 ? 'lockeren' : 'lockerne') : s.c === 1 ? 'skabet' : 'skabene');
+  // lågerne i et farvesæt (farve pr. søjle): ingen af kulør-knapperne er den, man ser
+  const FLERE = EN ? 'Doors in several colours' : 'Låger i flere farver';
+  const iSaet = (s: Tilstand) => cur === 'locker' && s.front === 'farve' && !!s.laagefarver && s.laagefarver !== 'en';
   function sync() {
-    const s = S[cur];
-    sw.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.slug === s.kuloer)));
-    const navn = sw.find((b) => b.dataset.slug === s.kuloer)?.getAttribute('aria-label') ?? '';
+    const s = S[cur], saet = iSaet(s);
+    sw.forEach((b) => b.setAttribute('aria-pressed', String(!saet && b.dataset.slug === s.kuloer)));
+    const navn = saet ? FLERE : sw.find((b) => b.dataset.slug === s.kuloer)?.getAttribute('aria-label') ?? '';
     $('hpColname')!.textContent = navn;
     document.querySelectorAll<HTMLElement>('.hp-steps').forEach((el) => { el.hidden = el.dataset.for !== cur; });
     $('hpDimLbl')!.textContent = EN
@@ -645,7 +661,8 @@ const katalog = KATALOG_TOP.map((k) => {
     sync();
   }));
   if (wow) toggle && (toggle.textContent = KNAP_3D);
-  sw.forEach((b) => b.addEventListener('click', () => { roert = true; S[cur].kuloer = b.dataset.slug!; sync(); d3?.saet(til(cur)); }));
+  // en kulør-knap: én farve — også på lockerens låger, når de stod i et farvesæt
+  sw.forEach((b) => b.addEventListener('click', () => { roert = true; S[cur].kuloer = b.dataset.slug!; if (S[cur].laagefarver) S[cur].laagefarver = 'en'; sync(); d3?.saet(til(cur)); }));
   document.querySelectorAll<HTMLButtonElement>('.hp-steps [data-d]').forEach((b) => b.addEventListener('click', () => {
     roert = true;
     const [k, d] = b.dataset.d!.split(','); const s = S[cur]; const lim = (LIM[cur] as any)[k] as readonly [number, number];
@@ -659,9 +676,10 @@ const katalog = KATALOG_TOP.map((k) => {
     e.preventDefault();
     const navn = sw.find((x) => x.dataset.slug === S[cur].kuloer)?.getAttribute('aria-label') ?? '';
     const link = $<HTMLAnchorElement>('hpDesigner')?.href;
+    const farve = iSaet(S[cur]) ? FLERE.toLowerCase() : `${S[cur].front === 'farve' ? (EN ? 'doors in' : 'låger i') : (EN ? 'colour' : 'kulør')} ${navn.toLowerCase()}`;
     const detail = EN
-      ? `Re: ${PRODUKTNAVN[cur]} from the front page: ${specTekst()} · ${S[cur].front === 'farve' ? 'doors in' : 'colour'} ${navn.toLowerCase()}.${link ? ` Designer link: ${link}` : ''}`
-      : `Vedr. ${PRODUKTNAVN[cur]} fra forsiden: ${specTekst()} · ${S[cur].front === 'farve' ? 'låger i' : 'kulør'} ${navn.toLowerCase()}.${link ? ` Designer-link: ${link}` : ''}`;
+      ? `Re: ${PRODUKTNAVN[cur]} from the front page: ${specTekst()} · ${farve}.${link ? ` Designer link: ${link}` : ''}`
+      : `Vedr. ${PRODUKTNAVN[cur]} fra forsiden: ${specTekst()} · ${farve}.${link ? ` Designer-link: ${link}` : ''}`;
     (window as unknown as { niTilbud?: string }).niTilbud = detail; // læses af SendPanel, hvis det hydreres efter dette klik
     window.dispatchEvent(new CustomEvent('ni:tilbud', { detail }));
     vis('send', true);

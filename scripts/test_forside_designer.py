@@ -6,8 +6,8 @@
 Tjekker: indlejringen indlæses (lærred i #hpCanvas), læsefeltet får designerens spec, kulør og antal ændrer permalinket,
 produktskift giver en ny indlejring, "Hent IFC" har &hent=ifc — og uden WebGL bliver stillbilledet stående.
 Fremvisningen og teksten på 3D'en (23-10-2026): teksten vises på 3D'en og peger på designeren med det, man ser; på computer
-skifter indretningen af sig selv og stopper ved et tryk på 3D'en eller en knap; lockers og akustik har deres egen første gang, man
-skifter fane (25-10-2026), og højskabet ikke igen; ingen fremvisning på
+skifter indretningen af sig selv og stopper ved et tryk på 3D'en eller en knap; højskab og akustik har deres egen første gang, man
+skifter fane (25-10-2026), og lockers ikke igen (forsidens start siden 14-12-2026, før højskabet); ingen fremvisning på
 telefon eller med reduceret bevægelse; på telefon står teksten ikke oven i knappen "Se den i et rum"."""
 import base64, json, subprocess, sys, tempfile, time
 from pathlib import Path
@@ -82,6 +82,15 @@ def som_linket(st, med_m=True):
     return ok_vaeg and (not med_m or st.get("m") == LINK["m"])
 
 
+# Stillbillederne: fotoet fra Mørkhøj og højskabets blå render — som lokale filer (/_b/…, siden 08-12-2026) eller fra CDN'en
+FOTO_LOCKER = ("roede-lockers", "lockere-roede")
+RENDER_BLAA = ("hoejskab-i-krydsfiner-i-blaa", "1791308242382")
+
+
+def billede_er(src, navne):
+    return any(n in (src or "") for n in navne)
+
+
 def vent_paa(s, betingelse, maks_ms):
     slut = time.time() + maks_ms / 1000
     while time.time() < slut:
@@ -108,69 +117,62 @@ try:
         except Exception as e:
             tjek("indlejringen er indlæst (is-3d)", False, str(e)[:120])
         tjek("lærred i #hpCanvas", pg.locator("#hpCanvas canvas").count() >= 1)
-        # computer (19-10-2026): starter på højskab som telefonen
-        tjek("computer: starter på højskab", pg.locator('#hpStage[data-produkt="hoejskab"]').count() == 1
-             and pg.locator('#hpProd button[data-k="hoejskab"]').get_attribute("aria-pressed") == "true")
-        tjek("computer: permalink med p=hoejskab", "p=hoejskab" in pg.locator("#hpDesigner").get_attribute("href"))
-        tjek("computer: læsefeltet viser højskabe", "skab" in pg.locator("#hpSpec").inner_text().lower(), pg.locator("#hpSpec").inner_text())
+        # computer (Milot 14-12-2026: "gøre så designeren på fronten af hjemmesiden starter på lockers"; 19-10 til 14-12 højskabet)
+        tjek("computer: starter på lockers", pg.locator('#hpStage[data-produkt="locker"]').count() == 1
+             and pg.locator('#hpProd button[data-k="locker"]').get_attribute("aria-pressed") == "true")
+        tjek("computer: permalink med p=locker", "p=locker" in pg.locator("#hpDesigner").get_attribute("href"))
+        tjek("computer: læsefeltet viser lockers", "locker" in pg.locator("#hpSpec").inner_text().lower(), pg.locator("#hpSpec").inner_text())
         # teksten på 3D'en (23-10-2026): synlig, siger designeren og peger på det samme som "Byg selv i designeren"
         ret = pg.locator("#hpRet")
         tjek("teksten på 3D'en vises", ret.is_visible() and "i designeren" in ret.inner_text(), ret.inner_text() if ret.count() else "")
-        tjek("teksten siger skabene", "ændre skabene" in ret.inner_text(), ret.inner_text())
-        # computerens start (Milot 23-10-2026: "start med det simple skab på 4 moduler"): 4 blå skabe i krydsfiner, 210 cm
+        tjek("teksten siger lockerne", "ændre lockerne" in ret.inner_text(), ret.inner_text())
+        # computerens start: 6 × 2 lockers i rødbrun krydsfiner (som designer-fremvis.test.mjs FORSIDE i ni-apps)
         st0 = tilstand(href(pg))
-        tjek("computer: 3D'en starter i de 4 blå skabe (krydsfiner, 210 cm)", (st0.get("n"), st0.get("h"), st0.get("mat"), (st0.get("farve") or {}).get("kryds")) == (4, 210, "kryds", "blaa"), st0)
+        tjek("computer: 3D'en starter i 6 × 2 rødbrune lockers i krydsfiner", (st0.get("soejler"), st0.get("raekker"), st0.get("mat"), (st0.get("farve") or {}).get("kryds")) == (6, 2, "kryds", "roedbrun"), st0)
         trykket = [b.get_attribute("data-slug") for b in pg.locator("#hpSw button[aria-pressed='true']").all()]
-        tjek("computer: kuløren Blå er valgt", trykket == ["blaa"], trykket)
-        tjek("computer: 4 skabe og 210 trykket ind", pg.locator('.hp-steps[data-for="hoejskab"] output').inner_text() == "4"
-             and pg.locator("#hpH button[aria-pressed='true']").get_attribute("data-h") == "2.1")
-        tjek("computer: stillbilledet er den blå render", "1791308242382" in (pg.locator("#hpStillImg").get_attribute("src") or ""), pg.locator("#hpStillImg").get_attribute("src"))
+        tjek("computer: kuløren Rødbrun er valgt", trykket == ["roedbrun"], trykket)
+        tjek("computer: 6 × 2 rum står i knapperne", [o.inner_text() for o in pg.locator('.hp-steps[data-for="locker"] output').all()] == ["6", "2"])
+        tjek("computer: stillbilledet er fotoet fra Mørkhøj", billede_er(pg.locator("#hpStillImg").get_attribute("src"), FOTO_LOCKER), pg.locator("#hpStillImg").get_attribute("src"))
         tjek("teksten ligger på 3D'en", overlapper(ret.bounding_box(), pg.locator("#hpStage").bounding_box()))
         if FREMVIS:
-            # fremvisningen: indretningen skifter af sig selv (permalinket får skabe for sig, m), og teksten følger med
+            # lockerens fremvisning (Milot 14-12-2026: "vis nogle af de mere spændende lockers"): indretningen skifter af sig selv,
+            # og teksten følger med
             h0 = href(pg)
             tjek("fremvisning: indretningen skifter af sig selv", vent_paa_skift(pg, h0, 8000))
-            tjek("fremvisning: permalinket har det, man ser (skabe for sig)", "m" in tilstand(href(pg)), tilstand(href(pg)))
             tjek("fremvisning: teksten peger på det samme som knappen", ret.get_attribute("href") == href(pg))
             pg.screenshot(path=str(Path(tempfile.gettempdir()) / "forside-fremvisning.png"))
-            # Milot 23-10-2026: "byg skabet i linket ud fra det første design du viser" — runden ender i linket
-            # runden ender i linket — og i samme øjeblik viser knapperne under 3D'en det: 6 skabe, Dark Roast, ingen højdeknap
-            # (200 cm). Tjekket i ét kald: linket står kun pausen ud (3 s), så starter næste runde forfra.
-            knapper = """() => [document.querySelector('.hp-steps[data-for="hoejskab"] output').textContent,
-              [...document.querySelectorAll('#hpSw button[aria-pressed="true"]')].map((b) => b.dataset.slug).join(),
-              document.querySelectorAll('#hpH button[aria-pressed="true"]').length]"""
+            # skolegangen med lågerne i fem farver på bænk — og knapperne følger med: ingen kulør er den, man ser. Tjekket i ét kald
+            knapper = """() => [[...document.querySelectorAll('.hp-steps[data-for="locker"] output')].map((o) => o.textContent).join('x'),
+              document.querySelectorAll('#hpSw button[aria-pressed="true"]').length, document.getElementById('hpColname').textContent]"""
             saa = {}
-            def linket_og_knapper():
+            def fem_farver():
                 saa["st"], saa["k"] = tilstand(href(pg)), pg.evaluate(knapper)
-                return som_linket(saa["st"]) and saa["k"] == ["6", "dark-roast", 0]
-            tjek("fremvisning: runden ender i linkets skabsvæg, og knapperne følger med (6 skabe, Dark Roast, ingen højdeknap)",
-                 vent_paa(pg, linket_og_knapper, 25000), saa)
-            pg.screenshot(path=str(Path(tempfile.gettempdir()) / "forside-fremvisning-linket.png"))
+                return saa["st"].get("laagefarver") == "fem" and saa["st"].get("sokkel") == "baenk" and saa["k"][1] == 0 and "flere farver" in saa["k"][2]
+            tjek("fremvisning: skolegangen i fem farver på bænk, og knapperne følger med (ingen kulør trykket, 'Låger i flere farver')",
+                 vent_paa(pg, fem_farver, 25000), saa)
+            pg.screenshot(path=str(Path(tempfile.gettempdir()) / "forside-fremvisning-fem-farver.png"))
             # et tryk på 3D'en: fremvisningen stopper (intet skifter mere)
             pg.locator("#hpCanvas canvas").click(position={"x": 60, "y": 60})
             tjek("fremvisning: stopper ved et tryk på 3D'en", staar_stille(pg, 7000))
+            # en kulør-knap, mens lågerne står i fem farver: én farve igen (laagefarver 'en'), i den nye kulør
+            slug1 = pg.locator("#hpSw button").nth(1).get_attribute("data-slug")
+            if tilstand(href(pg)).get("laagefarver") == "fem":
+                pg.locator("#hpSw button").nth(1).click(); pg.wait_for_timeout(500)
+                sf = tilstand(href(pg))
+                tjek("fem farver: en kulør-knap giver lågerne én farve igen", sf.get("laagefarver") in (None, "en") and (sf.get("farve") or {}).get("laage") == slug1, sf)
             # en knap på siden: fremvisningen stopper, og det, man så, bliver stående med den nye kulør
             k = ny_side(pg.context)
             k.on("pageerror", lambda e: jsfejl.append(str(e)))
             k.goto(URL, wait_until="load"); k.wait_for_selector("#hpStage.is-3d", timeout=20000)
             vent_paa_skift(k, href(k), 8000)
-            slug0 = k.locator("#hpSw button").nth(0).get_attribute("data-slug")   # rødbrun — ikke den valgte blå
-            k.locator("#hpSw button").nth(0).click(); k.wait_for_timeout(400)
+            slug0 = k.locator("#hpSw button").nth(2).get_attribute("data-slug")   # Fern — ikke den valgte rødbrune
+            k.locator("#hpSw button").nth(2).click(); k.wait_for_timeout(400)
             sk = tilstand(href(k))
-            tjek("fremvisning: en kulør-knap virker midt i den (den plade, man ser, i den nye kulør)", (sk.get("farve") or {}).get(sk.get("mat")) == slug0 and "m" in sk, sk)
+            tjek("fremvisning: en kulør-knap virker midt i den (det, man ser, i den nye kulør)", (sk.get("farve") or {}).get("laage" if sk.get("front") == "farve" else "kryds") == slug0, sk)
             tjek("fremvisning: stopper ved en knap på siden", staar_stille(k, 7000))
             k.close()
-        # resten af lockertjekket: skift til lockers
-        pg.locator('#hpProd button[data-k="locker"]').click()
-        pg.wait_for_selector("#hpStage.is-3d", timeout=20000); pg.wait_for_timeout(800)
         spec = pg.locator("#hpSpec").inner_text()
         tjek("læsefeltet viser designerens spec", "locker" in spec.lower(), spec)
-        tjek("teksten på 3D'en siger lockerne", "ændre lockerne" in pg.locator("#hpRet").inner_text(), pg.locator("#hpRet").inner_text())
-        # lockerens egen fremvisning (25-10-2026, Joachim: "alle steder"): første gang man skifter til fanen — et tryk stopper den
-        if FREMVIS:
-            tjek("lockers: fremvisningen kører første gang, man skifter til fanen", vent_paa_skift(pg, href(pg), 8000), tilstand(href(pg)))
-            pg.locator("#hpCanvas canvas").click(position={"x": 60, "y": 60})
-            tjek("lockers: fremvisningen stopper ved et tryk på 3D'en", staar_stille(pg, 5000))
         d0 = pg.locator("#hpDesigner").get_attribute("href")
         tjek("Åbn i designeren peger på ni-designer med tilstand", "designer.neminventar.dk" in d0 and "t=" in d0, d0)
         # kulør: anden knap
@@ -181,19 +183,45 @@ try:
         tjek(f"kuløren følger med i permalinket ({slug})", (st.get("farve") or {}).get("laage" if st.get("front") == "farve" else "kryds") == slug, st)
         # antal: flere søjler — fra det antal, knapperne viser (de følger fremvisningen)
         c0 = int(pg.locator('.hp-steps[data-for="locker"] output[data-o="c"]').inner_text())
-        pg.locator('.hp-steps[data-for="locker"] [data-d="c,1"]').click(); pg.wait_for_timeout(500)
+        d, c1 = ("c,1", c0 + 1) if c0 < 10 else ("c,-1", c0 - 1)   # ved loftet (10, fremvisningens skolegang) en søjle færre
+        pg.locator(f'.hp-steps[data-for="locker"] [data-d="{d}"]').click(); pg.wait_for_timeout(500)
         st2 = tilstand(pg.locator("#hpDesigner").get_attribute("href"))
-        tjek(f"antal søjler følger med ({c0} → {min(c0 + 1, 10)})", st2.get("soejler") == min(c0 + 1, 10), st2)
+        tjek(f"antal søjler følger med ({c0} → {c1})", st2.get("soejler") == c1, st2)
         ifc = pg.locator("#hpIfc").get_attribute("href")
         tjek("Hent IFC har &hent=ifc", "hent=ifc" in ifc and "t=" in ifc, ifc)
-        # produktskift
+        # produktskift: højskabet (Milot 23-10-2026: "start med det simple skab på 4 moduler") — 4 blå skabe i krydsfiner, 210 cm
         pg.locator('#hpProd button[data-k="hoejskab"]').click()
         pg.wait_for_selector("#hpStage.is-3d", timeout=20000)
         pg.wait_for_timeout(800)
         h = pg.locator("#hpDesigner").get_attribute("href")
         tjek("højskab: permalink med p=hoejskab", "p=hoejskab" in h, h)
         tjek("højskab: læsefeltet skifter", "højskab" in pg.locator("#hpSpec").inner_text().lower() or "skab" in pg.locator("#hpSpec").inner_text().lower(), pg.locator("#hpSpec").inner_text())
-        if FREMVIS: tjek("højskab: ingen fremvisning anden gang i samme sidevisning", staar_stille(pg, 5000))
+        tjek("højskab: teksten siger skabene", "ændre skabene" in pg.locator("#hpRet").inner_text(), pg.locator("#hpRet").inner_text())
+        sh = tilstand(h)
+        tjek("højskab: 3D'en starter i de 4 blå skabe (krydsfiner, 210 cm)", (sh.get("n"), sh.get("h"), sh.get("mat"), (sh.get("farve") or {}).get("kryds")) == (4, 210, "kryds", "blaa"), sh)
+        tjek("højskab: stillbilledet er den blå render", billede_er(pg.locator("#hpStillImg").get_attribute("src"), RENDER_BLAA), pg.locator("#hpStillImg").get_attribute("src"))
+        if FREMVIS:
+            # højskabets fremvisning første gang, man skifter til fanen (siden 14-12-2026 — før var den forsidens start): indretningen
+            # skifter, og runden ender i linket (Milot 23-10-2026: "byg skabet i linket ud fra det første design du viser") — i samme
+            # øjeblik viser knapperne det: 6 skabe, Dark Roast, ingen højdeknap (200 cm). Tjekket i ét kald: linket står kun pausen
+            # ud (3 s), så starter næste runde forfra. Designerens permalink bærer ikke skabene for sig (m) — væggen tjekkes uden dem.
+            tjek("højskab: fremvisningen kører første gang, man skifter til fanen", vent_paa_skift(pg, h, 8000), tilstand(href(pg)))
+            knapper = """() => [document.querySelector('.hp-steps[data-for="hoejskab"] output').textContent,
+              [...document.querySelectorAll('#hpSw button[aria-pressed="true"]')].map((b) => b.dataset.slug).join(),
+              document.querySelectorAll('#hpH button[aria-pressed="true"]').length]"""
+            saa = {}
+            def linket_og_knapper():
+                saa["st"], saa["k"] = tilstand(href(pg)), pg.evaluate(knapper)
+                return som_linket(saa["st"], med_m=False) and saa["k"] == ["6", "dark-roast", 0]
+            tjek("højskab: runden ender i linkets skabsvæg, og knapperne følger med (6 skabe, Dark Roast, ingen højdeknap)",
+                 vent_paa(pg, linket_og_knapper, 30000), saa)
+            pg.screenshot(path=str(Path(tempfile.gettempdir()) / "forside-fremvisning-linket.png"))
+            pg.locator("#hpCanvas canvas").click(position={"x": 60, "y": 60})
+            tjek("højskab: fremvisningen stopper ved et tryk på 3D'en", staar_stille(pg, 5000))
+            # tilbage til lockers: ingen fremvisning anden gang i samme sidevisning
+            pg.locator('#hpProd button[data-k="locker"]').click()
+            pg.wait_for_selector("#hpStage.is-3d", timeout=20000); pg.wait_for_timeout(800)
+            tjek("lockers: ingen fremvisning anden gang i samme sidevisning", staar_stille(pg, 5000))
         # akustik (15-10-2026): bredde i hele paneler, hulmønster og kulør på birk
         pg.locator('#hpProd button[data-k="akustik"]').click()
         pg.wait_for_selector("#hpStage.is-3d", timeout=20000)
@@ -223,15 +251,19 @@ try:
         ctx.add_init_script("HTMLCanvasElement.prototype.getContext = function() { return null; };")
         q = ctx.new_page(); q.goto(URL, wait_until="load"); q.wait_for_timeout(2500)
         tjek("uden WebGL: stillbilledet står, ingen 3D", q.locator("#hpStill img").is_visible() and q.locator("#hpStage.is-3d").count() == 0)
+        tjek("uden WebGL: fotoet fra Mørkhøj og læsefeltet om det", billede_er(q.locator("#hpStillImg").get_attribute("src"), FOTO_LOCKER)
+             and "bænk og skohylder" in q.locator("#hpSpec").inner_text(), q.locator("#hpSpec").inner_text())
         ctx.close()
-        # telefon (Milot 23-10-2026: "på samme måde som hjemmesiden på pc, altså nærmest med det samme"): rumbilledet står,
-        # til 3D'en kommer af sig selv med fremvisningen fra de 4 blå skabe
+        # telefon (Milot 23-10-2026: "på samme måde som hjemmesiden på pc, altså nærmest med det samme"): fotoet står, til 3D'en
+        # kommer af sig selv med lockerens fremvisning (forsiden starter på lockers, Milot 14-12-2026)
         t = ny_side(b.new_context(**p.devices["iPhone 13"]))
         tfejl = []
         t.on("pageerror", lambda e: tfejl.append(str(e)))
         t.goto(URL, wait_until="load")
-        tjek("telefon: starter på højskab med rumbilledet", t.locator('#hpStage[data-produkt="hoejskab"]').count() == 1
-             and "skabsvaeg-aften-telefon" in (t.evaluate("document.getElementById('hpStillImg').currentSrc") or ""))
+        # <source> (telefonens billede) og <img> er det samme foto
+        tjek("telefon: starter på lockers med fotoet fra Mørkhøj", t.locator('#hpStage[data-produkt="locker"]').count() == 1
+             and billede_er(t.locator("#hpStillSrc").get_attribute("srcset"), FOTO_LOCKER) and billede_er(t.locator("#hpStillImg").get_attribute("src"), FOTO_LOCKER),
+             t.locator("#hpStillSrc").get_attribute("srcset"))
         try:
             t.wait_for_selector("#hpStage.is-3d", timeout=20000); tjek("telefon: 3D'en kommer af sig selv", True)
         except Exception as e:
@@ -240,18 +272,19 @@ try:
         qb, stb = t.locator(".hp-quick").bounding_box(), t.locator("#hpStage").bounding_box()
         tjek("telefon: de to veje står over 3D'en på første skærm", bool(qb and stb) and qb["y"] + qb["height"] <= stb["y"] and qb["y"] + qb["height"] < 844, (qb, stb))
         tjek("telefon: de tre faner er skjult", not t.locator(".hp-paths").is_visible())
-        tjek("telefon: permalink med p=hoejskab", "p=hoejskab" in href(t))
+        tjek("telefon: permalink med p=locker", "p=locker" in href(t))
         tjek("telefon: hint og tekst vises i 3D", t.locator("#hpHint").is_visible() and t.locator("#hpRet").is_visible())
         tb, kb, sb = t.locator("#hpRet").bounding_box(), t.locator("#hpToggle").bounding_box(), t.locator("#hpStage").bounding_box()
         tjek("telefon: teksten står ikke oven i knappen", not overlapper(tb, kb), (tb, kb))
         tjek("telefon: teksten er inden for 3D'en", tb and sb and tb["x"] >= sb["x"] and tb["x"] + tb["width"] <= sb["x"] + sb["width"] and tb["y"] + tb["height"] <= sb["y"] + sb["height"], (tb, sb))
         if FREMVIS:
             t0 = href(t)
-            tjek("telefon: fremvisningen kører som på computeren", vent_paa_skift(t, t0, 8000) and "m" in tilstand(href(t)), tilstand(href(t)))
+            tjek("telefon: fremvisningen kører som på computeren (knagerne kommer)", vent_paa(t, lambda: tilstand(href(t)).get("krog") == "krog", 12000), tilstand(href(t)))
         t.screenshot(path=str(Path(tempfile.gettempdir()) / "forside-telefon-2.png"))
         tjek("telefon: ingen JS-fejl", not tfejl, tfejl[:3])
         t.context.close()
-        # telefon med datasparetilstand: som før (Joachim 18-10-2026) — rumbilledet og én knap ind i 3D, intet af sig selv
+        # telefon med datasparetilstand: som før (Joachim 18-10-2026) — billedet og én knap ind i 3D, intet af sig selv. Siden
+        # 14-12-2026 er billedet lockerens foto (højskabets rumbillede, .wow, kommer, når man skifter til Højskab)
         sc = b.new_context(**p.devices["iPhone 13"])
         sc.add_init_script("Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true });")
         u = ny_side(sc)
@@ -259,7 +292,7 @@ try:
         u.on("pageerror", lambda e: ufejl.append(str(e)))
         u.goto(URL, wait_until="load"); u.wait_for_timeout(4000)
         u.screenshot(path=str(Path(tempfile.gettempdir()) / "forside-telefon-1.png"))
-        tjek("datasparetilstand: rumbilledet med knappen, ingen 3D af sig selv", u.locator('#hpStage[data-produkt="hoejskab"].wow').count() == 1
+        tjek("datasparetilstand: fotoet med knappen, ingen 3D af sig selv", u.locator('#hpStage[data-produkt="locker"]').count() == 1
              and u.locator("#hpStage.is-3d").count() == 0 and "3D" in u.locator("#hpToggle").inner_text(), u.locator("#hpToggle").inner_text())
         tjek("datasparetilstand: hint og tekst skjult på billedet", not u.locator("#hpHint").is_visible() and not u.locator("#hpRet").is_visible())
         u.locator("#hpToggle").click()
@@ -268,7 +301,7 @@ try:
         except Exception as e:
             tjek("datasparetilstand: tryk giver 3D", False, str(e)[:120])
         um = tilstand(href(u))
-        tjek("datasparetilstand: 3D'en er billedets skabsvæg (6 skabe i mørk eg)", um.get("mat") == "eg" and um.get("n") == 6, um)
+        tjek("datasparetilstand: 3D'en er de 6 × 2 rødbrune lockers", (um.get("soejler"), um.get("raekker"), (um.get("farve") or {}).get("kryds")) == (6, 2, "roedbrun"), um)
         tjek("datasparetilstand: ingen fremvisning efter tryk", staar_stille(u, 6000))
         tjek("datasparetilstand: ingen JS-fejl", not ufejl, ufejl[:3])
         b.close()
