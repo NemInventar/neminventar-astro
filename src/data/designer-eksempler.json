@@ -1159,7 +1159,7 @@
     "gruppe": "Lockers",
     "titel": "Lockers i sort kompaktlaminat",
     "tekst": "18 rum på 30 × 50 cm i sort kompaktlaminat, seks søjler og tre rækker, med nøglelås.",
-    "rum": "omklaedning",
+    "rum": "vaadrum",
     "st": {
       "soejler": 6,
       "raekker": 3,
@@ -1526,7 +1526,7 @@
     "gruppe": "Lockers",
     "titel": "Personaleskabe i hvid kompaktlaminat",
     "tekst": "Ti skabe på 40 × 90 cm i alpinhvid kompaktlaminat med kodelås, krog og en hylde i hvert. Til personalerum på hospitaler og plejecentre, hvor der gøres grundigt rent. Kompaktlaminat tåler vand og slid.",
-    "rum": "omklaedning",
+    "rum": "kontor",
     "st": {
       "soejler": 5,
       "raekker": 2,
@@ -2205,7 +2205,7 @@
     "gruppe": "Akustik",
     "titel": "Akustikvæg med fine huller",
     "tekst": "Fem paneler på 60 × 240 cm i birkekrydsfiner med mange små huller tæt sammen. 302 cm bred.",
-    "rum": "moedelokale",
+    "rum": "reception",
     "st": {
       "b": 302,
       "h": 240,
