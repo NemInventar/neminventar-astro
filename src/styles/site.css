@@ -73,7 +73,7 @@ nav.topnav{
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{font-weight:700;font-size:19px;letter-spacing:-.03em;font-family:'Inter',sans-serif}
 .brand b{color:var(--warm);font-weight:700}
-.nav-links{display:flex;gap:30px;align-items:center;font-size:15px;font-weight:500;color:var(--muted)}
+.nav-links{display:flex;gap:22px;align-items:center;font-size:15px;font-weight:500;color:var(--muted)}
 .nav-links a:not(.nav-cta){position:relative;padding-bottom:3px;transition:color .2s}
 .nav-links a:not(.nav-cta)::after{
   content:"";position:absolute;left:0;bottom:0;height:1.5px;width:100%;
@@ -93,7 +93,8 @@ nav.topnav{
 .nav-links .nav-icon{display:inline-flex;align-items:center;color:var(--muted)}
 .nav-links .nav-icon:hover{color:var(--ink)}
 .nav-links .nav-icon::after{display:none}
-@media(max-width:1300px){.nav-links{gap:20px}}
+@media(max-width:1300px){.nav-links{gap:14px}}
+@media(max-width:1220px){.nav-links{gap:12px}}
 .nav-links a{white-space:nowrap}
 /* menuknappen op til 1180 px: med "Inspiration" (17-10-2026) var der ikke plads til hele linjen ved 1024 */
 @media(max-width:1180px){.nav-links a:not(.nav-cta):not(.nav-tel){display:none}}

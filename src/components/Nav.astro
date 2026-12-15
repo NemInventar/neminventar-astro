@@ -40,6 +40,7 @@ const links = de ? [
   { href: u('en/products/'), t: 'Products' },
   { href: u('en/projects/'), t: 'Projects' },
   { href: u('en/design-it-yourself/'), t: 'Price and 3D' },
+  { href: u('en/guides/'), t: 'Tools and guides', kort: 'Guides' },
   { href: u(landingHref('en', 'inventar-til-arkitekter')), t: 'For architects' },
   { href: u('en/about/'), t: 'About us' },
   { href: u('en/contact/'), t: 'Contact' },
@@ -50,6 +51,7 @@ const links = de ? [
   { href: u('inventar'), t: 'Inventar' },
   { href: u('projekter'), t: 'Projekter' },
   { href: u('design-det-selv/'), t: 'Pris og 3D' },
+  { href: u('vaerktoejer-og-guides/'), t: 'Værktøjer og guides', kort: 'Guides' },
   { href: u('inventar-til-arkitekter'), t: 'Til arkitekter' },
   { href: u('om-os'), t: 'Om os' },
   { href: u('kontakt'), t: 'Kontakt' },
@@ -58,7 +60,7 @@ const links = de ? [
 <nav class="topnav"><div class="wrap nav-in">
   <a href={home} class="brand">NEM<b>·</b>INVENTAR</a>
   <div class="nav-links">
-    {links.filter((l) => l.t !== 'Kontakt' && l.t !== 'Contact').map((l) => <a href={l.href}>{l.t}{l.soon && <span class="soon">snart</span>}</a>)}
+    {links.filter((l) => l.t !== 'Kontakt' && l.t !== 'Contact').map((l) => <a href={l.href} title={l.kort ? l.t : undefined}>{l.kort ?? l.t}{l.soon && <span class="soon">snart</span>}</a>)}
     {de
       ? <><a href={tilDa} hreflang="da" lang="da" title="Dansk">Dansk</a><a href={tilEn} hreflang="en" lang="en" title="English">English</a></>
       : en

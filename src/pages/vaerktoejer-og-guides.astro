@@ -1,0 +1,52 @@
+---
+// Oversigten over værktøjer og guides (menupunktet "Værktøjer og guides"). Guiderne er de publicerede sider med
+// kind = 'guide' i v_web_landing_pages, i samme rækkefølge som i bunden af siden. Den engelske udgave er /en/guides/.
+import Base from '../layouts/Base.astro';
+import VaerktoejListe from '../components/VaerktoejListe.astro';
+import { getWebLandingPages } from '../lib/supabase';
+
+const base = import.meta.env.BASE_URL;
+const site = Astro.site!;
+const abs = (p: string) => new URL(base + p, site).href;
+const guides = (await getWebLandingPages())
+  .filter((l) => l.kind === 'guide')
+  .sort((a, b) => (a.web_display_order ?? 999) - (b.web_display_order ?? 999));
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Guides',
+  inLanguage: 'da',
+  itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`${g.slug}/`), name: g.h1 })),
+}];
+---
+<Base lang="da" title="Værktøjer og guides til fast inventar | Nem Inventar"
+  description="Regn pris, totaløkonomi og efterklangstid ud, og læs vores guides om materialer, overflader, udbud og priser på fast inventar."
+  jsonLd={jsonLd}
+  alternates={[{ hreflang: 'da', href: abs('vaerktoejer-og-guides/') }, { hreflang: 'en', href: abs('en/guides/') }]}>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="label">Værktøjer og guides</span>
+        <h1>Værktøjer og guides til fast <em>inventar.</em></h1>
+        <p class="lede">Det, vi forklarer arkitekter, entreprenører og bygherrer igen og igen: materialer, overflader, akustik, priser, og hvad der skal med i en forespørgsel.</p>
+      </div>
+    </div>
+    <VaerktoejListe lang="da" />
+    <div class="faq-list">
+      {guides.map((g) => (
+        <article class="gi-row">
+          {g.kicker && <span class="label">{g.kicker}</span>}
+          <h3><a href={`${base}${g.slug}/`}>{g.h1}</a></h3>
+          {g.lead && <p>{g.lead}</p>}
+        </article>
+      ))}
+    </div>
+  </div></section>
+  <style>
+    .gi-row{padding:22px 0;border-top:1px solid var(--line, #ddd)}
+    .gi-row h3{font-size:1.35rem;margin:6px 0 8px}
+    .gi-row h3 a{color:var(--ink);text-decoration:none}
+    .gi-row h3 a:hover{text-decoration:underline}
+    .gi-row p{margin:0;max-width:68ch}
+  </style>
+</Base>
