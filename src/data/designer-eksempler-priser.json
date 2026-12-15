@@ -1,5 +1,5 @@
 {
- "regnet": "2026-12-13T14:11:01+00:00",
+ "regnet": "2026-12-15T11:36:21+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "privat, inkl. moms, ekskl. levering — designerens egen prismodel (scripts/designer_eksempler.py)",
  "priser": {
@@ -73,6 +73,11 @@
    "ex": 31240,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
+  "bagageskabe-dark-roast": {
+   "inkl": 73200,
+   "ex": 58560,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
   "birk-cotton-white-personale": {
    "inkl": 66900,
    "ex": 53520,
@@ -83,6 +88,11 @@
    "ex": 37500,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
+  "birk-skolegang-haengelaas": {
+   "inkl": 118300,
+   "ex": 94640,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
   "blaa-skolegang-baenk-imellem": {
    "inkl": 158525,
    "ex": 126820,
@@ -91,6 +101,11 @@
   "boernehave-fern-aabne": {
    "inkl": 48400,
    "ex": 38720,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
+  "charcoal-bag-scenen": {
+   "inkl": 51400,
+   "ex": 41120,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
   "charcoal-birk-elektronisk": {
@@ -173,6 +188,11 @@
    "ex": 9700,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
+  "fern-fraeset-greb-kodelaas": {
+   "inkl": 34875,
+   "ex": 27900,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
   "fern-huller-top-klub": {
    "inkl": 53700,
    "ex": 42960,
@@ -213,9 +233,19 @@
    "ex": 50200,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
+  "groenne-laager-skobaenk": {
+   "inkl": 272850,
+   "ex": 218280,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
   "gymnasium-ramme-hvide-laager": {
    "inkl": 134400,
    "ex": 107520,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
+  "hoeje-roedbrune-huller": {
+   "inkl": 69250,
+   "ex": 55400,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
   "hoejskab-hylder-birk": {
@@ -242,6 +272,11 @@
    "inkl": 55875,
    "ex": 44700,
    "gitter": "2026-11-20T20:42:23+00:00"
+  },
+  "kontor-dark-roast-elektronisk": {
+   "inkl": 132300,
+   "ex": 105840,
+   "gitter": "2026-11-08T10:23:18+00:00"
   },
   "kontor-hvid-indeliggende": {
    "inkl": 76500,
@@ -288,6 +323,11 @@
    "ex": 45000,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
+  "medarbejderskabe-fern": {
+   "inkl": 116250,
+   "ex": 93000,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
   "mobil-lockers": {
    "inkl": 37500,
    "ex": 30000,
@@ -313,6 +353,11 @@
    "ex": 57600,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
+  "moerkegroenne-laager-skohylde": {
+   "inkl": 168000,
+   "ex": 134400,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
   "omklaedning-baenk-efter": {
    "inkl": 129250,
    "ex": 103400,
@@ -326,6 +371,11 @@
   "omklaedningsskabe-fitness": {
    "inkl": 65700,
    "ex": 52560,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
+  "personale-birk-krog-hylde": {
+   "inkl": 92250,
+   "ex": 73800,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
   "personale-hvid-kompakt": {
@@ -352,6 +402,16 @@
    "inkl": 45750,
    "ex": 36600,
    "gitter": "2026-11-20T20:42:23+00:00"
+  },
+  "roedbrune-laager-skohylde": {
+   "inkl": 153600,
+   "ex": 122880,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
+  "roedbrune-laager-skorum": {
+   "inkl": 86700,
+   "ex": 69360,
+   "gitter": "2026-11-08T10:23:18+00:00"
   },
   "roede-huller-skorum": {
    "inkl": 87200,
@@ -406,6 +466,11 @@
   "smalle-hoeje-birk-charcoal": {
    "inkl": 100400,
    "ex": 80320,
+   "gitter": "2026-11-08T10:23:18+00:00"
+  },
+  "sort-kompakt-fitness": {
+   "inkl": 248400,
+   "ex": 198720,
    "gitter": "2026-11-08T10:23:18+00:00"
   },
   "spa-hoeje-terra": {

@@ -5,13 +5,19 @@
 // præcis den konfiguration og tælles i Plausible som "Eksempel valgt". Eksemplerne står i src/data/designer-eksempler.json
 // (engelsk: src/data/engelsk/eksempler.json); landingssider viser et udvalg af dem (landing_web.designer_eksempler).
 // Fra 20-10-2026 (Joachim): pris på hvert eksempel (designer-eksempler-priser.json) og filter pr. produkt.
+// Fra 15-12-2026: de rige billeder med pris først (inspirationsbilleder bygget i designeren med samme skab, "fremhaevet"),
+// filter på både produkt og sted, større kort, og under eksemplerne "Få en pris på et design": resten af lockersidernes
+// inspirationsbilleder, som designeren ikke kan tegne præcist, med "Få pris på denne".
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../ContactCta.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
+import Lysboks from '../Lysboks.astro';
 import EKS from '../../data/designer-eksempler.json';
 import { DESIGNER_URL } from '../../lib/forside';
 import { designerSprog } from '../../lib/stier';
 import { EKSEMPEL_EN } from '../../lib/engelsk';
+import { getWebLandingPages } from '../../lib/supabase';
+import { renKopi } from '../../lib/catalog';
 
 interface Props { lang?: 'da' | 'en' }
 const { lang = 'da' } = Astro.props;
@@ -23,7 +29,7 @@ const T = en ? {
   title: 'Design it yourself: examples from the designer | Nem Inventar',
   description: `${antal} examples of cabinets, benches, lockers and acoustic panels from our designer. Open an example, change the size and material, and send it to us.`,
   label: 'Design it yourself', h1: ['Start from an example.', 'Change the rest yourself.'],
-  lede: 'Everything below is built in our designer. Open an example, change the size, material and layout, and send it to us. You get a quote and a drawing to your measurements.',
+  lede: 'The examples below are built in our designer. Open an example, change the size, material and layout, and send it to us. You get a quote and a drawing to your measurements.',
   prisnote: 'The price under an example is the designer\'s price for exactly that version, plus VAT, for delivery in Denmark. You choose delivery and installation in the designer\'s basket.',
   forfra: 'Would you rather start from scratch?',
   navn: { hoejskab: 'Tall cabinet', baenk: 'Bench', locker: 'Lockers', akustik: 'Acoustics' } as Record<string, string>,
@@ -31,11 +37,35 @@ const T = en ? {
   title: 'Design det selv: eksempler fra designeren — Nem Inventar',
   description: `${antal} eksempler på skabe, bænke, lockers og akustikpaneler fra vores designer. Åbn et eksempel, ret mål og materiale, og send det til os.`,
   label: 'Design det selv', h1: ['Start fra et eksempel.', 'Ret resten selv.'],
-  lede: 'Alt herunder er bygget i vores designer. Åbn et eksempel, ret mål, materiale og indretning, og send det til os. Du får tilbud og tegning på dine mål.',
+  lede: 'Eksemplerne herunder er bygget i vores designer. Åbn et eksempel, ret mål, materiale og indretning, og send det til os. Du får tilbud og tegning på dine mål.',
   prisnote: 'Prisen under et eksempel er designerens pris for netop den udgave, plus moms. Levering og montage vælger du i designerens kurv.',
   forfra: 'Vil du hellere starte forfra?',
   navn: { hoejskab: 'Højskab', baenk: 'Bænk', locker: 'Lockers', akustik: 'Akustik' } as Record<string, string>,
 };
+// "Få en pris på et design": visualiseringerne fra produktets landingssider (landing_web images), i sidernes rækkefølge og
+// uden dubletter. Et billede, der allerede er et eksempel (images[].eks eller eksemplets "kilde"), står ovenfor med pris.
+// Teksterne er danske, så afsnittet står kun på dansk. Højskabe, bænke og akustik kommer til, når deres billeder er gået igennem.
+const INSP_SIDER: Record<string, string[]> = {
+  locker: ['lockers', 'hvad-koster-lockers', 'lockers-til-kontor', 'lockers-til-hotel-spa-og-fitness', 'omklaedningsskabe', 'lockers-til-arkitekter', 'mobilskab'],
+};
+// ikke lockers (prøveemnet med farveprøver) og billeder med en kundes navn i teksten
+const UDEN = ['_1796545353585.jpg', '_1782850810468.png', '_1782852625920.png'];
+const kilder = new Set(EKS.map((e) => (e as { kilde?: string }).kilde).filter(Boolean));
+const insp: { src: string; alt: string; titel: string; produkt: string }[] = [];
+if (!en && DESIGNER_URL) {
+  const sider = await getWebLandingPages();
+  const set = new Set<string>();
+  for (const [produkt, slugs] of Object.entries(INSP_SIDER)) {
+    for (const slug of slugs) {
+      for (const im of sider.find((p) => p.slug === slug)?.images ?? []) {
+        const annonce = (im as { pris?: string | null; href?: string | null }).pris && (im as { href?: string | null }).href;
+        if (im.kind !== 'visualisering' || im.eks || annonce || set.has(im.src) || kilder.has(im.src) || UDEN.some((u) => im.src.endsWith(u))) continue;
+        set.add(im.src);
+        insp.push({ src: renKopi(im).src, alt: im.alt, titel: im.caption ?? im.alt, produkt });   // indbrændt tekst → ren kopi
+      }
+    }
+  }
+}
 const ogImage = new URL(`${base}billeder/designer-eksempler/garderobe-med-baenk.jpg`, site).href;
 const alternates = [
   { hreflang: 'da', href: new URL(base + 'design-det-selv/', site).href },
@@ -52,13 +82,14 @@ const alternates = [
         <p class="dds-prisnote">{T.prisnote}</p>
       </div>
     </div>
-    {DESIGNER_URL && <DesignerEksempler side="design-det-selv" filter lang={lang} />}
+    {DESIGNER_URL && <DesignerEksempler side="design-det-selv" filter sted lang={lang} insp={insp} />}
     {DESIGNER_URL && (
       <p class="dds-forfra">{T.forfra} {Object.entries(T.navn).map(([p, n], i) => <>{i ? ' · ' : ''}<a href={designerSprog(`${DESIGNER_URL}?p=${p}`, lang)}>{n}</a></>)}</p>
     )}
   </div></section>
 
   <ContactCta lang={lang} />
+  <Lysboks lang={lang} />
 
   <style>
     .dds-h1{font-size:clamp(34px,4.4vw,60px);margin-top:22px;max-width:20ch}
