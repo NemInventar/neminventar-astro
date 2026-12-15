@@ -1,0 +1,39 @@
+---
+// Værktøjerne på oversigten over værktøjer og guides (/vaerktoejer-og-guides/ og /en/guides/): én række pr. værktøj.
+// Kun værktøjer, der virker offentligt i dag. Lockerberegneren findes kun på de danske sider.
+interface Props { lang: 'da' | 'en' }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const VAERKTOEJ = {
+  da: [
+    { href: 'https://designer.neminventar.dk/designer', t: 'Designeren', d: 'Byg skabe, lockers og bænke på mål i 3D, og se prisen med det samme.' },
+    { href: `${base}lockers/#beregner`, t: 'Lockerberegneren', d: 'Skriv, hvor mange brugere der skal have et skab, så får I antal rum og et prisoverslag.' },
+    { href: 'https://designer.neminventar.dk/totaloekonomi?p=hoejskab', t: 'Totaløkonomi', d: 'Se, hvad et skab koster pr. brugsår i forskellige materialer, når levetiden regnes med.' },
+    { href: 'https://designer.neminventar.dk/efterklang', t: 'Efterklangstid', d: 'Se, hvor meget akustikpaneler dæmper lyden i et rum.' },
+  ],
+  en: [
+    { href: `${base}en/design-it-yourself/`, t: 'The designer', d: 'Build cabinets, lockers and benches to measure in 3D and see the price straight away.' },
+    { href: 'https://designer.neminventar.dk/totaloekonomi?p=hoejskab', t: 'Whole-life cost (in Danish)', d: 'See what a cabinet costs per year of use in different materials, with the service life included.' },
+    { href: 'https://designer.neminventar.dk/efterklang', t: 'Reverberation time (in Danish)', d: 'See how much acoustic panels dampen the sound in a room.' },
+  ],
+}[lang];
+---
+<h2 class="vl-h">{lang === 'da' ? 'Værktøjer' : 'Tools'}</h2>
+<div class="faq-list">
+  {VAERKTOEJ.map((v) => (
+    <article class="gi-row">
+      <h3><a href={v.href}>{v.t}</a></h3>
+      <p>{v.d}</p>
+    </article>
+  ))}
+</div>
+<h2 class="vl-h vl-guides">Guides</h2>
+<style>
+  .vl-h{font-size:1.1rem;letter-spacing:.04em;text-transform:uppercase;margin:34px 0 4px}
+  .vl-guides{margin-top:44px}
+  .gi-row{padding:18px 0;border-top:1px solid var(--line, #ddd)}
+  .gi-row p{margin:0;max-width:68ch}
+  .gi-row h3{font-size:1.35rem;margin:6px 0 8px}
+  .gi-row h3 a{color:var(--ink);text-decoration:none}
+  .gi-row h3 a:hover{text-decoration:underline}
+</style>
