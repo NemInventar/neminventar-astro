@@ -25,7 +25,7 @@ body{
 :focus-visible{outline:2px solid var(--warm);outline-offset:2px;border-radius:3px}
 a{color:inherit;text-decoration:none}
 img{display:block}
-.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+.wrap{max-width:2000px;margin:0 auto;padding:0 max(28px,5vw)}
 h1,h2,h3{font-family:'Archivo','Inter',sans-serif;font-weight:600;letter-spacing:-0.025em;line-height:1.05}
 h1 em,h2 em{font-style:italic;font-weight:400;color:var(--warm)}
 
@@ -1248,3 +1248,24 @@ footer a:hover{color:var(--ink)}
 .sp-copy{padding:8px 14px;font-size:13px}
 .sp-mail p{margin:0;color:var(--muted);max-width:52ch}
 @media(max-width:520px){.sendpanel > .seg button{padding:6px 10px;font-size:13px}}
+
+/* Hele skærmen (15-12-2026). Indholdet følger skærmens bredde med 5 % margin i hver side (mindst 28 px) og stopper først
+   ved 2.000 px, i stedet for at stå i en søjle på 1.280 px midt på en bred skærm. På brede skærme får gitrene flere
+   kolonner, og billederne øverst får et loft over højden, så siden viser mere i stedet for at forstørre det samme.
+   Selve bredden står på .wrap øverst. */
+@media(min-width:1500px){
+  .cd-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cd-vis .cd-gallery{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .types{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .types:not(.expanded) .tcard:nth-child(n+10):nth-child(-n+12){display:flex}
+  .pgrid.three,.lp-steder-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pgrid:not(.three){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pd .pd-main,.gallery .main{max-height:min(620px,64vh)}
+  .cd-hero{max-height:min(680px,66vh)}
+  .hero-fig .frame{max-height:min(720px,72vh)}
+  .hp-stage{width:100%;max-height:min(640px,62vh)}
+}
+@media(min-width:2100px){
+  .cd-gallery{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .cd-vis .cd-gallery{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
