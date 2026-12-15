@@ -675,7 +675,13 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     /* visualiseringsmærket på miniaturerne: samme pille som på hovedbilledet, tættere på hjørnet */
     .pd .lp-thumbs .thumb{position:relative}
     .pd .lp-thumbs .thumb :global(.ai-mark){left:4px;top:4px}
-    @media(max-width:560px){.pd .lp-thumbs{gap:6px;margin-top:10px}}
+    /* mobil: seks i bredden gav billeder på ca. 50 px, hvor mærket fyldte hele billedet (Joachim 15-12-2026: "billederne skal være
+       større"). Her står de på én række, der kan skubbes sidelæns, ca. 2,7 ad gangen, så næste billede kigger frem. */
+    @media(max-width:560px){
+      .pd .lp-thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+      .pd .lp-thumbs::-webkit-scrollbar{display:none}
+      .pd .lp-thumbs .thumb{flex:0 0 36%;scroll-snap-align:start}
+    }
     /* Båndet: kort på én række, der scrolles sidelæns (mus, finger eller pilene) og snapper på hvert kort. */
     .lp-baand{margin-top:56px}
     .lp-baand-top{display:flex;justify-content:space-between;align-items:end;gap:20px}
