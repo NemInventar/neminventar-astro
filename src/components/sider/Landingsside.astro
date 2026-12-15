@@ -15,6 +15,7 @@ import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
+import EKS_PRISER from '../../data/designer-eksempler-priser.json';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
 import STEDER from '../../data/landing-steder.json';
@@ -69,6 +70,7 @@ const T = en ? {
   saadanLede: 'We are a joinery firm, and the team are engineers. Every cabinet, bench and niche is built as a 3D model first; the same model gives the drawing for your approval and the parts list for production.',
   tegninger: 'What the drawings look like →', faq: 'Questions and answers', faqH: ['What people often', 'ask us.'], seOgsaa: 'See also:', dansk: '(in Danish)', land: 'Denmark',
   svar: 'We reply within one working day.',
+  billeder: 'Pictures', baand: 'Examples and inspiration', forrige: 'Previous', naeste: 'Next', eksPris: 'plus VAT and delivery',
 } : {
   alt: '← Alt vi laver', konkret: 'Står I med et konkret rum?', konkretP: 'Send tegninger eller mål, så vælger vi materialet sammen med jer og vender tilbage med pris.',
   send: 'Send tegninger eller mål', bygTilsvarende: 'Byg en tilsvarende i designeren →', bygVidere: 'Byg videre på denne i designeren', bygSelv: 'Byg den selv i designeren',
@@ -81,6 +83,7 @@ const T = en ? {
   saadanLede: 'Vi er et snedkerfirma, og holdet er ingeniører. Hvert skab, hver bænk og hver niche bygges først som 3D-model; samme model giver tegningen til jeres godkendelse og styklisten til produktionen.',
   tegninger: 'Sådan ser tegningerne ud →', faq: 'Spørgsmål og svar', faqH: ['Det bliver vi ofte', 'spurgt om.'], seOgsaa: 'Se også:', dansk: '', land: 'Danmark',
   svar: 'Vi svarer inden for én arbejdsdag.',
+  billeder: 'Billeder', baand: 'Eksempler og inspiration', forrige: 'Forrige', naeste: 'Næste', eksPris: 'plus moms og levering',
 };
 const label = (kind: string) => imgLabel(kind, lang);
 
@@ -131,6 +134,11 @@ const hero = images[0];
 const isGuide = page.kind === 'guide';
 // Arkitektsiden: værktøjskassen under toppen og det rolige galleri (billedtekst under billedet)
 const rolig = daPage.slug === 'inventar-til-arkitekter';
+// De 6 små billeder under hovedbilledet: hovedbilledet først, så billeder med pris, så resten. Fotos fra leverancerne
+// står ikke i rækken; dem viser sagssiderne. Et klik skifter hovedbilledet (scriptet nederst).
+// Arkitektsiden beholder sit rolige galleri og får hverken rækken eller båndet.
+const andre = images.filter((im) => im !== hero && im.kind !== 'foto');
+const raekke = hero && !rolig ? [hero, ...andre.filter((im) => im.pris && im.href), ...andre.filter((im) => !(im.pris && im.href))].slice(0, 6) : [];
 const isSegment = page.kind === 'segment';
 // Bevar rækkefølgen fra tabellen — den er redaktionel.
 const pick = <X extends { slug: string }>(all: X[], slugs: string[]) =>
@@ -170,6 +178,37 @@ const eksAf = (im?: { src: string; eks?: string | null }) => {
 };
 const heroEks = eksAf(hero);
 const galleriEks = images.some((im) => eksAf(im));
+// Båndet under toppen: alle sidens eksempler og inspirationsbilleder på én række, der kan scrolles sidelæns. Intet link til
+// Pris og 3D, før den side viser det hele. Fotos fra leverancerne står ikke i båndet; dem viser sagssiderne.
+// Først billeder med pris (annoncebillederne og eksemplerne fra designeren), så inspirationen med "Få pris på denne".
+const EKS_PRIS = EKS_PRISER.priser as Record<string, { inkl: number; ex: number } | undefined>;
+const krF = new Intl.NumberFormat(en ? 'en-GB' : 'da-DK', { maximumFractionDigits: 0 });
+type Kort = { src: string; stor: string; alt: string; titel: string; pris?: string; href: string; cta: string; ai: boolean; tag: string; geks?: string; produkt?: string };
+const fraBillede = (im: Billede): Kort => {
+  const ex = eksAf(im);
+  const href = im.pris && im.href ? im.href : ex ? ex.href : `${base}${kontaktMedEmne(lang, `${page.nav_label}: ${im.caption ?? ''}`)}`;
+  return {
+    src: cdn(im.src, 600), stor: cdn(im.src, 1600), alt: im.alt, titel: im.caption ?? im.alt, pris: im.pris, href,
+    cta: im.pris && im.href ? T.bygTilsvarende : ex ? T.aabn : T.faaPris, ai: erAi(im.kind), tag: label(im.kind),
+    geks: im.pris && im.href ? 'annoncebillede' : ex?.id, produkt: ex?.produkt,
+  };
+};
+const eksIBaand = eks.map((id) => EKS.find((e) => e.id === id)).filter((e): e is (typeof EKS)[number] => !!e);
+const fraEksempel = (e: (typeof EKS)[number]): Kort => {
+  const p = EKS_PRIS[e.id];
+  const titel = en ? (EKSEMPEL_EN[e.id] as { titel?: string } | undefined)?.titel ?? e.titel : e.titel;
+  return {
+    src: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 600), stor: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 1600), alt: titel, titel,
+    pris: p ? (en ? `DKK ${krF.format(p.ex)} ${T.eksPris}` : `${krF.format(p.ex)} kr. ${T.eksPris}`) : undefined,
+    href: eLink(e), cta: `${T.bygVidere} →`, ai: false, tag: label('visualisering'), geks: e.id, produkt: e.produkt,
+  };
+};
+const ikkeFoto = images.filter((im) => im.kind !== 'foto' && !(eksAf(im) && eks.includes(eksAf(im)!.id)));
+const baand: Kort[] = isGuide || rolig ? [] : [
+  ...ikkeFoto.filter((im) => im.pris && im.href).map(fraBillede),
+  ...eksIBaand.map(fraEksempel),
+  ...ikkeFoto.filter((im) => !(im.pris && im.href)).map(fraBillede),
+];
 // 3 kort pr. række, undtagen ved præcis 4 (så 2 × 2, ellers står ét kort alene nederst)
 const caseCols = relCases.length === 4 ? 2 : relCases.length >= 3 ? 3 : 2;
 
@@ -284,19 +323,34 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     <section class="detail pd"><div class="wrap">
       <div class="crumbrow"><a href={`${base}${side(lang, 'forside')}#ydelser`} class="crumb">{T.alt}</a></div>
       <div class="pd-grid">
-        <div class="gallery">
+        <div class="gallery lp-gal">
           {hero && (
-            <figure class="pd-main lp-fig" data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
+            <figure class="pd-main lp-fig" id="main-fig" data-ai={erAi(hero.kind) ? '1' : undefined} data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
               <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} alt={hero.alt} fetchpriority="high" />
-              {erAi(hero.kind) ? <AiMaerke lang={lang} id="main-tag" /> : <span class="ptag" id="main-tag">{label(hero.kind)}</span>}
+              {/* Begge mærker står i HTML'en; det valgte billede bestemmer, hvilket der vises (AI-mærket eller Foto/Tegning). */}
+              <AiMaerke lang={lang} id="main-ai" />
+              <span class="ptag" id="main-tag">{label(hero.kind)}</span>
               <figcaption id="main-cap" class="img-tag">{hero.caption}</figcaption>
             </figure>
           )}
-          {hero?.pris && hero.href && (
-            <p class="lp-pris"><span>{hero.pris}</span><a href={hero.href} data-geks="annoncebillede" data-side={sideNavn}>{T.bygTilsvarende}</a></p>
+          {hero && (
+            <p class="lp-pris" id="main-pris" hidden={!(hero.pris && hero.href)}><span>{hero.pris}</span><a href={hero.href ?? '#'} data-geks="annoncebillede" data-side={sideNavn}>{T.bygTilsvarende}</a></p>
           )}
-          {heroEks && (
-            <a class="btn btn-ghost lp-eks" href={heroEks.href} data-geks={heroEks.id} data-produkt={heroEks.produkt} data-side={sideNavn}>{T.bygVidere} <span class="arr">→</span></a>
+          {hero && (
+            <a class="btn btn-ghost lp-eks" id="main-eks" hidden={!heroEks} href={heroEks?.href ?? '#'} data-geks={heroEks?.id ?? ''} data-produkt={heroEks?.produkt} data-side={sideNavn}>{T.bygVidere} <span class="arr">→</span></a>
+          )}
+          {raekke.length > 1 && (
+            <div class="lp-thumbs" role="group" aria-label={T.billeder}>
+              {raekke.map((im, i) => { const ex = eksAf(im); return (
+                <button type="button" class={`thumb${i === 0 ? ' active' : ''}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={im.alt}
+                  data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
+                  data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined}
+                  data-pris={im.pris && im.href ? im.pris : undefined} data-href={im.pris && im.href ? im.href : undefined}
+                  data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt}>
+                  <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
+                </button>
+              ); })}
+            </div>
           )}
         </div>
         <div class="detail-body">
@@ -304,10 +358,10 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
           <div class="detail-cta">
-            {eks0 && <a href={eLink(eks0)} class="btn btn-primary" data-eks={eks0.id} data-produkt={eks0.produkt} data-side={sideNavn}>{T.bygSelv} <span class="arr">→</span></a>}
-            <a href={kontaktHref} class={`btn ${eks0 ? 'btn-ghost' : 'btn-primary'}`}>{T.send} <span class="arr">→</span></a>
-            <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
+            <a href={kontaktHref} class="btn btn-primary">{T.send} <span class="arr">→</span></a>
             {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
+            {eks0 && <a href={eLink(eks0)} class="btn btn-ghost" data-eks={eks0.id} data-produkt={eks0.produkt} data-side={sideNavn}>{T.bygSelv} <span class="arr">→</span></a>}
+            <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
           </div>
           <p class="lp-svar">{T.svar}</p>
           {page.highlights?.length > 0 && (
@@ -319,6 +373,37 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       </div>
 
       {rolig && <Vaerktoejskasse lang={lang} />}
+
+      {baand.length > 1 && (
+        <div class="lp-baand">
+          <div class="lp-baand-top">
+            <h2 class="lp-baand-h">{T.baand}</h2>
+            <div class="lp-baand-pil">
+              <button type="button" data-pil="-1" aria-label={T.forrige}>←</button>
+              <button type="button" data-pil="1" aria-label={T.naeste}>→</button>
+            </div>
+          </div>
+          <div class="lp-baand-spor" tabindex="0" aria-label={T.baand}>
+            {baand.map((k) => (
+              <figure class="lp-bk">
+                <div class="lp-bk-ph" data-lb={k.stor} data-lb-tag={k.tag} data-lb-cap={k.titel}>
+                  <img src={k.src} alt={k.alt} width="600" height="450" loading="lazy" decoding="async" />
+                  {k.ai && <AiMaerke lang={lang} />}
+                </div>
+                <figcaption>
+                  <strong>{k.titel}</strong>
+                  {k.pris && <span class="lp-bk-pris">{k.pris}</span>}
+                  <a href={k.href} data-geks={k.geks} data-produkt={k.produkt} data-side={sideNavn}>{k.cta}</a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          {baand.some((k) => k.ai) && (en
+        ? <p class="lp-note" set:html={T.note!(kontaktHref)} />
+        : <p class="lp-note">Billederne viser, hvad vi kan bygge. Prisen afhænger af mål, materiale og lås. Står der ingen pris ved et billede, så tryk på "Få pris på denne", eller <a href={kontaktHref}>send os jeres mål</a>.</p>
+      )}
+        </div>
+      )}
 
       {steder && (
         <div class="lp-steder">
@@ -362,26 +447,6 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             );
           })}
         </div>
-      )}
-      {images.length > 1 && !rolig && (
-        <div class="cd-gallery lp-billeder rv">
-          {images.slice(1).map((im) => { const ex = eksAf(im); return (
-            <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={[im.caption, im.pris].filter(Boolean).join(' · ') || undefined}>
-              {/* 3 kolonner på desktop (~400 px), 2 på mobil (halv bredde): 400 px er nok uden retina (handoff fd557a2a, 13-12-2026) */}
-              <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 680px) 50vw, 400px" alt={im.alt} loading="lazy" decoding="async" />
-              {ex && <a class="ptag lp-byg" href={ex.href} data-geks={ex.id} data-produkt={ex.produkt} data-side={sideNavn}>{T.aabn}</a>}
-              {im.pris && im.href && <a class="ptag lp-byg" href={im.href} data-geks="annoncebillede" data-side={sideNavn}>{T.tilsvarende}</a>}
-              {/* Joachim 13-11-2026: billeder uden pris skal sige, at man beder om en pris */}
-              {!ex && !im.pris && im.kind === 'visualisering' && <a class="ptag lp-byg" href={`${base}${kontaktMedEmne(lang, `${page.nav_label}: ${im.caption ?? ''}`)}`}>{T.faaPris}</a>}
-              {erAi(im.kind) && <AiMaerke lang={lang} />}
-              {(!erAi(im.kind) || im.caption || im.pris) && <figcaption class="img-tag">{!erAi(im.kind) && <b>{label(im.kind)}</b>}<span>{im.caption}{im.pris && <em> · {im.pris}</em>}</span></figcaption>}
-            </figure>
-          ); })}
-        </div>
-      )}
-      {!rolig && images.slice(1).some((im) => im.kind === 'visualisering') && (en
-        ? <p class="lp-note" set:html={T.note!(kontaktHref)} />
-        : <p class="lp-note">Billederne viser, hvad vi kan bygge. Prisen afhænger af mål, materiale og lås. Står der ingen pris ved et billede, så tryk på "Få pris på denne", eller <a href={kontaktHref}>send os jeres mål</a>.</p>
       )}
 
       {videos.length > 0 && (
@@ -518,6 +583,57 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       (window as unknown as { plausible?: (n: string, o: object) => void }).plausible?.('Eksempel valgt', { props: { eksempel: a.dataset.geks ?? '', produkt: a.dataset.produkt ?? '', side: a.dataset.side ?? '', kilde: 'galleri' } });
     }));
 
+    // Hovedbilledet øverst: et klik på et lille billede skifter det store, og mærket, teksten, lysboksen og knapperne
+    // under billedet (pris, "Byg videre på denne") følger det valgte billede.
+    const fig = document.getElementById('main-fig');
+    const main = document.getElementById('main-img') as HTMLImageElement | null;
+    const cap = document.getElementById('main-cap');
+    const tag = document.getElementById('main-tag');
+    const pris = document.getElementById('main-pris');
+    const eksKnap = document.getElementById('main-eks') as HTMLAnchorElement | null;
+    const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.lp-thumbs .thumb'));
+    thumbs.forEach((t) => t.addEventListener('click', () => {
+      const d = t.dataset;
+      if (!fig || !main || !d.src) return;
+      main.style.opacity = '0';
+      main.onload = () => { main.style.opacity = '1'; };
+      main.src = d.src;
+      main.alt = d.alt ?? '';
+      if (main.complete) main.style.opacity = '1';
+      main.classList.toggle('contain', d.contain === '1');
+      if (d.ai === '1') fig.dataset.ai = '1'; else delete fig.dataset.ai;
+      if (tag) tag.textContent = d.tag ?? '';
+      if (cap) cap.textContent = d.cap ?? '';
+      fig.dataset.lb = d.stor ?? d.src;
+      fig.dataset.lbTag = d.tag ?? '';
+      if (d.cap) fig.dataset.lbCap = d.cap; else delete fig.dataset.lbCap;
+      if (pris) {
+        pris.hidden = !d.pris;
+        const s = pris.querySelector('span'), a = pris.querySelector('a');
+        if (s) s.textContent = d.pris ?? '';
+        if (a && d.href) a.href = d.href;
+      }
+      if (eksKnap) {
+        eksKnap.hidden = !d.eks;
+        if (d.eks) { eksKnap.href = d.eks; eksKnap.dataset.geks = d.eksId ?? ''; eksKnap.dataset.produkt = d.eksProdukt ?? ''; }
+      }
+      thumbs.forEach((x) => { x.classList.toggle('active', x === t); x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+    }));
+
+    // Båndet: pilene scroller ét skærmfuldt kort ad gangen; ved enderne bliver pilen grå.
+    document.querySelectorAll<HTMLElement>('.lp-baand').forEach((b) => {
+      const spor = b.querySelector<HTMLElement>('.lp-baand-spor');
+      const pile = Array.from(b.querySelectorAll<HTMLButtonElement>('[data-pil]'));
+      if (!spor) return;
+      const opdater = () => {
+        pile[0] && (pile[0].disabled = spor.scrollLeft < 4);
+        pile[1] && (pile[1].disabled = spor.scrollLeft + spor.clientWidth > spor.scrollWidth - 4);
+      };
+      pile.forEach((p) => p.addEventListener('click', () => spor.scrollBy({ left: Number(p.dataset.pil) * spor.clientWidth * 0.9 })));
+      spor.addEventListener('scroll', opdater, { passive: true });
+      opdater();
+    });
+
     // Videoerne hentes først, når de kommer i syne, og afspilles uden lyd i løkke.
     const vids = document.querySelectorAll<HTMLVideoElement>('video[data-src]');
     const io = new IntersectionObserver((entries) => {
@@ -533,6 +649,27 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   </script>
   <style>
     .lp-eks{margin-top:12px}
+    .lp-gal [hidden]{display:none !important}
+    #main-fig[data-ai="1"] #main-tag, #main-fig:not([data-ai="1"]) :global(#main-ai){display:none}
+    .pd .lp-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
+    .pd .lp-thumbs .thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+    @media(max-width:560px){.pd .lp-thumbs{gap:6px;margin-top:10px}}
+    /* Båndet: kort på én række, der scrolles sidelæns (mus, finger eller pilene) og snapper på hvert kort. */
+    .lp-baand{margin-top:56px}
+    .lp-baand-top{display:flex;justify-content:space-between;align-items:end;gap:20px}
+    .lp-baand-h{font-size:clamp(24px,2.4vw,32px);line-height:1.15;margin:0}
+    .lp-baand-pil{display:flex;gap:8px}
+    .lp-baand-pil button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+    .lp-baand-pil button:disabled{opacity:.35;cursor:default}
+    .lp-baand-spor{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:22px;padding-bottom:14px;scrollbar-width:thin;overscroll-behavior-x:contain}
+    .lp-bk{flex:0 0 clamp(250px,24vw,340px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column}
+    .lp-bk-ph{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+    .lp-bk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .lp-bk figcaption{display:flex;flex-direction:column;gap:4px;padding-top:12px}
+    .lp-bk figcaption strong{font-size:17px;line-height:1.3}
+    .lp-bk-pris{font-size:14.5px;color:var(--muted)}
+    .lp-bk figcaption a{font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;margin-top:2px}
+    @media(max-width:680px){.lp-baand{margin-top:40px}.lp-baand-pil{display:none}.lp-bk{flex-basis:78vw}.lp-baand-spor{gap:14px}}
     .lp-pris{margin-top:12px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between;font-size:15px;color:var(--muted)}
     .lp-pris span{color:var(--ink);font-weight:600}
     .lp-pris a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
