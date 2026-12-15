@@ -14,6 +14,7 @@ import { cdn } from '../../lib/img';
 import { chipLabels } from '../../lib/labels';
 import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto, AI_TITEL, AI_MAERKE } from '../../lib/catalog';
 import AiMaerke from '../../components/AiMaerke.astro';
+import ArkitektPakke from '../ArkitektPakke.astro';
 import { DESIGNER_AF, designerLink } from '../../lib/forside';
 import { varianterAf, prisHref } from '../../lib/varianter';
 import { side, designerSprog } from '../../lib/stier';
@@ -49,7 +50,6 @@ const T = en ? {
   tilMaal: '<b>Made to measure</b> · priced from a site survey · drawn in 3D for approval before we build',
   prisKnap: 'Get a quote for this', ring: 'Call us',
   designerKnap: 'Edit it or build your own in our 3D designer', eksKnap: 'See more examples',
-  ifcTekst: 'Architects can download the model as IFC for Revit and ArchiCAD.', ifc: 'Download IFC →',
   projLabel: 'From our projects', projH: ['Projects with furniture from the same', 'family.'],
   projLede: (f: string) => `Projects where we have built ${f.toLowerCase()}, drawn for the room, built in our own production and installed by us.`,
   alleProj: 'All projects →', invLabel: 'Products', andreH: ['Other types in the', 'catalogue.'],
@@ -69,7 +69,6 @@ const T = en ? {
   // "Se andre eksempler" (Milot samme dag: "man kan ikke rigtig komme videre fra den her landingsside") åbner galleriet
   // på Inspiration (/design-det-selv/) filtreret på typens produkt (#lockers / #hoejskabe, DesignerEksempler.astro).
   designerKnap: 'Rediger eller byg din egen i vores 3D-designer', eksKnap: 'Se andre eksempler',
-  ifcTekst: 'Arkitekter kan hente modellen som IFC til Revit og ArchiCAD.', ifc: 'Hent IFC →',
   projLabel: 'Fra vores projekter', projH: ['Sager med inventar i samme', 'familie.'],
   projLede: (f: string) => `Projekter, hvor vi har bygget ${f.toLowerCase()} — tegnet til rummet, bygget i vores egenproduktion og monteret af os.`,
   alleProj: 'Alle projekter →', invLabel: 'Inventar', andreH: ['Andre typer i', 'kataloget.'],
@@ -213,10 +212,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
           <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
           {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
         </div>
-        {designerProdukt && ifcLink(v0?.kuloer) && (
-          <p class="pd-designer"><span>{T.ifcTekst}</span>
-            <span class="pd-dlinks"><a id="ifc-knap" href={ifcLink(v0?.kuloer)}>{T.ifc}</a></span></p>
-        )}
+        <ArkitektPakke lang={lang} ifc={designerProdukt ? ifcLink(v0?.kuloer) : undefined} designerProdukt={designerProdukt} />
       </div>
     </div>
   </div></section>
@@ -271,8 +267,6 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
     .btn-designer{border-color:var(--ink)}
     .btn-designer:hover{background:var(--ink);color:var(--paper)}
     @media (max-width:600px){.btn-designer{line-height:1.25;text-align:left}}
-    .pd-dlinks{display:flex;flex-direction:column;gap:6px;flex:none}
-    @media (max-width:600px){.pd-designer{flex-direction:column;align-items:flex-start}.pd-dlinks{flex-direction:row;gap:16px}}
     .pd-faq{margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
     .pd-faq summary{cursor:pointer;font-weight:600;font-size:15px}
     .pd-faq p{margin:8px 0 2px;font-size:14.5px;color:var(--muted);max-width:60ch}
