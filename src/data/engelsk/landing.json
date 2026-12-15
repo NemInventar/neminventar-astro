@@ -1785,29 +1785,57 @@
    }
   ],
   "image_alts": {
-   "/billeder/morkhoj/23_polstret-niche-roed-afrundet-hjoerne.jpg": {
-    "alt": "Upholstered red seating niche with a rounded corner at Mørkhøj School",
-    "caption": "Upholstered niche with a rounded corner"
+   "/billeder/morkhoj/02_klasserum-hoejskabe-vindueskarm-og-baenk-blaa.jpg": {
+    "alt": "Classroom with blue tall cabinets, an upholstered window seat and a plywood bench under a sloping timber ceiling",
+    "caption": "Tall cabinets, window seat and bench in one run"
+   },
+   "/billeder/morkhoj/01_garderobe-lockere-og-baenk-med-skorum-roed.jpg": {
+    "alt": "Red lockers with perforated doors above a bench with shoe storage in a school cloakroom",
+    "caption": "Lockers, bench and shoe storage in the cloakroom"
+   },
+   "/billeder/morkhoj/05_baenke-og-nicher-i-faellesareal.jpg": {
+    "alt": "Upholstered benches and niches in blue-oiled plywood in a common area",
+    "caption": "Benches and niches in the common area"
    },
    "/billeder/morkhoj/07_nicher-polstret-blaa-med-halvrunde-borde.jpg": {
-    "alt": "Upholstered niches with semicircular tables at Mørkhøj School",
+    "alt": "Upholstered niches with semicircular tables",
     "caption": "Niches with semicircular tables"
    },
-   "/billeder/morkhoj/03_klasserum-tavlevaeg-og-opslagstavler.jpg": {
-    "alt": "Board wall with glass boards and notice boards in a classroom at Mørkhøj School",
-    "caption": "Board wall and notice boards"
+   "/billeder/sundby/01_omklaedning-slaabaenk-vaegbaenke-og-vaskebord.jpg": {
+    "alt": "Changing room with a slatted bench and a wall bench in pine and a wash counter in compact laminate",
+    "caption": "Slatted bench, wall bench and wash counter in the changing room"
    },
-   "/billeder/proces/3d-samlingsdetaljer.jpg": {
-    "alt": "3D model with joint details",
-    "caption": "Joint details in the 3D model"
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796540790341.jpg": {
+    "alt": "Round free-standing cloakroom in birch plywood in a foyer, with places all the way round, each in its own colour, under a round rooflight",
+    "caption": "Round cloakroom with places all the way round"
    },
-   "/billeder/proces/2d-vaerkstedstegning-skohylde.jpg": {
-    "alt": "Workshop drawing of a shoe rack",
-    "caption": "Workshop drawing for approval"
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796505499811.jpg": {
+    "alt": "Canteen with a long wall in green-oiled plywood where the perforation forms a wave pattern",
+    "caption": "Perforation as a pattern in the wall"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796540752452.jpg": {
+    "alt": "Tall cabinets in black-oiled birch plywood where the door edges show as light lines, and an open door shows the light interior",
+    "caption": "Black oil and light edges"
    },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790719131905.jpg": {
     "alt": "Tall cabinets in birch plywood with clear oil",
     "caption": "Cabinets in birch plywood"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796508276517.jpg": {
+    "alt": "Sample piece on a workbench: the corner of a cabinet in birch plywood with an oak veneer door, a finger-jointed drawer in solid oak and material samples",
+    "caption": "Sample piece and material samples"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503186383.jpg": {
+    "alt": "Open drawer in solid oak with finger joints in the corner",
+    "caption": "Finger-jointed drawer in solid oak"
+   },
+   "/billeder/morkhoj/35_detalje-haengsel-og-perforering-roed-laage.jpg": {
+    "alt": "Detail of the hinge and perforation on a red-oiled locker door",
+    "caption": "Hinge and perforation in a door"
+   },
+   "/billeder/morkhoj/29_baenk-blaa-afrundet-hjoerne-med-hynde.jpg": {
+    "alt": "Detail of a bench in blue-oiled plywood with a rounded corner and a cushion",
+    "caption": "Rounded corner on an upholstered bench"
    }
   },
   "seo_title": "Fixed furniture for architects | Nem Inventar",
@@ -1820,7 +1848,7 @@
    "custom joinery for architects",
    "furniture for Nordic Swan Ecolabel buildings"
   ],
-  "kilde": "193a2b7fa9df"
+  "kilde": "945db2e88f0e"
  },
  {
   "da_slug": "akustikvaegge-perforeret-krydsfiner",

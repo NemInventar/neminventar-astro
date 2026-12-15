@@ -129,6 +129,8 @@ for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
 const videos = (page.images ?? []).filter((im) => im.kind === 'video');
 const hero = images[0];
 const isGuide = page.kind === 'guide';
+// Arkitektsiden: værktøjskassen under toppen og det rolige galleri (billedtekst under billedet)
+const rolig = daPage.slug === 'inventar-til-arkitekter';
 const isSegment = page.kind === 'segment';
 // Bevar rækkefølgen fra tabellen — den er redaktionel.
 const pick = <X extends { slug: string }>(all: X[], slugs: string[]) =>
@@ -316,7 +318,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         </div>
       </div>
 
-      {daPage.slug === 'inventar-til-arkitekter' && <Vaerktoejskasse lang={lang} />}
+      {rolig && <Vaerktoejskasse lang={lang} />}
 
       {steder && (
         <div class="lp-steder">
@@ -336,7 +338,32 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         </div>
       )}
 
-      {images.length > 1 && (
+      {images.length > 1 && rolig && (
+        // Det rolige galleri (arkitektsiden): teksten under billedet og ét lille link, i stedet for tre mærker oven på det.
+        // Hele rækker: et antal, der går op i 4, står i fire kolonner på computer (lp-rolig.fire), ellers tre.
+        <div class={`lp-rolig rv${(images.length - 1) % 4 === 0 ? ' fire' : ''}`}>
+          {images.slice(1).map((im) => {
+            const ex = eksAf(im);
+            const link = ex ? { href: ex.href, t: T.aabn, geks: ex.id, produkt: ex.produkt }
+              : im.pris && im.href ? { href: im.href, t: T.tilsvarende, geks: 'annoncebillede' }
+              : im.kind === 'visualisering' ? { href: `${base}${kontaktMedEmne(lang, `${page.nav_label}: ${im.caption ?? ''}`)}`, t: T.faaPris }
+              : null;
+            return (
+              <figure class="rfig" data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={[im.caption, im.pris].filter(Boolean).join(' · ') || undefined}>
+                <span class={`rfig-ph${im.kind === 'tegning' ? ' contain' : ''}`}>
+                  <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 680px) 50vw, 420px" alt={im.alt} loading="lazy" decoding="async" />
+                  {erAi(im.kind) && <AiMaerke lang={lang} />}
+                </span>
+                <figcaption>
+                  <span>{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}{im.pris && <em> · {im.pris}</em>}</span>
+                  {link && <a href={link.href} data-geks={link.geks} data-produkt={link.produkt} data-side={link.geks ? sideNavn : undefined}>{link.t}</a>}
+                </figcaption>
+              </figure>
+            );
+          })}
+        </div>
+      )}
+      {images.length > 1 && !rolig && (
         <div class="cd-gallery lp-billeder rv">
           {images.slice(1).map((im) => { const ex = eksAf(im); return (
             <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={[im.caption, im.pris].filter(Boolean).join(' · ') || undefined}>
@@ -352,7 +379,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           ); })}
         </div>
       )}
-      {images.slice(1).some((im) => im.kind === 'visualisering') && (en
+      {!rolig && images.slice(1).some((im) => im.kind === 'visualisering') && (en
         ? <p class="lp-note" set:html={T.note!(kontaktHref)} />
         : <p class="lp-note">Billederne viser, hvad vi kan bygge. Prisen afhænger af mål, materiale og lås. Står der ingen pris ved et billede, så tryk på "Få pris på denne", eller <a href={kontaktHref}>send os jeres mål</a>.</p>
       )}
