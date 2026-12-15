@@ -3,7 +3,7 @@ designeren"). Kortene "Eksempler fra designeren" (/design-det-selv/ og landingss
 konfiguration, kortet åbner — ikke designerens 3D i studiet. Billedet laves af designerens egen motor (render-studio Flow E,
 plugins/render-studio/scripts/designer_leverance.py --rum): forlægget er 3D'en af konfigurationen, så antal rum, låger og mål
 holder. Serveren mærker kundens billede "AI-illustration · kan afvige fra det leverede", men internt gemmer den også en ren
-kopi uden mærker (designer-render v22, render_ren.jpg). Sitet bruger kun den rene kopi og viser selv "Visualisering"-pillen
+kopi uden mærker (designer-render v22, render_ren.jpg). Sitet bruger kun den rene kopi og sætter selv visualiseringsmærket på
 (Joachim 13-12-2026).
 
 Rummet står pr. eksempel i src/data/designer-eksempler.json ("rum") og skal være et af produktets egne rum

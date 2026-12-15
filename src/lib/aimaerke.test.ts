@@ -1,13 +1,16 @@
-// AI-mærket (12-12-2026, ordet 13-12-2026): visualiseringer er AI-renders og får en lille pille med ordet "Visualisering" (AI_MAERKE, components/AiMaerke.astro) med
-// aria-label/title "AI-genereret visualisering". Fotos, tegninger og video får det ikke.
+// Visualiseringsmærket: alle visualiseringer får den samme tekst, "Visualisering · kan afvige fra det leverede" (AI_MAERKE,
+// besluttet 15-12-2026), i en lille pille (components/AiMaerke.astro). aria-label, title og lysboksens tekst er den samme.
+// Fotos, tegninger og video får det ikke. Ingen tekst brændt ind: billeder med indbrændt tekst vises som deres rene kopi.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-// catalog.ts importerer uden filendelse og kan ikke indlæses direkte af node --test: de to små funktioner hentes ud af kilden.
+import { readFileSync, existsSync } from 'node:fs';
+// catalog.ts importerer uden filendelse og kan ikke indlæses direkte af node --test: de små konstanter hentes ud af kilden.
 
 const kilde = (sti: string) => readFileSync(new URL(sti, import.meta.url), 'utf8');
 const cat = kilde('./catalog.ts');
-const AI_TITEL = new Function(`return ${cat.match(/export const AI_TITEL = (\{[^}]*\})/)![1]}`)() as Record<string, string>;
+const obj = (navn: string) => new Function(`return ${cat.match(new RegExp(`export const ${navn} = (\\{[^}]*\\})`))![1]}`)() as Record<string, string>;
+const AI_MAERKE = obj('AI_MAERKE');
+const AI_KORT = obj('AI_KORT');
 const erAi = new Function(`return (kind) => ${cat.match(/export const erAi = \(kind[^)]*\) => ([^;]+);/)![1].replace(/ as const/, '')}`)() as (k?: string | null) => boolean;
 
 test('erAi: kun visualiseringer; foto, tegning og video er det ikke', () => {
@@ -17,40 +20,80 @@ test('erAi: kun visualiseringer; foto, tegning og video er det ikke', () => {
   assert.equal(erAi('video'), false);
 });
 
-test('tilgængeligt navn på tre sprog, og lightboxens tekst bruger det', () => {
-  assert.equal(AI_TITEL.da, 'AI-genereret visualisering');
-  assert.equal(AI_TITEL.en, 'AI-generated visualisation');
+test('samme tekst på alle visualiseringer, på tre sprog, og aldrig "AI-illustration" eller "AI-genereret"', () => {
+  assert.deepEqual(AI_MAERKE, {
+    da: 'Visualisering · kan afvige fra det leverede',
+    en: 'Visualisation · may differ from what is delivered',
+    de: 'Visualisierung · kann vom Gelieferten abweichen',
+  });
+  assert.deepEqual(AI_KORT, { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' });
+  for (const s of ['da', 'en', 'de']) assert.ok(AI_MAERKE[s].startsWith(AI_KORT[s] + ' · '), s);
+  // tilgængeligt navn og lysboksens tekst = den samme tekst
+  assert.match(cat, /export const AI_TITEL = AI_MAERKE;/);
   assert.match(cat, /AI_TITEL\.en\s*\n?\s*:\s*kind === 'foto' \? 'Foto fra leverancen'/);
   assert.match(cat, /: kind === 'video' \? 'Video' : AI_TITEL\.da/);
+  for (const f of ['./catalog.ts', '../components/AiMaerke.astro', '../components/HeroPaths.astro', '../components/sider/Typeside.astro',
+    '../components/sider/Landingsside.astro', '../components/DesignerEksempler.astro', '../layouts/Base.astro']) {
+    assert.doesNotMatch(kilde(f).replace(/\/\/.*$/gm, ''), /AI-illustration|AI-genereret|AI-generated|KI-generierte/, f);
+  }
 });
 
-test('AiMaerke.astro: "Visualisering" (AI_MAERKE) i en lille pille med role, aria-label og title', () => {
+test('AiMaerke.astro: hele teksten i en lille pille med role, aria-label, title og den korte form', () => {
   const k = kilde('../components/AiMaerke.astro');
   assert.match(k, /class="ptag ai-mark"/);
   assert.match(k, /role="img" aria-label=\{titel\} title=\{titel\}/);
-  assert.match(k, />\{AI_MAERKE\[lang\]\}<\/span>/);
-  const AI_MAERKE = new Function(`return ${cat.match(/export const AI_MAERKE = (\{[^}]*\})/)![1]}`)() as Record<string, string>;
-  assert.deepEqual(AI_MAERKE, { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' });
+  assert.match(k, /data-kort=\{AI_KORT\[lang\]\}>\{AI_MAERKE\[lang\]\}<\/span>/);
   // Joachim 13-12-2026: "lidt mindre": pillen er mindre end den gamle .ptag-boks og uden versaler
   const css = kilde('../styles/site.css');
   const ai = css.match(/^\.ptag\.ai-mark\{([^}]*)\}/m)![1];
   assert.match(ai, /text-transform:none/);
   assert.ok(parseFloat(ai.match(/font-size:([\d.]+)px/)![1]) < 11, ai);
-  // ingen komponent skriver "AI" som synlig tekst på mærket
-  for (const g of ['../components/HeroPaths.astro', '../components/sider/Typeside.astro']) assert.doesNotMatch(kilde(g), /=== 'AI'|\? 'AI' :|AI_TAG = 'AI'/, g);
+  // mærker, der skifter mellem foto og visualisering, har også den korte form
+  for (const g of ['../components/HeroPaths.astro', '../components/sider/Typeside.astro']) {
+    const s = kilde(g);
+    assert.doesNotMatch(s, /=== 'AI'|\? 'AI' :|AI_TAG = 'AI'/, g);
+    assert.match(s, /data-ai-maerke=\{[^}]+\} data-kort=\{AI_KORT\[lang\]\}/, g);
+  }
 });
 
-test('små billeder (under 240 px): pillen viser kun "AI" (KI på tysk), men er altid synlig og har samme tilgængelige navn', () => {
+test('smalle billeder: første ord, de mindste "AI" — altid synlig, og aria-label har hele teksten', () => {
   // Joachim 13-12-2026: "Det skal bare ikke fylde hele billedet når det er de der mini ikoner" — mærket bliver mindre, aldrig væk
   const css = kilde('../styles/site.css');
-  assert.match(css, /^\.ai-mark\.ai-smal\{font-size:0!important/m);
+  assert.match(css, /^\.ai-mark\.ai-mellem,\.ai-mark\.ai-smal\{font-size:0!important/m);
+  assert.match(css, /^\.ai-mark\.ai-mellem::after\{content:attr\(data-kort\)/m);
   assert.match(css, /^\.ai-mark\.ai-smal::after\{content:'AI';font-size:9px/m);
   assert.match(css, /^:lang\(de\) \.ai-mark\.ai-smal::after\{content:'KI'\}/m);
-  assert.doesNotMatch(css, /\.ai-smal\{[^}]*(display:none|visibility:hidden|opacity:0)/);
+  assert.doesNotMatch(css, /\.ai-(smal|mellem)\{[^}]*(display:none|visibility:hidden|opacity:0)/);
   const base = kilde('../layouts/Base.astro');
-  assert.match(base, /const SMAL = 240;/);
+  assert.match(base, /const HEL = 280, SMAL = 100;/);
   assert.match(base, /querySelectorAll<HTMLElement>\('\.ai-mark, \[data-ai-titel\]'\)/);
   assert.match(base, /classList\.toggle\('ai-smal', w < SMAL\)/);
+  assert.match(base, /classList\.toggle\('ai-mellem', w >= SMAL && w < HEL\)/);
+});
+
+test('mærket står på miniaturerne, eksemplerne og kortene på emnesiderne', () => {
+  const lp = kilde('../components/sider/Landingsside.astro');
+  // miniaturerne under hovedbilledet
+  assert.match(lp, /<img src=\{cdn\(im\.src, 240\)\}[^>]*\/>\s*\{erAi\(im\.kind\) && <AiMaerke lang=\{lang\} \/>\}\s*<\/button>/);
+  // eksemplerne fra designeren i båndet er visualiseringer
+  assert.match(lp, /cta: `\$\{T\.bygVidere\} →`, ai: true, tag: label\('visualisering'\)/);
+  // kortene med eksempler (/design-det-selv/ og "Byg den selv")
+  assert.match(kilde('../components/DesignerEksempler.astro'), /<img src=\{billede\(e\.id\)\}[^>]*\/>\s*<AiMaerke lang=\{lang\} \/>/);
+});
+
+test('ingen tekst brændt ind: -maerket-filerne vises som rene kopier, og kopien findes', () => {
+  const R = JSON.parse(kilde('../data/rene-billeder.json')).rene as Record<string, string>;
+  assert.ok(Object.keys(R).length >= 8);
+  for (const [fra, til] of Object.entries(R)) {
+    assert.match(fra, /-maerket\.jpg$/, fra);
+    assert.match(til, /^\/billeder\/rene\/[0-9a-f-]+\.jpg$/, til);
+    assert.ok(existsSync(new URL(`../../public${til}`, import.meta.url)), til);
+  }
+  assert.match(cat, /export const renKopi = /);
+  assert.match(kilde('../components/sider/Landingsside.astro'), /\.filter\(\(im\) => im\.kind !== 'video'\)\]\.map\(renKopi\)/);
+  assert.match(kilde('../components/GuideI18nPage.astro'), /\.filter\(\(im\) => im\.kind !== 'video'\)\.map\(renKopi\)/);
+  // eksempelbillederne får ikke længere tekst brændt ind
+  assert.doesNotMatch(kilde('../../scripts/eksempelbillede_fra_forslag.py'), /rounded_rectangle|AI-illustration/);
 });
 
 test('den store "Visualisering"-boks er væk: ingen side skriver teksten som ptag eller img-tag-mærke for en visualisering', () => {

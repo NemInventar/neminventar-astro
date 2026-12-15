@@ -1,0 +1,13 @@
+{
+ "_note": "Billeder med tekst brændt ind (designerens -maerket-filer) → en ren kopi i public/billeder/rene/, uden mærkater. Sitet sætter selv visualiseringsmærket på (AiMaerke, AI_MAERKE i lib/catalog.ts), så der står det samme på alle billeder. Lavet ved at skære de nederste ~9,5 % af og beskære til 3:2. Bruges af renKopi() i lib/catalog.ts.",
+ "rene": {
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-10/b10ea53f-541c-4790-8730-d0205679f660-maerket.jpg": "/billeder/rene/b10ea53f-541c-4790-8730-d0205679f660.jpg",
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/3304d719-bb85-4939-be27-73d004a2493e-maerket.jpg": "/billeder/rene/3304d719-bb85-4939-be27-73d004a2493e.jpg",
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/3bbea475-0fe0-4600-a0cd-38d74642ca81-maerket.jpg": "/billeder/rene/3bbea475-0fe0-4600-a0cd-38d74642ca81.jpg",
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/7a300234-4375-4bde-82e0-0b1e03b03c9d-maerket.jpg": "/billeder/rene/7a300234-4375-4bde-82e0-0b1e03b03c9d.jpg",
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/e4347108-c628-4fa4-84fb-3ca6c42f1400-maerket.jpg": "/billeder/rene/e4347108-c628-4fa4-84fb-3ca6c42f1400.jpg",
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-11/fda562ab-29f9-4918-bfce-a0d024725fc8-maerket.jpg": "/billeder/rene/fda562ab-29f9-4918-bfce-a0d024725fc8.jpg",
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-11/5f0b8898-4e85-43c1-b2bd-970060c07519-maerket.jpg": "/billeder/rene/5f0b8898-4e85-43c1-b2bd-970060c07519.jpg",
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-11/9cb8bf2b-89c1-416f-941a-7e7103e67495-maerket.jpg": "/billeder/rene/9cb8bf2b-89c1-416f-941a-7e7103e67495.jpg"
+ }
+}

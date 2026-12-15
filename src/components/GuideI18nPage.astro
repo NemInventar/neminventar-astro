@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import ContactCta from './ContactCta.astro';
 import { cdn } from '../lib/img';
-import { imgLabel, erAi } from '../lib/catalog';
+import { imgLabel, erAi, renKopi } from '../lib/catalog';
 import AiMaerke from './AiMaerke.astro';
 import { GUIDE_DIR, guidePath, translationsOf, localHref, type GuideI18n, type GuideLang } from '../lib/guides-i18n';
 import type { WebLanding } from '../lib/supabase';
@@ -56,7 +56,7 @@ const tabel = (s: string) => {
   return { hoved: rk[0], rk: rk.slice(1) };
 };
 const overskrift = (s: string) => (s.startsWith('## ') ? plain(s.slice(3).trim()) : null);
-const images = page.images.filter((im) => im.kind !== 'video');
+const images = page.images.filter((im) => im.kind !== 'video').map(renKopi);
 const hero = images[0];
 
 // Relaterede sider: oversat guide, hvis den findes, ellers den danske side med danske ord og en note.

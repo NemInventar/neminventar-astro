@@ -21,7 +21,7 @@ import FORREST from '../../data/landing-forrest.json';
 import STEDER from '../../data/landing-steder.json';
 import type { WebLanding, WebCase, WebProduct, WebColor, WebImage } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
-import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi } from '../../lib/catalog';
+import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi, renKopi } from '../../lib/catalog';
 import AiMaerke from '../AiMaerke.astro';
 import { translationsOf } from '../../lib/guides-i18n';
 import { side, kontaktMedEmne, designerSprog } from '../../lib/stier';
@@ -117,12 +117,12 @@ const tabel = (s: string) => {
 const overskrift = (s: string) => (s.startsWith('## ') ? plain(s.slice(3).trim()) : null);
 // Billeder, der står forrest (src/data/landing-forrest.json): de samme, som annoncen viser, så klikket lander på det, man trykkede på.
 // pris + href = prisen på det, billedet viser, og linket til præcis det design (Annoncer/lav_forrest.py).
-// Ikke på engelsk: annoncebillederne har den danske mærkning "AI-illustration · kan afvige fra det leverede" brændt ind i
-// billedet, og annoncerne er danske (set 20-11-2026). Den engelske side åbner på sit første almindelige billede.
+// Ikke på engelsk: annoncerne og deres priser er danske (set 20-11-2026). Den engelske side åbner på sit første almindelige billede.
+// Billeder med tekst brændt ind vises som deres rene kopi (renKopi), så alle visualiseringer kun har sitets eget mærke.
 type Billede = WebImage & { pris?: string; href?: string };
 const forrest: Billede[] = en ? [] : (((FORREST as unknown as Record<string, Omit<Billede, 'kind'>[]>)[daPage.slug]) ?? [])
   .map((f) => ({ ...f, kind: 'visualisering' }) as Billede);
-const images: Billede[] = [...forrest, ...(page.images ?? []).filter((im) => im.kind !== 'video')];
+const images: Billede[] = [...forrest, ...(page.images ?? []).filter((im) => im.kind !== 'video')].map(renKopi);
 // Brødteksten deles ved mellemoverskrifterne: indledningen står åben, hvert afsnit foldes ud ved klik (teksten står stadig i HTML'en).
 const blokke: { h: string | null; afsnit: string[] }[] = [{ h: null, afsnit: [] }];
 for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
@@ -200,7 +200,7 @@ const fraEksempel = (e: (typeof EKS)[number]): Kort => {
   return {
     src: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 600), stor: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 1600), alt: titel, titel,
     pris: p ? (en ? `DKK ${krF.format(p.ex)} ${T.eksPris}` : `${krF.format(p.ex)} kr. ${T.eksPris}`) : undefined,
-    href: eLink(e), cta: `${T.bygVidere} →`, ai: false, tag: label('visualisering'), geks: e.id, produkt: e.produkt,
+    href: eLink(e), cta: `${T.bygVidere} →`, ai: true, tag: label('visualisering'), geks: e.id, produkt: e.produkt,
   };
 };
 const ikkeFoto = images.filter((im) => im.kind !== 'foto' && !(eksAf(im) && eks.includes(eksAf(im)!.id)));
@@ -348,6 +348,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   data-pris={im.pris && im.href ? im.pris : undefined} data-href={im.pris && im.href ? im.href : undefined}
                   data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt}>
                   <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
+                  {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
               ); })}
             </div>
@@ -653,6 +654,9 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     #main-fig[data-ai="1"] #main-tag, #main-fig:not([data-ai="1"]) :global(#main-ai){display:none}
     .pd .lp-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:14px}
     .pd .lp-thumbs .thumb img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+    /* visualiseringsmærket på miniaturerne: samme pille som på hovedbilledet, tættere på hjørnet */
+    .pd .lp-thumbs .thumb{position:relative}
+    .pd .lp-thumbs .thumb :global(.ai-mark){left:4px;top:4px}
     @media(max-width:560px){.pd .lp-thumbs{gap:6px;margin-top:10px}}
     /* Båndet: kort på én række, der scrolles sidelæns (mus, finger eller pilene) og snapper på hvert kort. */
     .lp-baand{margin-top:56px}

@@ -1,11 +1,12 @@
 ---
-// Lille mærke i billedets hjørne: "Visualisering" i en lille pille (AI_MAERKE). Tilgængeligt via aria-label og title ("AI-genereret visualisering").
-// 12-12-2026 afløste det den store "Visualisering"/"3D-visualisering"-boks med "AI" (EU AI Act art. 50(4): synligt og tydeligt, men
-// ikke større end nødvendigt). 13-12-2026 (Joachim): ordet "Visualisering" igen, men i den lille pille.
+// Lille mærke i billedets hjørne med den samme tekst på alle visualiseringer: "Visualisering · kan afvige fra det leverede"
+// (AI_MAERKE, besluttet 15-12-2026). aria-label og title har altid hele teksten. På smalle billeder viser pillen kun første ord
+// (data-kort, AI_KORT) og på de mindste "AI" — Base.astro måler beholderen og sætter .ai-mellem/.ai-smal (site.css).
+// EU AI Act art. 50(4): synligt og tydeligt, men ikke større end nødvendigt.
 // Placeres i en positioneret beholder (.ph, .pd-main, figure) — samme plads som .ptag.
-import { AI_TITEL, AI_MAERKE } from '../lib/catalog';
+import { AI_TITEL, AI_MAERKE, AI_KORT } from '../lib/catalog';
 interface Props { lang?: 'da' | 'en' | 'de'; id?: string }
 const { lang = 'da', id } = Astro.props;
 const titel = AI_TITEL[lang];
 ---
-<span class="ptag ai-mark" id={id} role="img" aria-label={titel} title={titel} data-ai-titel={titel} data-ai-maerke={AI_MAERKE[lang]}>{AI_MAERKE[lang]}</span>
+<span class="ptag ai-mark" id={id} role="img" aria-label={titel} title={titel} data-ai-titel={titel} data-ai-maerke={AI_MAERKE[lang]} data-kort={AI_KORT[lang]}>{AI_MAERKE[lang]}</span>

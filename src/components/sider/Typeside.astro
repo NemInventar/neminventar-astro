@@ -12,7 +12,7 @@ import ContactCta from '../ContactCta.astro';
 import type { WebProduct, WebCase, WebLanding, WebColor } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
 import { chipLabels } from '../../lib/labels';
-import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto, AI_TITEL, AI_MAERKE } from '../../lib/catalog';
+import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto, AI_TITEL, AI_MAERKE, AI_KORT } from '../../lib/catalog';
 import AiMaerke from '../../components/AiMaerke.astro';
 import ArkitektPakke from '../ArkitektPakke.astro';
 import { DESIGNER_AF, designerLink } from '../../lib/forside';
@@ -166,7 +166,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         {mainImg && (
           <figure class="pd-main">
             <img id="main-img" src={cdn(mainImg, 1200)} alt={altAf(v0?.label)} style={v0 ? undefined : `--pos:${pi.pos}`} fetchpriority="high" />
-            {(v0 ? isPhoto(v0.img) : pi.foto) ? <span class="ptag" id="main-tag" data-ai-titel={AI_TITEL[lang]} data-ai-maerke={AI_MAERKE[lang]}>{fotoTag(true, lang)}</span> : <AiMaerke lang={lang} id="main-tag" />}
+            {(v0 ? isPhoto(v0.img) : pi.foto) ? <span class="ptag" id="main-tag" data-ai-titel={AI_TITEL[lang]} data-ai-maerke={AI_MAERKE[lang]} data-kort={AI_KORT[lang]}>{fotoTag(true, lang)}</span> : <AiMaerke lang={lang} id="main-tag" />}
           </figure>
         )}
         {varianter.length > 1 && (

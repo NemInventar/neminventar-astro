@@ -1,8 +1,8 @@
 ---
 // Kort med eksempler fra designeren: alle på /design-det-selv/, udvalgte på landingssider (landing_web.designer_eksempler).
 // Hvert kort åbner designeren med præcis den konfiguration (permalinket ?t=), og billedet er et AI-rumbillede af samme
-// konfiguration, mærket "AI-illustration" (scripts/designer_eksempler_rum.py, Joachim 11-12-2026: "hellere flotte renderinger
-// end tegninger fra designeren"; rummet står i designer-eksempler.json "rum"). Et klik tælles i Plausible som "Eksempel valgt" (eksempel, produkt, side) —
+// konfiguration (scripts/designer_eksempler_rum.py, Joachim 11-12-2026: "hellere flotte renderinger end tegninger fra
+// designeren"; rummet står i designer-eksempler.json "rum"). Billedet er rent; kortet sætter visualiseringsmærket på (AiMaerke). Et klik tælles i Plausible som "Eksempel valgt" (eksempel, produkt, side) —
 // sammen med designerens egen tunnel (fn_plausible_tunnel) viser det, hvad folk vil have, og hvilken side de kom fra.
 // Prisen (Joachim 20-10-2026: "der må der gerne stå pris på") er designerens egen for netop den konfiguration — privat, inkl.
 // moms, ekskl. levering — regnet af samme script (src/data/designer-eksempler-priser.json). Et produkt uden pris i designeren
@@ -14,6 +14,7 @@ import { eksempelLink as eksempelLinkDa } from '../lib/forside';
 import { designerSprog } from '../lib/stier';
 import { EKSEMPEL_EN } from '../lib/engelsk';
 import { cdn } from '../lib/img';
+import AiMaerke from './AiMaerke.astro';   // visualiseringsmærket, samme som på alle andre visualiseringer
 
 // lang 'en': titel og tekst fra src/data/engelsk/eksempler.json; et eksempel uden engelsk tekst vises ikke på engelsk.
 // sted = knapper efter rummet i stedet for produktet ("rum" i designer-eksempler.json: skolegang, kontor, omklædning …),
@@ -79,6 +80,7 @@ const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === 
     <article class="dds-kort" data-produkt={e.produkt} data-rum={(e as { rum?: string }).rum}>
       <a class="dds-img" href={eksempelLink(e)} data-eks={e.id} data-produkt={e.produkt} data-side={side} tabindex="-1" aria-hidden="true">
         <img src={billede(e.id)} alt="" width="1200" height="800" loading="lazy" decoding="async" />
+        <AiMaerke lang={lang} />
       </a>
       <span class="dds-tag">{NAVN[e.produkt]}</span>
       <H>{e.titel}</H>
@@ -101,7 +103,7 @@ const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === 
   .dds-filter + .dds-grid{margin-top:26px}
   .dds-kort{display:flex;flex-direction:column;gap:8px}
   .dds-kort[hidden]{display:none}
-  .dds-img{display:block;border-radius:var(--radius);overflow:hidden;background:var(--soft);aspect-ratio:3/2}
+  .dds-img{display:block;position:relative;border-radius:var(--radius);overflow:hidden;background:var(--soft);aspect-ratio:3/2}
   .dds-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
   .dds-img:hover img{transform:scale(1.02)}
   .dds-tag{margin-top:6px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warm)}

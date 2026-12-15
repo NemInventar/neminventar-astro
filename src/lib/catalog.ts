@@ -2,6 +2,7 @@
 // Ét sted, så familier, tal og foto-mærker er ens overalt. Indholdet kommer stadig fra Supabase-views.
 import type { WebCase, WebColor, WebProduct } from './supabase';
 import { varianterAf } from './varianter';
+import RENE from '../data/rene-billeder.json';
 
 // ---------- Familier (kataloget grupperes i seks) ----------
 export const FAM: Record<string, string> = {
@@ -91,15 +92,26 @@ export const imgLabel = (kind: string, lang: 'da' | 'en' = 'da') =>
     ? kind === 'foto' ? 'Photo from the delivery' : kind === 'tegning' ? 'Drawing' : kind === 'video' ? 'Video' : AI_TITEL.en
     : kind === 'foto' ? 'Foto fra leverancen' : kind === 'tegning' ? 'Tegning' : kind === 'video' ? 'Video' : AI_TITEL.da;
 
-// ---------- AI-mærke (12-12-2026, ordet 13-12-2026) ----------
+// ---------- Visualiseringsmærket ----------
 // Alle visualiseringer er AI-renders. EU's AI-forordning art. 50(4) (gælder fra 2. august 2026) kræver en synlig, tydelig og
 // tilgængelig oplysning ved første møde med billedet — ikke en stor boks. Mærket er en lille pille i billedets hjørne
-// (components/AiMaerke.astro, .ai-mark i site.css) med ordet "Visualisering" (Joachim 13-12-2026: "helst have visualisering i
-// stedet for ai stående ... lidt mindre"; 12-12 til 13-12 stod der "AI"), og aria-label og title "AI-genereret visualisering".
-// Billedfilen bærer desuden IPTC DigitalSourceType (integrations/billed-xmp.mjs). Fotos, tegninger og video får ikke mærket.
-export const AI_TITEL = { da: 'AI-genereret visualisering', en: 'AI-generated visualisation', de: 'KI-generierte Visualisierung' } as const;
-export const AI_MAERKE = { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' } as const;
+// (components/AiMaerke.astro, .ai-mark i site.css) med den samme tekst på alle visualiseringer: hovedbillede, miniaturer,
+// eksempler, kort og lysboks (besluttet 15-12-2026, context_log f7d60e2b). aria-label, title og lysboksens tekst er den samme.
+// Er billedet for smalt til hele teksten, viser pillen kun første ord (AI_KORT) og på de mindste "AI" (Base.astro måler);
+// aria-label og title har altid hele teksten. Billedfilen bærer desuden IPTC DigitalSourceType (integrations/billed-xmp.mjs).
+// Fotos, tegninger og video får ikke mærket. Ingen tekst brændt ind i billederne: indbrændte kopier erstattes af rene (RENE).
+export const AI_MAERKE = {
+  da: 'Visualisering · kan afvige fra det leverede',
+  en: 'Visualisation · may differ from what is delivered',
+  de: 'Visualisierung · kann vom Gelieferten abweichen',
+} as const;
+export const AI_TITEL = AI_MAERKE;
+export const AI_KORT = { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' } as const;
 export const erAi = (kind: string | null | undefined) => !['foto', 'tegning', 'video'].includes(kind ?? '');
+// Et billede med tekst brændt ind (designerens -maerket-filer) vises som sin rene kopi (src/data/rene-billeder.json), så der kun
+// står ét mærke på billedet, og det er sitets eget med den fælles tekst.
+const RENE_KORT = RENE.rene as Record<string, string>;
+export const renKopi = <T extends { src: string }>(im: T): T => (RENE_KORT[im.src] ? { ...im, src: RENE_KORT[im.src] } : im);
 
 // ---------- Partnere på tværs af sager: arkitekter og entreprenører ----------
 // Navn og link kommer kun med, når sagen tillader det (show_customer_name / show_architect_name i case_web);
