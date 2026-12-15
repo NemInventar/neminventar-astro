@@ -16,6 +16,7 @@ import Lockerberegner from '../Lockerberegner.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
+import { eksempelPrisTekst } from '../../lib/eksempelpris';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
 import STEDER from '../../data/landing-steder.json';
@@ -70,7 +71,7 @@ const T = en ? {
   saadanLede: 'We are a joinery firm, and the team are engineers. Every cabinet, bench and niche is built as a 3D model first; the same model gives the drawing for your approval and the parts list for production.',
   tegninger: 'What the drawings look like →', faq: 'Questions and answers', faqH: ['What people often', 'ask us.'], seOgsaa: 'See also:', dansk: '(in Danish)', land: 'Denmark',
   svar: 'We reply within one working day.',
-  billeder: 'Pictures', baand: 'Examples and inspiration', forrige: 'Previous', naeste: 'Next', eksPris: 'plus VAT and delivery',
+  billeder: 'Pictures', baand: 'Examples and inspiration', forrige: 'Previous', naeste: 'Next', eksPris: 'plus VAT and delivery', seAlleLockers: 'See all lockers with prices',
 } : {
   alt: '← Alt vi laver', konkret: 'Står I med et konkret rum?', konkretP: 'Send tegninger eller mål, så vælger vi materialet sammen med jer og vender tilbage med pris.',
   send: 'Send tegninger eller mål', bygTilsvarende: 'Byg en tilsvarende i designeren →', bygVidere: 'Byg videre på denne i designeren', bygSelv: 'Byg den selv i designeren',
@@ -83,7 +84,7 @@ const T = en ? {
   saadanLede: 'Vi er et snedkerfirma, og holdet er ingeniører. Hvert skab, hver bænk og hver niche bygges først som 3D-model; samme model giver tegningen til jeres godkendelse og styklisten til produktionen.',
   tegninger: 'Sådan ser tegningerne ud →', faq: 'Spørgsmål og svar', faqH: ['Det bliver vi ofte', 'spurgt om.'], seOgsaa: 'Se også:', dansk: '', land: 'Danmark',
   svar: 'Vi svarer inden for én arbejdsdag.',
-  billeder: 'Billeder', baand: 'Eksempler og inspiration', forrige: 'Forrige', naeste: 'Næste', eksPris: 'plus moms og levering',
+  billeder: 'Billeder', baand: 'Eksempler og inspiration', forrige: 'Forrige', naeste: 'Næste', eksPris: 'plus moms og levering', seAlleLockers: 'Se alle lockers med pris',
 };
 const label = (kind: string) => imgLabel(kind, lang);
 
@@ -122,7 +123,12 @@ const overskrift = (s: string) => (s.startsWith('## ') ? plain(s.slice(3).trim()
 type Billede = WebImage & { pris?: string; href?: string };
 const forrest: Billede[] = en ? [] : (((FORREST as unknown as Record<string, Omit<Billede, 'kind'>[]>)[daPage.slug]) ?? [])
   .map((f) => ({ ...f, kind: 'visualisering' }) as Billede);
-const images: Billede[] = [...forrest, ...(page.images ?? []).filter((im) => im.kind !== 'video')].map(renKopi);
+// Et inspirationsbillede, der er bygget som eksempel (eksemplets "kilde" = billedets adresse), vises med eksemplets rene
+// kopi (/billeder/designer-eksempler/<id>.jpg), så billedet får eksemplets pris og link. Andre billeder med tekst brændt ind
+// vises som deres rene kopi (renKopi). Siden sætter selv visualiseringsmærket på.
+const RENT = new Map(EKS.filter((e) => (e as { kilde?: string }).kilde).map((e) => [(e as { kilde?: string }).kilde!, `/billeder/designer-eksempler/${e.id}.jpg`]));
+const images: Billede[] = [...forrest, ...(page.images ?? []).filter((im) => im.kind !== 'video')]
+  .map((im) => (RENT.has(im.src) ? { ...im, src: RENT.get(im.src)! } : renKopi(im)));
 // Brødteksten deles ved mellemoverskrifterne: indledningen står åben, hvert afsnit foldes ud ved klik (teksten står stadig i HTML'en).
 const blokke: { h: string | null; afsnit: string[] }[] = [{ h: null, afsnit: [] }];
 for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
@@ -137,8 +143,13 @@ const rolig = daPage.slug === 'inventar-til-arkitekter';
 // De 6 små billeder under hovedbilledet: hovedbilledet først, så billeder med pris, så resten. Fotos fra leverancerne
 // står ikke i rækken; dem viser sagssiderne. Et klik skifter hovedbilledet (scriptet nederst).
 // Arkitektsiden beholder sit rolige galleri og får hverken rækken eller båndet.
+// "Med pris" = annoncebillede med pris og link, eller et inspirationsbillede, der er bygget som eksempel (eksemplets "kilde").
 const andre = images.filter((im) => im !== hero && im.kind !== 'foto');
-const raekke = hero && !rolig ? [hero, ...andre.filter((im) => im.pris && im.href), ...andre.filter((im) => !(im.pris && im.href))].slice(0, 6) : [];
+const medPris = (im: (typeof images)[number]) => {
+  const id = im.src.match(/\/billeder\/designer-eksempler\/([a-z0-9-]+)\.jpg$/)?.[1];
+  return !!(im.pris && im.href) || !!(id && (EKS_PRISER.priser as Record<string, unknown>)[id]);
+};
+const raekke = hero && !rolig ? [hero, ...andre.filter(medPris), ...andre.filter((im) => !medPris(im))].slice(0, 6) : [];
 const isSegment = page.kind === 'segment';
 // Bevar rækkefølgen fra tabellen — den er redaktionel.
 const pick = <X extends { slug: string }>(all: X[], slugs: string[]) =>
@@ -169,46 +180,51 @@ const kontaktHref = `${base}${kontaktMedEmne(lang, page.nav_label)}`;
 const eks = DESIGNER_URL ? (page.designer_eksempler ?? []).filter((id) => EKS.some((e) => e.id === id) && (!en || EKSEMPEL_EN[id])) : [];
 const eks0 = EKS.find((e) => e.id === eks[0]);
 const eLink = (e: Parameters<typeof eksempelLink>[0]) => designerSprog(eksempelLink(e), lang);
-// Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede
-// fra /billeder/designer-eksempler/<id>.jpg. Knappen under hovedbilledet følger med, når man skifter billede.
+// Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
+// /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
+// Knappen og eksemplets pris under hovedbilledet følger med, når man skifter billede.
+// lockers pr. søjle som annoncebillederne, andre produkter hele prisen (lib/eksempelpris.ts)
+const prisTekst = (id: string) => eksempelPrisTekst(id, lang);
 const eksAf = (im?: { src: string; eks?: string | null }) => {
   const id = im ? im.eks ?? im.src.match(/\/billeder\/designer-eksempler\/([a-z0-9-]+)\.jpg$/)?.[1] : undefined;
   const e = DESIGNER_URL && id ? EKS.find((x) => x.id === id) : undefined;
-  return e ? { id: e.id, produkt: e.produkt, href: eLink(e) } : null;
+  return e ? { id: e.id, produkt: e.produkt, href: eLink(e), pris: prisTekst(e.id) } : null;
 };
 const heroEks = eksAf(hero);
 const galleriEks = images.some((im) => eksAf(im));
 // Båndet under toppen: alle sidens eksempler og inspirationsbilleder på én række, der kan scrolles sidelæns. Intet link til
 // Pris og 3D, før den side viser det hele. Fotos fra leverancerne står ikke i båndet; dem viser sagssiderne.
 // Først billeder med pris (annoncebillederne og eksemplerne fra designeren), så inspirationen med "Få pris på denne".
-const EKS_PRIS = EKS_PRISER.priser as Record<string, { inkl: number; ex: number } | undefined>;
-const krF = new Intl.NumberFormat(en ? 'en-GB' : 'da-DK', { maximumFractionDigits: 0 });
-type Kort = { src: string; stor: string; alt: string; titel: string; pris?: string; href: string; cta: string; ai: boolean; tag: string; geks?: string; produkt?: string };
+type Kort ={ src: string; stor: string; alt: string; titel: string; pris?: string; href: string; cta: string; ai: boolean; tag: string; geks?: string; produkt?: string };
 const fraBillede = (im: Billede): Kort => {
   const ex = eksAf(im);
   const href = im.pris && im.href ? im.href : ex ? ex.href : `${base}${kontaktMedEmne(lang, `${page.nav_label}: ${im.caption ?? ''}`)}`;
   return {
-    src: cdn(im.src, 600), stor: cdn(im.src, 1600), alt: im.alt, titel: im.caption ?? im.alt, pris: im.pris, href,
+    src: cdn(im.src, 600), stor: cdn(im.src, 1600), alt: im.alt, titel: im.caption ?? im.alt, pris: im.pris ?? ex?.pris, href,
     cta: im.pris && im.href ? T.bygTilsvarende : ex ? T.aabn : T.faaPris, ai: erAi(im.kind), tag: label(im.kind),
     geks: im.pris && im.href ? 'annoncebillede' : ex?.id, produkt: ex?.produkt,
   };
 };
 const eksIBaand = eks.map((id) => EKS.find((e) => e.id === id)).filter((e): e is (typeof EKS)[number] => !!e);
 const fraEksempel = (e: (typeof EKS)[number]): Kort => {
-  const p = EKS_PRIS[e.id];
   const titel = en ? (EKSEMPEL_EN[e.id] as { titel?: string } | undefined)?.titel ?? e.titel : e.titel;
+  // eksemplernes billeder er AI-rumbilleder (fra 11-12-2026), så de får mærket som de andre visualiseringer
   return {
     src: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 600), stor: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 1600), alt: titel, titel,
-    pris: p ? (en ? `DKK ${krF.format(p.ex)} ${T.eksPris}` : `${krF.format(p.ex)} kr. ${T.eksPris}`) : undefined,
+    pris: prisTekst(e.id),
     href: eLink(e), cta: `${T.bygVidere} →`, ai: true, tag: label('visualisering'), geks: e.id, produkt: e.produkt,
   };
 };
 const ikkeFoto = images.filter((im) => im.kind !== 'foto' && !(eksAf(im) && eks.includes(eksAf(im)!.id)));
+const annonce = (im: Billede) => !!(im.pris && im.href);
 const baand: Kort[] = isGuide || rolig ? [] : [
-  ...ikkeFoto.filter((im) => im.pris && im.href).map(fraBillede),
+  ...ikkeFoto.filter(annonce).map(fraBillede),
+  ...ikkeFoto.filter((im) => !annonce(im) && eksAf(im)?.pris).map(fraBillede),
   ...eksIBaand.map(fraEksempel),
-  ...ikkeFoto.filter((im) => !(im.pris && im.href)).map(fraBillede),
+  ...ikkeFoto.filter((im) => !annonce(im) && !eksAf(im)?.pris).map(fraBillede),
 ];
+// Linket fra båndet til Pris og 3D: kun hvor siden viser alt for produktet (lockers fra 15-12-2026).
+const alleHref = eks0?.produkt === 'locker' ? `${base}${en ? 'en/design-it-yourself/' : 'design-det-selv/'}#lockers` : null;
 // 3 kort pr. række, undtagen ved præcis 4 (så 2 × 2, ellers står ét kort alene nederst)
 const caseCols = relCases.length === 4 ? 2 : relCases.length >= 3 ? 3 : 2;
 
@@ -334,7 +350,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             </figure>
           )}
           {hero && (
-            <p class="lp-pris" id="main-pris" hidden={!(hero.pris && hero.href)}><span>{hero.pris}</span><a href={hero.href ?? '#'} data-geks="annoncebillede" data-side={sideNavn}>{T.bygTilsvarende}</a></p>
+            // annoncebilledets pris med "Byg en tilsvarende", eller eksemplets pris (knappen "Byg videre" står lige under)
+            <p class="lp-pris" id="main-pris" hidden={!((hero.pris && hero.href) || heroEks?.pris)}><span>{hero.pris && hero.href ? hero.pris : heroEks?.pris}</span><a href={hero.href ?? '#'} hidden={!(hero.pris && hero.href)} data-geks="annoncebillede" data-side={sideNavn}>{T.bygTilsvarende}</a></p>
           )}
           {hero && (
             <a class="btn btn-ghost lp-eks" id="main-eks" hidden={!heroEks} href={heroEks?.href ?? '#'} data-geks={heroEks?.id ?? ''} data-produkt={heroEks?.produkt} data-side={sideNavn}>{T.bygVidere} <span class="arr">→</span></a>
@@ -345,7 +362,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                 <button type="button" class={`thumb${i === 0 ? ' active' : ''}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={im.alt}
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
                   data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined}
-                  data-pris={im.pris && im.href ? im.pris : undefined} data-href={im.pris && im.href ? im.href : undefined}
+                  data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
                   data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt}>
                   <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
@@ -379,6 +396,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         <div class="lp-baand">
           <div class="lp-baand-top">
             <h2 class="lp-baand-h">{T.baand}</h2>
+            {alleHref && <a class="lp-baand-alle" href={alleHref}>{T.seAlleLockers} <span aria-hidden="true">→</span></a>}
             <div class="lp-baand-pil">
               <button type="button" data-pil="-1" aria-label={T.forrige}>←</button>
               <button type="button" data-pil="1" aria-label={T.naeste}>→</button>
@@ -612,7 +630,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         pris.hidden = !d.pris;
         const s = pris.querySelector('span'), a = pris.querySelector('a');
         if (s) s.textContent = d.pris ?? '';
-        if (a && d.href) a.href = d.href;
+        if (a) { a.hidden = !d.href; if (d.href) a.href = d.href; }
       }
       if (eksKnap) {
         eksKnap.hidden = !d.eks;
@@ -663,6 +681,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-baand-top{display:flex;justify-content:space-between;align-items:end;gap:20px}
     .lp-baand-h{font-size:clamp(24px,2.4vw,32px);line-height:1.15;margin:0}
     .lp-baand-pil{display:flex;gap:8px}
+    .lp-baand-alle{margin-left:auto;font-weight:600;color:var(--ink);text-decoration-color:var(--warm-soft);text-underline-offset:3px;white-space:nowrap;align-self:center}
     .lp-baand-pil button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
     .lp-baand-pil button:disabled{opacity:.35;cursor:default}
     .lp-baand-spor{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:22px;padding-bottom:14px;scrollbar-width:thin;overscroll-behavior-x:contain}

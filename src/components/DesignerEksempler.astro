@@ -5,22 +5,29 @@
 // designeren"; rummet står i designer-eksempler.json "rum"). Billedet er rent; kortet sætter visualiseringsmærket på (AiMaerke). Et klik tælles i Plausible som "Eksempel valgt" (eksempel, produkt, side) —
 // sammen med designerens egen tunnel (fn_plausible_tunnel) viser det, hvad folk vil have, og hvilken side de kom fra.
 // Prisen (Joachim 20-10-2026: "der må der gerne stå pris på") er designerens egen for netop den konfiguration — privat, inkl.
-// moms, ekskl. levering — regnet af samme script (src/data/designer-eksempler-priser.json). Et produkt uden pris i designeren
-// (endnu) får ingen prislinje. filter = knapper over kortene, der viser ét produkt ad gangen (Joachim 20-10-2026: "så man kan
+// moms, ekskl. levering — regnet af samme script (src/data/designer-eksempler-priser.json). Sitet viser den ekskl. moms, og
+// lockers pr. søjle som annoncebillederne (lib/eksempelpris.ts). Et produkt uden pris i designeren (endnu) får ingen prislinje. filter = knapper over kortene, der viser ét produkt ad gangen (Joachim 20-10-2026: "så man kan
 // filtrere på lockers, osv."); valget står i adressen (#lockers), så et link kan pege direkte på fx lockerne.
 import EKS from '../data/designer-eksempler.json';
 import PRISER from '../data/designer-eksempler-priser.json';
 import { eksempelLink as eksempelLinkDa } from '../lib/forside';
-import { designerSprog } from '../lib/stier';
+import { designerSprog, kontaktMedEmne } from '../lib/stier';
+import { AI_MAERKE } from '../lib/catalog';
 import { EKSEMPEL_EN } from '../lib/engelsk';
 import { cdn } from '../lib/img';
+import { eksempelPris } from '../lib/eksempelpris';   // lockers pr. søjle som annoncebillederne
 import AiMaerke from './AiMaerke.astro';   // visualiseringsmærket, samme som på alle andre visualiseringer
 
 // lang 'en': titel og tekst fra src/data/engelsk/eksempler.json; et eksempel uden engelsk tekst vises ikke på engelsk.
 // sted = knapper efter rummet i stedet for produktet ("rum" i designer-eksempler.json: skolegang, kontor, omklædning …),
 // til en side med ét produkt (Milot 13-12-2026, /lockers/: "Vis designs til" kontor, skole, omklædning).
-interface Props { ids?: string[]; side?: string; overskrift?: 'h2' | 'h3'; filter?: boolean; sted?: boolean; lang?: 'da' | 'en' }
-const { ids, side, overskrift = 'h2', filter = false, sted = false, lang = 'da' } = Astro.props;
+// insp = inspirationsbilleder uden pris (kun /design-det-selv/): billeder fra landingssiderne, som designeren ikke kan tegne
+// præcist. De står under eksemplerne i "Få en pris på et design" med "Få pris på denne" (kontakt med billedets tekst) og
+// følger produktfilteret.
+type Insp = { src: string; alt: string; titel: string; produkt: string };
+interface Props { ids?: string[]; side?: string; overskrift?: 'h2' | 'h3'; filter?: boolean; sted?: boolean; lang?: 'da' | 'en'; insp?: Insp[] }
+const { ids, side, overskrift = 'h2', filter = false, sted = false, lang = 'da', insp = [] } = Astro.props;
+const base = import.meta.env.BASE_URL;
 const en = lang === 'en';
 const H = overskrift;
 const eksempelLink = (e: Parameters<typeof eksempelLinkDa>[0]) => designerSprog(eksempelLinkDa(e), lang);
@@ -36,25 +43,31 @@ const FILTRE: { p: string; titel: string; anker: string }[] = en ? [
   { p: 'locker', titel: 'Lockers', anker: 'lockers' }, { p: 'akustik', titel: 'Akustik', anker: 'akustik' },
 ];
 const T = en
-  ? { vis: 'Show examples', alle: 'All', pris: 'plus VAT and delivery', byg: 'Build on this one' }
-  : { vis: 'Vis eksempler', alle: 'Alle', pris: 'plus moms og levering', byg: 'Byg videre på den' };
+  ? { vis: 'Show examples', alle: 'All', pris: 'plus VAT and delivery', byg: 'Build on this one',
+      inspH: 'Get a price on a design', inspLede: 'These pictures show lockers we build that the designer cannot draw yet. Press "Get a price on this one" and we will price it to your measurements.', faaPris: 'Get a price on this one' }
+  : { vis: 'Vis eksempler', alle: 'Alle', pris: 'plus moms og levering', byg: 'Byg videre på den',
+      inspH: 'Få en pris på et design', inspLede: 'Billederne her viser lockers, vi bygger, men som designeren ikke kan tegne endnu. Tryk på "Få pris på denne", så regner vi en pris på jeres mål.', faaPris: 'Få pris på denne' };
 const PRIS = PRISER.priser as Record<string, { inkl: number; ex: number } | undefined>;
 // Udvalgte i den rækkefølge, siden angiver (redaktionel); ukendte id'er springes over. Alle (galleriet): produkterne i
 // samme rækkefølge som i filen, og inden for hvert produkt de dyreste først (Joachim 05-11-2026: "vi skal ikke reklamere
 // med for billige bænke") — hele entréer og skabsvægge øverst. Eksempler uden pris står sidst i deres produkt.
+// "fremhaevet" (inspirationsbilleder fra landingssiderne og forslagsrunderne, bygget i designeren med samme skab, pris og
+// link) står før de øvrige i deres produkt.
 const PRODUKTER = [...new Set(EKS.map((e) => e.produkt))];
 const alleEks = en ? EKS.filter((e) => EKSEMPEL_EN[e.id]).map((e) => ({ ...e, ...EKSEMPEL_EN[e.id] })) : EKS;
+const frem = (e: (typeof EKS)[number]) => ((e as { fremhaevet?: boolean }).fremhaevet ? 1 : 0);
 const liste = ids
   ? ids.map((id) => alleEks.find((e) => e.id === id)).filter((e): e is (typeof EKS)[number] => Boolean(e))
-  : [...alleEks].sort((a, b) => PRODUKTER.indexOf(a.produkt) - PRODUKTER.indexOf(b.produkt) || (PRIS[b.id]?.ex ?? 0) - (PRIS[a.id]?.ex ?? 0));
+  : [...alleEks].sort((a, b) => PRODUKTER.indexOf(a.produkt) - PRODUKTER.indexOf(b.produkt) || frem(b) - frem(a) || (PRIS[b.id]?.ex ?? 0) - (PRIS[a.id]?.ex ?? 0));
 // Kortene er 300–420 px brede: 800 px webp fra buildet (lib/img.ts cdn), ikke originalen på 1200 px (13-12-2026).
 const billede = (id: string) => cdn(`/billeder/designer-eksempler/${id}.jpg`, 800);
-const kr = new Intl.NumberFormat(en ? 'en-GB' : 'da-DK', { maximumFractionDigits: 0 });
 const antal = (p: string) => liste.filter((e) => e.produkt === p).length;
 // rummene i den rækkefølge, de først optræder på siden; knaptekst og anker pr. rum
 const RUM: Record<string, { titel: string; anker: string }> = en
-  ? { skolegang: { titel: 'Schools', anker: 'schools' }, kontor: { titel: 'Offices', anker: 'offices' }, omklaedning: { titel: 'Changing rooms', anker: 'changing-rooms' }, vaadrum: { titel: 'Wet rooms', anker: 'wet-rooms' } }
-  : { skolegang: { titel: 'Skole', anker: 'skole' }, kontor: { titel: 'Kontor', anker: 'kontor' }, omklaedning: { titel: 'Omklædning', anker: 'omklaedning' }, vaadrum: { titel: 'Vådrum', anker: 'vaadrum' } };
+  ? { skolegang: { titel: 'Schools', anker: 'schools' }, kontor: { titel: 'Offices', anker: 'offices' }, omklaedning: { titel: 'Changing rooms', anker: 'changing-rooms' }, vaadrum: { titel: 'Wet rooms', anker: 'wet-rooms' },
+      bolig: { titel: 'Homes', anker: 'homes' }, klasselokale: { titel: 'Classrooms', anker: 'classrooms' }, reception: { titel: 'Reception', anker: 'reception' }, moedelokale: { titel: 'Meeting rooms', anker: 'meeting-rooms' } }
+  : { skolegang: { titel: 'Skole', anker: 'skole' }, kontor: { titel: 'Kontor', anker: 'kontor' }, omklaedning: { titel: 'Omklædning', anker: 'omklaedning' }, vaadrum: { titel: 'Vådrum', anker: 'vaadrum' },
+      bolig: { titel: 'Bolig', anker: 'bolig' }, klasselokale: { titel: 'Klasselokale', anker: 'klasselokale' }, reception: { titel: 'Reception', anker: 'reception' }, moedelokale: { titel: 'Mødelokale', anker: 'moedelokale' } };
 const rumListe = [...new Set(liste.map((e) => (e as { rum?: string }).rum).filter((r): r is string => !!r && !!RUM[r]))];
 const stedKnapper = sted && rumListe.length >= 2;
 const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === r).length;
@@ -67,8 +80,8 @@ const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === 
     ))}
   </div>
 )}
-{!filter && stedKnapper && (
-  <div class="dds-filter" role="group" aria-label={T.vis} data-noegle="rum">
+{stedKnapper && (
+  <div class={`dds-filter${filter ? ' dds-filter-sted' : ''}`} role="group" aria-label={T.vis} data-noegle="rum">
     <button type="button" data-filter="" data-anker="" aria-pressed="true">{`${T.alle} `}<span>{liste.length}</span></button>
     {rumListe.map((r) => (
       <button type="button" data-filter={r} data-anker={RUM[r].anker} aria-pressed="false">{RUM[r].titel} <span>{iRum(r)}</span></button>
@@ -84,14 +97,31 @@ const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === 
       </a>
       <span class="dds-tag">{NAVN[e.produkt]}</span>
       <H>{e.titel}</H>
-      {PRIS[e.id] && (en
-        ? <p class="dds-pris"><strong>DKK {kr.format(PRIS[e.id]!.ex)}</strong> {T.pris}</p>
-        : <p class="dds-pris"><strong>{kr.format(PRIS[e.id]!.ex)} kr.</strong> {T.pris}</p>)}
+      {(() => { const p = eksempelPris(e.id, lang); return p && <p class="dds-pris">{p.foer && `${p.foer} `}<strong>{p.kr}</strong> {p.efter}</p>; })()}
       <p>{e.tekst}</p>
       <a class="dds-cta" href={eksempelLink(e)} data-eks={e.id} data-produkt={e.produkt} data-side={side}>{T.byg} <span aria-hidden="true">→</span></a>
     </article>
   ))}
 </div>
+{insp.length > 0 && (
+  <section class="dds-insp" data-dds-gruppe aria-labelledby="dds-insp-h">
+    <h2 id="dds-insp-h">{T.inspH}</h2>
+    <p class="dds-insp-lede">{T.inspLede}</p>
+    <div class="dds-grid">
+      {insp.map((im) => (
+        <article class="dds-kort" data-produkt={im.produkt} data-uden-rum>
+          <div class="dds-img" data-lb={cdn(im.src, 1600)} data-lb-tag={AI_MAERKE[lang]} data-lb-cap={im.titel}>
+            <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 760px) 100vw, 420px" alt={im.alt} width="1200" height="800" loading="lazy" decoding="async" />
+            <AiMaerke lang={lang} />
+          </div>
+          <span class="dds-tag">{NAVN[im.produkt]}</span>
+          <H>{im.titel}</H>
+          <a class="dds-cta" href={`${base}${kontaktMedEmne(lang, `${NAVN[im.produkt]}: ${im.titel}`)}`}>{T.faaPris} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
 
 <style>
   .dds-filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
@@ -99,12 +129,20 @@ const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === 
   .dds-filter button span{font-weight:400;color:var(--muted);margin-left:5px}
   .dds-filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper, #fff)}
   .dds-filter button[aria-pressed="true"] span{color:inherit;opacity:.75}
-  .dds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:34px 26px;margin-top:34px}
+  .dds-filter.dds-filter-sted{margin-top:10px}
+  .dds-filter button[hidden]{display:none}
+  /* større billeder: tre kort i bredden på en computer, ét på telefonen */
+  .dds-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:40px 28px;margin-top:34px}
   .dds-filter + .dds-grid{margin-top:26px}
   .dds-kort{display:flex;flex-direction:column;gap:8px}
   .dds-kort[hidden]{display:none}
   .dds-img{display:block;position:relative;border-radius:var(--radius);overflow:hidden;background:var(--soft);aspect-ratio:3/2}
   .dds-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+  div.dds-img{cursor:zoom-in}
+  .dds-insp{margin-top:88px;padding-top:48px;border-top:1px solid var(--line, #d9d4cc)}
+  .dds-insp[hidden]{display:none}
+  .dds-insp h2{font-size:clamp(26px,2.8vw,38px);line-height:1.15;margin:0}
+  .dds-insp-lede{margin:12px 0 0;color:var(--muted);font-size:17px;max-width:62ch}
   .dds-img:hover img{transform:scale(1.02)}
   .dds-tag{margin-top:6px;font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--warm)}
   .dds-kort :is(h2,h3){font-size:21px;line-height:1.25;margin:0}
@@ -122,22 +160,49 @@ const iRum = (r: string) => liste.filter((e) => (e as { rum?: string }).rum === 
     if (a.dataset.side) props.side = a.dataset.side;
     plausible('Eksempel valgt', props);
   }));
-  // filteret: ét produkt (eller ét rum) ad gangen, eller alle; valget står i adressen (#lockers, #kontor), så et link kan
-  // pege direkte på det. Gruppens data-noegle siger, om knapperne filtrerer på kortets produkt eller rum.
-  const knapper = [...document.querySelectorAll<HTMLButtonElement>('.dds-filter button')];
-  if (knapper.length) {
+  // filteret: én gruppe knapper pr. nøgle (data-noegle = produkt eller rum), og et kort vises, når det passer med begge valg.
+  // Valget står i adressen (#lockers, #kontor, #lockers/kontor), så et link kan pege direkte på det. Rum-knapperne tæller
+  // kun kort i det valgte produkt, og et rum uden kort skjules. Kort med data-uden-rum (inspiration uden pris på
+  // /design-det-selv/) følger kun produktet. En beholder med data-dds-gruppe skjules, når alle dens kort er skjult.
+  const grupper = [...document.querySelectorAll<HTMLElement>('.dds-filter')];
+  if (grupper.length) {
     const kort = [...document.querySelectorAll<HTMLElement>('.dds-kort')];
-    const noegle = (knapper[0].closest<HTMLElement>('.dds-filter')?.dataset.noegle ?? 'produkt') as 'produkt' | 'rum';
-    const vis = (b: HTMLButtonElement, spor: boolean) => {
-      const p = b.dataset.filter ?? '';
-      knapper.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      kort.forEach((k) => { k.hidden = !!p && k.dataset[noegle] !== p; });
-      history.replaceState(null, '', b.dataset.anker ? `#${b.dataset.anker}` : location.pathname + location.search);
-      if (spor) plausible('Eksempler filtreret', { [noegle]: p || 'alle' });
+    const noegleAf = (g: HTMLElement) => (g.dataset.noegle ?? 'produkt') as 'produkt' | 'rum';
+    const knapperAf = (g: HTMLElement) => [...g.querySelectorAll<HTMLButtonElement>('button')];
+    const valgt = (g: HTMLElement) => knapperAf(g).find((b) => b.getAttribute('aria-pressed') === 'true');
+    const tryk = (g: HTMLElement, b: HTMLButtonElement) => knapperAf(g).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const vis = () => {
+      const produkt = grupper.filter((g) => noegleAf(g) === 'produkt').map((g) => valgt(g)?.dataset.filter ?? '')[0] ?? '';
+      grupper.filter((g) => noegleAf(g) === 'rum').forEach((g) => {
+        knapperAf(g).forEach((b) => {
+          const n = kort.filter((k) => k.dataset.rum && (!produkt || k.dataset.produkt === produkt) && (!b.dataset.filter || k.dataset.rum === b.dataset.filter)).length;
+          const s = b.querySelector('span');
+          if (s) s.textContent = String(n);
+          b.hidden = !!b.dataset.filter && n === 0;
+        });
+        if (valgt(g)?.hidden) tryk(g, knapperAf(g)[0]);
+      });
+      const rum = grupper.filter((g) => noegleAf(g) === 'rum').map((g) => valgt(g)?.dataset.filter ?? '')[0] ?? '';
+      kort.forEach((k) => {
+        k.hidden = (!!produkt && k.dataset.produkt !== produkt) || (!!rum && k.dataset.udenRum === undefined && k.dataset.rum !== rum);
+      });
+      document.querySelectorAll<HTMLElement>('[data-dds-gruppe]').forEach((w) => { w.hidden = !w.querySelector('.dds-kort:not([hidden])'); });
+      const ankre = grupper.map((g) => valgt(g)?.dataset.anker).filter(Boolean);
+      history.replaceState(null, '', ankre.length ? `#${ankre.join('/')}` : location.pathname + location.search);
     };
-    knapper.forEach((b) => b.addEventListener('click', () => vis(b, true)));
-    // et link med #lockers (også fra samme side): vis det produkt
-    const fraAdressen = () => { const b = knapper.find((x) => x.dataset.anker && x.dataset.anker === location.hash.slice(1)); if (b) vis(b, false); };
+    grupper.forEach((g) => knapperAf(g).forEach((b) => b.addEventListener('click', () => {
+      tryk(g, b);
+      vis();
+      plausible('Eksempler filtreret', { [noegleAf(g)]: b.dataset.filter || 'alle' });
+    })));
+    // et link med #lockers eller #lockers/kontor (også fra samme side): vis det
+    const fraAdressen = () => {
+      const dele = location.hash.slice(1).split('/').filter(Boolean);
+      // kun et anker, der hører til knapperne (ikke fx #main fra springlinket)
+      if (!grupper.some((g) => knapperAf(g).some((x) => x.dataset.anker && dele.includes(x.dataset.anker)))) return;
+      grupper.forEach((g) => { const b = knapperAf(g).find((x) => x.dataset.anker && dele.includes(x.dataset.anker)); tryk(g, b ?? knapperAf(g)[0]); });
+      vis();
+    };
     fraAdressen();
     window.addEventListener('hashchange', fraAdressen);
   }

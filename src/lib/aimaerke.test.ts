@@ -90,7 +90,7 @@ test('ingen tekst brændt ind: -maerket-filerne vises som rene kopier, og kopien
     assert.ok(existsSync(new URL(`../../public${til}`, import.meta.url)), til);
   }
   assert.match(cat, /export const renKopi = /);
-  assert.match(kilde('../components/sider/Landingsside.astro'), /\.filter\(\(im\) => im\.kind !== 'video'\)\]\.map\(renKopi\)/);
+  assert.match(kilde('../components/sider/Landingsside.astro'), /\.filter\(\(im\) => im\.kind !== 'video'\)\]\s*\.map\((renKopi|\(im\) => \(RENT\.has\(im\.src\) \? \{ \.\.\.im, src: RENT\.get\(im\.src\)! \} : renKopi\(im\)\))\)/);
   assert.match(kilde('../components/GuideI18nPage.astro'), /\.filter\(\(im\) => im\.kind !== 'video'\)\.map\(renKopi\)/);
   // eksempelbillederne får ikke længere tekst brændt ind
   assert.doesNotMatch(kilde('../../scripts/eksempelbillede_fra_forslag.py'), /rounded_rectangle|AI-illustration/);
