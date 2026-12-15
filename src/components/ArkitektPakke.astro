@@ -1,7 +1,7 @@
 ---
 // Boksen "Til arkitekter" i højre side ved hvert produkt (typesiden, dansk og engelsk): et udvalg fra værktøjskassen på
 // arkitektsiden (lib/vaerktoejskasse.ts). Beskrivelsestekst og IFC-fil åbner designeren i den valgte kulør (ifc, følger
-// vælgeren via id="ifc-knap"); typer uden model i designeren får "Kommer snart". Totaløkonomien kun for designerens typer.
+// vælgeren via id="ifc-knap"); typer uden model i designeren får "Kommer snart". Totaløkonomien kun for højskabene.
 import { vaerktoej, totaloekonomiLink, type Vaerktoej } from '../lib/vaerktoejskasse';
 import { landingHref } from '../lib/engelsk';
 interface Props { lang: 'da' | 'en'; ifc?: string; designerProdukt?: 'locker' | 'hoejskab' }
@@ -15,7 +15,8 @@ const fra = (id: string) => vaerktoej(lang, base, id);
 const rk = [
   { id: 'beskrivelse', t: T.beskrivelse, d: ifc ? T.besk : '', href: ifc ?? null } as Vaerktoej,
   fra('materialeguide'),
-  designerProdukt ? { ...fra('totaloekonomi')!, href: totaloekonomiLink(designerProdukt) } : null,
+  // Totaløkonomien kun for højskabet: kun dér regner siden alle materialer, også melamin (designer-render v25)
+  designerProdukt === 'hoejskab' ? { ...fra('totaloekonomi')!, href: totaloekonomiLink('hoejskab') } : null,
   fra('svanemaerket'),
   fra('vedligehold'),
   fra('billeder'),
