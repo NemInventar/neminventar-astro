@@ -1,0 +1,64 @@
+---
+// Værktøjskassen øverst på arkitektsiden (dansk og engelsk): én række pr. værktøj i fire grupper fra skitse til udbud.
+// Indholdet står i lib/vaerktoejskasse.ts; et værktøj uden link vises med "Kommer snart".
+import { vaerktoejskasse } from '../lib/vaerktoejskasse';
+interface Props { lang: 'da' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const grupper = vaerktoejskasse(lang, base);
+const T = en
+  ? { label: 'Toolbox', h: ['Everything for the design stage,', 'in one place.'], lede: 'What you need from the first sketch to the tender: drawing in 3D, the IFC file, the specification text, the choice of materials and a price for the budget.', snart: 'Coming soon', dansk: '(in Danish)' }
+  : { label: 'Værktøjskassen', h: ['Alt til projekteringen,', 'samlet ét sted.'], lede: 'Det, du skal bruge fra den første skitse til udbuddet: tegningen i 3D, IFC-filen, beskrivelsesteksten, valget af materialer og en pris til budgettet.', snart: 'Kommer snart', dansk: '' };
+const ekstern = (href: string) => /^https?:\/\//.test(href);
+---
+<div class="vk" id={en ? 'toolbox' : 'vaerktoejskasse'}>
+  <div class="sec-head rv"><div>
+    <span class="label">{T.label}</span>
+    <h2>{T.h[0]} <em>{T.h[1]}</em></h2>
+    <p class="lede">{T.lede}</p>
+  </div></div>
+  <div class="vk-grid rv">
+    {grupper.map((g) => (
+      <section class="vk-g" aria-labelledby={`vk-${g.id}`}>
+        <h3 id={`vk-${g.id}`}>{g.t}</h3>
+        <ul>
+          {g.rk.map((r) => (
+            <li>
+              {r.href ? (
+                <a class="vk-r" href={r.href} hreflang={r.dansk ? 'da' : undefined} rel={ekstern(r.href) ? 'noopener' : undefined}>
+                  <span class="vk-t"><strong>{r.t}{r.dansk && <span class="vk-da"> {T.dansk}</span>}</strong><span>{r.d}</span></span>
+                  <span class="vk-pil" aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <div class="vk-r vk-r-snart">
+                  <span class="vk-t"><strong>{r.t}</strong><span>{r.d}</span></span>
+                  <span class="vk-snart">{T.snart}</span>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</div>
+<style>
+  .vk{margin-top:64px;scroll-margin-top:90px}
+  .vk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 44px}
+  .vk-g h3{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+  .vk-g ul{list-style:none;margin:0;padding:0}
+  .vk-g li{border-bottom:1px solid var(--line)}
+  .vk-r{display:flex;align-items:center;gap:16px;padding:13px 2px;color:var(--ink);text-decoration:none}
+  .vk-t{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+  .vk-t strong{font-size:16px;font-weight:600}
+  .vk-t span{font-size:14.5px;color:var(--muted);line-height:1.45}
+  .vk-t .vk-da{font-size:13px;font-weight:400}
+  .vk-pil{flex:none;font-size:18px;color:var(--warm);transition:transform .2s}
+  a.vk-r:hover strong{color:var(--warm)}
+  a.vk-r:hover .vk-pil{transform:translateX(4px)}
+  .vk-r-snart strong{color:var(--muted)}
+  .vk-snart{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);border:1px solid rgba(162,101,42,.4);border-radius:999px;padding:4px 9px;white-space:nowrap}
+  @media (min-width:1500px){.vk-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 36px}}
+  @media (max-width:760px){.vk{margin-top:44px}.vk-grid{grid-template-columns:1fr;gap:28px}}
+</style>

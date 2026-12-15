@@ -1,0 +1,60 @@
+---
+// Boksen "Til arkitekter" i højre side ved hvert produkt (typesiden, dansk og engelsk): et udvalg fra værktøjskassen på
+// arkitektsiden (lib/vaerktoejskasse.ts). Beskrivelsestekst og IFC-fil åbner designeren i den valgte kulør (ifc, følger
+// vælgeren via id="ifc-knap"); typer uden model i designeren får "Kommer snart". Totaløkonomien kun for designerens typer.
+import { vaerktoej, totaloekonomiLink, type Vaerktoej } from '../lib/vaerktoejskasse';
+import { landingHref } from '../lib/engelsk';
+interface Props { lang: 'da' | 'en'; ifc?: string; designerProdukt?: 'locker' | 'hoejskab' }
+const { lang, ifc, designerProdukt } = Astro.props;
+const en = lang === 'en';
+const base = import.meta.env.BASE_URL;
+const T = en
+  ? { h: 'For architects', beskrivelse: 'Specification text and IFC file', besk: 'For the version you have chosen, by email from our 3D designer.', snart: 'Coming soon', dansk: '(in Danish)', alt: 'The whole toolbox for architects' }
+  : { h: 'Til arkitekter', beskrivelse: 'Beskrivelsestekst og IFC-fil', besk: 'Til den udgave, du har valgt, på mail fra vores 3D-designer.', snart: 'Kommer snart', dansk: '', alt: 'Hele værktøjskassen til arkitekter' };
+const fra = (id: string) => vaerktoej(lang, base, id);
+const rk = [
+  { id: 'beskrivelse', t: T.beskrivelse, d: ifc ? T.besk : '', href: ifc ?? null } as Vaerktoej,
+  fra('materialeguide'),
+  designerProdukt ? { ...fra('totaloekonomi')!, href: totaloekonomiLink(designerProdukt) } : null,
+  fra('svanemaerket'),
+  fra('vedligehold'),
+  fra('billeder'),
+].filter((r): r is Vaerktoej => !!r);
+const alleHref = `${base}${landingHref(lang, 'inventar-til-arkitekter')}#${en ? 'toolbox' : 'vaerktoejskasse'}`;
+---
+<aside class="ap" aria-labelledby="ap-h">
+  <h2 id="ap-h">{T.h}</h2>
+  <ul>
+    {rk.map((r) => (
+      <li>
+        {r.href ? (
+          <a class="ap-r" href={r.href} id={r.id === 'beskrivelse' ? 'ifc-knap' : undefined} hreflang={r.dansk ? 'da' : undefined}>
+            <span class="ap-t"><strong>{r.t}{r.dansk && <span class="ap-da"> {T.dansk}</span>}</strong>{r.id === 'beskrivelse' && r.d && <span>{r.d}</span>}</span>
+            <span class="ap-pil" aria-hidden="true">→</span>
+          </a>
+        ) : (
+          <div class="ap-r ap-r-snart"><span class="ap-t"><strong>{r.t}</strong></span><span class="ap-snart">{T.snart}</span></div>
+        )}
+      </li>
+    ))}
+  </ul>
+  <a class="ap-alle" href={alleHref}>{T.alt} <span aria-hidden="true">→</span></a>
+</aside>
+<style>
+  .ap{margin-top:28px;padding:18px 20px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .ap h2{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .ap ul{list-style:none;margin:0;padding:0}
+  .ap li{border-bottom:1px solid var(--line)}
+  .ap-r{display:flex;align-items:center;gap:14px;padding:10px 0;color:var(--ink);text-decoration:none}
+  .ap-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+  .ap-t strong{font-size:15px;font-weight:600}
+  .ap-t span{font-size:13.5px;color:var(--muted);line-height:1.4}
+  .ap-t .ap-da{font-size:12.5px;font-weight:400}
+  .ap-pil{flex:none;color:var(--warm);transition:transform .2s}
+  a.ap-r:hover strong{color:var(--warm)}
+  a.ap-r:hover .ap-pil{transform:translateX(3px)}
+  .ap-r-snart strong{color:var(--muted);font-weight:500}
+  .ap-snart{flex:none;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);border:1px solid rgba(162,101,42,.4);border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .ap-alle{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--ink)}
+  .ap-alle:hover{color:var(--warm)}
+</style>

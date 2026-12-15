@@ -13,6 +13,7 @@ import ContactCta from '../ContactCta.astro';
 import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
+import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
@@ -314,6 +315,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           )}
         </div>
       </div>
+
+      {daPage.slug === 'inventar-til-arkitekter' && <Vaerktoejskasse lang={lang} />}
 
       {steder && (
         <div class="lp-steder">
