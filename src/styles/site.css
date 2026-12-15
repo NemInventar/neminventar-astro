@@ -1292,3 +1292,18 @@ footer a:hover{color:var(--ink)}
   .faq-list summary{font-size:16px}
   .tcard h3{font-size:19px}
 }
+
+/* Det rolige galleri (arkitektsiden, 15-12-2026): billedteksten under billedet, ét lille link, hele rækker */
+.lp-rolig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 22px;margin-top:64px}
+.lp-rolig.fire{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rfig{margin:0;cursor:zoom-in}
+.rfig-ph{position:relative;display:block;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--soft)}
+.rfig-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.rfig-ph.contain img{object-fit:contain;background:#fff}
+.rfig:hover .rfig-ph img{transform:scale(1.03)}
+.rfig figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:12px 2px 0;font-size:15px;line-height:1.4;color:var(--ink)}
+.rfig figcaption b{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.rfig figcaption a{font-size:13.5px;font-weight:600;color:var(--warm)}
+.rfig figcaption a:hover{text-decoration:underline}
+@media(max-width:1020px){.lp-rolig,.lp-rolig.fire{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.lp-rolig,.lp-rolig.fire{gap:24px 12px;margin-top:44px}.rfig figcaption{font-size:14px}}
