@@ -170,19 +170,23 @@ const ld = [organization, ...(webpage ? [webpage] : []), ...jsonLd];
       const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
       els.forEach((el) => io.observe(el));
     })();
-    // ---------- "Visualisering"-pillen følger billedets bredde ----------
-    // Joachim 13-12-2026: mærket må ikke fylde på de små billeder. Under 240 px står der kun "AI" (KI på tysk, .ai-smal i
-    // site.css), på større billeder "Visualisering". Mærket skjules aldrig (AI-forordningen art. 50: senest ved første visning),
-    // og aria-label/title er uændret "AI-genereret visualisering". Beholderen (figure, .ph, a.im …) måles, ikke pillen; en skjult
-    // beholder (bredde 0) røres ikke og måles igen, når den vises. Uden JS står der "Visualisering".
+    // ---------- Visualiseringsmærket følger billedets bredde ----------
+    // Samme tekst på alle visualiseringer, "Visualisering · kan afvige fra det leverede" (15-12-2026), så længe den kan være der.
+    // Mærket må ikke fylde på de små billeder (Joachim 13-12-2026): under HEL px står kun første ord (.ai-mellem, data-kort),
+    // under SMAL px kun "AI" (KI på tysk, .ai-smal i site.css). Mærket skjules aldrig (AI-forordningen art. 50: senest ved første
+    // visning), og aria-label/title har altid hele teksten. Beholderen (figure, .ph, a.im …) måles, ikke pillen; en skjult
+    // beholder (bredde 0) røres ikke og måles igen, når den vises. Uden JS står hele teksten.
     (() => {
       const piller = document.querySelectorAll<HTMLElement>('.ai-mark, [data-ai-titel]');
       if (!piller.length || !('ResizeObserver' in window)) return;
-      const SMAL = 240;
+      const HEL = 280, SMAL = 100;
       const ro = new ResizeObserver((es) => es.forEach((e) => {
         const w = e.contentRect.width;
         if (!w) return;
-        e.target.querySelectorAll(':scope > .ai-mark, :scope > [data-ai-titel]').forEach((p) => p.classList.toggle('ai-smal', w < SMAL));
+        e.target.querySelectorAll(':scope > .ai-mark, :scope > [data-ai-titel]').forEach((p) => {
+          p.classList.toggle('ai-smal', w < SMAL);
+          p.classList.toggle('ai-mellem', w >= SMAL && w < HEL);
+        });
       }));
       new Set([...piller].map((p) => p.parentElement).filter((b): b is HTMLElement => !!b)).forEach((b) => ro.observe(b));
     })();

@@ -7,7 +7,7 @@
 // "Byg selv i designeren" og "Hent IFC" følger det, man har sat sammen.
 import type { WebProduct, WebColor } from '../lib/supabase';
 import { cdn } from '../lib/img';
-import { isPhoto, morkhoj, productImage, AI_TITEL, AI_MAERKE } from '../lib/catalog';
+import { isPhoto, morkhoj, productImage, AI_TITEL, AI_MAERKE, AI_KORT } from '../lib/catalog';
 import { KATALOG_TOP, DESIGNER_URL, designerLink, billedeAf } from '../lib/forside';
 import { varianterAf, prisHref, variantTilbud, typeTilbud } from '../lib/varianter';
 import SendPanel from './SendPanel';
@@ -20,7 +20,7 @@ interface Props { products: WebProduct[]; colors: WebColor[]; lang?: 'da' | 'en'
 const { products, colors, lang = 'da' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const en = lang === 'en';
-// AI-mærket (12-12-2026): visualiseringer får en lille pille (aria-label og title: AI-genereret visualisering). Ordet er "Visualisering" (AI_MAERKE, Joachim 13-12-2026), 12-12 til 13-12 stod der "AI"
+// Visualiseringsmærket: lille pille med "Visualisering · kan afvige fra det leverede" (AI_MAERKE, 15-12-2026), samme tekst i aria-label og title
 const AI_TAG = AI_MAERKE[lang];
 const AI_T = AI_TITEL[lang];
 const T = en ? {
@@ -156,8 +156,8 @@ const katalog = KATALOG_TOP.map((k) => {
             <img id="hpStillImg" src={STILL.locker.src} alt={STILL.locker.alt} style={`object-position:${STILL.locker.pos}`} fetchpriority="high" decoding="async" />
           </picture>
           {STILL.locker.tag === AI_TAG
-            ? <span class="hp-tag ai-mark" id="hpStillTag" role="img" aria-label={AI_T} title={AI_T} data-ai-titel={AI_T} data-ai-maerke={AI_TAG}>{AI_TAG}</span>
-            : <span class="hp-tag" id="hpStillTag" data-ai-titel={AI_T} data-ai-maerke={AI_TAG}>{STILL.locker.tag}</span>}
+            ? <span class="hp-tag ai-mark" id="hpStillTag" role="img" aria-label={AI_T} title={AI_T} data-ai-titel={AI_T} data-ai-maerke={AI_TAG} data-kort={AI_KORT[lang]}>{AI_TAG}</span>
+            : <span class="hp-tag" id="hpStillTag" data-ai-titel={AI_T} data-ai-maerke={AI_TAG} data-kort={AI_KORT[lang]}>{STILL.locker.tag}</span>}
         </figure>
         <div class="hp-canvas" id="hpCanvas" aria-hidden="true"></div>
         <span class="hp-hint" id="hpHint" hidden><i></i>{T.hint}</span>

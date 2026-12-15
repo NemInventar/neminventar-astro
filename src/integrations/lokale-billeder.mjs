@@ -43,9 +43,9 @@ import { tilfoejBilledSitemap } from './billed-sitemap.mjs';
 
 export const MAPPE = '_b';
 // Alle Supabase-billeder på sitet ligger i quote-renders = AI-renders (rigtige fotos ligger i public/ og går ikke herigennem).
-// Lokale AI-renders i public/ (designer-eksempler, forsidens stills) mærkes i dist.
+// Lokale AI-renders i public/ (designer-eksempler, rene kopier, forsidens stills) mærkes i dist.
 const AI_BUCKET_RE = /\/storage\/v1\/(?:render\/image|object)\/public\/quote-renders\//;
-const AI_LOKALE = ['billeder/designer-eksempler', 'forside'];
+const AI_LOKALE = ['billeder/designer-eksempler', 'billeder/rene', 'forside'];   // rene: kopier uden indbrændt tekst (src/data/rene-billeder.json)
 const SAMTIDIGE = 6;
 const TIMEOUT_MS = 30_000;
 const FORSOEG = 3; // ved netværks- og serverfejl
