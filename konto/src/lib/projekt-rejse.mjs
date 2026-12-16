@@ -3,7 +3,8 @@
 // node:test og (senere) i Workeren, så listen på Min side og projektsiden altid siger det samme.
 //
 // Et projekt fra broen (projekt_for_email) har rejse = [{k, status, dato?, planlagt?, frist?, antal?, dokument?}].
-// status: naaet · igang · venter_paa_dig · kommer. Fasen regnes her af trinnene; broen sender den ikke.
+// status: naaet · igang · venter_paa_dig · kommer · udgaar (trinnet gælder ikke på sagen og vises ikke). Fasen regnes her
+// af trinnene; broen sender den ikke. Broen (ni-apps konto-bro/projekt.js) laver formen af ERP'ets data.
 
 export const FASER = Object.freeze(['tilbud', 'afklaring', 'tegning', 'produktion', 'levering', 'aflevering']);
 
@@ -29,32 +30,43 @@ export const TRIN = Object.freeze([
 ]);
 
 export const STATUSSER = Object.freeze(['naaet', 'igang', 'venter_paa_dig', 'kommer']);
+// Et trin, der ikke gælder på sagen (kundetrinene farveprøver, budget, 3D af mockup og mockup, før projektlederen har sat
+// dem): broen sender status 'udgaar', og trinnet står hverken i pilene, i forløbet eller som næste trin.
+export const UDGAAR = 'udgaar';
 const TRIN_K = new Map(TRIN.map((x, i) => [x.k, i]));
 const FASE_AF = new Map(TRIN.map((x) => [x.k, x.fase]));
 
 export const erDato = (x) => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
 
-/** Rejsens trin i fast rækkefølge. Ukendte trin og ukendte statusser fra broen falder fra (hvidliste). */
+/**
+ * Rejsens trin i fast rækkefølge. Ukendte trin og ukendte statusser fra broen falder fra (hvidliste), et trin, der udgår,
+ * er væk, og et trin, broen ikke nævner, er "kommer".
+ */
 export function rejseAf(projekt) {
   const ind = Array.isArray(projekt?.rejse) ? projekt.rejse : [];
   const set = new Map();
   for (const r of ind) {
-    if (!r || !TRIN_K.has(r.k) || !STATUSSER.includes(r.status) || set.has(r.k)) continue;
-    set.set(r.k, r);
+    if (!r || !TRIN_K.has(r.k) || set.has(r.k)) continue;
+    if (r.status === UDGAAR) set.set(r.k, null);
+    else if (STATUSSER.includes(r.status)) set.set(r.k, r);
   }
-  return TRIN.map((def) => ({ ...(set.get(def.k) ?? { k: def.k, status: 'kommer' }), fase: def.fase, kunde: Boolean(def.kunde) }));
+  return TRIN.filter((def) => set.get(def.k) !== null)
+    .map((def) => ({ ...(set.get(def.k) ?? { k: def.k, status: 'kommer' }), fase: def.fase, kunde: Boolean(def.kunde) }));
 }
 
 /**
- * Fasernes status: faerdig når hvert trin er nået, kommer når intet er sat i gang, ellers igang.
+ * Fasernes status: faerdig når hvert trin er nået, kommer når intet er sat i gang, ellers igang. En fase uden trin (alle
+ * udgår) er færdig, når en senere fase er i gang, ellers kommer.
  * → [{k, status, naaet, i_alt, venter}] i FASER-rækkefølge.
  */
 export function faserAf(rejse) {
-  return FASER.map((k) => {
+  const startet = (k) => rejse.some((r) => r.fase === k && r.status !== 'kommer');
+  return FASER.map((k, i) => {
     const trin = rejse.filter((r) => r.fase === k);
     const naaet = trin.filter((r) => r.status === 'naaet').length;
     const venter = trin.filter((r) => r.status === 'venter_paa_dig').length;
-    const status = naaet === trin.length ? 'faerdig' : trin.some((r) => r.status !== 'kommer') ? 'igang' : 'kommer';
+    const status = !trin.length ? (FASER.slice(i + 1).some(startet) ? 'faerdig' : 'kommer')
+      : naaet === trin.length ? 'faerdig' : trin.some((r) => r.status !== 'kommer') ? 'igang' : 'kommer';
     return { k, status, naaet, i_alt: trin.length, venter };
   });
 }

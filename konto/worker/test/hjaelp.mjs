@@ -26,6 +26,7 @@ export function miljoe(over = {}) {
     MILJOE: 'prod',
     ORDRESTATUS_AKTIV: 'true',
     KONTO_AKTIV: 'true',
+    PROJEKT_AKTIV: 'true',
     NI_KONTO_URL: 'https://ni-konto.test',
     BRO_URL: 'https://bro.test/functions/v1/konto-bro',
     BRO_V: '1',
@@ -36,6 +37,31 @@ export function miljoe(over = {}) {
     GRAPH_CLIENT_ID: 'klient-id',
     TEAMS_ALARM_URL: 'https://alarm.test/hook',
     ...SECRETS,
+    ...over,
+  };
+}
+
+// Et projekt som broen kunne sende det (projektportalen) — med felter, der ALDRIG må nå kunden (filtrerProjekt fjerner dem)
+export function broProjekt(over = {}) {
+  return {
+    nr: '25001', navn: 'Mørkhøj skole', titel: null, adresse: { postnr: '2860', by: 'Søborg', gade: 'Ilbjerg Alle 25' },
+    intern_note: 'HEMMELIG-NOTE', budget_amount: 1234567, owner: 'Milot Salihu',
+    rejse: [
+      { k: 'tilbud_sendt', status: 'naaet', dato: '2026-01-19', kilde: 'project_quotes.sent_at' },
+      { k: 'aftale', status: 'naaet', dato: '2026-06-08', sat_af: 'js@neminventar.dk' },
+      { k: 'farveproever', status: 'udgaar' },
+      { k: 'tegninger_godkendt', status: 'venter_paa_dig', antal: { naaet: 510, i_alt: 771, enhed: 'stk', korpus: 'x' }, frist: 'snart' },
+      { k: 'materialer', status: 'igang', planlagt: '2027-01-29', milestone: 'i_ferizaj' },
+      { k: 'ukendt_trin', status: 'naaet' },
+      { k: 'monteret', status: 'faerdig' },
+    ],
+    venter: [{ id: 'tegninger', titel: 'Tegninger til godkendelse: 4 stk.', frist: null, dokument: null, ansvarlig: 'cf@neminventar.dk' }, { id: 'x' }],
+    punkter: [{ id: 1, titel: 'Farve på låger', hos: 'kunden', frist: '2027-01-05', status: 'aaben', intern: 'x' }],
+    mangler: [],
+    dokumenter: [{ id: 'd1', slags: 'backtest', titel: 'Tilbud', dato: '2026-01-19', path: 'tilbud-tegninger/HEMMELIG.pdf' }],
+    levering: [{ titel: 'Levering 1', sendt: '2026-12-01', leveres: '2026-12-06', leveret: null, lastbil: 'AB-12-345' }],
+    rater: [{ titel: 'Rate 1', forfald: '2026-11-21', status: 'faktureret', beloeb: 250000 }, { titel: 'Rate 2', status: 'refunderet' }],
+    kontakt: { navn: 'Milot Salihu', email: 'kontakt@neminventar.dk', telefon: '+383 44 000 000', cpr: 'HEMMELIG-CPR' },
     ...over,
   };
 }
@@ -89,7 +115,8 @@ export function lavVerden({ start = Date.parse('2026-11-12T10:00:00Z'), env = {}
     mails: [],
     graph: { nede: false, kald: 0, tokenKald: 0, sidste: null },
     turnstile: { svar: { success: true, action: 'konto-kode', hostname: 'konto.neminventar.dk' }, kald: 0, sidste: null },
-    bro: { nede: false, kald: [], nonces: new Set(), ordrer: [broOrdre()], gemtUdenLogin: [], skjulte: [], ikkeMin: [], leads: [] },
+    bro: { nede: false, kald: [], nonces: new Set(), ordrer: [broOrdre()], gemtUdenLogin: [], skjulte: [], ikkeMin: [], leads: [],
+      projekter: [{ email: EJER, projekt: broProjekt() }] },
     // Som designer-ordre linkPris svarer: standardformen først, leveringen som sidste linje (afhentning = 0 kr.)
     pris: { kald: [], status: 200, svar: { ok: true, produkt: 'hoejskab', titel: 'Højskab 60 × 220', varianter: [
       { form: 'flatpack', trin: 'afhent', inkl: 12200, ex: 9760, linjer: [{ t: 'Højskab', ex: 9760 }, { t: 'Afhentning på Mågevej efter aftale', ex: 0 }] },
@@ -140,6 +167,13 @@ export function lavVerden({ start = Date.parse('2026-11-12T10:00:00Z'), env = {}
       case 'design_gemt':
         v.bro.leads.push(b);
         return json({ ok: true });
+      // Projektportalen: adgangen pr. e-mail (kunde_adgang i ERP'et)
+      case 'projekter_for_email':
+        return json({ projekter: v.bro.projekter.filter((x) => x.email === b.email).map((x) => x.projekt) });
+      case 'projekt_for_email': {
+        const x = v.bro.projekter.find((y) => y.email === b.email && y.projekt.nr === b.nr);
+        return json(x ? { projekt: x.projekt } : { fejl: 'ukendt' });
+      }
       default:
         return new Response(null, { status: 400 });
     }

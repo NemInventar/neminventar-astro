@@ -108,6 +108,62 @@ export function filtrerOrdre(o, visning) {
   return ud;
 }
 
+// ---------- projektportalen (16-12-2026) ----------
+
+// Projektet fra broen (projekt_for_email / projekter_for_email) → kun de felter, siden læser (konto/src/lib/projekt-eksempel.mjs).
+// Trin og statusser er de kendte (projekt-rejse.mjs); kontaktpersonens e-mail kun, når den er vores egen; alt andet falder fra.
+// = konto/src/lib/projekt-rejse.mjs TRIN og STATUSSER + UDGAAR (R16: Workeren importerer kun egne moduler — api.test.mjs holder
+// de to lister ens)
+export const PROJEKT_TRIN = Object.freeze(['tilbud_sendt', 'aftale', 'farveproever', 'budget', 'mockup_3d', 'mockup', 'afklaret',
+  'tegninger_klar', 'tegninger_godkendt', 'produktionsklar', 'materialer', 'produceret', 'pakket', 'leveret', 'monteret', 'afleveret']);
+export const TRIN_STATUS = Object.freeze(['naaet', 'igang', 'venter_paa_dig', 'kommer', 'udgaar']);
+const dato = (x) => (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null);
+const liste = (x) => (Array.isArray(x) ? x.filter(erObj) : []);
+const id = (x) => (typeof x === 'string' || (typeof x === 'number' && Number.isFinite(x)) ? x : null);
+const af = (x, lovlige, standard) => (lovlige.includes(x) ? x : standard);
+const utenNull = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined));
+const helt = (x) => (Number.isSafeInteger(x) && x >= 0 ? x : null);
+
+function antalAf(a) {
+  if (!erObj(a)) return null;
+  const naaet = helt(a.naaet), iAlt = helt(a.i_alt);
+  return naaet === null || iAlt === null ? null : { naaet, i_alt: iAlt, enhed: af(a.enhed, ['produkter', 'stk'], 'stk') };
+}
+
+export function filtrerProjekt(p) {
+  if (!erObj(p) || typeof p.nr !== 'string' || !/^\d{5}$/.test(p.nr)) return null;
+  const k = erObj(p.kontakt) ? p.kontakt : {};
+  const email = typeof k.email === 'string' && /^[a-z0-9._-]+@neminventar\.dk$/i.test(k.email) ? k.email.toLowerCase() : null;
+  return {
+    nr: p.nr,
+    navn: tekst(p.navn),
+    titel: tekst(p.titel),
+    adresse: erObj(p.adresse) ? plukket(p.adresse, { postnr: 'tekst', by: 'tekst' }) : null,
+    rejse: liste(p.rejse).filter((r) => PROJEKT_TRIN.includes(r.k) && TRIN_STATUS.includes(r.status)).map((r) => utenNull({
+      k: r.k, status: r.status, dato: dato(r.dato), planlagt: dato(r.planlagt), frist: dato(r.frist), antal: antalAf(r.antal), dokument: id(r.dokument),
+    })),
+    venter: liste(p.venter).filter((x) => tekst(x.titel)).map((x) => ({ id: id(x.id), titel: x.titel, frist: dato(x.frist), dokument: id(x.dokument) })),
+    punkter: liste(p.punkter).filter((x) => tekst(x.titel)).map((x) => ({
+      id: id(x.id), titel: x.titel, hos: af(x.hos, ['os', 'dig'], 'os'), frist: dato(x.frist), status: af(x.status, ['aaben', 'lukket'], 'aaben'),
+    })),
+    mangler: liste(p.mangler).filter((x) => tekst(x.tekst)).map((x) => ({
+      id: id(x.id), tekst: x.tekst, status: af(x.status, ['aaben', 'udbedret'], 'aaben'), dato: dato(x.dato),
+    })),
+    dokumenter: liste(p.dokumenter).filter((x) => tekst(x.titel)).map((x) => ({
+      id: id(x.id), slags: af(x.slags, ['tilbud', 'aftale', 'tegning', 'andet'], 'andet'), titel: x.titel, dato: dato(x.dato),
+    })),
+    levering: liste(p.levering).filter((x) => tekst(x.titel)).map((x) => ({
+      titel: x.titel, sendt: dato(x.sendt), leveres: dato(x.leveres), leveret: dato(x.leveret),
+    })),
+    rater: liste(p.rater).filter((x) => tekst(x.titel)).map((x) => ({
+      titel: x.titel, forfald: dato(x.forfald), status: af(x.status, ['planlagt', 'faktureret', 'betalt'], 'planlagt'),
+    })),
+    kontakt: email && tekst(k.navn)
+      ? { navn: k.navn, email, telefon: '+45 42 42 26 84' }
+      : { navn: 'Nem Inventar', email: 'tilbud@neminventar.dk', telefon: '+45 42 42 26 84' },
+  };
+}
+
 export function filtrerGemtUdenLogin(liste) {
   if (!Array.isArray(liste)) return [];
   return liste.filter(erObj).map((d) => ({

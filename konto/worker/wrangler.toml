@@ -24,6 +24,8 @@ preview_urls = false
 MILJOE = "prod"
 ORDRESTATUS_AKTIV = "false"
 KONTO_AKTIV = "false"
+# Projektportalen (16-12-2026): /api/projekt og projekterne på /api/min-side
+PROJEKT_AKTIV = "false"
 NI_KONTO_URL = "https://canxfcostgmhwyufqtvb.supabase.co"
 BRO_URL = "https://guhbrpektblabndqttgp.supabase.co/functions/v1/konto-bro"
 BRO_V = "1"
@@ -46,6 +48,8 @@ preview_urls = false
 MILJOE = "prod"
 ORDRESTATUS_AKTIV = "false"
 KONTO_AKTIV = "false"
+# Projektportalen (16-12-2026): /api/projekt og projekterne på /api/min-side
+PROJEKT_AKTIV = "false"
 NI_KONTO_URL = "https://canxfcostgmhwyufqtvb.supabase.co"
 BRO_URL = "https://guhbrpektblabndqttgp.supabase.co/functions/v1/konto-bro"
 BRO_V = "1"
@@ -65,6 +69,8 @@ preview_urls = false
 MILJOE = "staging"
 ORDRESTATUS_AKTIV = "true"
 KONTO_AKTIV = "true"
+# Projektportalen (16-12-2026): /api/projekt og projekterne på /api/min-side
+PROJEKT_AKTIV = "true"
 # Pages-preview af ni-konto (branchens alias). Origin og Turnstile-værten følger denne.
 KONTO_ORIGIN = "https://min-side.ni-konto.pages.dev"
 DESIGNER_ORIGIN = "https://designer.neminventar.dk"
