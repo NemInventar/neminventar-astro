@@ -6,6 +6,10 @@ import { kbhDato, ugeFrist, ugeTekst, dagTekst, datoTekst } from '../../vendor/w
 import { t, tHtml, esc, raa, kolonner, beloeb, sprogAf, delOverskrift, tekstMedLinks, bindUger, bindMaal, bindBeloeb } from './tekst.mjs';
 import { designerLink } from './adresser.mjs';
 import { proevIgenHtml } from './ordre-visning.mjs';
+import { renderProjektListe } from './projekt-visning.mjs';
+
+// En liste fra broen med mindst én række, eller {fejl} (broen nede: vi ved ikke, om der er noget, så afsnittet står)
+const harIndhold = (x) => (Array.isArray(x) ? x.length > 0 : Boolean(x && typeof x === 'object'));
 
 export const PRODUKT_IKON = '<svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 3h14v18H5zM12 3v18M9 11v2M15 11v2"/></svg>';
 
@@ -201,8 +205,11 @@ export function renderMinSide({ data, sprog = 'da', nu, designerUrl, ny = false 
     // på telefon står "Log ud" på egen linje uden prikken (Fable port 3, nr. 29)
     + `<p class="hvem">${esc(t(sp, 'side.loggetInd', { email }))}<span class="hvem-prik" aria-hidden="true"> · </span><button type="button" class="lnk knap-lnk" data-handling="log-ud">${esc(t(sp, 'side.logUd'))}</button></p>`
     + `<div data-side-besked>${ny ? `<p class="form-msg ok" role="status">${esc(t(sp, 'kode.oprettet'))}</p>` : ''}</div>`
-    + bestillingerHtml(data?.ordrer, sp, nu)
-    + designsHtml(data?.designs, data?.gemt_uden_login, sp, designerUrl)
+    // B2B (Fable 16-12-2026): projekterne først. Bestillinger og Gemte designs fra designerens tid står kun, når kontoen har
+    // nogen (eller broen er nede, så vi ikke ved det) — en erhvervskunde uden dem ser dem ikke.
+    + renderProjektListe(data?.projekter, sp)
+    + (harIndhold(data?.ordrer) ? bestillingerHtml(data?.ordrer, sp, nu) : '')
+    + (harIndhold(data?.designs) || harIndhold(data?.gemt_uden_login) ? designsHtml(data?.designs, data?.gemt_uden_login, sp, designerUrl) : '')
     + kontoHtml(email, sp)
     + '</div>';
 }

@@ -38,6 +38,10 @@ export function loginAdresse(retur, { sprog = 'da', udloebet = false } = {}) {
 
 export const minSideAdresse = (sprog = 'da') => (sprog === 'en' ? '/en/min-side/' : '/min-side/');
 
+// Projektsiden (B2B-portalen, Fable 16-12-2026). Nummeret står i query, ikke i fragmentet: sikkerRetur beholder query og
+// fjerner fragmentet, så kunden lander på projektet igen efter log ind. Nummeret er ingen nøgle — adgangen er sessionen.
+export const projektAdresse = (nr) => `/projekt/?nr=${encodeURIComponent(String(nr ?? ''))}`;
+
 // Plausibles event-API: kun sidens origin + sti. domaene = sitet i Plausible-kontoen.
 export function sidevisningData(location, domaene = PLAUSIBLE_DOMAENE) {
   return { name: 'pageview', url: `${location.origin}${location.pathname}`, domain: domaene, referrer: null };

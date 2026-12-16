@@ -89,17 +89,19 @@ test('udgivelse 1: kun ordresiden, intet om Min side eller log ind; adresserne s
 });
 
 test('udgivelse 2: log ind og Min side på dansk og engelsk, "Min side" i header og footer', () => {
-  for (const s of ['index.html', 'en/index.html', 'min-side/index.html', 'en/min-side/index.html', 'ordre/index.html', '404.html']) {
+  // projekt/ = B2B-portalens projektside (Fable 16-12-2026), kun i udgivelse 2 som log ind og Min side
+  for (const s of ['index.html', 'en/index.html', 'min-side/index.html', 'en/min-side/index.html', 'projekt/index.html', 'en/projekt/index.html', 'ordre/index.html', '404.html']) {
     assert.ok(existsSync(path.join(U2, s)), s);
   }
+  for (const s of ['projekt/index.html', 'en/projekt/index.html']) assert.ok(!existsSync(path.join(U1, s)), `udgivelse 1 har ingen ${s}`);
   const forside = readFileSync(path.join(U2, 'index.html'), 'utf8');
   assert.ok(forside.includes('class="nav-min"'), 'Min side i headeren');
   assert.ok(/<footer[\s\S]*<a href="https:\/\/konto\.neminventar\.dk\/"[^>]*>Min side<\/a>[\s\S]*<\/footer>/.test(forside), 'Min side i footeren');
-  assert.ok(forside.includes('Log ind eller opret konto'), 'første trin står i HTML\'en');
+  assert.ok(forside.includes('<h1 id="login-h1" tabindex="-1">Log ind</h1>'), 'første trin står i HTML\'en');
   assert.ok(forside.includes('data-turnstile="1x00000000000000000000BB"'), 'Turnstile-nøglen på log ind (testnøglen uden krav)');
   assert.ok(!readFileSync(path.join(U2, 'ordre', 'index.html'), 'utf8').includes('data-turnstile'), 'ordresiden henter ikke Turnstile');
   const en = readFileSync(path.join(U2, 'en', 'index.html'), 'utf8');
-  assert.ok(en.includes('<html lang="en">') && en.includes('Log in or create an account') && en.includes('My account'));
+  assert.ok(en.includes('<html lang="en">') && en.includes('<h1 id="login-h1" tabindex="-1">Log in</h1>') && en.includes('My account'));
   assert.equal(readFileSync(path.join(U2, '_redirects'), 'utf8'), '');
 });
 

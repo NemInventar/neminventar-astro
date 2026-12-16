@@ -46,10 +46,11 @@ test('statuskolonnen, afhentningsugen gået uden "klar" (Fable runde 4, 5)', () 
   assert.equal(statusTekst(o, '2026-12-21T09:00:00.000Z', 'en'), 'Not ready for collection yet');
 });
 
-test('Min side: tre afsnit, bestillinger med link i første celle, nyeste øverst', () => {
+test('Min side: projekter først, så bestillinger med link i første celle (nyeste øverst), designs og konto', () => {
   const h = renderMinSide({ data: minSideData(), sprog: 'da', nu: NU, designerUrl: DESIGNER, ny: true });
   const x = tekstAf(h);
-  for (const k of ['side.h1', 'best.h2', 'design.h2', 'konto.h2', 'design.note', 'kode.oprettet', 'konto.emailHjaelp', 'konto.slet']) {
+  assert.ok(h.indexOf('id="h-projekt"') < h.indexOf('id="h-best"'), 'projekterne står først (B2B-portalen)');
+  for (const k of ['side.h1', 'projekt.h2', 'best.h2', 'design.h2', 'konto.h2', 'design.note', 'kode.oprettet', 'konto.emailHjaelp', 'konto.slet']) {
     assert.ok(x.includes(tekstAf(t('da', k))), k);
   }
   assert.ok(x.includes(t('da', 'side.loggetInd', { email: EMAIL })));
@@ -74,10 +75,13 @@ test('Gemte designs: pris og link med gemt pris og dato; "Gemt uden login" uden 
   assert.ok(h.indexOf('Garderobe til soveværelset') < h.indexOf('Lockerskab'), 'gemt uden login står nederst');
 });
 
-test('tom konto (Fable mockup 6): best.tom, best.tomHjaelp, design.tom og knappen', () => {
-  const x = tekstAf(renderMinSide({ data: minSideData({ tom: true }), sprog: 'da', nu: NU, designerUrl: DESIGNER }));
-  for (const k of ['best.tom', 'best.tomHjaelp', 'design.tom', 'design.tomKnap']) assert.ok(x.includes(t('da', k)), k);
-  assert.ok(!x.includes(t('da', 'design.note')), 'noten står kun under designs');
+test('tom konto (B2B-portalen): kun Projekter med hjælpen og Konto — Bestillinger og Gemte designs står ikke', () => {
+  const h = renderMinSide({ data: minSideData({ tom: true }), sprog: 'da', nu: NU, designerUrl: DESIGNER });
+  const x = tekstAf(h);
+  for (const k of ['projekt.h2', 'projekt.tom', 'konto.h2']) assert.ok(x.includes(tekstAf(t('da', k))), k);
+  assert.ok(x.includes('Kan I ikke se jeres projekt'), 'projekt.tomHjaelp');
+  assert.ok(h.includes('href="tel:+4542422684"'), 'telefonnummeret er et link');
+  for (const k of ['best.h2', 'design.h2', 'design.note']) assert.ok(!x.includes(t('da', k)), `${k} står ikke uden indhold`);
 });
 
 test('broen nede: Bestillinger viser nede-linjen, designs og konto virker (plan §8)', () => {
@@ -134,10 +138,10 @@ test('log ind (d1): overskrift, rækker, felt med hjælp, note med privatlivspol
     const v = tekstAf(renderEmailVenstre(sp));
     const f = renderEmailForm(sp);
     for (const k of ['login.label', 'login.h1', 'login.lede', 'login.uden']) assert.ok(v.includes(t(sp, k)), `${sp} ${k}`);
-    assert.ok(v.includes(sp === 'da' ? 'Leveringsuge, leveringsdag og det, du har bestilt' : 'Delivery week, delivery day and what you ordered'));
+    assert.ok(v.includes(sp === 'da' ? 'Hvor jeres projekt står, og hvad vi venter på fra jer' : 'Where your project stands and what we are waiting for from you'));
     assert.ok(f.includes('type="email"') && f.includes('autocomplete="email"'));
     assert.ok(tekstAf(f).includes(t(sp, 'login.emailHjaelp')));
-    assert.ok(tekstAf(f).includes(t(sp, 'login.noteLead')), 'beslutning 11: noten nævner tilbuddet');
+    assert.ok(tekstAf(f).includes(t(sp, 'login.noteLead')), 'noten under formularen (B2B: om jeres projekt)');
     assert.ok(f.includes('href="https://neminventar.dk/privatlivspolitik/"'));
     assert.ok(f.includes('role="alert"'), 'fejl læses op (36)');
   }
@@ -255,8 +259,9 @@ test('runde 2, R10: navnet og "Mere" er hver sin blok, så "Mere" kan stå neder
 });
 
 test('port 3 nr. 28 og 29: faste kolonnebredder; "Log ud" uden løs prik på telefon', () => {
-  const h = renderMinSide({ data: minSideData({ tom: true }), sprog: 'da', nu: NU, designerUrl: DESIGNER });
-  assert.ok(h.includes('<colgroup><col class="k-ordre">') && h.includes('<colgroup><col class="k-th">'), 'samme kolonner i tom og fyldt tabel');
+  // B2B-portalen: Bestillinger og Gemte designs står kun med indhold, så de faste kolonner prøves på den fyldte side
+  const h = renderMinSide({ data: minSideData(), sprog: 'da', nu: NU, designerUrl: DESIGNER });
+  assert.ok(h.includes('<colgroup><col class="k-ordre">') && h.includes('<colgroup><col class="k-th">'), 'faste kolonner i Bestillinger og Gemte designs');
   assert.ok(h.includes('<span class="hvem-prik" aria-hidden="true"> · </span><button type="button" class="lnk knap-lnk" data-handling="log-ud">'));
 });
 
