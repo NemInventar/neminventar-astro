@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { placerBilleder } from './guide-billeder.ts';
+import { figGrupper, placerBilleder } from './guide-billeder.ts';
 
 const tekst = [
   'Indledning om pladerne.',
@@ -50,6 +50,17 @@ test('oversat guide: ankeret findes i den danske tekst og bruges, når afsnitten
   const en = tekst.map((p) => p.replace('Billederne herunder er fra en garderobe til børn.', 'The photos below are from a cloakroom.'));
   assert.deepEqual(navne(placerBilleder(en, [b('foto', 'Billederne herunder')], tekst)), { 4: ['foto'] });
   assert.deepEqual(navne(placerBilleder(en.slice(0, -1), [b('foto', 'Billederne herunder')], tekst)), { 4: ['foto'] });
+});
+
+test('oversat guide med andre afsnit end den danske: et anker skrevet på sproget bruges', () => {
+  const en = ['Intro.', '## Chipboard', 'Chipboard is right in dry rooms.', 'The weakness is the edges.', '## Steel', 'Steel lasts.'];
+  assert.deepEqual(navne(placerBilleder(en, [b('foto', 'The weakness is the edges')], tekst)), { 3: ['foto'] });
+});
+
+test('tegninger står i deres egen gruppe i fuld bredde, fotos for sig', () => {
+  const g = figGrupper([{ kind: 'tegning' }, { kind: 'eksempelfoto' }, { kind: 'eksempelfoto' }, { kind: 'eksempelfoto' }, { kind: 'eksempelfoto' }]);
+  assert.deepEqual(g.map((x) => [x.cls, x.figs.length]), [['guide-figs n1 tegn', 1], ['guide-figs n2', 4]]);
+  assert.deepEqual(figGrupper([{ kind: 'visualisering' }, { kind: 'tegning' }]).map((x) => x.cls), ['guide-figs n1', 'guide-figs n1 tegn']);
 });
 
 test('guidernes skabeloner viser ingen billeder nederst, kun i teksten', () => {

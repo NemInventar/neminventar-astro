@@ -1089,7 +1089,7 @@ footer a:hover{color:var(--ink)}
 .lp-tabel tr:last-child td{border-bottom:0}
 .guide-aside{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start;margin-top:48px}
 .guide-aside .lp-prose{margin-top:0}
-/* Guiderne: én spalte til teksten og en smal kontaktboks, der følger med hele vejen ned; billederne står i teksten
+/* Guiderne: én spalte til teksten og en smal kontaktboks, der følger med hele vejen ned; billederne står i teksten (tegninger i hele spaltens bredde, 16:9, så teksten i dem kan læses)
    (lib/guide-billeder.ts) i moderat størrelse med billedteksten under, og tabellerne bryder linjen i stedet for at rulle. */
 .guide>.wrap{max-width:calc(1040px + 2 * max(28px,5vw))}
 .guide .guide-aside{grid-template-columns:minmax(0,1fr) 300px;gap:56px}
@@ -1100,6 +1100,8 @@ footer a:hover{color:var(--ink)}
 .guide-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;margin:26px 0 32px}
 .guide-figs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .guide-figs.n1{grid-template-columns:minmax(0,1fr);max-width:420px}
+.guide-figs.tegn{grid-template-columns:minmax(0,1fr);max-width:none}
+.guide-figs.tegn .rfig-ph{aspect-ratio:16/9;background:#fff;border:1px solid var(--line)}
 .guide-figs .rfig figcaption{font-size:14px;color:var(--muted)}
 .guide-figs .rfig figcaption span{color:var(--ink)}
 .guide-cta{position:sticky;top:96px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 26px 24px}

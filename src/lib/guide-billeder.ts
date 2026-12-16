@@ -3,7 +3,9 @@
 // eller bare "Stål"). Ved en mellemoverskrift står billedet efter afsnittets første tekstafsnit.
 // Billeder uden afsnit, eller med et afsnit, der ikke findes, fordeles i rækkefølge over mellemoverskrifterne
 // (sidst i hvert afsnit). En side uden mellemoverskrifter får dem efter hvert tredje afsnit.
-// En oversat guide (daAfsnit) placerer efter det danske afsnit med samme nummer, når de to tekster har lige mange afsnit.
+// En oversat guide (daAfsnit) placerer efter det danske afsnit med samme nummer, når de to tekster har lige mange afsnit,
+// ellers efter et anker på sproget (image_alts[src].afsnit i lib/guides-i18n.ts).
+// Ved ét afsnit står tegningerne for sig i fuld spaltebredde og fotos og visualiseringer for sig (figGrupper).
 // Ingen kode i guidernes skabeloner må vise billeder nederst: alle billeder får en plads i teksten.
 
 export type MedAfsnit = { afsnit?: string | number | null };
@@ -43,10 +45,12 @@ export function placerBilleder<T extends MedAfsnit>(paras: string[], billeder: T
   const ud = new Map<number, T[]>();
   if (!paras.length) return ud;
   const saet = (i: number, b: T) => ud.set(i, [...(ud.get(i) ?? []), b]);
-  const kilde = daAfsnit && daAfsnit.length === paras.length ? daAfsnit : daAfsnit ? null : paras;
+  // først den danske tekst (når afsnittene passer), så sidens egen tekst (et anker skrevet på sproget)
+  const kilder = [daAfsnit && daAfsnit.length === paras.length ? daAfsnit : null, paras].filter((k): k is string[] => !!k);
   const frie: T[] = [];
   for (const b of billeder) {
-    const i = b.afsnit && kilde ? findAnker(b.afsnit, kilde) : -1;
+    let i = -1;
+    if (b.afsnit) for (const k of kilder) if ((i = findAnker(b.afsnit, k)) >= 0) break;
     if (i >= 0) saet(i, b);
     else frie.push(b);
   }
@@ -60,4 +64,13 @@ export function placerBilleder<T extends MedAfsnit>(paras: string[], billeder: T
   if (!pladser.length) pladser = [paras.length - 1];
   frie.forEach((b, k) => saet(pladser[Math.floor((k * pladser.length) / frie.length)], b));
   return ud;
+}
+
+/** Billederne ved ét afsnit i grupper med hver sin klasse: tegninger for sig (fuld spaltebredde, 16:9), resten for sig. */
+export function figGrupper<T extends { kind?: string | null }>(figs: T[]): { cls: string; figs: T[] }[] {
+  const tegn = figs.filter((im) => im.kind === 'tegning');
+  const andre = figs.filter((im) => im.kind !== 'tegning');
+  return (figs[0]?.kind === 'tegning' ? [tegn, andre] : [andre, tegn])
+    .filter((l) => l.length)
+    .map((l) => ({ figs: l, cls: `guide-figs n${l.length === 1 ? 1 : l.length % 3 === 0 ? 3 : 2}${l[0].kind === 'tegning' ? ' tegn' : ''}` }));
 }
