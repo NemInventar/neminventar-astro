@@ -10,6 +10,7 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { ordreI, minSideData, EMAIL } from '../test/fixtures.mjs';
+import { eksempel } from '../src/lib/projekt-eksempel.mjs';
 
 export const noegle = (s) => s.padEnd(22, 'x');
 export const tilstandsNoegle = (nr, visning) => (typeof nr === 'string'
@@ -112,8 +113,14 @@ export async function startFake({ dist, port = 0 } = {}) {
       case '/api/min-side': {
         if (!flagKonto() || !kraevSession()) return undefined;
         if (t.minSide === 'helt-nede') return json(res, 503, { fejl: 'nede' });   // ni-konto nede: hele siden (side.nede)
-        const d = minSideData({ tom: t.minSide === 'tom', nede: t.minSide === 'nede', status: t.minSide === 'status' });
+        const d = minSideData({ tom: t.minSide === 'tom', nede: t.minSide === 'nede', status: t.minSide === 'status', b2b: t.minSide === 'b2b' });
         return json(res, 200, { ...d, email: t.minSide === 'tom' ? d.email : t.session.email || EMAIL });
+      }
+      // Projektsiden (B2B-portalen, Fable 16-12-2026, afsnit 4): et projekt, kunden har adgang til, ellers {fejl:'ukendt'}
+      case '/api/projekt': {
+        if (!flagKonto() || !kraevSession()) return undefined;
+        const p = eksempel(String(body.nr ?? ''));
+        return json(res, 200, p ? { projekt: p } : { fejl: 'ukendt' });
       }
       case '/api/log-ud':
         t.session = null;

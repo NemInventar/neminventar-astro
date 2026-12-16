@@ -6,8 +6,10 @@
 import KontoLayout from '../layouts/KontoLayout.astro';
 import LogInd from '../components/LogInd.astro';
 import MinSide from '../components/MinSide.astro';
+import Projekt from '../components/Projekt.astro';
 import { t } from '../lib/tekst.mjs';
 
+// Projektsiden (B2B-portalen, Fable 16-12-2026) på /projekt/ og /en/projekt/, også kun i udgivelse 2.
 export function getStaticPaths() {
   if (process.env.KONTO_UDGIVELSE !== '2') return [];
   return [
@@ -15,12 +17,15 @@ export function getStaticPaths() {
     { params: { side: 'en' }, props: { lang: 'en', slags: 'login' } },
     { params: { side: 'min-side' }, props: { lang: 'da', slags: 'min-side' } },
     { params: { side: 'en/min-side' }, props: { lang: 'en', slags: 'min-side' } },
+    { params: { side: 'projekt' }, props: { lang: 'da', slags: 'projekt' } },
+    { params: { side: 'en/projekt' }, props: { lang: 'en', slags: 'projekt' } },
   ];
 }
 
-const { lang, slags } = Astro.props as { lang: 'da' | 'en'; slags: 'login' | 'min-side' };
-const titel = `${t(lang, slags === 'login' ? 'login.h1' : 'side.h1')} · Nem Inventar`;
+const { lang, slags } = Astro.props as { lang: 'da' | 'en'; slags: 'login' | 'min-side' | 'projekt' };
+const TITEL = { login: 'login.h1', 'min-side': 'side.h1', projekt: 'projekt.h2' } as const;
+const titel = `${t(lang, TITEL[slags])} · Nem Inventar`;
 ---
 <KontoLayout titel={titel} side={slags} lang={lang}>
-  {slags === 'login' ? <LogInd lang={lang} /> : <MinSide />}
+  {slags === 'login' ? <LogInd lang={lang} /> : slags === 'projekt' ? <Projekt /> : <MinSide />}
 </KontoLayout>

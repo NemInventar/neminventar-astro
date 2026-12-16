@@ -86,6 +86,14 @@ test('kunden ser kun tilbud@ og vores ene telefonnummer; "leverer", aldrig "Forv
   }
 });
 
+// B2B-portalen (Joachim 16-12-2026: "nu hvor vi er business to business ... omdanne siden til at handle om kundernes
+// projekt"; Fables plan samme dag): projektsidens nye nøgler og de login-tekster, der er skrevet om fra privatkunder til
+// erhvervskunder. De stammer ikke fra Fable runde 3/4 og sammenlignes ikke med dem — forbudslisten og sprogparret gælder.
+const B2B_OMSKREVET = new Set(['login.h1', 'login.lede', 'login.raekke1', 'login.raekke2', 'login.uden', 'login.note', 'login.noteLead',
+  'konto.emailHjaelp', 'lukket', 'side.nede', 'login.emailHjaelp', 'login.fejlDoegn']);
+const B2B_NY = /^(projekt|rejse|fase|faseStatus|venter|trin|status|antal|punkter|mangler|dok|levering|rate|kontakt)\./;
+const b2b = (k) => B2B_OMSKREVET.has(k) || B2B_NY.test(k);
+
 // ---------- ordret mod Fable runde 3 ----------
 const FABLE = [
   process.env.FABLE_RUNDE3,
@@ -183,6 +191,8 @@ test('ordret som i Fable runde 4 (de tekster, runde 3 manglede)', { skip: FABLE4
   assert.ok(f4.size >= 18, `fandt ${f4.size} rækker`);
   let i = 0;
   for (const [k, f] of f4) {
+    // skrevet om til B2B: tælles som sammenlignet, så grænsen nedenfor stadig fanger en tabel, der ikke blev læst
+    if (b2b(k)) { i += (f.da != null) + (f.en != null); continue; }
     const da = Object.hasOwn(ORDRE, k) ? ORDRE[k] : Object.hasOwn(DA, k) ? DA[k] : null;
     if (f.da != null && da != null) { assert.equal(norm(da), norm(f.da), `da:${k}`); i++; }
     if (f.en != null && Object.hasOwn(EN, k)) { assert.equal(norm(EN[k]), norm(f.en), `en:${k}`); i++; }
@@ -195,6 +205,7 @@ test('ordret som i Fable runde 3 d1–d4', { skip: FABLE ? false : 'fable-runde3
   const f4 = FABLE4 ? fable4Tabeller(readFileSync(FABLE4, 'utf8')) : new Map();
   assert.ok(d13.size >= 90 && d4.size >= 55, `fandt ${d13.size} + ${d4.size} rækker`);
   for (const [k, f] of d13) {
+    if (b2b(k)) continue;   // skrevet om til erhvervskunder (B2B-portalen)
     assert.ok(Object.hasOwn(DA, k), `d1–d3 ${k} mangler i da.json`);
     assert.equal(norm(DA[k]), norm(f.da), `da:${k}`);
     assert.equal(norm(EN[k]), norm(f.en), `en:${k}`);
@@ -210,6 +221,7 @@ test('ordret som i Fable runde 3 d1–d4', { skip: FABLE ? false : 'fable-runde3
     const i4 = f4.has(k) && f4.get(k)[sp] != null;
     if (sp === 'en' && k === 'noscript') { assert.ok(i4 || !FABLE4, 'en:noscript findes ikke i Fable runde 4'); continue; }
     if (PORT3.has(`${sp}:${k}`)) continue;   // prøvet i testen ovenfor
+    if (b2b(k)) continue;   // B2B-portalen: ikke fra Fable runde 3/4
     assert.ok(d13.has(k) || d4.has(k) || i4 || !FABLE4, `${sp}:${k} findes ikke i Fable`);
   }
 });

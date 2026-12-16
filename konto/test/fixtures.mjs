@@ -3,6 +3,8 @@
 // Data er opdigtede som i mockuppen (Mette Holm, NI-1D078A14, 16.012,50 kr.). H1 er Fables ordret (afsnit e).
 // LÆK = felter, der aldrig må nå kunden (kontrakter §5 "Aldrig"); de står her med vilje, så testen kan se, at
 // renderen ikke viser dem, selv hvis broen en dag sendte dem med.
+import { EKSEMPLER } from '../src/lib/projekt-eksempel.mjs';
+
 export const REF = 'NI-1D078A14';
 export const EMAIL = 'mette.holm@eksempel.dk';
 export const LAEK = ['+45 20 30 40 50', '20304050', EMAIL, 'milot@neminventar.dk', 'kontakt@neminventar.dk', 'cs_test_a1b2', 'pi_3Q', 'intern note'];
@@ -193,13 +195,16 @@ function minSideStatusOrdrer() {
 }
 
 // Min side: svaret fra GET /api/min-side (kontrakter §6)
-export function minSideData({ tom = false, nede = false, status = false } = {}) {
-  if (tom) return { email: 'jonas.berg@eksempel.dk', ordrer: [], designs: [], gemt_uden_login: [] };
+export function minSideData({ tom = false, nede = false, status = false, b2b = false, projekterNede = false } = {}) {
+  if (tom) return { email: 'jonas.berg@eksempel.dk', projekter: [], ordrer: [], designs: [], gemt_uden_login: [] };
   if (status) return { ...minSideData(), ordrer: minSideStatusOrdrer() };
+  // B2B-portalen (Fable 16-12-2026): en erhvervskunde med to projekter og intet fra designerens tid
+  if (b2b) return { email: EMAIL, projekter: projekterNede ? { fejl: 'nede' } : [...EKSEMPLER], ordrer: [], designs: [], gemt_uden_login: [] };
   const o3 = ordreI(3, 'med_login', { medLaek: false });
   const o10 = { ...ordreI(10, 'med_login', { medLaek: false }), ref: 'NI-7C21E0B5', bestilt: '2026-09-02T08:00:00.000Z' };
   return {
     email: EMAIL,
+    projekter: [...EKSEMPLER],
     ordrer: nede ? { fejl: 'nede' } : [o10, o3],
     // titel = designets opsummering fra /pris ved gem; miniature = sti på konto-værten (fake-api tegner den); rumbillede = link
     // og dato (kontrakter §6, Fable port 3 nr. 15). Bænken har ingen miniature: siden viser produktets ikon.
