@@ -20,10 +20,6 @@ export default defineConfig({
 
   // Typer, der er taget af sitet (Joachim 06-10-2026: ikke noget vi laver), peger videre til det nærmeste.
   redirects: {
-    // Guiden om melamin, finér og massivt træ er lagt sammen med pladeguiden til én samlet guide om materialer
-    // (landing_web is_web_published = false på den gamle, kan fortrydes).
-    '/melamin-finer-eller-massivt-trae': '/krydsfiner-mdf-eller-spaanplade/',
-    '/en/guides/melamine-vs-veneer-vs-solid-wood': '/en/guides/plywood-vs-mdf-vs-chipboard/',
     '/produkter/vaegbeklaedning-vertikale-traelister': '/produkter/vaegbeklaedning-krydsfiner/',
     '/produkter/skydedoer-massiv-krydsfiner': '/inventar/',
     // Joachim 07-10-2026: "det er bare lockers" — typen hedder nu Lockers i krydsfiner

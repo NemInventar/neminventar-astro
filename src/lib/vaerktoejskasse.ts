@@ -44,8 +44,11 @@ const GRUPPER: { id: string; da: string; en: string; rk: Raekke[] }[] = [
     id: 'materialer', da: 'Vælg materialer', en: 'Choose materials',
     rk: [
       { id: 'materialeguide', ...lp('krydsfiner-mdf-eller-spaanplade'),
-        da: { t: 'Krydsfiner eller MDF? Materialer til inventar', d: 'Plader, overflader og stål: hvad de tåler, hvad en skade betyder, og prisen pr. brugsår.' },
+        da: { t: 'Krydsfiner eller MDF? Materialer til inventar', d: 'Hvilket materiale passer hvor, hvad det tåler, og hvad en skade betyder.' },
         en: { t: 'Plywood, MDF or chipboard', d: 'The board behind the surface: strength, screw holding and moisture.' } },
+      { id: 'melamin', ...lp('melamin-finer-eller-massivt-trae'),
+        da: { t: 'Melamin, finér eller massivt træ', d: 'Hvad de tre overflader holder til, hvordan de ældes, og hvor hver af dem passer bedst.' },
+        en: { t: 'Melamine, veneer or solid wood', d: 'What the three surfaces stand up to, how they age, and where each one fits best.' } },
       { id: 'overflade', ...lp('bejdset-olieret-eller-lakeret'),
         da: { t: 'Bejdset, olieret eller lakeret', d: 'Overfladen, brugerne rører hver dag, og hvordan den holdes pæn.' },
         en: { t: 'Stained, oiled or lacquered', d: 'The surface people touch every day, and how it is kept looking good.' } },
