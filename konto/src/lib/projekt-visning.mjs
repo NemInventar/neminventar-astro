@@ -4,7 +4,7 @@
 // svarer sin kontaktperson på mail eller telefon (beslutningen om spørgsmål på kundesiden, 30-11 og 16-12-2026).
 import { datoTekst } from '../../vendor/webordre/datoer.mjs';
 import { t, tHtml, esc, kolonner, sprogAf, delOverskrift, tekstMedLinks, bindMaal } from './tekst.mjs';
-import { rejseAf, faserAf, resume, erDato } from './projekt-rejse.mjs';
+import { rejseAf, faserAf, faseNu, resume, erDato } from './projekt-rejse.mjs';
 import { proevIgenHtml } from './ordre-visning.mjs';
 import { projektAdresse, minSideAdresse } from './adresser.mjs';
 
@@ -30,9 +30,10 @@ function trinDato(r, sp) {
   return '';
 }
 
-/** Rejsen som seks pile: fasens navn, status og hvor mange af dens trin der er nået. */
+/** Rejsen som seks pile: fasens navn, status og hvor mange af dens trin der er nået. Kun fasen nu (faseNu) er markeret. */
 export function renderRejse(faser, sp) {
-  return `<ol class="rejse" aria-label="${esc(t(sp, 'rejse.label'))}">${faser.map((f, i) => `<li class="rejse-fase ${f.status}"${f.status === 'igang' ? ' aria-current="step"' : ''}>`
+  const nu = faser.length ? faseNu(faser) : null;
+  return `<ol class="rejse" aria-label="${esc(t(sp, 'rejse.label'))}">${faser.map((f, i) => `<li class="rejse-fase ${f.status}"${f.status === 'igang' && f.k === nu ? ' aria-current="step"' : ''}>`
     + `<small>${i + 1} · ${esc(t(sp, `fase.${f.k}`))}</small>`
     + `<b>${esc(t(sp, `faseStatus.${f.status}`))}</b>`
     + (f.i_alt ? `<span>${esc(t(sp, 'rejse.trinTal', { naaet: f.naaet, i_alt: f.i_alt }))}</span>` : '')

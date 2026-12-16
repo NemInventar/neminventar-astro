@@ -71,14 +71,26 @@ export function faserAf(rejse) {
   });
 }
 
-/** Fasen projektet er i nu: den første, der ikke er færdig (alle færdige → den sidste). */
+/**
+ * Fasen projektet er i nu: den længst fremme, der er sat i gang. Er den færdig, er det den næste. Intet sat i gang → den
+ * første; alt færdigt → den sidste. En sag, der leveres i etaper (Mørkhøj: noget er leveret, mens andet stadig afklares),
+ * er dermed i leveringen — ikke i den første fase, der ikke er færdig.
+ */
 export function faseNu(faser) {
-  return (faser.find((f) => f.status !== 'faerdig') ?? faser[faser.length - 1]).k;
+  let i = -1;
+  faser.forEach((f, j) => { if (f.status !== 'kommer') i = j; });
+  if (i < 0) return faser[0].k;
+  return (faser[i].status === 'faerdig' && i + 1 < faser.length ? faser[i + 1] : faser[i]).k;
 }
 
-/** Det næste trin, der ikke er nået, med den dato der hører til (frist ved "venter på dig", ellers planlagt). */
+/**
+ * Det næste trin med den dato, der hører til (frist ved "venter på dig", ellers planlagt): et trin, der venter på kunden,
+ * først; ellers det første trin i fasen nu (faseNu), der ikke er nået; ellers det første, der ikke er nået.
+ */
 export function naesteTrin(rejse) {
-  const r = rejse.find((x) => x.status !== 'naaet');
+  const nu = rejse.length ? faseNu(faserAf(rejse)) : null;
+  const ikkeNaaet = (x) => x.status !== 'naaet';
+  const r = rejse.find((x) => x.status === 'venter_paa_dig') ?? rejse.find((x) => x.fase === nu && ikkeNaaet(x)) ?? rejse.find(ikkeNaaet);
   if (!r) return null;
   const dato = r.status === 'venter_paa_dig' && erDato(r.frist) ? r.frist : erDato(r.planlagt) ? r.planlagt : null;
   return { trin: r.k, status: r.status, dato };

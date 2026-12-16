@@ -105,6 +105,29 @@ test('Trin, der udgår (kundetrinene før kunde_trin findes): væk fra pile, for
   assert.equal((h2.match(/<tr class="fase-r"/g) || []).length, 5);
 });
 
+test('Levering i etaper (som Mørkhøj 16-12): fasen nu er den længst fremme, næste trin er det, der venter på kunden, og kun én pil er markeret', () => {
+  const del = (naaet) => ({ naaet, i_alt: 771, enhed: 'stk' });
+  const rejse = [{ k: 'tilbud_sendt', status: 'naaet' }, { k: 'aftale', status: 'naaet' },
+    ...['farveproever', 'budget', 'mockup_3d', 'mockup'].map((k) => ({ k, status: 'udgaar' })),
+    { k: 'afklaret', status: 'igang', antal: del(520) }, { k: 'tegninger_klar', status: 'igang', antal: del(514) },
+    { k: 'tegninger_godkendt', status: 'venter_paa_dig', antal: del(510) }, { k: 'produktionsklar', status: 'igang', antal: del(443) },
+    { k: 'materialer', status: 'igang', antal: del(443) }, { k: 'produceret', status: 'igang', antal: del(417) },
+    { k: 'pakket', status: 'igang', antal: del(352) }, { k: 'leveret', status: 'igang', antal: del(352) },
+    { k: 'monteret', status: 'kommer', planlagt: '2027-01-29' }, { k: 'afleveret', status: 'kommer', planlagt: '2027-01-29' }];
+  const r = rejseAf({ rejse });
+  assert.equal(faseNu(faserAf(r)), 'levering', 'ikke afklaringen, selv om den ikke er færdig');
+  assert.deepEqual(naesteTrin(r), { trin: 'tegninger_godkendt', status: 'venter_paa_dig', dato: null });
+  // uden noget hos kunden: det første trin i fasen nu, der ikke er nået
+  const uden = rejseAf({ rejse: rejse.map((x) => (x.status === 'venter_paa_dig' ? { ...x, status: 'igang' } : x)) });
+  assert.deepEqual(naesteTrin(uden), { trin: 'leveret', status: 'igang', dato: null });
+  const h = renderProjekt({ projekt: { ...PROJEKT_AFKLARING, rejse, venter: [] }, sprog: 'da' });
+  assert.equal((h.match(/aria-current="step"/g) || []).length, 1);
+  assert.ok(/<li class="rejse-fase igang" aria-current="step"><small>5 · /.test(h));
+  // en færdig fase med en, der ikke er startet, efter sig: fasen nu er den næste
+  const f = faserAf(rejseAf({ rejse: [{ k: 'tilbud_sendt', status: 'naaet' }, { k: 'aftale', status: 'naaet' }] }));
+  assert.equal(faseNu(f), 'afklaring');
+});
+
 test('Hele forløbet: 16 trin under seks faser, status, dato og antal', () => {
   const h = sektion(renderProjekt({ projekt: PROJEKT_AFKLARING, sprog: 'da' }), 'forloeb');
   assert.equal((h.match(/<tr class="fase-r">/g) || []).length, 6);
