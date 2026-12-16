@@ -194,7 +194,7 @@ function minSideStatusOrdrer() {
   ];
 }
 
-// Projektportalen: fire opdigtede projekter formet som de fire pilotsager 16-12-2026 (Fable plan 2, K3), som broen sender
+// Projektportalen: opdigtede projekter formet som de fire pilotsager 16-12-2026 (og 26915 med kundetrinene, sql 03) (Fable plan 2, K3), som broen sender
 // dem efter Workerens hvidliste. Ingen rigtige navne, adresser eller personer — kun formen: levering i etaper med tegninger hos
 // kunden og en blandet betalingsplan (som 25001), alt leveret men ikke monteret (26047), faseniveau midt i materialerne
 // (26033), og tidlig afklaring, hvor planens faser slutter en søndag (26035).
@@ -211,6 +211,9 @@ export const PILOT_FORMER = Object.freeze([
       { k: 'pakket', status: 'igang', antal: stk(352) }, { k: 'leveret', status: 'igang', antal: stk(352) },
       { k: 'monteret', status: 'kommer', plan_slut: '2027-01-29' }, { k: 'afleveret', status: 'kommer', plan_slut: '2027-01-29' }],
     venter: [{ id: 'tegninger', trin: 'tegninger', antal: 4 }],
+    // manglerne vises, fordi leveringen er i gang (sql 03, beslutning 5)
+    mangler: [{ id: 'm1', tekst: 'Skramme på lågen til skab 3 i rum 2.14', status: 'aaben', dato: '2027-01-12' },
+      { id: 'm2', tekst: 'Hængslet på højskabet ved trappen justeres', status: 'udbedret', dato: '2026-12-10' }],
     rater: [{ titel: 'Fløj 2, første leverance', forfald: null, status: 'betalt', betalt: '2026-06-02' }, { titel: 'Rate 2', forfald: null, status: 'betalt' },
       { titel: 'Fløj 1, lockers og skohylder', forfald: '2026-11-21', status: 'faktureret' }, { titel: 'Fløj 1, installationsvægge', forfald: null, status: 'planlagt' },
       { titel: 'Fløj 1, bænke og højskabe', forfald: '2026-12-28', status: 'planlagt' }] },
@@ -232,13 +235,24 @@ export const PILOT_FORMER = Object.freeze([
       ...['tegninger_klar', 'tegninger_godkendt', 'produktionsklar'].map((k) => ({ k, status: 'kommer', plan_slut: '2026-12-20' })),
       ...['materialer', 'produceret', 'pakket', 'leveret', 'monteret', 'afleveret'].map((k) => ({ k, status: 'kommer' }))],
     venter: [] },
+  // Som 26914, efter at projektlederen har sat kundetrinene i /afklaringer (sql 03): hver status én gang, og et punkt hos kunden
+  { ...tom, nr: '26915', navn: 'Eksempel showroom', titel: 'Showroom-ø og disk', adresse: { postnr: '2100', by: 'København Ø' }, kontakt: PK,
+    rejse: [{ k: 'tilbud_sendt', status: 'naaet', dato: '2026-10-27' }, { k: 'aftale', status: 'naaet', dato: '2026-11-19' },
+      { k: 'farveproever', status: 'naaet', dato: '2026-12-02', tekst: 'Eg med hvid olie og mørkegrå linoleum' },
+      { k: 'budget', status: 'venter_paa_dig', frist: '2027-01-15', tekst: 'Budgettet ligger i jeres mail fra 14. december' },
+      { k: 'mockup_3d', status: 'kommer', planlagt: '2027-01-20' }, { k: 'mockup', status: 'udgaar' },
+      { k: 'afklaret', status: 'igang', plan_slut: '2026-12-20' },
+      ...['tegninger_klar', 'tegninger_godkendt', 'produktionsklar'].map((k) => ({ k, status: 'kommer', plan_slut: '2026-12-20' })),
+      ...['materialer', 'produceret', 'pakket', 'leveret', 'monteret', 'afleveret'].map((k) => ({ k, status: 'kommer' }))],
+    venter: [{ id: 'budget', trin: 'budget', frist: '2027-01-15' },
+      { id: 'p1', trin: 'punkt', titel: 'Placering af stikkontakter i disken', frist: '2027-01-08' }] },
 ]);
 
 // Min side: svaret fra GET /api/min-side (kontrakter §6)
 export function minSideData({ tom = false, nede = false, status = false, b2b = false, projekterNede = false } = {}) {
   if (tom) return { email: 'jonas.berg@eksempel.dk', projekter: [], ordrer: [], designs: [], gemt_uden_login: [] };
   if (status) return { ...minSideData(), ordrer: minSideStatusOrdrer() };
-  // B2B-portalen (Fable 16-12-2026): en erhvervskunde med eksemplerne og de fire pilotformer og intet fra designerens tid
+  // B2B-portalen (Fable 16-12-2026): en erhvervskunde med eksemplerne og pilotformerne og intet fra designerens tid
   if (b2b) return { email: EMAIL, projekter: projekterNede ? { fejl: 'nede' } : [...EKSEMPLER, ...PILOT_FORMER], ordrer: [], designs: [], gemt_uden_login: [] };
   const o3 = ordreI(3, 'med_login', { medLaek: false });
   const o10 = { ...ordreI(10, 'med_login', { medLaek: false }), ref: 'NI-7C21E0B5', bestilt: '2026-09-02T08:00:00.000Z' };

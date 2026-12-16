@@ -61,10 +61,24 @@ export function rejseAf(projekt) {
 
 const gyldigtAntal = (a) => !!a && Number.isSafeInteger(a.naaet) && Number.isSafeInteger(a.i_alt) && a.i_alt > 0 && a.naaet > 0;
 
+// Trinnets egen dato: fristen, når vi venter på kunden, ellers projektlederens planlagte dato (kunde_trin, sql 03).
+const egenDato = (r) => (r.status === 'venter_paa_dig' && erDato(r.frist) ? r.frist : erDato(r.planlagt) ? r.planlagt : null);
+
+/**
+ * En plandato fra tidsplanen er forældet, når et åbent trin i samme eller en tidligere fase har en egen dato efter den
+ * ("Afklaring planlagt færdig uge 51" over "3D-tegningen planlagt 20. januar"). Så viser siden ingen uge frem for to
+ * datoer, der strider mod hinanden; projektlederen ser modsigelsen i /afklaringer.
+ */
+const foraeldet = (rejse, fase, dato) => {
+  const i = FASER.indexOf(fase);
+  return rejse.some((r) => FASER.indexOf(r.fase) <= i && r.status !== 'naaet' && (egenDato(r) ?? '') > dato);
+};
+
 /**
  * Fasernes status: faerdig når hvert trin er nået, kommer når intet er sat i gang, ellers igang. En fase uden trin (alle
  * udgår) er færdig, når en senere fase er i gang, ellers kommer.
- * plan_slut = den seneste plandato blandt fasens trin (kun på en fase, der ikke er færdig) — vises som uge.
+ * plan_slut = den seneste plandato blandt fasens trin (kun på en fase, der ikke er færdig, og ikke når den er forældet) —
+ * vises som uge.
  * antal = antallet på fasens længst fremme trin med noget nået ("443 af 771 stk." siger mere end "0 af 3 trin").
  * → [{k, status, naaet, i_alt, venter, plan_slut?, antal?}] i FASER-rækkefølge.
  */
@@ -78,7 +92,7 @@ export function faserAf(rejse) {
       : naaet === trin.length ? 'faerdig' : trin.some((r) => r.status !== 'kommer') ? 'igang' : 'kommer';
     const f = { k, status, naaet, i_alt: trin.length, venter };
     const plan = status === 'faerdig' ? [] : trin.map((r) => r.plan_slut).filter(erDato).sort();
-    if (plan.length) f.plan_slut = plan.at(-1);
+    if (plan.length && !foraeldet(rejse, k, plan.at(-1))) f.plan_slut = plan.at(-1);
     const medAntal = trin.filter((r) => r.status !== 'naaet' && gyldigtAntal(r.antal)).at(-1);
     if (status === 'igang' && medAntal) f.antal = medAntal.antal;
     return f;
@@ -109,7 +123,8 @@ export function naesteTrin(rejse) {
   if (!r) return null;
   if (r.status === 'venter_paa_dig' && erDato(r.frist)) return { trin: r.k, status: r.status, dato: r.frist, uge: false };
   if (erDato(r.planlagt)) return { trin: r.k, status: r.status, dato: r.planlagt, uge: false };
-  return { trin: r.k, status: r.status, dato: erDato(r.plan_slut) ? r.plan_slut : null, uge: erDato(r.plan_slut) };
+  const plan = erDato(r.plan_slut) && !foraeldet(rejse, r.fase, r.plan_slut) ? r.plan_slut : null;
+  return { trin: r.k, status: r.status, dato: plan, uge: Boolean(plan) };
 }
 
 /** Det, vi venter på fra kunden, i den form siden og Min side viser det (kendte trin; et punkt kun med sin tekst). */

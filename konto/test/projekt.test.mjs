@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { TRIN, FASER, VENTER_TRIN, rejseAf, faserAf, faseNu, naesteTrin, venterAf, resume } from '../src/lib/projekt-rejse.mjs';
 import { renderProjekt, renderProjektFejl, renderProjektListe, venterTekst } from '../src/lib/projekt-visning.mjs';
 import { PROJEKT_AFKLARING, PROJEKT_PRODUKTION, EKSEMPLER } from '../src/lib/projekt-eksempel.mjs';
+import { PILOT_FORMER } from './fixtures.mjs';
 import { projektAdresse, sikkerRetur, loginAdresse } from '../src/lib/adresser.mjs';
 import { ordvagt } from '../vendor/webordre/ordvagt.mjs';
 import { t } from '../src/lib/tekst.mjs';
@@ -77,7 +78,7 @@ test('projektsiden: rejsen som seks pile med fasen i gang markeret', () => {
 test('Vi venter på jer: trinnets tekst, punktets kundetekst, fristen og dokumentet — og hvordan man svarer, uden formular', () => {
   const h = renderProjekt({ projekt: PROJEKT_AFKLARING, sprog: 'da' });
   const v = tekstAf(sektion(h, 'venter'));
-  assert.ok(v.includes('Godkendelse af 3D-tegningen af prøveopstillingen 3D-tegning af prøveopstillingen, garderobe med bænk 21. december 2026'), v);
+  assert.ok(v.includes('Godkendelse af 3D-tegningen af prøveopstillingen Garderoben med bænk, som den skal stå i lokale 2.14 3D-tegning af prøveopstillingen, garderobe med bænk 21. december 2026'), v);
   assert.ok(v.includes('Placering af stikkontakter i skabsvæggen ved lærerværelset 8. januar 2027'), 'punkt hos kunden med projektlederens kundetekst');
   assert.ok(v.indexOf('3D-tegningen') < v.indexOf('stikkontakter'), 'tidligste frist først');
   assert.ok(v.includes('Svar jeres kontaktperson på mail eller telefon. Så går vi videre.'));
@@ -161,8 +162,8 @@ test('Hele forløbet: 16 trin under seks faser (én tbody pr. fase), status, dat
   assert.equal((h.match(/<tr class="trin-/g) || []).length, 16);
   const x = tekstAf(h);
   assert.ok(x.includes('Budget godkendt Færdig 4. november 2026'));
-  assert.ok(x.includes('3D-tegning af prøveopstillingen godkendt Venter på jer Frist 21. december 2026'));
-  assert.ok(x.includes('Prøveopstilling (mockup) godkendt Kommer Planlagt 15. januar 2027'), 'kundetrinnets egen dato står på trinnet');
+  assert.ok(x.includes('3D-tegning af prøveopstillingen godkendt Garderoben med bænk, som den skal stå i lokale 2.14 Venter på jer Frist 21. december 2026'), x);
+  assert.ok(x.includes('Prøveopstilling (mockup) godkendt Vi stiller den op på skolen, så I kan prøve den Kommer Planlagt 15. januar 2027'), 'kundetrinnets egen dato og linje står på trinnet');
   assert.ok(x.includes('Mål og detaljer afklaret I gang 9 af 14 produkter'));
   assert.ok(x.includes('Produktion Kommer · Planlagt færdig uge 10 (8.–12. marts 2027) Materialer klar hos os Kommer Produceret Kommer 0 af 212 stk.'), x);
 });
@@ -215,6 +216,46 @@ test('Åbne punkter: kun dem hos os (punkter hos kunden står i "Vi venter på j
   assert.equal(sektion(prod, 'rate'), null, 'ingen rater → ingen betalingsplan');
   assert.equal(sektion(prod, 'punkter'), null, 'ingen punkter hos os → ingen tom tabel');
   assert.equal(sektion(renderProjekt({ projekt: { ...PROJEKT_PRODUKTION, dokumenter: [] }, sprog: 'da' }), 'dok'), null);
+});
+
+test('kundetrinene (sql 03): hver status, projektlederens linje under trinnet og under det, vi venter på; udgået står ikke', () => {
+  const p = PILOT_FORMER.find((x) => x.nr === '26915');
+  const h = renderProjekt({ projekt: p, sprog: 'da' });
+  const f = tekstAf(sektion(h, 'forloeb'));
+  assert.ok(f.includes('Farveprøver modtaget og valgt Eg med hvid olie og mørkegrå linoleum Færdig 2. december 2026'), f);
+  assert.ok(f.includes('Budget godkendt Budgettet ligger i jeres mail fra 14. december Venter på jer Frist 15. januar 2027'), f);
+  assert.ok(f.includes('3D-tegning af prøveopstillingen godkendt Kommer Planlagt 20. januar 2027'), f);
+  assert.ok(!f.includes('Prøveopstilling (mockup) godkendt'), 'et udgået trin står ikke i forløbet');
+  const v = tekstAf(sektion(h, 'venter'));
+  assert.ok(v.includes('Godkendelse af budgettet Budgettet ligger i jeres mail fra 14. december 15. januar 2027'), v);
+  assert.ok(v.includes('Placering af stikkontakter i disken 8. januar 2027'), v);
+  assert.ok(v.indexOf('stikkontakter') < v.indexOf('Godkendelse af budgettet'), 'tidligste frist først');
+  assert.ok(tekstAf(renderProjektListe([p], 'da')).includes('2 ting'));
+  // tidsplanen siger uge 51 for afklaring og tegning, men budgettet har frist i januar: ugen er forældet og står ikke
+  assert.ok(f.includes('Afklaring I gang Farveprøver'), f);
+  assert.ok(f.includes('Tegning Kommer Tegninger klar'), f);
+  assert.ok(!tekstAf(h).includes('uge 51'), 'ingen forældet uge på siden');
+  assert.ok(tekstAf(h).includes('Projektet er i fasen Afklaring.'), tekstAf(h).slice(0, 300));
+  // en uge efter trinnenes egne datoer står stadig
+  const senere = { ...p, rejse: p.rejse.map((r) => (r.plan_slut ? { ...r, plan_slut: '2027-01-29' } : r)) };
+  assert.ok(tekstAf(sektion(renderProjekt({ projekt: senere, sprog: 'da' }), 'forloeb')).includes('Afklaring I gang · Planlagt færdig uge 4'));
+  // næste trin: tegningen er i gang (plan uge 51), men prøveopstillingen i afklaringen er stadig åben med dato i januar
+  const med = (mockup) => rejseAf({ rejse: [{ k: 'tilbud_sendt', status: 'naaet' }, { k: 'aftale', status: 'naaet' },
+    ...['farveproever', 'budget', 'mockup_3d'].map((k) => ({ k, status: 'udgaar' })), { k: 'mockup', ...mockup },
+    { k: 'afklaret', status: 'naaet' }, { k: 'tegninger_klar', status: 'igang', plan_slut: '2026-12-20' }] });
+  assert.deepEqual(naesteTrin(med({ status: 'kommer', planlagt: '2027-01-20' })), { trin: 'tegninger_klar', status: 'igang', dato: null, uge: false });
+  assert.deepEqual(naesteTrin(med({ status: 'naaet' })), { trin: 'tegninger_klar', status: 'igang', dato: '2026-12-20', uge: true });
+  // linjen står kun på kundetrin: en tekst på et produktionstrin vises aldrig
+  const x = renderProjekt({ projekt: { ...p, rejse: p.rejse.map((r) => (r.k === 'afklaret' ? { ...r, tekst: 'Intern note' } : r)) }, sprog: 'da' });
+  assert.ok(!x.includes('Intern note'));
+});
+
+test('mangler (sql 03): rækkens første celle er manglen, status og dato; vises kun, når broen sender dem (fra levering)', () => {
+  const p = PILOT_FORMER.find((x) => x.nr === '26911');
+  const m = sektion(renderProjekt({ projekt: p, sprog: 'da' }), 'mangler');
+  assert.ok(m.includes('<th scope="row">Skramme på lågen til skab 3 i rum 2.14</th>'), m);
+  assert.ok(tekstAf(m).includes('Skramme på lågen til skab 3 i rum 2.14 Ikke udbedret Planlagt 12. januar 2027'), tekstAf(m));
+  assert.ok(tekstAf(m).includes('Hængslet på højskabet ved trappen justeres Udbedret 10. december 2026'), tekstAf(m));
 });
 
 test('dokumenter nyeste øverst, betalingsplan uden beløb, kontaktperson med mail og telefon som links', () => {

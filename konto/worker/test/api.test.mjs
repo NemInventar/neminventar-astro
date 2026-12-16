@@ -454,6 +454,19 @@ test('filtrerProjekt: kun sidens felter — interne noter, beløb, kilder, ukend
   assert.equal(filtrerProjekt(null), null);
 });
 
+test('filtrerProjekt: kundens linje (tekst) kun på de fire kundetrin og kun som tekst; mangler kun aaben/udbedret', () => {
+  const p = filtrerProjekt(broProjekt({
+    rejse: [{ k: 'budget', status: 'venter_paa_dig', frist: '2027-01-15', tekst: 'Budgettet ligger i jeres mail' },
+      { k: 'mockup', status: 'kommer', planlagt: '2027-01-20', tekst: 42 },
+      { k: 'afklaret', status: 'igang', tekst: 'Intern note på et produktionstrin' }],
+    mangler: [{ id: 'm1', tekst: 'Skramme på lågen', status: 'aaben', dato: '2027-01-12' }, { id: 'm2', tekst: 'Hængsel', status: 'ok' }],
+  }));
+  assert.deepEqual(p.rejse, [{ k: 'budget', status: 'venter_paa_dig', frist: '2027-01-15', tekst: 'Budgettet ligger i jeres mail' },
+    { k: 'mockup', status: 'kommer', planlagt: '2027-01-20' }, { k: 'afklaret', status: 'igang' }]);
+  assert.deepEqual(p.mangler, [{ id: 'm1', tekst: 'Skramme på lågen', status: 'aaben', dato: '2027-01-12' },
+    { id: 'm2', tekst: 'Hængsel', status: 'aaben', dato: null }], 'en ukendt status er åben (lukket hellere end vist som udbedret)');
+});
+
 test('/api/projekt: kræver login, egne projekter, samme svar for et andet nr, flaget lukker, broen nede er nede', async () => {
   const v = lavVerden();
   assert.deepEqual([(await v.kald('POST', '/api/projekt', { body: { nr: '25001' } })).status], [401]);

@@ -75,11 +75,16 @@ export function renderRejse(faser, sp) {
   }).join('')}</ol>`;
 }
 
+// Projektlederens linje til kunden på et kundetrin (sql 03 tekst_kunde, gennem broens ordvagt): under trinnet i forløbet og
+// under det, vi venter på
+const kundeLinje = (r) => (r?.kunde && tekst(r.tekst) ? `<small>${esc(tekst(r.tekst))}</small>` : '');
+
 function venterHtml(p, dok, sp) {
   const v = venterAf(p);
   if (!v.length) return sektion('venter', sp, 'venter.h2', `<p class="tom-linje">${esc(t(sp, 'venter.tom'))}</p>`);
   const kol = kolonner(sp, 'venter.kol');
-  const raekker = v.map((x) => `<tr>${rk(`<b>${esc(venterTekst(x, sp))}</b>${dok.has(x.dokument) ? `<small>${esc(dok.get(x.dokument))}</small>` : ''}`)}`
+  const trin = new Map(rejseAf(p).map((r) => [r.k, r]));
+  const raekker = v.map((x) => `<tr>${rk(`<b>${esc(venterTekst(x, sp))}</b>${kundeLinje(trin.get(x.trin))}${dok.has(x.dokument) ? `<small>${esc(dok.get(x.dokument))}</small>` : ''}`)}`
     + `${celle(kol, 1, erDato(x.frist) ? dato(x.frist, sp) : ingen(sp))}</tr>`).join('');
   return sektion('venter', sp, 'venter.h2', tabel('venter', thead(sp, 'venter.kol'), `<tbody>${raekker}</tbody>`), esc(t(sp, 'venter.under')));
 }
@@ -92,7 +97,7 @@ function forloebHtml(rejse, faser, sp) {
   const kroppe = faser.filter((f) => f.i_alt > 0).map((f) => {
     const om = [t(sp, `faseStatus.${f.status}`), f.plan_slut ? t(sp, 'fase.planlagt', { uge: uge(f.plan_slut, sp) }) : ''].filter(Boolean).join(' · ');
     return `<tbody><tr class="fase-r"><th scope="rowgroup" colspan="4">${esc(t(sp, `fase.${f.k}`))}<small>${bindMaal(esc(om))}</small></th></tr>`
-      + rejse.filter((r) => r.fase === f.k).map((r) => `<tr class="trin-${esc(r.status)}">${rk(esc(t(sp, `trin.${r.k}`)))}`
+      + rejse.filter((r) => r.fase === f.k).map((r) => `<tr class="trin-${esc(r.status)}">${rk(esc(t(sp, `trin.${r.k}`)) + kundeLinje(r))}`
         + celle(kol, 1, status(r.status, sp)) + celle(kol, 2, trinDato(r, sp, { naeste, fasePlan: !!f.plan_slut }))
         + celle(kol, 3, esc(antalTekst(r.antal, sp))) + '</tr>').join('')
       + '</tbody>';
@@ -116,7 +121,9 @@ function manglerHtml(p, sp) {
   if (!m.length) return '';
   const kol = kolonner(sp, 'mangler.kol');
   const raekker = m.map((x) => `<tr>${rk(esc(tekst(x.tekst)))}${celle(kol, 1, esc(t(sp, x.status === 'udbedret' ? 'mangler.status.udbedret' : 'mangler.status.aaben')))}`
-    + `${celle(kol, 2, erDato(x.dato) ? dato(x.dato, sp) : ingen(sp))}</tr>`).join('');
+    // en åben mangels dato er den planlagte udbedring (kunde_frist), en udbedrets er dagen, den blev udbedret
+    + `${celle(kol, 2, !erDato(x.dato) ? ingen(sp) : x.status === 'udbedret' ? dato(x.dato, sp)
+      : bindMaal(esc(t(sp, 'trin.planlagt', { dato: datoTekst(x.dato, sp) }))))}</tr>`).join('');
   return sektion('mangler', sp, 'mangler.h2', tabel('mangler', thead(sp, 'mangler.kol'), `<tbody>${raekker}</tbody>`));
 }
 
