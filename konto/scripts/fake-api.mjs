@@ -9,7 +9,7 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { ordreI, minSideData, EMAIL } from '../test/fixtures.mjs';
+import { ordreI, minSideData, EMAIL, PILOT_FORMER } from '../test/fixtures.mjs';
 import { eksempel } from '../src/lib/projekt-eksempel.mjs';
 
 export const noegle = (s) => s.padEnd(22, 'x');
@@ -56,7 +56,8 @@ export async function startFake({ dist, port = 0 } = {}) {
     session: null,              // {email, ny}
     kontoAktiv: true,
     ordrestatusAktiv: true,
-    minSide: 'fuld',            // fuld | tom | nede (broen) | helt-nede (hele siden) | status (runde 4 statuskolonnen)
+    minSide: 'fuld',            // fuld | tom | nede (broen) | helt-nede (hele siden) | status (runde 4 statuskolonnen) | b2b
+    projekt: 'ok',              // ok | nede (/api/projekt svarer 503)
     refNr: 3,                   // tilstanden for /api/ordre-ref
     handlingFejler: false,      // design- og "ikke min"-handlingerne svarer 500
     forkerte: 0,
@@ -119,7 +120,9 @@ export async function startFake({ dist, port = 0 } = {}) {
       // Projektsiden (B2B-portalen, Fable 16-12-2026, afsnit 4): et projekt, kunden har adgang til, ellers {fejl:'ukendt'}
       case '/api/projekt': {
         if (!flagKonto() || !kraevSession()) return undefined;
-        const p = eksempel(String(body.nr ?? ''));
+        if (t.projekt === 'nede') return json(res, 503, { fejl: 'nede' });   // broen nede (projekt.nede → side.nede + Prøv igen)
+        const nr = String(body.nr ?? '');
+        const p = eksempel(nr) ?? PILOT_FORMER.find((x) => x.nr === nr) ?? null;
         return json(res, 200, p ? { projekt: p } : { fejl: 'ukendt' });
       }
       case '/api/log-ud':

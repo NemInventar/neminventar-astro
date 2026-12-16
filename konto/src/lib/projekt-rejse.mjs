@@ -2,9 +2,13 @@
 // der læser dem. Plan: Fable 16-12-2026 ("Min side → B2B-projektportal", afsnit 1). Ingen I/O — kører i browseren, i
 // node:test og (senere) i Workeren, så listen på Min side og projektsiden altid siger det samme.
 //
-// Et projekt fra broen (projekt_for_email) har rejse = [{k, status, dato?, planlagt?, frist?, antal?, dokument?}].
+// Et projekt fra broen (projekt_for_email) har rejse = [{k, status, dato?, planlagt?, plan_slut?, frist?, antal?, dokument?}].
 // status: naaet · igang · venter_paa_dig · kommer · udgaar (trinnet gælder ikke på sagen og vises ikke). Fasen regnes her
 // af trinnene; broen sender den ikke. Broen (ni-apps konto-bro/projekt.js) laver formen af ERP'ets data.
+// planlagt = trinnets egen dato (projektlederen har sat den). plan_slut = slutdatoen på tidsplanens fase for trinnet: den
+// vises kun som uge for hele fasen (faserAf), aldrig som dato på trinnet — fire trin med samme fasedato er ikke fire aftaler.
+// venter = [{id, trin, antal?, titel?, frist?, dokument?}]: trin er et af VENTER_TRIN; teksten står i tekster (venter.trin.*),
+// og kun 'punkt' har sin egen titel (projektlederens kundetekst).
 
 export const FASER = Object.freeze(['tilbud', 'afklaring', 'tegning', 'produktion', 'levering', 'aflevering']);
 
@@ -30,6 +34,7 @@ export const TRIN = Object.freeze([
 ]);
 
 export const STATUSSER = Object.freeze(['naaet', 'igang', 'venter_paa_dig', 'kommer']);
+export const VENTER_TRIN = Object.freeze(['tegninger', 'farveproever', 'budget', 'mockup_3d', 'mockup', 'punkt']);
 // Et trin, der ikke gælder på sagen (kundetrinene farveprøver, budget, 3D af mockup og mockup, før projektlederen har sat
 // dem): broen sender status 'udgaar', og trinnet står hverken i pilene, i forløbet eller som næste trin.
 export const UDGAAR = 'udgaar';
@@ -54,10 +59,14 @@ export function rejseAf(projekt) {
     .map((def) => ({ ...(set.get(def.k) ?? { k: def.k, status: 'kommer' }), fase: def.fase, kunde: Boolean(def.kunde) }));
 }
 
+const gyldigtAntal = (a) => !!a && Number.isSafeInteger(a.naaet) && Number.isSafeInteger(a.i_alt) && a.i_alt > 0 && a.naaet > 0;
+
 /**
  * Fasernes status: faerdig når hvert trin er nået, kommer når intet er sat i gang, ellers igang. En fase uden trin (alle
  * udgår) er færdig, når en senere fase er i gang, ellers kommer.
- * → [{k, status, naaet, i_alt, venter}] i FASER-rækkefølge.
+ * plan_slut = den seneste plandato blandt fasens trin (kun på en fase, der ikke er færdig) — vises som uge.
+ * antal = antallet på fasens længst fremme trin med noget nået ("443 af 771 stk." siger mere end "0 af 3 trin").
+ * → [{k, status, naaet, i_alt, venter, plan_slut?, antal?}] i FASER-rækkefølge.
  */
 export function faserAf(rejse) {
   const startet = (k) => rejse.some((r) => r.fase === k && r.status !== 'kommer');
@@ -67,7 +76,12 @@ export function faserAf(rejse) {
     const venter = trin.filter((r) => r.status === 'venter_paa_dig').length;
     const status = !trin.length ? (FASER.slice(i + 1).some(startet) ? 'faerdig' : 'kommer')
       : naaet === trin.length ? 'faerdig' : trin.some((r) => r.status !== 'kommer') ? 'igang' : 'kommer';
-    return { k, status, naaet, i_alt: trin.length, venter };
+    const f = { k, status, naaet, i_alt: trin.length, venter };
+    const plan = status === 'faerdig' ? [] : trin.map((r) => r.plan_slut).filter(erDato).sort();
+    if (plan.length) f.plan_slut = plan.at(-1);
+    const medAntal = trin.filter((r) => r.status !== 'naaet' && gyldigtAntal(r.antal)).at(-1);
+    if (status === 'igang' && medAntal) f.antal = medAntal.antal;
+    return f;
   });
 }
 
@@ -84,28 +98,41 @@ export function faseNu(faser) {
 }
 
 /**
- * Det næste trin med den dato, der hører til (frist ved "venter på dig", ellers planlagt): et trin, der venter på kunden,
- * først; ellers det første trin i fasen nu (faseNu), der ikke er nået; ellers det første, der ikke er nået.
+ * Det næste trin med den dato, der hører til: et trin, der venter på kunden, først; ellers det første trin i fasen nu
+ * (faseNu), der ikke er nået; ellers det første, der ikke er nået. Datoen er fristen (venter på kunden), trinnets egen
+ * planlagte dato, eller — som uge (uge: true) — slutdatoen på tidsplanens fase for trinnet.
  */
 export function naesteTrin(rejse) {
   const nu = rejse.length ? faseNu(faserAf(rejse)) : null;
   const ikkeNaaet = (x) => x.status !== 'naaet';
   const r = rejse.find((x) => x.status === 'venter_paa_dig') ?? rejse.find((x) => x.fase === nu && ikkeNaaet(x)) ?? rejse.find(ikkeNaaet);
   if (!r) return null;
-  const dato = r.status === 'venter_paa_dig' && erDato(r.frist) ? r.frist : erDato(r.planlagt) ? r.planlagt : null;
-  return { trin: r.k, status: r.status, dato };
+  if (r.status === 'venter_paa_dig' && erDato(r.frist)) return { trin: r.k, status: r.status, dato: r.frist, uge: false };
+  if (erDato(r.planlagt)) return { trin: r.k, status: r.status, dato: r.planlagt, uge: false };
+  return { trin: r.k, status: r.status, dato: erDato(r.plan_slut) ? r.plan_slut : null, uge: erDato(r.plan_slut) };
+}
+
+/** Det, vi venter på fra kunden, i den form siden og Min side viser det (kendte trin; et punkt kun med sin tekst). */
+export function venterAf(projekt) {
+  return (Array.isArray(projekt?.venter) ? projekt.venter : [])
+    .filter((x) => x && VENTER_TRIN.includes(x.trin) && (x.trin !== 'punkt' || (typeof x.titel === 'string' && x.titel.trim())))
+    .sort((a, b) => String(a.frist ?? '9').localeCompare(String(b.frist ?? '9')));
 }
 
 /** Én række i listen på Min side (samme regler som projektsiden). */
 export function resume(projekt) {
   const rejse = rejseAf(projekt);
   const faser = faserAf(rejse);
+  const venter = venterAf(projekt);
   return {
     nr: String(projekt?.nr ?? ''),
     navn: typeof projekt?.navn === 'string' ? projekt.navn : '',
     titel: typeof projekt?.titel === 'string' ? projekt.titel : '',
     fase: faseNu(faser),
-    venter: Array.isArray(projekt?.venter) ? projekt.venter.length : 0,
+    afleveret: faser.every((f) => f.status === 'faerdig'),
+    venter: venter.length,
+    // venter vi på kunden, er det det næste (Fable plan 2, fejl 14): den med den tidligste frist
+    foersteVenter: venter[0] ?? null,
     naeste: naesteTrin(rejse),
   };
 }

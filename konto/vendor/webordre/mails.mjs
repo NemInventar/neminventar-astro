@@ -19,7 +19,7 @@ import { vareLinje } from './levering.mjs';
 
 export const TELEFON = '+45 42 42 26 84';
 export const SVAR_ADRESSE = 'tilbud@neminventar.dk';
-export const AFHENTNINGSSTED = 'Mågevej 73, st. tv., 2400 København NV';
+export const AFHENTNINGSSTED = 'Mågevej 73, st., 2400 København NV';
 const FORTRYDELSE_DAGE = 14; // = core/bestil.js FORTRYDELSE_DAGE (testen sammenligner teksten)
 
 // type → nummer i d6. email_rettet sender ordrebekræftelsen igen til den nye adresse; noegle_fornyet sender den med "Nyt link"

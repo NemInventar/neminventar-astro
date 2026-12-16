@@ -101,7 +101,7 @@ export const UNDER = {
   9: 'Er der noget, så ring på +45 42 42 26 84.',
   10: 'Du kan fortryde til og med 29. december 2026.',
   11: 'Du får en mail, når din bestilling står klar.',
-  12: 'Mågevej 73, st. tv., 2400 København NV. Ring på +45 42 42 26 84 og aftal et tidspunkt.',
+  12: 'Mågevej 73, st., 2400 København NV. Ring på +45 42 42 26 84 og aftal et tidspunkt.',
   13: 'To års reklamationsret efter købeloven.',
   14: 'Vi har tilbageført 16.012,50 kr. den 10. november. Hvornår beløbet står på din konto, afhænger af din bank.',
   15: 'Vi har tilbageført 14.262,50 kr. den 22. december. Hvornår beløbet står på din konto, afhænger af din bank.',
@@ -194,12 +194,52 @@ function minSideStatusOrdrer() {
   ];
 }
 
+// Projektportalen: fire opdigtede projekter formet som de fire pilotsager 16-12-2026 (Fable plan 2, K3), som broen sender
+// dem efter Workerens hvidliste. Ingen rigtige navne, adresser eller personer — kun formen: levering i etaper med tegninger hos
+// kunden og en blandet betalingsplan (som 25001), alt leveret men ikke monteret (26047), faseniveau midt i materialerne
+// (26033), og tidlig afklaring, hvor planens faser slutter en søndag (26035).
+const PK = Object.freeze({ navn: 'Nem Inventar', email: 'tilbud@neminventar.dk', telefon: '+45 42 42 26 84' });
+const UDGAAR = ['farveproever', 'budget', 'mockup_3d', 'mockup'].map((k) => ({ k, status: 'udgaar' }));
+const stk = (naaet) => ({ naaet, i_alt: 771, enhed: 'stk' });
+const tom = { punkter: [], mangler: [], dokumenter: [], levering: [], rater: [] };
+export const PILOT_FORMER = Object.freeze([
+  { ...tom, nr: '26911', navn: 'Eksempel Skole', titel: null, adresse: { postnr: '2400', by: 'København NV' }, kontakt: PK,
+    rejse: [{ k: 'tilbud_sendt', status: 'naaet', dato: '2026-01-19' }, { k: 'aftale', status: 'naaet', dato: '2026-06-08' }, ...UDGAAR,
+      { k: 'afklaret', status: 'igang', antal: stk(520) }, { k: 'tegninger_klar', status: 'igang', antal: stk(514) },
+      { k: 'tegninger_godkendt', status: 'venter_paa_dig', antal: stk(510) }, { k: 'produktionsklar', status: 'igang', antal: stk(443) },
+      { k: 'materialer', status: 'igang', antal: stk(443) }, { k: 'produceret', status: 'igang', antal: stk(417) },
+      { k: 'pakket', status: 'igang', antal: stk(352) }, { k: 'leveret', status: 'igang', antal: stk(352) },
+      { k: 'monteret', status: 'kommer', plan_slut: '2027-01-29' }, { k: 'afleveret', status: 'kommer', plan_slut: '2027-01-29' }],
+    venter: [{ id: 'tegninger', trin: 'tegninger', antal: 4 }],
+    rater: [{ titel: 'Fløj 2, første leverance', forfald: null, status: 'betalt', betalt: '2026-06-02' }, { titel: 'Rate 2', forfald: null, status: 'betalt' },
+      { titel: 'Fløj 1, lockers og skohylder', forfald: '2026-11-21', status: 'faktureret' }, { titel: 'Fløj 1, installationsvægge', forfald: null, status: 'planlagt' },
+      { titel: 'Fløj 1, bænke og højskabe', forfald: '2026-12-28', status: 'planlagt' }] },
+  { ...tom, nr: '26912', navn: 'Eksempel garderobe', titel: 'Skabsvæg med 2 højskabe og overskabe', adresse: { postnr: '2300', by: 'København S' }, kontakt: PK,
+    rejse: [{ k: 'tilbud_sendt', status: 'naaet' }, { k: 'aftale', status: 'naaet', dato: '2026-11-07' }, ...UDGAAR,
+      ...['afklaret', 'tegninger_klar', 'tegninger_godkendt', 'produktionsklar', 'materialer', 'produceret', 'pakket', 'leveret'].map((k) => ({ k, status: 'naaet', dato: '2026-12-07' })),
+      { k: 'monteret', status: 'kommer' }, { k: 'afleveret', status: 'kommer' }],
+    venter: [], levering: [{ titel: 'Levering 1', sendt: '2026-12-01', leveres: '2026-12-06', leveret: '2026-12-06' }] },
+  { ...tom, nr: '26913', navn: 'Eksempel vindueskarme', titel: null, adresse: null, kontakt: PK,
+    rejse: [{ k: 'tilbud_sendt', status: 'naaet', dato: '2026-09-30' }, { k: 'aftale', status: 'naaet', dato: '2026-11-25' }, ...UDGAAR,
+      ...['afklaret', 'tegninger_klar', 'tegninger_godkendt', 'produktionsklar'].map((k) => ({ k, status: 'naaet' })),
+      { k: 'materialer', status: 'igang', plan_slut: '2026-12-23' }, { k: 'produceret', status: 'kommer', plan_slut: '2027-01-20' },
+      { k: 'pakket', status: 'kommer', plan_slut: '2027-01-20' }, { k: 'leveret', status: 'kommer', plan_slut: '2027-02-03' },
+      { k: 'monteret', status: 'kommer', plan_slut: '2027-02-10' }, { k: 'afleveret', status: 'kommer', plan_slut: '2027-02-10' }],
+    venter: [] },
+  { ...tom, nr: '26914', navn: 'Eksempel kontor', titel: 'Kontorinventar', adresse: { postnr: '1050', by: 'København K' }, kontakt: PK,
+    rejse: [{ k: 'tilbud_sendt', status: 'naaet', dato: '2026-10-27' }, { k: 'aftale', status: 'naaet', dato: '2026-11-19' }, ...UDGAAR,
+      { k: 'afklaret', status: 'igang', plan_slut: '2026-12-20' },
+      ...['tegninger_klar', 'tegninger_godkendt', 'produktionsklar'].map((k) => ({ k, status: 'kommer', plan_slut: '2026-12-20' })),
+      ...['materialer', 'produceret', 'pakket', 'leveret', 'monteret', 'afleveret'].map((k) => ({ k, status: 'kommer' }))],
+    venter: [] },
+]);
+
 // Min side: svaret fra GET /api/min-side (kontrakter §6)
 export function minSideData({ tom = false, nede = false, status = false, b2b = false, projekterNede = false } = {}) {
   if (tom) return { email: 'jonas.berg@eksempel.dk', projekter: [], ordrer: [], designs: [], gemt_uden_login: [] };
   if (status) return { ...minSideData(), ordrer: minSideStatusOrdrer() };
-  // B2B-portalen (Fable 16-12-2026): en erhvervskunde med to projekter og intet fra designerens tid
-  if (b2b) return { email: EMAIL, projekter: projekterNede ? { fejl: 'nede' } : [...EKSEMPLER], ordrer: [], designs: [], gemt_uden_login: [] };
+  // B2B-portalen (Fable 16-12-2026): en erhvervskunde med eksemplerne og de fire pilotformer og intet fra designerens tid
+  if (b2b) return { email: EMAIL, projekter: projekterNede ? { fejl: 'nede' } : [...EKSEMPLER, ...PILOT_FORMER], ordrer: [], designs: [], gemt_uden_login: [] };
   const o3 = ordreI(3, 'med_login', { medLaek: false });
   const o10 = { ...ordreI(10, 'med_login', { medLaek: false }), ref: 'NI-7C21E0B5', bestilt: '2026-09-02T08:00:00.000Z' };
   return {

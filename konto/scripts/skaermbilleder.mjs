@@ -19,7 +19,8 @@ import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { byg, ROD } from './byg.mjs';
 import { startFake, tilstandsNoegle, noegle } from './fake-api.mjs';
-import { TILSTANDE, VARIANTER, UGE_VARIANTER, MAAL_VARIANTER, EMAIL, MIN_SIDE_STATUS_NU } from '../test/fixtures.mjs';
+import { TILSTANDE, VARIANTER, UGE_VARIANTER, MAAL_VARIANTER, EMAIL, MIN_SIDE_STATUS_NU, PILOT_FORMER } from '../test/fixtures.mjs';
+import { EKSEMPLER } from '../src/lib/projekt-eksempel.mjs';
 
 const UD = process.env.KONTO_SKAERM_UD || 'C:/tmp/kundelogin/konto-skaermbilleder';
 const VAERKTOEJ = process.env.KONTO_VAERKTOEJ || 'C:/tmp/kundelogin/vaerktoej';
@@ -31,9 +32,12 @@ const BREDDE = {
   1440: { navn: '1440', width: 1440, height: 900 }, 1366: { navn: '1366', width: 1366, height: 768 }, 1280: { navn: '1280', width: 1280, height: 800 },
   1181: { navn: '1181', width: 1181, height: 800 }, 375: { navn: '375', width: 375, height: 812 }, 360: { navn: '360', width: 360, height: 780 },
   320: { navn: '320', width: 320, height: 568 },
+  // grænserne, hvor menuknappen tager over, når Min side står i headeren (src/styles/min-side.css): 1280 dansk, 1420 engelsk
+  1421: { navn: '1421', width: 1421, height: 800 }, 1420: { navn: '1420', width: 1420, height: 800 },
+  1281: { navn: '1281', width: 1281, height: 800 },
 };
 const STD = ['1440', '375'];
-const BREDDE_ORDEN = ['1440', '1366', '1280', '1181', '375', '360', '320'];
+const BREDDE_ORDEN = ['1440', '1421', '1420', '1366', '1281', '1280', '1181', '375', '360', '320'];
 const NU = '2026-11-12T10:00:00.000Z';
 
 const TURNSTILE_STUB = `window.turnstile={_o:null,render:function(el,o){this._o=o;return 'w1'},execute:function(){var o=this._o;setTimeout(function(){o.callback('fake-token')},20)},reset:function(){},getResponse:function(){return 'fake-token'}};`;
@@ -84,8 +88,8 @@ for (const v of MAAL_VARIANTER) {
 s({ id: 'maal-udskrift', gruppe: `${P3}nr. 11 — "Mål og indretning" foldet ud (tre ordrer)`, titel: 'Udskrift (print-stylesheet, "Mål og indretning" lukket på skærmen) — også som PDF: maal-udskrift.pdf', server: 'u1', nu: MAAL_VARIANTER[0].nu,
   sti: `/ordre/#${tilstandsNoegle(MAAL_VARIANTER[0].id, 'uden_login')}`, noegle: tilstandsNoegle(MAAL_VARIANTER[0].id, 'uden_login'), print: true, pdf: 'maal-udskrift.pdf', efter: klar, bredder: ['1440'] });
 // nr. 14: headeren ved bredderne lige over menuknappens grænse (log ind, dansk og engelsk)
-s({ id: 'header-login', gruppe: `${P3}nr. 14 — headeren ved 1181, 1280, 1366 og 1440 px`, titel: 'Log ind (dansk)', server: 'u2', nu: NU, sti: '/', header: true, bredder: ['1440', '1366', '1280', '1181'], efter: (p) => vent(p, 'form[data-trin="email"]') });
-s({ id: 'header-login-en', gruppe: `${P3}nr. 14 — headeren ved 1181, 1280, 1366 og 1440 px`, titel: 'Log in (engelsk)', server: 'u2', nu: NU, sti: '/en/', header: true, bredder: ['1440', '1366', '1280', '1181'], efter: (p) => vent(p, 'form[data-trin="email"]') });
+s({ id: 'header-login', gruppe: `${P3}nr. 14 — headeren ved 1181–1440 px og menuknappens grænser`, titel: 'Log ind (dansk)', server: 'u2', nu: NU, sti: '/', header: true, bredder: ['1440', '1421', '1420', '1366', '1281', '1280', '1181'], efter: (p) => vent(p, 'form[data-trin="email"]') });
+s({ id: 'header-login-en', gruppe: `${P3}nr. 14 — headeren ved 1181–1440 px og menuknappens grænser`, titel: 'Log in (engelsk)', server: 'u2', nu: NU, sti: '/en/', header: true, bredder: ['1440', '1421', '1420', '1366', '1281', '1280', '1181'], efter: (p) => vent(p, 'form[data-trin="email"]') });
 // nr. 12, 13, 16: log ind og Min side på smalle telefoner
 s({ id: 'smal-login', gruppe: `${P3}nr. 12, 13 og 16 — log ind og Min side ved 320 og 360 px`, titel: 'Log ind', server: 'u2', nu: NU, sti: '/', bredder: ['360', '320'], efter: (p) => vent(p, 'form[data-trin="email"]') });
 s({ id: 'smal-login-fejl', gruppe: `${P3}nr. 12, 13 og 16 — log ind og Min side ved 320 og 360 px`, titel: 'Ugyldig e-mail: fejlen mellem feltet og knappen', server: 'u2', nu: NU, sti: '/', bredder: ['360', '320'],
@@ -179,6 +183,19 @@ s({ id: 'slettet', gruppe: `${U2}Min side`, titel: 'Kontoen er slettet (login.sl
 s({ id: '404-u1', gruppe: 'Øvrige (udgivelse 1 og 2)', titel: 'U1 · 404 (side.404, runde 4, 3)', server: 'u1', nu: NU, sti: '/findes-ikke/' });
 s({ id: '404', gruppe: 'Øvrige (udgivelse 1 og 2)', titel: 'U2 · 404 (side.404, runde 4, 3: "Min side" i headeren)', server: 'u2', nu: NU, sti: '/findes-ikke/' });
 
+// ---------- projektportalen (B2B, Fable 16-12-2026 + plan 2, K3) ----------
+// Udgivelse 2 (log ind og Min side). Eksemplerne og de fire pilotformer (test/fixtures.mjs PILOT_FORMER) ved 1440, 375, 360 og
+// 320 px; tom liste, ukendt projekt og broen nede. axe, vandret rulning og afskårne celler måles som på de andre skærme.
+const PP = 'Projektportalen · ';
+const PP_BREDDER = ['1440', '375', '360', '320'];
+s({ id: 'projekt-demo', gruppe: `${PP}Projektsiden`, titel: 'Eksemplet uden login (?nr=demo)', server: 'u2', nu: NU, sti: '/projekt/?nr=demo', efter: klar, bredder: PP_BREDDER });
+for (const p of [...EKSEMPLER, ...PILOT_FORMER]) {
+  s({ id: `projekt-${p.nr}`, gruppe: `${PP}Projektsiden`, titel: `${p.navn} (${p.nr})`, server: 'u2', nu: NU, sti: `/projekt/?nr=${p.nr}`, session: true, efter: klar, bredder: PP_BREDDER });
+}
+s({ id: 'projekt-ukendt', gruppe: `${PP}Projektsiden — fejl`, titel: 'Ukendt projekt (eller ikke jeres)', server: 'u2', nu: NU, sti: '/projekt/?nr=99999', session: true, efter: klar });
+s({ id: 'projekt-nede', gruppe: `${PP}Projektsiden — fejl`, titel: 'Broen nede: Prøv igen', server: 'u2', nu: NU, sti: '/projekt/?nr=26901', session: true, foer: (st) => { st.projekt = 'nede'; }, efter: klar });
+s({ id: 'min-side-b2b', gruppe: `${PP}Min side`, titel: 'Erhvervskunde: eksemplerne og de fire pilotformer', server: 'u2', nu: NU, sti: '/min-side/', session: true, foer: (st) => { st.minSide = 'b2b'; }, efter: klar, bredder: PP_BREDDER });
+
 // ---------- kør ----------
 mkdirSync(UD, { recursive: true });
 const tmp = mkdtempSync(path.join(tmpdir(), 'ni-konto-skaerm-'));
@@ -190,12 +207,14 @@ const browser = await chromium.launch();
 const resultat = [];
 
 // Hver skærm i sine bredder (standard 1440 og 375), bredeste først
-const KOERSLER = BREDDE_ORDEN.flatMap((navn) => SKAERME.filter((sk) => (sk.bredder ?? STD).includes(navn)).map((sk) => [BREDDE[navn], sk]));
+// KONTO_SKAERM_KUN=<regex på id> kører kun de skærme, der passer (fx "^(projekt|min-side-b2b)"), når man retter én flade
+const KUN = process.env.KONTO_SKAERM_KUN ? new RegExp(process.env.KONTO_SKAERM_KUN) : null;
+const KOERSLER = BREDDE_ORDEN.flatMap((navn) => SKAERME.filter((sk) => (!KUN || KUN.test(sk.id)) && (sk.bredder ?? STD).includes(navn)).map((sk) => [BREDDE[navn], sk]));
 const tilToppen = (p) => p.evaluate(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
 for (const [b, sk] of KOERSLER) {
   {
     const srv = servere[sk.server];
-    Object.assign(srv.tilstand, { session: sk.session ? { email: EMAIL, ny: false } : null, kontoAktiv: true, ordrestatusAktiv: true, minSide: 'fuld', refNr: 3, handlingFejler: false, forkerte: 0, kald: [] });
+    Object.assign(srv.tilstand, { session: sk.session ? { email: EMAIL, ny: false } : null, kontoAktiv: true, ordrestatusAktiv: true, minSide: 'fuld', projekt: 'ok', refNr: 3, handlingFejler: false, forkerte: 0, kald: [] });
     sk.foer?.(srv.tilstand);
     const ctx = await browser.newContext({ viewport: { width: b.width, height: b.height }, locale: 'da-DK', timezoneId: 'Europe/Copenhagen', javaScriptEnabled: !sk.udenJs });
     const net = [];

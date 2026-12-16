@@ -91,7 +91,7 @@ test('kunden ser kun tilbud@ og vores ene telefonnummer; "leverer", aldrig "Forv
 // erhvervskunder. De stammer ikke fra Fable runde 3/4 og sammenlignes ikke med dem — forbudslisten og sprogparret gælder.
 const B2B_OMSKREVET = new Set(['login.h1', 'login.lede', 'login.raekke1', 'login.raekke2', 'login.uden', 'login.note', 'login.noteLead',
   'konto.emailHjaelp', 'lukket', 'side.nede', 'login.emailHjaelp', 'login.fejlDoegn']);
-const B2B_NY = /^(projekt|rejse|fase|faseStatus|venter|trin|status|antal|punkter|mangler|dok|levering|rate|kontakt)\./;
+const B2B_NY = /^(?:(projekt|rejse|fase|faseStatus|venter|trin|status|antal|punkter|mangler|dok|levering|rate|kontakt)\.|ingen$|side\.henter$)/;
 const b2b = (k) => B2B_OMSKREVET.has(k) || B2B_NY.test(k);
 
 // ---------- ordret mod Fable runde 3 ----------

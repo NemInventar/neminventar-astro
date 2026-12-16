@@ -54,7 +54,7 @@ p.label{display:flex}
 .tb td{padding:15px 18px;border-top:1px solid var(--line);vertical-align:middle}
 .tb tbody th,.tb tfoot th{background:none;font-size:15px;font-weight:inherit;padding:15px 18px;border-top:1px solid var(--line);white-space:normal}
 .tb .n{text-align:right;white-space:nowrap}
-.tb td small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
+.tb td small,.tb tbody th small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
 .tb tr.tot td,.tb tr.tot th{font-weight:600;background:var(--soft)}
 .tb tr.sub td,.tb tr.sub th{color:var(--muted);font-size:14px;padding-top:9px;padding-bottom:9px}
 .tb tr.fold td{border-top:0;padding-top:0}
@@ -329,7 +329,14 @@ details.slet[open] summary::after{content:"–"}
 .tb table.forloeb tr.fase-r th{background:var(--soft);font-weight:600;font-size:14px;padding:9px 18px}
 .tb table.forloeb tr.fase-r th small{display:inline;margin-left:10px;color:var(--muted);font-weight:400;font-size:13px}
 .tb table.forloeb tr.trin-kommer td:first-child{color:var(--muted)}
-.tb table.projekter td.venter{font-weight:600;color:var(--warm-tekst)}
+.tb table.projekter .venter{font-weight:600;color:var(--warm-tekst)}
+/* "Hvor står vi" under overskriften (Fable plan 2, fejl 1): det, vi venter på fra kunden, først og fremhævet */
+.projekt .nu{margin-top:18px;font-size:17px;line-height:1.55;max-width:62ch}
+.projekt .nu b{color:var(--warm-tekst);font-weight:600}
+/* "Vi venter ikke på noget" er én linje, ikke en tom tabel (fejl 3) */
+.projekt .tom-linje{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--muted);font-size:15px}
+/* mens siden hentes: en linje, som en skærmlæser læser op (role=status), i stedet for en tom side (fejl 10) */
+.henter{padding:40px 0;color:var(--muted);font-size:15px}
 @media (max-width:900px){
   .rejse{grid-template-columns:repeat(3,minmax(0,1fr))}
   .rejse-fase,.rejse-fase:first-child,.rejse-fase:last-child{clip-path:none;border-radius:8px;padding:10px 14px}
@@ -339,7 +346,10 @@ details.slet[open] summary::after{content:"–"}
   /* tabellerne på projektsiden og projektlisten: én blok pr. række på telefon, uden kolonneoverskrifter */
   .projekt .tb thead,.tb table.projekter thead{display:none}
   .projekt .tb tr,.tb table.projekter tr{display:block;border-top:1px solid var(--line);padding:10px 0}
-  .projekt .tb td,.projekt .tb th,.tb table.projekter td{display:block;border:0;padding:2px 14px;text-align:left}
-  .projekt .tb td:empty{display:none}
+  .projekt .tb td,.projekt .tb th,.tb table.projekter td,.tb table.projekter th{display:block;border:0;padding:2px 14px;text-align:left}
+  .projekt .tb td:empty,.tb table.projekter td:empty{display:none}
   .projekt .tb tr.tom td,.tb table.projekter tr.tom td{padding:12px 14px}
+  /* kolonnens navn foran værdien, når kolonneoverskrifterne er skjult (fejl 7): data-label fra projekt-visning.mjs, CSP-sikkert */
+  .projekt .tb td[data-label]::before,.tb table.projekter td[data-label]::before{content:attr(data-label);display:inline-block;min-width:7.5em;margin-right:8px;color:var(--muted);font-size:13px}
+  .projekt .tb tbody th[scope="row"],.tb table.projekter tbody th[scope="row"]{font-weight:600}
 }

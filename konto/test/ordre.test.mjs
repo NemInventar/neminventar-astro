@@ -162,10 +162,10 @@ test('port 3 nr. 4: annulleret slutter med "Annulleret" og beløbet; uden tilbag
 test('port 3 nr. 6: ingen tomme felter i forløbet', () => {
   const tx = (nr, nu = TILSTANDE[nr - 1].nu) => tekstAf(renderOrdre({ ordre: ordreI(nr), visning: 'uden_login', udgivelse: 1, nu, designerUrl: DESIGNER }).html);
   assert.ok(tx(2).includes('Leveringsuge bekræftetIkke bekræftet endnu.'));
-  assert.ok(tx(11).includes('HentetPå Mågevej 73, st. tv., 2400 København NV, efter aftale.'));
+  assert.ok(tx(11).includes('HentetPå Mågevej 73, st., 2400 København NV, efter aftale.'));
   assert.ok(tx(12).includes('HentetRing på +45 42 42 26 84 og aftal et tidspunkt.'));
   assert.ok(tekstAf(renderOrdre({ ordre: ordreI('05a'), visning: 'uden_login', udgivelse: 1, nu: '2026-12-21T09:00:00.000Z', designerUrl: DESIGNER }).html)
-    .includes('HentetPå Mågevej 73, st. tv., 2400 København NV, efter aftale.'));
+    .includes('HentetPå Mågevej 73, st., 2400 København NV, efter aftale.'));
 });
 
 test('port 3 nr. 11: "Mål og indretning" for tre forskellige ordrer — designerens beskrivelse, åben i udskriften', () => {

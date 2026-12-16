@@ -14,7 +14,8 @@ import { miniatureUd } from '../src/app.js';
 import { rensMiniature, MINIATURE_MAKS } from '../src/regler.js';
 
 const MIN = 60_000;
-const fil = (sti) => readFileSync(fileURLToPath(new URL(sti, import.meta.url)), 'utf8');
+// CRLF → LF: en Windows-kopi af repoet (core.autocrlf) må ikke give andre svar end CI
+const fil = (sti) => readFileSync(fileURLToPath(new URL(sti, import.meta.url)), 'utf8').replace(/\r\n/g, '\n');
 
 // ---------- Turnstile (S10) ----------
 test('Turnstile fejler lukket: mangler nøgle, netværksfejl, forkert handling, forkert vært eller success=false', async () => {
@@ -438,11 +439,14 @@ test('filtrerProjekt: kun sidens felter — interne noter, beløb, kilder, ukend
   assert.deepEqual(p.rejse.map((r) => [r.k, r.status]), [['tilbud_sendt', 'naaet'], ['aftale', 'naaet'], ['farveproever', 'udgaar'],
     ['tegninger_godkendt', 'venter_paa_dig'], ['materialer', 'igang']]);
   assert.deepEqual(p.rejse[3], { k: 'tegninger_godkendt', status: 'venter_paa_dig', antal: { naaet: 510, i_alt: 771, enhed: 'stk' } });
+  assert.deepEqual(p.rejse[4], { k: 'materialer', status: 'igang', plan_slut: '2027-01-29' });
   assert.deepEqual(p.adresse, { postnr: '2860', by: 'Søborg' });
-  assert.deepEqual(p.venter, [{ id: 'tegninger', titel: 'Tegninger til godkendelse: 4 stk.', frist: null, dokument: null }]);
+  // kendte trin; teksten skriver siden selv (kun et punkt har sin egen), så en titel på et trin falder fra
+  assert.deepEqual(p.venter, [{ id: 'tegninger', trin: 'tegninger', antal: 4 }, { id: 'p9', trin: 'punkt', titel: 'Adgang til 2. sal', frist: '2027-01-08' }]);
   assert.deepEqual(p.punkter, [{ id: 1, titel: 'Farve på låger', hos: 'os', frist: '2027-01-05', status: 'aaben' }]);
   assert.deepEqual(p.dokumenter, [{ id: 'd1', slags: 'andet', titel: 'Tilbud', dato: '2026-01-19' }]);
-  assert.deepEqual(p.rater, [{ titel: 'Rate 1', forfald: '2026-11-21', status: 'faktureret' }, { titel: 'Rate 2', forfald: null, status: 'planlagt' }]);
+  assert.deepEqual(p.rater, [{ titel: 'Rate 1', forfald: '2026-11-21', status: 'faktureret' }, { titel: 'Rate 2', forfald: null, status: 'planlagt' },
+    { titel: 'Rate 3', forfald: null, status: 'betalt', betalt: '2026-06-02' }]);
   assert.deepEqual(p.kontakt, { navn: 'Milot Salihu', email: 'kontakt@neminventar.dk', telefon: '+45 42 42 26 84' });
   assert.deepEqual(filtrerProjekt(broProjekt({ kontakt: { navn: 'Milot', email: 'milot@gmail.com' } })).kontakt,
     { navn: 'Nem Inventar', email: 'tilbud@neminventar.dk', telefon: '+45 42 42 26 84' });
