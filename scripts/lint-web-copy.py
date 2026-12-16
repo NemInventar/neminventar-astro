@@ -175,8 +175,8 @@ def texts(row, fields):
                 elif isinstance(x, str) and f != "keywords": yield f"{f}[{i}]", synlig(x), False
 
 SOURCES = [
-    ("side", "v_web_landing_pages", "slug,kind,h1,lead,body,highlights,faq,seo_title,seo_description,images",
-     ["h1", "lead", "body", "highlights", "faq", "seo_title", "seo_description", "images"]),
+    ("side", "v_web_landing_pages", "slug,kind,h1,lead,body,highlights,faq,seo_title,seo_description,images,materiale_tekst",
+     ["h1", "lead", "body", "highlights", "faq", "seo_title", "seo_description", "images", "materiale_tekst"]),
     ("case", "v_web_cases", "slug,name,hero_tagline,web_summary,web_story,delivery_label,seo_title,seo_description,gallery,contractor_label,architect_label",
      ["name", "hero_tagline", "web_summary", "web_story", "delivery_label", "seo_title", "seo_description", "gallery", "contractor_label", "architect_label"]),
     ("produkt", "v_web_products", "slug,name,hero_tagline,intro,story,seo_title,seo_description",

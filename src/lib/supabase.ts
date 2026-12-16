@@ -99,6 +99,7 @@ export interface WebLanding {
   web_display_order: number | null;
   updated_at: string;
   designer_eksempler?: string[]; // id'er fra src/data/designer-eksempler.json; første = hovedknappen
+  materiale_tekst?: string | null; // blok 2 i skabelonen (Materialet): "## " overskrift, "### " mellemoverskrift, [link](/sti)
 }
 
 // Memoiseret: footeren henter listen på hver side under build.
