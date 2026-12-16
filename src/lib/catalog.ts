@@ -89,8 +89,8 @@ export const caseMeta = (c: WebCase, lang: 'da' | 'en' = 'da') => [
 
 export const imgLabel = (kind: string, lang: 'da' | 'en' = 'da') =>
   lang === 'en'
-    ? kind === 'foto' ? 'Photo from the delivery' : kind === 'tegning' ? 'Drawing' : kind === 'video' ? 'Video' : AI_TITEL.en
-    : kind === 'foto' ? 'Foto fra leverancen' : kind === 'tegning' ? 'Tegning' : kind === 'video' ? 'Video' : AI_TITEL.da;
+    ? kind === 'foto' ? 'Photo from the delivery' : kind === 'eksempelfoto' ? 'Photo' : kind === 'tegning' ? 'Drawing' : kind === 'video' ? 'Video' : AI_TITEL.en
+    : kind === 'foto' ? 'Foto fra leverancen' : kind === 'eksempelfoto' ? 'Foto' : kind === 'tegning' ? 'Tegning' : kind === 'video' ? 'Video' : AI_TITEL.da;
 
 // ---------- Visualiseringsmærket ----------
 // Alle visualiseringer er AI-renders. EU's AI-forordning art. 50(4) (gælder fra 2. august 2026) kræver en synlig, tydelig og
@@ -107,7 +107,7 @@ export const AI_MAERKE = {
 } as const;
 export const AI_TITEL = AI_MAERKE;
 export const AI_KORT = { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' } as const;
-export const erAi = (kind: string | null | undefined) => !['foto', 'tegning', 'video'].includes(kind ?? '');
+export const erAi = (kind: string | null | undefined) => !['foto', 'eksempelfoto', 'tegning', 'video'].includes(kind ?? '');
 // Et billede med tekst brændt ind (designerens -maerket-filer) vises som sin rene kopi (src/data/rene-billeder.json), så der kun
 // står ét mærke på billedet, og det er sitets eget med den fælles tekst.
 const RENE_KORT = RENE.rene as Record<string, string>;

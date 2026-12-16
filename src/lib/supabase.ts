@@ -67,11 +67,12 @@ export interface WebPartners {
 }
 
 // Billede med ærlig mærkning: 'foto' = fra leverancen, 'visualisering' = render/stand-in,
-// 'tegning' = udsnit af vores egne 3D-/værkstedstegninger, 'video' = mp4 i public/video (poster = stillbillede).
+// 'tegning' = udsnit af vores egne 3D-/værkstedstegninger, 'video' = mp4 i public/video (poster = stillbillede),
+// 'eksempelfoto' = et foto, der ikke er fra vores leverance (fx en materialeskade i en guide): mærket "Foto", aldrig AI.
 export interface WebImage {
   src: string; // Supabase-URL eller sti i public/ (fx '/billeder/morkhoj/01.jpg')
   alt: string;
-  kind: 'foto' | 'visualisering' | 'tegning' | 'video';
+  kind: 'foto' | 'eksempelfoto' | 'visualisering' | 'tegning' | 'video';
   caption?: string | null;
   poster?: string | null;
   eks?: string | null; // eksempel-id i src/data/designer-eksempler.json: billedet kan åbnes i designeren
