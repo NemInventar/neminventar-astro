@@ -6,6 +6,7 @@
 // side. De engelske guides har deres egen side (GuideI18nPage, /en/guides/).
 import Base from '../../layouts/Base.astro';
 import CallbackForm from '../CallbackForm.tsx';
+import ContactForm from '../ContactForm.tsx';
 import ProductCard from '../ProductCard.astro';
 import ProjectCard from '../ProjectCard.astro';
 import ProcessSteps from '../ProcessSteps.astro';
@@ -48,6 +49,12 @@ const LOCKERBEREGNER_SIDER = new Set([
   'lockers', 'hvad-koster-lockers', 'omklaedningsskabe', 'omklaedning', 'lockers-til-kontor',
   'lockers-til-hotel-spa-og-fitness', 'lockers-til-arkitekter',
 ]);
+// Landingssideskabelonen (16-12-2026, Joachim om /lockers): 1 top med boksen Klar til at snakke? · Hurtigt overslag? ·
+// Mere viden, 2 materialet (landing_web.materiale_tekst), 3 eksempler fra det enkle til det farverige, 4 kontaktformularen,
+// 5 projekter, 6 det, I skal vide (teksten), 7 spørgsmål, 8 se også + kontakt. Lockerberegneren, faktaboksen, knaprækken
+// og designer-eksemplerne som egen blok er taget ud. Kun dansk; sider tilføjes, når de har fået teksten til blok 2.
+const SKABELON_SIDER = new Set(['lockers']);
+const skabelon = !en && SKABELON_SIDER.has(daPage.slug);
 // hreflang: den engelske udgave (oversat, håndskrevet eller guide) og guidernes tyske udgave.
 const enSti = landingEnSti(daPage.slug);
 const sprog = [
@@ -127,8 +134,13 @@ const forrest: Billede[] = en ? [] : (((FORREST as unknown as Record<string, Omi
 // kopi (/billeder/designer-eksempler/<id>.jpg), så billedet får eksemplets pris og link. Andre billeder med tekst brændt ind
 // vises som deres rene kopi (renKopi). Siden sætter selv visualiseringsmærket på.
 const RENT = new Map(EKS.filter((e) => (e as { kilde?: string }).kilde).map((e) => [(e as { kilde?: string }).kilde!, `/billeder/designer-eksempler/${e.id}.jpg`]));
-const images: Billede[] = [...forrest, ...(page.images ?? []).filter((im) => im.kind !== 'video')]
-  .map((im) => (RENT.has(im.src) ? { ...im, src: RENT.get(im.src)! } : renKopi(im)));
+const rens = (im: Billede): Billede => (RENT.has(im.src) ? { ...im, src: RENT.get(im.src)! } : renKopi(im));
+const egne: Billede[] = (page.images ?? []).filter((im) => im.kind !== 'video').map(rens);
+const forrestRen: Billede[] = forrest.map(rens);
+// Skabelonen: sidens egne billeder først, så de simple skabe i naturtræ står øverst (Joachim 16-12-2026: "så folk ikke tror
+// vi kun laver de der unikke farverige"); rækkefølgen i landing_web.images går fra det enkle til det farverige. Annoncens
+// billeder kommer bagefter, og kommer man fra en annonce, skifter scriptet nederst hovedbilledet til annoncens.
+const images: Billede[] = skabelon ? [...egne, ...forrestRen] : [...forrestRen, ...egne];
 // Brødteksten deles ved mellemoverskrifterne: indledningen står åben, hvert afsnit foldes ud ved klik (teksten står stadig i HTML'en).
 const blokke: { h: string | null; afsnit: string[] }[] = [{ h: null, afsnit: [] }];
 for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
@@ -149,7 +161,11 @@ const medPris = (im: (typeof images)[number]) => {
   const id = im.src.match(/\/billeder\/designer-eksempler\/([a-z0-9-]+)\.jpg$/)?.[1];
   return !!(im.pris && im.href) || !!(id && (EKS_PRISER.priser as Record<string, unknown>)[id]);
 };
-const raekke = hero && !rolig ? [hero, ...andre.filter(medPris), ...andre.filter((im) => !medPris(im))].slice(0, 6) : [];
+// Skabelonen: de første egne billeder (også fotos fra leverancerne) og til sidst op til to af annoncens billeder.
+const nForrest = Math.min(2, forrestRen.length);
+const raekke = !hero || rolig ? []
+  : skabelon ? [...egne.slice(0, 6 - nForrest), ...forrestRen.slice(0, nForrest)]
+  : [hero, ...andre.filter(medPris), ...andre.filter((im) => !medPris(im))].slice(0, 6);
 const isSegment = page.kind === 'segment';
 // Bevar rækkefølgen fra tabellen — den er redaktionel.
 const pick = <X extends { slug: string }>(all: X[], slugs: string[]) =>
@@ -180,6 +196,20 @@ const kontaktHref = `${base}${kontaktMedEmne(lang, page.nav_label)}`;
 const eks = DESIGNER_URL ? (page.designer_eksempler ?? []).filter((id) => EKS.some((e) => e.id === id) && (!en || EKSEMPEL_EN[id])) : [];
 const eks0 = EKS.find((e) => e.id === eks[0]);
 const eLink = (e: Parameters<typeof eksempelLink>[0]) => designerSprog(eksempelLink(e), lang);
+// Skabelonens blok 2 (landing_web.materiale_tekst): "## " = overskriften (sidste ord i kursiv), "### " = mellemoverskrift,
+// et afsnit med kun et [link](/sti) = linket under teksten, resten er afsnit (links i dem som i brødteksten).
+type MatDel = { h2?: [string, string]; h3?: string; link?: { t: string; href: string }; p?: string };
+const materiale: MatDel[] = !skabelon ? [] : (page.materiale_tekst ?? '').split('\n\n').map((s) => s.trim()).filter(Boolean).map((s): MatDel => {
+  if (s.startsWith('## ')) { const t = s.slice(3).trim(); const i = t.lastIndexOf(' '); return { h2: i > 0 ? [t.slice(0, i), t.slice(i + 1)] : ['', t] }; }
+  if (s.startsWith('### ')) return { h3: s.slice(4).trim() };
+  const m = s.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)$/);
+  if (m) return { link: { t: m[1], href: m[2].startsWith('/') ? base + m[2].slice(1) : m[2] } };
+  return { p: s };
+});
+const matH2 = materiale.find((d) => d.h2)?.h2;
+// Boksen i toppen: overslaget i designeren (sidens første eksempel) og ressourcerne på sidens første produkttype.
+const overslagHref = eks0 ? eLink(eks0) : DESIGNER_URL || null;
+const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].slug)}#ressourcer` : null;
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
 // Knappen og eksemplets pris under hovedbilledet følger med, når man skifter billede.
@@ -217,7 +247,12 @@ const fraEksempel = (e: (typeof EKS)[number]): Kort => {
 };
 const ikkeFoto = images.filter((im) => im.kind !== 'foto' && !(eksAf(im) && eks.includes(eksAf(im)!.id)));
 const annonce = (im: Billede) => !!(im.pris && im.href);
-const baand: Kort[] = isGuide || rolig ? [] : [
+// Skabelonen: "Fra det enkle til det farverige" i sidens egen rækkefølge, så designer-eksemplerne og annoncens billeder.
+const baand: Kort[] = isGuide || rolig ? [] : skabelon ? [
+  ...ikkeFoto.filter((im) => !annonce(im)).map(fraBillede),
+  ...eksIBaand.map(fraEksempel),
+  ...ikkeFoto.filter(annonce).map(fraBillede),
+] : [
   ...ikkeFoto.filter(annonce).map(fraBillede),
   ...ikkeFoto.filter((im) => !annonce(im) && eksAf(im)?.pris).map(fraBillede),
   ...eksIBaand.map(fraEksempel),
@@ -363,7 +398,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
                   data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined}
                   data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
-                  data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt}>
+                  data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={skabelon && forrestRen.includes(im) ? '1' : undefined}>
                   <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
@@ -375,6 +410,19 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.kicker && <span class="kicker">{page.kicker}</span>}
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
+          {skabelon ? (
+            // Skabelonens boks i stedet for knaprækken og faktaboksen: tre veje til en snak, overslaget og mere viden.
+            <div class="lp-ref">
+              <div class="lp-ref-h">Klar til at snakke?</div>
+              <CallbackForm client:load raekke={{ titel: 'Bestil et opkald', tekst: 'Vi ringer jer op →' }} />
+              <a href="tel:+4542422684"><b>Ring</b><span>+45 42 42 26 84 →</span></a>
+              <a href="#kontaktformular"><b>Kontaktformular</b><span>{T.svar.replace(/\.$/, '')} ↓</span></a>
+              {overslagHref && <div class="lp-ref-h">Hurtigt overslag?</div>}
+              {overslagHref && <a href={overslagHref} data-eks={eks0?.id} data-produkt={eks0?.produkt} data-side={sideNavn}><b>Åbn vores 3D-designer</b><span>Byg væggen og se prisen med det samme →</span></a>}
+              {ressourcerHref && <div class="lp-ref-h">Mere viden</div>}
+              {ressourcerHref && <a href={ressourcerHref}><b>Ressourcer</b><span>Beskrivelsestekst, IFC, materialeguide og vedligehold →</span></a>}
+            </div>
+          ) : (<>
           <div class="detail-cta">
             <a href={kontaktHref} class="btn btn-primary">{T.send} <span class="arr">→</span></a>
             {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
@@ -387,15 +435,33 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               {page.highlights.map((h) => (<div><dt>{h.k}</dt><dd>{faktum(h.v).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</dd></div>))}
             </dl>
           )}
+          </>)}
         </div>
       </div>
 
       {rolig && <Vaerktoejskasse lang={lang} />}
 
+      {skabelon && matH2 && (
+        // Skabelonens blok 2: hvorfor materialet, og hvordan overfladen ændrer udtrykket. Leder over i eksemplerne.
+        <div class="lp-mat">
+          <div>
+            <span class="label">Materialet</span>
+            <h2>{matH2[0]} <em>{matH2[1]}</em></h2>
+          </div>
+          <div class="lp-mat-tekst">
+            {materiale.filter((d) => !d.h2).map((d) => d.h3 ? <h3>{d.h3}</h3>
+              : d.link ? <a class="ulink" href={d.link.href}>{d.link.t} →</a>
+              : <p>{segs(d.p!).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
+          </div>
+        </div>
+      )}
+
       {baand.length > 1 && (
         <div class="lp-baand">
           <div class="lp-baand-top">
-            <h2 class="lp-baand-h">{T.baand}</h2>
+            {skabelon
+              ? <div><span class="label">{T.baand}</span><h2 class="lp-baand-h">Fra det enkle til det <em>farverige.</em></h2></div>
+              : <h2 class="lp-baand-h">{T.baand}</h2>}
             {alleHref && <a class="lp-baand-alle" href={alleHref}>{T.seAlleLockers} <span aria-hidden="true">→</span></a>}
             <div class="lp-baand-pil">
               <button type="button" data-pil="-1" aria-label={T.forrige}>←</button>
@@ -481,9 +547,37 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
-  {!en && LOCKERBEREGNER_SIDER.has(daPage.slug) && <Lockerberegner />}
+  {!en && !skabelon && LOCKERBEREGNER_SIDER.has(daPage.slug) && <Lockerberegner />}
 
-  {eks.length > 0 && (
+  {skabelon && (
+    // Skabelonens blok 4: kontaktformularen på siden (samme formular og trin som /kontakt), emnet står i beskeden.
+    // Boksen i toppen ("Kontaktformular") og den mørke blok nederst ("Til formularen") fører hertil.
+    <section class="sec lp-kontakt" id="kontaktformular"><div class="wrap">
+      <div class="lp-kontakt-grid">
+        <div class="lp-kf">
+          <span class="label">Kontakt</span>
+          <h2>Lad os tale om jeres <em>projekt.</em></h2>
+          <p class="lp-kf-sub">Send os gerne tegninger eller hele udbuddet.</p>
+          <ContactForm client:visible besked={`Vedr. ${page.nav_label}`} />
+        </div>
+        <aside class="contact-info lp-kf-info">
+          <a href="tel:+4542422684" class="contact-tel">+45 42 42 26 84</a>
+          <CallbackForm client:visible label="Hellere tale sammen? Bestil et opkald" />
+          <div class="ksteps">
+            <div class="step"><span class="sn">1</span><div><b>Vi læser materialet</b><p>Mål, tegninger, beskrivelse eller tilbudsliste, vedhæftet her eller som invitation til udbuddet i <a href="https://www.dalux.com/da/" target="_blank" rel="noopener">Dalux</a> eller <a href="https://ibinder.com/da/" target="_blank" rel="noopener">iBinder</a>. Vi stiller de spørgsmål, der skal afklares før prisen.</p></div></div>
+            <div class="step"><span class="sn">2</span><div><b>Tegning og pris</b><p>I får jeres løsning i 3D og en pris, I kan holde op mod udbuddet eller budgettet. Arkitekten kan få 3D-modellen som IFC.</p></div></div>
+            <div class="step"><span class="sn">3</span><div><b>Vi bygger og leverer</b><p>I vores egenproduktion, leveret efter byggepladsens tidsplan, typisk 8–12 uger fra ordre.</p></div></div>
+          </div>
+          <div class="lines">
+            <span class="k">Salg og tilbud</span>
+            <a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a>
+          </div>
+        </aside>
+      </div>
+    </div></section>
+  )}
+
+  {eks.length > 0 && !skabelon && (
     <section class="sec" id="designer"><div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -497,8 +591,11 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
-  {!isGuide && paragraphs.length > 0 && (
+  {(() => {
+  // Skabelonen viser projekterne før teksten ("Har de gjort det før?" før "Hvad skal vi tage stilling til?").
+  const tekst = !isGuide && paragraphs.length > 0 && (
     <section class="sec lp-tekst"><div class="wrap">
+      {skabelon && <span class="label lp-tekst-label">Det, I skal vide</span>}
       <div class="prose lp-prose">
         {(() => {
           const afsnit = (para: string) => {
@@ -516,9 +613,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         })()}
       </div>
     </div></section>
-  )}
-
-  {relCases.length > 0 && (
+  );
+  const projekter = relCases.length > 0 && (
     <section class="sec" id="projekter"><div class="wrap">
       <div class="sec-head rv">
         <div>
@@ -532,7 +628,9 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         {relCases.map((c) => <ProjectCard c={c} compact={caseCols === 3} lang={lang} />)}
       </div>
     </div></section>
-  )}
+  );
+  return skabelon ? [projekter, tekst] : [tekst, projekter];
+  })()}
 
   {relProducts.length > 0 && (
     <section class="sec inv" id="katalog"><div class="wrap">
@@ -592,7 +690,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
-  <ContactCta subject={page.nav_label} lang={lang} />
+  <ContactCta subject={page.nav_label} lang={lang} variant={skabelon ? 'formular' : 'short'} />
 
   <Lysboks lang={lang} />
 
@@ -638,6 +736,11 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       }
       thumbs.forEach((x) => { x.classList.toggle('active', x === t); x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
     }));
+    // Skabelonen viser de simple skabe først. Kommer man fra en annonce (klik-id eller betalt utm), står annoncens billede
+    // stadig først, så klikket lander på det, man trykkede på.
+    if (/[?&](gclid|gbraid|wbraid|fbclid|msclkid)=|[?&]utm_medium=(cpc|ppc|paid)/i.test(location.search)) {
+      document.querySelector<HTMLButtonElement>('.lp-thumbs .thumb[data-forrest]')?.click();
+    }
 
     // Båndet: pilene scroller ét skærmfuldt kort ad gangen; ved enderne bliver pilen grå.
     document.querySelectorAll<HTMLElement>('.lp-baand').forEach((b) => {
@@ -759,5 +862,34 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-sek[open] summary::after{content:"–"}
     .lp-sek summary .lp-h2{margin:0;font-size:clamp(19px,1.8vw,23px)}
     .lp-sek[open] summary{margin-bottom:14px}
+    /* Landingssideskabelonen (SKABELON_SIDER). Boksen i toppen: tre afsnit med én række pr. vej. */
+    .lp-ref{border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:28px;overflow:hidden}
+    .lp-ref-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);padding:10px 16px 4px}
+    .lp-ref > a, .lp-ref :global(.lp-ref-raekke){display:grid;grid-template-columns:auto 1fr;gap:16px;width:100%;padding:10px 16px;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+    .lp-ref > a span, .lp-ref :global(.lp-ref-raekke span){color:var(--muted);text-align:right}
+    .lp-ref > a:hover, .lp-ref :global(.lp-ref-raekke:hover){background:var(--soft)}
+    .lp-ref > a + .lp-ref-h{border-top:1px solid var(--line);padding-top:12px}
+    .lp-ref :global(.callback-form){border-top:1px solid var(--line);border-radius:0;box-shadow:none}
+    @media(max-width:1020px){.pd .detail-body > .lp-ref{order:2;align-self:stretch;margin-top:20px}}
+    @media(max-width:520px){.lp-ref > a, .lp-ref :global(.lp-ref-raekke){grid-template-columns:1fr;gap:2px}.lp-ref > a span, .lp-ref :global(.lp-ref-raekke span){text-align:left;font-size:14px}}
+    /* Blok 2: materialet */
+    .lp-mat{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
+    .lp-mat h2{font-size:clamp(28px,3vw,42px)}
+    .lp-mat-tekst{max-width:680px}
+    .lp-mat-tekst p{color:var(--ink-soft, #3d382f);margin:12px 0 0;font-size:17px;line-height:1.65}
+    .lp-mat-tekst p:first-child{margin-top:0}
+    .lp-mat-tekst p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+    .lp-mat-tekst h3{font-size:21px;margin:28px 0 0}
+    .lp-mat-tekst .ulink{display:inline-block;margin-top:18px}
+    @media(max-width:900px){.lp-mat{grid-template-columns:1fr;gap:18px;margin-top:44px;padding-top:40px}}
+    .lp-baand-top .label{margin-bottom:6px}
+    /* Blok 4: kontaktformularen */
+    .lp-kontakt{border-top:1px solid var(--line)}
+    .lp-kontakt-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
+    .lp-kf h2{font-size:clamp(28px,3vw,42px)}
+    .lp-kf-sub{color:var(--muted);font-size:18px;margin:10px 0 22px}
+    .lp-kf-info .contact-tel{margin-top:0}
+    @media(max-width:900px){.lp-kontakt-grid{grid-template-columns:1fr;gap:32px}}
+    .lp-tekst-label{display:block;margin-bottom:14px}
   </style>
 </Base>

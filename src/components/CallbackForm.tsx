@@ -16,7 +16,8 @@ import { formularFetch } from '../lib/api';
 type Status = 'idle' | 'sending' | 'ok' | 'error';
 
 // lang: den engelske forsides "Send os materialet" (06-11-2026). Leadet og Milots besked er de samme.
-interface Props { defaultOpen?: boolean; label?: string; lang?: 'da' | 'en' }
+// raekke: knappen vises som en række i landingssidens boks "Klar til at snakke?" (titel + forklaring) i stedet for en knap.
+interface Props { defaultOpen?: boolean; label?: string; lang?: 'da' | 'en'; raekke?: { titel: string; tekst: string } }
 
 const TEKST = {
   da: { mangler: 'Skriv dit navn og et telefonnummer, så ringer vi dig op.', fejl: 'Det lykkedes ikke at sende. Ring til os på +45 42 42 26 84.',
@@ -32,7 +33,7 @@ const TEKST = {
 };
 const POLITIK = { da: 'privatlivspolitik', en: 'en/privacy/' };
 
-export default function CallbackForm({ defaultOpen = false, label, lang = 'da' }: Props) {
+export default function CallbackForm({ defaultOpen = false, label, lang = 'da', raekke }: Props) {
   const t = TEKST[lang];
   label ??= t.titel;
   const [open, setOpen] = useState(defaultOpen);
@@ -74,6 +75,11 @@ export default function CallbackForm({ defaultOpen = false, label, lang = 'da' }
   }
 
   if (!open) {
+    if (raekke) return (
+      <button type="button" className="lp-ref-raekke" onClick={() => setOpen(true)}>
+        <b>{raekke.titel}</b><span>{raekke.tekst}</span>
+      </button>
+    );
     return (
       <button type="button" className="btn btn-ghost" onClick={() => setOpen(true)}>
         {label}

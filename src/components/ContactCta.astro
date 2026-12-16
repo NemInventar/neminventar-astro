@@ -4,8 +4,10 @@
 // Under knapperne står en grund til at sende nu (12-12-2026, lead magnet-planen nr. 4): svartid og leveringstid, begge
 // med kilde (forsiden, om-virksomheden: 60-80 dage fra vundet til levering). Ingen kunstig knaphed. Forsidens kort har
 // leveringstiden i forvejen, så linjen står kun i den korte udgave og på engelsk.
+// `formular` (landingssideskabelonen, 16-12-2026): siden har selv kontaktformularen (#kontaktformular), så blokken har
+// samme overskrift som formularen, og knappen fører op til den i stedet for til /kontakt.
 import { PHONE, PHONE_TEL } from '../lib/contact';
-interface Props { variant?: 'full' | 'short'; subject?: string; lang?: 'da' | 'en' }
+interface Props { variant?: 'full' | 'short' | 'formular'; subject?: string; lang?: 'da' | 'en' }
 const { variant = 'short', subject, lang = 'da' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 // "Send udbud" og "Send mål" åbner den samme formular på hvert sit spor (?spor=, læses af ContactForm) og lander på
@@ -31,6 +33,25 @@ const maal = medSpor('kontakt', 'skitse');
     <div class="clines rv">
       <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
       <span>Nem Inventar ApS · Mågevej 73, st. · 2400 Copenhagen NV · Denmark · VAT DK45085473</span>
+    </div>
+  </div></section>
+) : variant === 'formular' ? (
+  <section class="sec sec-dark" id="kontakt"><div class="wrap">
+    <div class="sec-head rv" style="align-items:flex-start">
+      <div>
+        <span class="label">Kontakt</span>
+        <h2>Lad os tale om jeres <em>projekt.</em></h2>
+        <p class="lede">Send os gerne tegninger eller hele udbuddet.</p>
+      </div>
+    </div>
+    <div class="cta2-actions rv">
+      <a href="#kontaktformular" class="btn btn-light">Til formularen <span class="arr">↑</span></a>
+      <a href={`tel:${PHONE_TEL}`} class="btn btn-dark-ghost">{PHONE}</a>
+    </div>
+    <p class="cta2-grund rv">Vi besvarer mails inden for en arbejdsdag. Der går typisk 8–12 uger fra ordre til levering.</p>
+    <div class="clines rv">
+      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
+      <span>Generelle henvendelser: <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a></span>
     </div>
   </div></section>
 ) : (
