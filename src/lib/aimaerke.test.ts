@@ -13,9 +13,10 @@ const AI_MAERKE = obj('AI_MAERKE');
 const AI_KORT = obj('AI_KORT');
 const erAi = new Function(`return (kind) => ${cat.match(/export const erAi = \(kind[^)]*\) => ([^;]+);/)![1].replace(/ as const/, '')}`)() as (k?: string | null) => boolean;
 
-test('erAi: kun visualiseringer; foto, tegning og video er det ikke', () => {
+test('erAi: kun visualiseringer; foto, eksempelfoto, tegning og video er det ikke', () => {
   assert.equal(erAi('visualisering'), true);
   assert.equal(erAi('foto'), false);
+  assert.equal(erAi('eksempelfoto'), false);
   assert.equal(erAi('tegning'), false);
   assert.equal(erAi('video'), false);
 });
@@ -103,4 +104,11 @@ test('den store "Visualisering"-boks er væk: ingen side skriver teksten som pta
     assert.doesNotMatch(k, /'Visualisering'|'Visualisation'|3D visualisation<\/b>|'3D-visualisering'/, f);
   }
   assert.doesNotMatch(kilde('./catalog.ts').replace(/\/\/.*$/gm, ''), /: '3D-visualisering'|: '3D visualisation'/);
+});
+
+test('eksempelfoto: mærket "Foto"/"Photo", aldrig "fra leverancen", og guidens fotos ligger i public/billeder', () => {
+  assert.match(cat, /kind === 'eksempelfoto' \? 'Foto' :/);
+  assert.match(cat, /kind === 'eksempelfoto' \? 'Photo' :/);
+  for (const f of ['laminat-sluppet-spaanplade-bar', 'baenk-laminat-hjoerner-slaaet-af', 'skabe-og-baenke-laminat-garderobe', 'hjoerne-afslag-laminat'])
+    assert.ok(existsSync(new URL(`../../public/billeder/laminat-paa-spaanplade/${f}.jpg`, import.meta.url)), f);
 });
