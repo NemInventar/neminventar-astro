@@ -606,7 +606,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   // Skabelonen viser projekterne før teksten ("Har de gjort det før?" før "Hvad skal vi tage stilling til?").
   const tekst = !isGuide && paragraphs.length > 0 && (
     <section class="sec lp-tekst"><div class="wrap">
-      {skabelon && <span class="label lp-tekst-label">Det, I skal vide</span>}
+      {skabelon && <span class="label lp-tekst-label">Godt at vide</span>}
       <div class="prose lp-prose">
         {(() => {
           const afsnit = (para: string) => {

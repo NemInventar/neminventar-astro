@@ -1,7 +1,7 @@
 {
   "_om": "Billedkort til stederne øverst på en landingsside (Milot 13-12-2026: siderne var svære at finde, fordi man kun kunne komme til dem via tekstlinks). Nøglen er sidens slug. Hvert kort åbner sin side, og titlen er den sides nav_label. En side, der står her, står ikke også under 'Se også'. Billederne er dem, Milot valgte til siderne i designforslag-runden lockers-2026-11. kind styrer AI-mærket.",
   "lockers": {
-    "da": { "label": "Efter sted", "h": ["Find lockers til", "jeres sted."], "lede": "Designs, priser og projekter for den type sted, I bygger til." },
+    "da": { "label": "Efter bygning", "h": ["Hvor skal lockerne", "stå?"], "lede": "Hver side viser eksempler, priser og projekter fra den slags byggeri." },
     "en": { "label": "By building", "h": ["Find lockers for", "your building."], "lede": "Designs, prices and projects for the kind of building you are fitting out." },
     "kort": [
       { "slug": "lockers-til-kontor", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/_model-ab/2026-12-12/9bbf66ed-64d6-475c-836b-27881626198f_gemini-nano-banana-3_fix-lockers-B20_1797090096995.jpg", "da": "Personaleskabe, flexpladser og lounge", "en": "Staff lockers, hot desks and lounges" },
