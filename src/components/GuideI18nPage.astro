@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import ContactCta from './ContactCta.astro';
 import { cdn } from '../lib/img';
 import { imgLabel, erAi, renKopi } from '../lib/catalog';
+import { placerBilleder, talKolonner } from '../lib/guide-billeder';
 import AiMaerke from './AiMaerke.astro';
 import { GUIDE_DIR, guidePath, translationsOf, localHref, type GuideI18n, type GuideLang } from '../lib/guides-i18n';
 import type { WebLanding } from '../lib/supabase';
@@ -53,11 +54,14 @@ const tabel = (s: string) => {
   const linjer = s.split('\n').map((l) => l.trim());
   if (linjer.length < 2 || !linjer.every((l) => l.length > 1 && l.startsWith('|') && l.endsWith('|'))) return null;
   const rk = linjer.filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map((l) => l.slice(1, -1).split('|').map((c) => c.trim()));
-  return { hoved: rk[0], rk: rk.slice(1) };
+  return { hoved: rk[0], rk: rk.slice(1), tal: talKolonner(rk.slice(1)) };
 };
 const overskrift = (s: string) => (s.startsWith('## ') ? plain(s.slice(3).trim()) : null);
 const images = page.images.filter((im) => im.kind !== 'video').map(renKopi);
 const hero = images[0];
+// Billederne står i teksten ved det afsnit, de viser: efter det danske afsnit med samme nummer (lib/guide-billeder.ts).
+const daBody = daPages.find((p) => p.slug === page.da_slug)?.body ?? '';
+const iTeksten = placerBilleder(paragraphs, images.slice(1), daBody.split('\n\n').filter(Boolean));
 
 // Relaterede sider: oversat guide, hvis den findes, ellers den danske side med danske ord og en note.
 const related = page.related_slugs.flatMap((s) => {
@@ -129,16 +133,31 @@ const jsonLd = [
     )}
     <div class="guide-aside">
       <div class="prose lp-prose rv">
-        {paragraphs.map((para) => {
+        {paragraphs.map((para, i) => {
           const h = overskrift(para);
-          if (h) return <h2 class="lp-h2">{h}</h2>;
-          const t = tabel(para);
-          return t ? (
-            <div class="lp-tabel"><table>
-              <thead><tr>{t.hoved.map((c) => <th>{c}</th>)}</tr></thead>
-              <tbody>{t.rk.map((r) => <tr>{r.map((c) => <td>{segs(c).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
-            </table></div>
-          ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>;
+          const t = h ? null : tabel(para);
+          const figs = iTeksten.get(i);
+          return (<>
+            {h ? <h2 class="lp-h2">{h}</h2> : t ? (
+              <div class="lp-tabel"><table>
+                <thead><tr>{t.hoved.map((c, j) => <th class={t.tal[j] ? 'n' : undefined}>{c}</th>)}</tr></thead>
+                <tbody>{t.rk.map((r) => <tr>{r.map((c, j) => <td class={t.tal[j] ? 'n' : undefined}>{segs(c).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
+              </table></div>
+            ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>}
+            {figs && (
+              <div class={`guide-figs n${figs.length === 1 ? 1 : figs.length % 3 === 0 ? 3 : 2}`}>
+                {figs.map((im) => (
+                  <figure class="rfig" style="cursor:default">
+                    <span class={`rfig-ph${im.kind === 'tegning' ? ' contain' : ''}`}>
+                      <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 680px) 50vw, 340px" alt={im.alt} loading="lazy" decoding="async" />
+                      {erAi(im.kind) && <AiMaerke lang={lang} />}
+                    </span>
+                    {(!erAi(im.kind) || im.caption) && <figcaption><span>{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}</span></figcaption>}
+                  </figure>
+                ))}
+              </div>
+            )}
+          </>);
         })}
       </div>
       <aside class="guide-cta rv">
@@ -150,17 +169,6 @@ const jsonLd = [
         </div>
       </aside>
     </div>
-    {images.length > 1 && (
-      <div class="cd-gallery rv" style="margin-top:48px">
-        {images.slice(1).map((im) => (
-          <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} style="cursor:default">
-            <img src={cdn(im.src, 800)} alt={im.alt} loading="lazy" decoding="async" />
-            {erAi(im.kind) && <AiMaerke lang={lang} />}
-            {(!erAi(im.kind) || im.caption) && <figcaption class="img-tag">{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}</figcaption>}
-          </figure>
-        ))}
-      </div>
-    )}
   </div></section>
 
   {page.faq.length > 0 && (
