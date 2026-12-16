@@ -33,9 +33,10 @@ Broen `konto-bro`: `projekter_for_email {email}` og `projekt_for_email {email, n
 
 ERP-funktionen `fn_konto_projekt_data(email, nr)` (ni-apps `sql/2026-12-16-projektportal-01-adgang.sql`) giver rådata uden beløb og interne noter, kun for en e-mail i `kunde_adgang`. Broen (ni-apps `supabase/functions/konto-bro/projekt.js`) laver formen:
 
-- Tilbud sendt / aftale: første `sent_at` og accepteret tilbud (`contract_date` går forud). Aldrig "venter på jer" på aftalen.
+- Tilbud sendt / aftale: første `sent_at` på et tilbud, også et der siden er arkiveret (sql 02), og accepteret tilbud (`contract_date` går forud, men aldrig en dato før tilbuddet). Aldrig "venter på jer" på aftalen.
 - Trin 3–6 udgår (status `udgaar`, vises ikke), til `kunde_trin` findes.
 - Afklaret → afleveret: milepælene i `v_family_milestone` (stk nået af stk i alt). `i_ferizaj` hedder trinnet "materialer". `slut_qc` vises ikke.
+- Sager uden milepæle pr. enhed (alle andre end Mørkhøj og Gregors garderobe): faseniveau fra `tidsplan_faser`. En fase, der er slut, er nået uden dato (planen er ikke en kendsgerning); i fasen nu er kun dens første trin i gang; afleveret sættes aldrig af planen. Planen skal holdes ajour, ellers ser kunden planen, ikke virkeligheden.
 - Tegninger klar, men ikke godkendt = "venter på jer" + en linje i "Vi venter på jer" (frist: `drawing_approval_deadline`).
 - Planlagt dato: slutdatoen i `tidsplan_faser` for trinnets fase, kun fra i dag og frem.
 - Betalingsplan: `project_milestones` uden beløb og annullerede. En titel, der ikke består ordvagten, bliver "Rate n".
@@ -45,7 +46,8 @@ ERP-funktionen `fn_konto_projekt_data(email, nr)` (ni-apps `sql/2026-12-16-proje
 
 ## 6. Næste skiver
 
-1. ~~Rigtige data, læs~~ (16-12-2026): `kunde_adgang` + `fn_konto_projekt_data`, broen i `konto-bro-staging`, Worker-ruterne bag `PROJEKT_AKTIV` (true på staging, false i produktionen). Pilot: js@ på Mørkhøj og Gregors garderobe.
+1. ~~Rigtige data, læs~~ (16-12-2026): `kunde_adgang` + `fn_konto_projekt_data`, broen i `konto-bro-staging`, Worker-ruterne bag `PROJEKT_AKTIV` (true på staging, false i produktionen). Pilot: js@ på Mørkhøj, Gregors garderobe, Neat Nordic og JSP vindueskarme (Joachim: Mørkhøj er ikke nødvendigvis den bedste case — "en af de nye"). Broen udrulles til staging med Supabase MCP indtil videre (Joachim 16-12: GitHub-hemmelighederne til min-side-staging.yml er tomme).
+   - Venter (Joachim 16-12: kan vente): "Hvor er jeres ting" — lastbilerne til Danmark har ingen sag koblet på (`projekter` tom), så leveringslisten er tom.
 2. Kundetrin: `kunde_trin` + indtastning i ERP for trin 3–6, og "hos kunden" på afklaringspunkter.
 3. Dokumenter: kortlivede links; 3D-kundesiden som dokument.
 4. Første rigtige kunde: `PROJEKT_AKTIV=true`, én sag, én kontakt.
