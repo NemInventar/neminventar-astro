@@ -56,7 +56,12 @@ const LOCKERBEREGNER_SIDER = new Set([
 // og designer-eksemplerne som egen blok er taget ud. Kun dansk. Blok 2 er den fælles tekst (app_config web_materiale_tekst,
 // sat ind af v_web_landing_pages), medmindre siden har sin egen. En side tilføjes, når teksten er læst igennem for
 // sætninger, der peger på blokke, der flytter, og gentagelser af materialeblokken (skill kundetekst-tjek).
-const SKABELON_SIDER = new Set(['lockers', 'omklaedningsskabe']);
+const SKABELON_SIDER = new Set([
+  'lockers', 'omklaedningsskabe',
+  // hold C 16-12-2026
+  'inventar-til-skoler', 'inventar-til-daginstitutioner', 'inventar-til-idraetshaller',
+  'inventar-til-klubhuse-og-foreningshuse', 'inventar-til-faglokaler', 'inventar-ved-renovering',
+]);
 const skabelon = !en && SKABELON_SIDER.has(daPage.slug);
 // hreflang: den engelske udgave (oversat, håndskrevet eller guide) og guidernes tyske udgave.
 const enSti = landingEnSti(daPage.slug);
