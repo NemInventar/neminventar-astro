@@ -26,6 +26,7 @@ import { cdn } from '../../lib/img';
 import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi, renKopi } from '../../lib/catalog';
 import AiMaerke from '../AiMaerke.astro';
 import { translationsOf } from '../../lib/guides-i18n';
+import { placerBilleder, talKolonner } from '../../lib/guide-billeder';
 import { side, kontaktMedEmne, designerSprog } from '../../lib/stier';
 import {
   landingPaaEngelsk, sagerPaaEngelsk, produkterPaaEngelsk, landingHref, landingEnSti, typeHref, harTypeEn, harSagEn,
@@ -118,7 +119,7 @@ const tabel = (s: string) => {
   const linjer = s.split('\n').map((l) => l.trim());
   if (linjer.length < 2 || !linjer.every((l) => l.length > 1 && l.startsWith('|') && l.endsWith('|'))) return null;
   const rk = linjer.filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map((l) => l.slice(1, -1).split('|').map((c) => c.trim()));
-  return { hoved: rk[0], rk: rk.slice(1) };
+  return { hoved: rk[0], rk: rk.slice(1), tal: talKolonner(rk.slice(1)) };
 };
 // Mellemoverskrifter i brødtekst: et afsnit, der starter med "## ", bliver en h2 (Joachim 20-10-2026: lange sider skal kunne
 // deles op, så læseren og AI-motorerne kan finde afsnittet om fx materialer eller låger).
@@ -150,6 +151,11 @@ for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
 const videos = (page.images ?? []).filter((im) => im.kind === 'video');
 const hero = images[0];
 const isGuide = page.kind === 'guide';
+// Guidens billeder står i teksten ved det afsnit, de viser (images[].afsnit), ikke i et galleri nederst.
+// Den engelske udgave placerer efter det danske afsnit med samme nummer (lib/guide-billeder.ts).
+const iTeksten = isGuide
+  ? placerBilleder(paragraphs, images.slice(1), en ? (daPage.body ?? '').split('\n\n').filter(Boolean) : undefined)
+  : new Map<number, Billede[]>();
 // Arkitektsiden: værktøjskassen under toppen og det rolige galleri (billedtekst under billedet)
 const rolig = daPage.slug === 'inventar-til-arkitekter';
 // De 6 små billeder under hovedbilledet: hovedbilledet først, så billeder med pris, så resten. Fotos fra leverancerne
@@ -335,16 +341,32 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       )}
       <div class="guide-aside">
         <div class="prose lp-prose rv">
-          {paragraphs.map((para) => {
+          {paragraphs.map((para, i) => {
             const h = overskrift(para);
-            if (h) return <h2 class="lp-h2">{h}</h2>;
-            const t = tabel(para);
-            return t ? (
-              <div class="lp-tabel"><table>
-                <thead><tr>{t.hoved.map((c) => <th>{c}</th>)}</tr></thead>
-                <tbody>{t.rk.map((r) => <tr>{r.map((c) => <td>{segs(c).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
-              </table></div>
-            ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>;
+            const t = h ? null : tabel(para);
+            const figs = iTeksten.get(i);
+            return (<>
+              {h ? <h2 class="lp-h2">{h}</h2> : t ? (
+                <div class="lp-tabel"><table>
+                  <thead><tr>{t.hoved.map((c, j) => <th class={t.tal[j] ? 'n' : undefined}>{c}</th>)}</tr></thead>
+                  <tbody>{t.rk.map((r) => <tr>{r.map((c, j) => <td class={t.tal[j] ? 'n' : undefined}>{segs(c).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
+                </table></div>
+              ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>}
+              {figs && (
+                // Billederne i teksten ved det afsnit, de viser (lib/guide-billeder.ts), med billedteksten under billedet.
+                <div class={`guide-figs n${figs.length === 1 ? 1 : figs.length % 3 === 0 ? 3 : 2}`}>
+                  {figs.map((im) => (
+                    <figure class="rfig" data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={im.caption ?? undefined}>
+                      <span class={`rfig-ph${im.kind === 'tegning' ? ' contain' : ''}`}>
+                        <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 680px) 50vw, 340px" alt={im.alt} loading="lazy" decoding="async" />
+                        {erAi(im.kind) && <AiMaerke lang={lang} />}
+                      </span>
+                      {(!erAi(im.kind) || im.caption) && <figcaption><span>{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}</span></figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </>);
           })}
         </div>
         <aside class="guide-cta rv">
@@ -357,17 +379,6 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           </div>
         </aside>
       </div>
-      {images.length > 1 && (
-        <div class="cd-gallery rv" style="margin-top:48px">
-          {images.slice(1).map((im) => (
-            <figure class={`gfig${im.kind === 'tegning' ? ' contain' : ''}`} data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={im.caption ?? undefined}>
-              <img src={cdn(im.src, 800)} alt={im.alt} loading="lazy" decoding="async" />
-              {erAi(im.kind) && <AiMaerke lang={lang} />}
-              {(!erAi(im.kind) || im.caption) && <figcaption class="img-tag">{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}</figcaption>}
-            </figure>
-          ))}
-        </div>
-      )}
     </div></section>
   ) : (
     <!-- ============ EMNE / MÅLGRUPPE: galleri + tekst ============ -->
