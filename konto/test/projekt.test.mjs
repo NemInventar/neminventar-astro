@@ -7,6 +7,7 @@ import { renderProjekt, renderProjektFejl, renderProjektListe } from '../src/lib
 import { PROJEKT_AFKLARING, PROJEKT_PRODUKTION, EKSEMPLER } from '../src/lib/projekt-eksempel.mjs';
 import { projektAdresse, sikkerRetur, loginAdresse } from '../src/lib/adresser.mjs';
 import { ordvagt } from '../vendor/webordre/ordvagt.mjs';
+import { t } from '../src/lib/tekst.mjs';
 
 const tekstAf = (html) => html.replace(/<(div|p|td|th|tr|small|li|b|span|em|h1|h2)\b[^>]*>/g, ' ').replace(/<[^>]+>/g, '')
   .replace(/&nbsp;/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
@@ -80,6 +81,28 @@ test('Vi venter på dig: opgaven, fristen og dokumentet — og hvordan man svare
   assert.ok(!/<(form|input|textarea|select)\b/.test(h), 'ingen formular på projektsiden (spørgsmål på kundesiden, 30-11 og 16-12)');
   const tom = tekstAf(sektion(renderProjekt({ projekt: PROJEKT_PRODUKTION, sprog: 'da' }), 'venter'));
   assert.ok(tom.includes('Vi venter ikke på noget fra jer lige nu.'));
+});
+
+test('Trin, der udgår (kundetrinene før kunde_trin findes): væk fra pile, forløb og næste trin; en tom fase er færdig, når en senere er i gang', () => {
+  const KUNDE = ['farveproever', 'budget', 'mockup_3d', 'mockup'];
+  const rejse = [{ k: 'tilbud_sendt', status: 'naaet' }, { k: 'aftale', status: 'naaet' }, ...KUNDE.map((k) => ({ k, status: 'udgaar' })),
+    { k: 'afklaret', status: 'igang', antal: { naaet: 520, i_alt: 771, enhed: 'stk' } }];
+  const r = rejseAf({ rejse });
+  assert.equal(r.length, 12);
+  assert.ok(!r.some((x) => KUNDE.includes(x.k)));
+  assert.deepEqual(faserAf(r).find((f) => f.k === 'afklaring'), { k: 'afklaring', status: 'igang', naaet: 0, i_alt: 1, venter: 0 });
+  assert.deepEqual(naesteTrin(r), { trin: 'afklaret', status: 'igang', dato: null });
+  const h = renderProjekt({ projekt: { ...PROJEKT_AFKLARING, rejse, venter: [] }, sprog: 'da' });
+  assert.equal((h.match(/<tr class="trin-/g) || []).length, 12);
+  const forloeb = sektion(h, 'forloeb');
+  for (const k of KUNDE) assert.ok(!forloeb.includes(`<td>${t('da', `trin.${k}`)}</td>`), k);
+  // hele afklaringen udgår: fasen er færdig, når tegningen er i gang — og står uden rækker og uden "0 af 0"
+  const alle = rejseAf({ rejse: [...TRIN.filter((x) => x.fase === 'afklaring').map((x) => ({ k: x.k, status: 'udgaar' })), { k: 'tegninger_klar', status: 'igang' }] });
+  const f = faserAf(alle);
+  assert.deepEqual([f[1].status, f[1].i_alt, f[5].status], ['faerdig', 0, 'kommer']);
+  const h2 = renderProjekt({ projekt: { ...PROJEKT_AFKLARING, rejse: alle.map(({ k, status }) => ({ k, status })).concat(TRIN.filter((x) => x.fase === 'afklaring').map((x) => ({ k: x.k, status: 'udgaar' }))), venter: [] }, sprog: 'da' });
+  assert.ok(!h2.includes('0 af 0'));
+  assert.equal((h2.match(/<tr class="fase-r"/g) || []).length, 5);
 });
 
 test('Hele forløbet: 16 trin under seks faser, status, dato og antal', () => {

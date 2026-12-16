@@ -4,8 +4,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { lavVerden, senesteKode, broOrdre, kodT, KONTO, DESIGNER, NOEGLE, NOEGLE_ERSTATTET, REF, EJER, BRO_HEMMELIGHED } from './hjaelp.mjs';
-import { broSignatur } from '../src/bro.js';
+import { lavVerden, senesteKode, broOrdre, broProjekt, kodT, KONTO, DESIGNER, NOEGLE, NOEGLE_ERSTATTET, REF, EJER, BRO_HEMMELIGHED } from './hjaelp.mjs';
+import { broSignatur, filtrerProjekt, PROJEKT_TRIN, TRIN_STATUS } from '../src/bro.js';
+import { TRIN, STATUSSER, UDGAAR } from '../../src/lib/projekt-rejse.mjs';
 import { b64url, fraB64url } from '../src/krypto.js';
 import { onRequest } from '../../functions/api/[[sti]].js';
 import { prisUdenLevering } from '../src/pris.js';
@@ -421,11 +422,79 @@ test('Pages-funktionen sender anmodningen uændret til service bindingen KONTO o
   assert.doesNotMatch(kilde, /import|fetch\(\s*['"`]|SECRET|HEMMELIG/i);
 });
 
+// ---------- projektportalen (16-12-2026) ----------
+test('filtrerProjekt kender præcis sidens trin og statusser (projekt-rejse.mjs — Workeren må ikke importere den, R16)', () => {
+  assert.deepEqual(PROJEKT_TRIN, TRIN.map((x) => x.k));
+  assert.deepEqual(TRIN_STATUS, [...STATUSSER, UDGAAR]);
+});
+
+test('filtrerProjekt: kun sidens felter — interne noter, beløb, kilder, ukendte trin og statusser, fremmede kontaktdata falder fra', () => {
+  const p = filtrerProjekt(broProjekt());
+  const json = JSON.stringify(p);
+  for (const ord of ['HEMMELIG', '1234567', 'Ilbjerg', 'project_quotes', 'sat_af', 'js@neminventar.dk', 'i_ferizaj', 'korpus', 'ukendt_trin', 'faerdig',
+    'cf@neminventar.dk', 'AB-12-345', '250000', 'backtest', '+383', 'snart', 'refunderet']) {
+    assert.ok(!json.includes(ord), ord);
+  }
+  assert.deepEqual(p.rejse.map((r) => [r.k, r.status]), [['tilbud_sendt', 'naaet'], ['aftale', 'naaet'], ['farveproever', 'udgaar'],
+    ['tegninger_godkendt', 'venter_paa_dig'], ['materialer', 'igang']]);
+  assert.deepEqual(p.rejse[3], { k: 'tegninger_godkendt', status: 'venter_paa_dig', antal: { naaet: 510, i_alt: 771, enhed: 'stk' } });
+  assert.deepEqual(p.adresse, { postnr: '2860', by: 'Søborg' });
+  assert.deepEqual(p.venter, [{ id: 'tegninger', titel: 'Tegninger til godkendelse: 4 stk.', frist: null, dokument: null }]);
+  assert.deepEqual(p.punkter, [{ id: 1, titel: 'Farve på låger', hos: 'os', frist: '2027-01-05', status: 'aaben' }]);
+  assert.deepEqual(p.dokumenter, [{ id: 'd1', slags: 'andet', titel: 'Tilbud', dato: '2026-01-19' }]);
+  assert.deepEqual(p.rater, [{ titel: 'Rate 1', forfald: '2026-11-21', status: 'faktureret' }, { titel: 'Rate 2', forfald: null, status: 'planlagt' }]);
+  assert.deepEqual(p.kontakt, { navn: 'Milot Salihu', email: 'kontakt@neminventar.dk', telefon: '+45 42 42 26 84' });
+  assert.deepEqual(filtrerProjekt(broProjekt({ kontakt: { navn: 'Milot', email: 'milot@gmail.com' } })).kontakt,
+    { navn: 'Nem Inventar', email: 'tilbud@neminventar.dk', telefon: '+45 42 42 26 84' });
+  for (const nr of ['2500', '250011', 25001, null, '25001; x']) assert.equal(filtrerProjekt(broProjekt({ nr })), null, String(nr));
+  assert.equal(filtrerProjekt(null), null);
+});
+
+test('/api/projekt: kræver login, egne projekter, samme svar for et andet nr, flaget lukker, broen nede er nede', async () => {
+  const v = lavVerden();
+  assert.deepEqual([(await v.kald('POST', '/api/projekt', { body: { nr: '25001' } })).status], [401]);
+  const { token } = await v.logInd();
+  const r = await v.kald('POST', '/api/projekt', { cookie: token, body: { nr: '25001' } });
+  assert.equal(r.status, 200);
+  assert.equal(r.json.projekt.navn, 'Mørkhøj skole');
+  assert.ok(!JSON.stringify(r.json).includes('HEMMELIG'));
+  assert.deepEqual(v.bro.kald.at(-1), { handling: 'projekt_for_email', email: EJER, nr: '25001' });
+  for (const nr of ['26047', '2500', 25001, 'x']) assert.deepEqual((await v.kald('POST', '/api/projekt', { cookie: token, body: { nr } })).json, { fejl: 'ukendt' }, String(nr));
+  // et ugyldigt nr når aldrig broen
+  const n = v.bro.kald.length;
+  await v.kald('POST', '/api/projekt', { cookie: token, body: { nr: '2500' } });
+  assert.equal(v.bro.kald.length, n);
+  v.bro.nede = true;
+  assert.deepEqual([(await v.kald('POST', '/api/projekt', { cookie: token, body: { nr: '25001' } })).status], [503]);
+  const luk = lavVerden({ env: { PROJEKT_AKTIV: 'false' } });
+  const l = await luk.logInd();
+  assert.deepEqual((await luk.kald('POST', '/api/projekt', { cookie: l.token, body: { nr: '25001' } })).json, { fejl: 'lukket' });
+});
+
+test('/api/min-side: projekterne først (hvidlistet); flaget fra = []; broen nede = {fejl:"nede"}, resten virker', async () => {
+  const v = lavVerden();
+  const { token } = await v.logInd();
+  const s = (await v.kald('GET', '/api/min-side', { cookie: token })).json;
+  assert.deepEqual(s.projekter.map((p) => p.nr), ['25001']);
+  assert.deepEqual(s.projekter[0], filtrerProjekt(broProjekt()));
+  assert.ok(v.bro.kald.some((x) => x.handling === 'projekter_for_email' && x.email === EJER));
+  v.bro.nede = true;
+  const nede = (await v.kald('GET', '/api/min-side', { cookie: token })).json;
+  assert.deepEqual([nede.projekter, nede.ordrer, nede.email], [{ fejl: 'nede' }, { fejl: 'nede' }, EJER]);
+  const luk = lavVerden({ env: { PROJEKT_AKTIV: 'false' } });
+  const l = await luk.logInd();
+  assert.deepEqual((await luk.kald('GET', '/api/min-side', { cookie: l.token })).json.projekter, []);
+  assert.ok(!luk.bro.kald.some((x) => x.handling === 'projekter_for_email'));
+});
+
 test('wrangler: produktionens flag er false, staging hedder ni-konto-backend-staging, ingen offentlig rute', () => {
   const w = fil('../wrangler.toml');
   const afsnit = (navn) => w.split(/^\[/m).find((x) => x.startsWith(`${navn}]`)) ?? '';
   assert.match(afsnit('env.production.vars'), /ORDRESTATUS_AKTIV = "false"/);
   assert.match(afsnit('env.production.vars'), /KONTO_AKTIV = "false"/);
+  assert.match(afsnit('env.production.vars'), /PROJEKT_AKTIV = "false"/);
+  assert.match(afsnit('vars'), /PROJEKT_AKTIV = "false"/);
+  assert.match(afsnit('env.staging.vars'), /PROJEKT_AKTIV = "true"/);
   assert.match(afsnit('env.production.vars'), /MILJOE = "prod"/);
   assert.match(afsnit('vars'), /KONTO_AKTIV = "false"/);
   assert.match(afsnit('env.staging'), /name = "ni-konto-backend-staging"/);

@@ -2,7 +2,7 @@
 
 Joachim 16-12-2026: "nu hvor vi er lavet til business to business og ikke sælger til private længere ... omdanne siden til at handle mere om kundernes projekt ... de kan se deres kommende kunderejse og den information de har givet os ... modtage og vælge farveprøver, godkendt budget ... godkende 3D-tegninger til mockup, så godkende den leverede mockup ... åbne spørgsmål, mangler, hvor deres ting er ... stjæle noget design fra OmNI". Planen er Fables (read-only), kildetjekket af Claude samme dag.
 
-**Status:** skive 1 (kundefladen på eksempeldata) er bygget i PR #154. Beslutningerne i afsnit 7 venter på Joachim.
+**Status:** skive 1 (kundefladen på eksempeldata) er bygget i PR #154. Joachim godkendte alle 12 beslutninger i afsnit 7 den 16-12-2026. Skive 2 (rigtige data, kun læsning) er bygget samme dag: ERP-funktionen `fn_konto_projekt_data`, broen (`konto-bro-staging` v14) og Workerens `/api/projekt` bag `PROJEKT_AKTIV` (kun staging).
 
 ## Fund der styrer planen (16-12-2026)
 
@@ -29,14 +29,28 @@ ERP-tabel `kunde_adgang_2026_12_16 (id, project_id, contact_id, email, inviteret
 
 Broen `konto-bro`: `projekter_for_email {email}` og `projekt_for_email {email, nr}` → `{fejl:'ukendt'}` ved forkert e-mail. Projektets form = `konto/src/lib/projekt-eksempel.mjs`. Worker: `POST /api/projekt {nr}` + `projekter` i `GET /api/min-side`, nyt flag `PROJEKT_AKTIV`. `filtrerProjekt` hvidlister felterne, `ordvagt` på al fri tekst.
 
+## 5. Hvor hvert trin kommer fra (skive 2, 16-12-2026)
+
+ERP-funktionen `fn_konto_projekt_data(email, nr)` (ni-apps `sql/2026-12-16-projektportal-01-adgang.sql`) giver rådata uden beløb og interne noter, kun for en e-mail i `kunde_adgang`. Broen (ni-apps `supabase/functions/konto-bro/projekt.js`) laver formen:
+
+- Tilbud sendt / aftale: første `sent_at` og accepteret tilbud (`contract_date` går forud). Aldrig "venter på jer" på aftalen.
+- Trin 3–6 udgår (status `udgaar`, vises ikke), til `kunde_trin` findes.
+- Afklaret → afleveret: milepælene i `v_family_milestone` (stk nået af stk i alt). `i_ferizaj` hedder trinnet "materialer". `slut_qc` vises ikke.
+- Tegninger klar, men ikke godkendt = "venter på jer" + en linje i "Vi venter på jer" (frist: `drawing_approval_deadline`).
+- Planlagt dato: slutdatoen i `tidsplan_faser` for trinnets fase, kun fra i dag og frem.
+- Betalingsplan: `project_milestones` uden beløb og annullerede. En titel, der ikke består ordvagten, bliver "Rate n".
+- Levering: lastbiler `ks_to_dk` med sagen, kun datoer, "Levering n".
+- Kontaktperson: projektlederen (`owner` → `employees`), kun med en @neminventar.dk-mail, ellers tilbud@. Telefon altid +45 42 42 26 84.
+- Åbne punkter, mangler og dokumenter er tomme, til deres skiver kommer.
+
 ## 6. Næste skiver
 
-1. Rigtige data, læs: broen i `konto-bro-staging` + `kunde_adgang` + Worker-ruterne. Pilot Mørkhøj og Gregors garderobe, kun hvidlistens e-mails.
+1. ~~Rigtige data, læs~~ (16-12-2026): `kunde_adgang` + `fn_konto_projekt_data`, broen i `konto-bro-staging`, Worker-ruterne bag `PROJEKT_AKTIV` (true på staging, false i produktionen). Pilot: js@ på Mørkhøj og Gregors garderobe.
 2. Kundetrin: `kunde_trin` + indtastning i ERP for trin 3–6, og "hos kunden" på afklaringspunkter.
 3. Dokumenter: kortlivede links; 3D-kundesiden som dokument.
 4. Første rigtige kunde: `PROJEKT_AKTIV=true`, én sag, én kontakt.
 
-## 7. Beslutninger til Joachim (Fables anbefaling i parentes)
+## 7. Beslutninger — Joachim sagde ja til alle 12 anbefalinger 16-12-2026 (anbefalingen i parentes)
 
 1. Spørgsmål på kundesiden: forbuddet fra 30-11 og 16-12 står; siden viser "Vi venter på jer" og "Åbne punkter" som status uden formular (ja)
 2. Godkend-knap på siden i stedet for mail (nej nu, efter skive 3)

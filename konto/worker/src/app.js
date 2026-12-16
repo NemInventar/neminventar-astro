@@ -10,7 +10,7 @@ import { lavDb, DbFejl } from './db.js';
 import { turnstileOk } from './turnstile.js';
 import { sendMail, MailFejl } from './graph.js';
 import { loginKodeMail, sletKodeMail, kontoSlettetMail } from './mails.js';
-import { broKald, filtrerOrdre, filtrerGemtUdenLogin } from './bro.js';
+import { broKald, filtrerOrdre, filtrerGemtUdenLogin, filtrerProjekt } from './bro.js';
 import { rensT, prisVedGem } from './pris.js';
 import { alarm } from './alarm.js';
 
@@ -432,17 +432,23 @@ async function skjul(k) {
 
 async function minSide(k) {
   const s = await k.kraevSession();
-  const [designs, b] = await Promise.all([
+  const projektAktiv = flag(k.env, 'PROJEKT_AKTIV');
+  const [designs, b, bp] = await Promise.all([
     k.db.rpc('design_liste', { p_kunde_id: s.kunde_id }).catch(() => null),
     k.bro('ordrer_for_email', { email: s.email }).catch(() => null),
+    projektAktiv ? k.bro('projekter_for_email', { email: s.email }).catch(() => null) : null,
   ]);
   if (!Array.isArray(designs)) throw new Svar(503, { fejl: 'nede' });
-  // Plan §8: broen nede → {fejl:'nede'} på ordrer; designs og konto virker
+  // Plan §8: broen nede → {fejl:'nede'} på ordrer (og projekter); designs og konto virker
   const ordrer = b && Array.isArray(b.ordrer)
     ? b.ordrer.map((o) => filtrerOrdre(o, 'med_login')).filter(Boolean)
     : { fejl: 'nede' };
+  // Projektportalen (16-12-2026): flaget fra = ingen projekter (listen viser sin tomme tekst)
+  const projekter = !projektAktiv ? []
+    : bp && Array.isArray(bp.projekter) ? bp.projekter.map(filtrerProjekt).filter(Boolean) : { fejl: 'nede' };
   return {
     email: s.email,
+    projekter,
     ordrer,
     designs: designs.filter(erObj).map((d) => ({
       id: d.id, produkt: d.produkt, navn: d.navn ?? null, titel: typeof d.titel === 'string' ? d.titel : null, t: d.t,
@@ -453,6 +459,23 @@ async function minSide(k) {
     })),
     gemt_uden_login: b ? filtrerGemtUdenLogin(b.gemt_uden_login) : [],
   };
+}
+
+// POST /api/projekt {nr} (projektportalen, 16-12-2026): ét projekt, kun når sessionens e-mail har adgang til det (broen afgør
+// det i kunde_adgang). Et andet projekt og et ukendt nr giver samme svar som en ordre: 200 med {fejl:'ukendt'}.
+async function projekt(k) {
+  if (!flag(k.env, 'KONTO_AKTIV')) throw new Svar(503, { fejl: 'lukket' });
+  const s = await k.kraevSession();
+  const nr = typeof k.body.nr === 'string' && /^\d{5}$/.test(k.body.nr) ? k.body.nr : null;
+  if (!nr) return { fejl: 'ukendt' };
+  let b;
+  try {
+    b = await k.bro('projekt_for_email', { email: s.email, nr });
+  } catch {
+    throw new Svar(503, { fejl: 'nede' });
+  }
+  const p = filtrerProjekt(b.projekt);
+  return p && p.nr === nr ? { projekt: p } : { fejl: 'ukendt' };
 }
 
 // Miniaturen (kontrakter §6, Fable port 3, nr. 15): kun en sti på konto-værten (/api/…, sidens CSP har img-src 'self').
@@ -551,6 +574,7 @@ export const RUTER = {
   '/api/kode': { metode: 'POST', flag: 'KONTO_AKTIV', h: kode },
   '/api/kode/tjek': { metode: 'POST', flag: 'KONTO_AKTIV', h: kodeTjek },
   '/api/min-side': { metode: 'GET', flag: 'KONTO_AKTIV', h: minSide },
+  '/api/projekt': { metode: 'POST', flag: 'PROJEKT_AKTIV', h: projekt },
   '/api/gem': { metode: 'POST', flag: 'KONTO_AKTIV', h: gem, maksBody: MAKS_BODY_GEM },
   '/api/design/miniature': { metode: 'GET', flag: 'KONTO_AKTIV', h: designMiniature },
   '/api/design/slet': { metode: 'POST', flag: 'KONTO_AKTIV', h: designSlet },

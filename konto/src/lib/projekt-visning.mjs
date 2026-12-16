@@ -35,7 +35,7 @@ export function renderRejse(faser, sp) {
   return `<ol class="rejse" aria-label="${esc(t(sp, 'rejse.label'))}">${faser.map((f, i) => `<li class="rejse-fase ${f.status}"${f.status === 'igang' ? ' aria-current="step"' : ''}>`
     + `<small>${i + 1} · ${esc(t(sp, `fase.${f.k}`))}</small>`
     + `<b>${esc(t(sp, `faseStatus.${f.status}`))}</b>`
-    + `<span>${esc(t(sp, 'rejse.trinTal', { naaet: f.naaet, i_alt: f.i_alt }))}</span>`
+    + (f.i_alt ? `<span>${esc(t(sp, 'rejse.trinTal', { naaet: f.naaet, i_alt: f.i_alt }))}</span>` : '')
     + (f.venter ? `<em>${esc(t(sp, 'rejse.venter'))}</em>` : '')
     + '</li>').join('')}</ol>`;
 }
@@ -50,7 +50,8 @@ function venterHtml(p, dok, sp) {
 
 // Hele forløbet: én række pr. trin, grupperet under fasen (en underoverskrift pr. fase i samme tabel)
 function forloebHtml(rejse, faser, sp) {
-  const raekker = faser.map((f) => `<tr class="fase-r"><th scope="rowgroup" colspan="4">${esc(t(sp, `fase.${f.k}`))}<small>${esc(t(sp, `faseStatus.${f.status}`))}</small></th></tr>`
+  // en fase, hvor hvert trin udgår, har ingen rækker i forløbet (pilen står stadig)
+  const raekker = faser.filter((f) => f.i_alt > 0).map((f) => `<tr class="fase-r"><th scope="rowgroup" colspan="4">${esc(t(sp, `fase.${f.k}`))}<small>${esc(t(sp, `faseStatus.${f.status}`))}</small></th></tr>`
     + rejse.filter((r) => r.fase === f.k).map((r) => `<tr class="trin-${esc(r.status)}"><td>${esc(t(sp, `trin.${r.k}`))}</td>`
       + `<td class="nw">${status(r.status, sp)}</td><td class="nw">${trinDato(r, sp)}</td><td class="nw">${esc(antalTekst(r.antal, sp))}</td></tr>`).join('')).join('');
   return sektion('forloeb', sp, 'trin.h2', tabel('forloeb', thead(sp, 'trin.kol'), raekker));
