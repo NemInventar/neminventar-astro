@@ -120,6 +120,9 @@ export const TRIN_STATUS = Object.freeze(['naaet', 'igang', 'venter_paa_dig', 'k
 // Det, vi venter på fra kunden (= konto/src/lib/projekt-rejse.mjs VENTER_TRIN). Teksten skriver siden selv (tekster
 // venter.trin.*); kun 'punkt' har sin egen tekst fra broen (projektlederens kundetekst, gennem broens ordvagt).
 export const VENTER_TRIN = Object.freeze(['tegninger', 'farveproever', 'budget', 'mockup_3d', 'mockup', 'punkt']);
+// Kundetrinene: kun de bærer projektlederens linje til kunden (tekst, gennem broens ordvagt; højst 120 tegn i ERP'et)
+export const KUNDE_TRIN = Object.freeze(['farveproever', 'budget', 'mockup_3d', 'mockup']);
+const kort = (x) => (typeof x === 'string' && x.trim() && x.length <= 160 ? x : null);
 const dato = (x) => (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null);
 const liste = (x) => (Array.isArray(x) ? x.filter(erObj) : []);
 const id = (x) => (typeof x === 'string' || (typeof x === 'number' && Number.isFinite(x)) ? x : null);
@@ -144,7 +147,7 @@ export function filtrerProjekt(p) {
     adresse: erObj(p.adresse) ? plukket(p.adresse, { postnr: 'tekst', by: 'tekst' }) : null,
     rejse: liste(p.rejse).filter((r) => PROJEKT_TRIN.includes(r.k) && TRIN_STATUS.includes(r.status)).map((r) => utenNull({
       k: r.k, status: r.status, dato: dato(r.dato), planlagt: dato(r.planlagt), plan_slut: dato(r.plan_slut), frist: dato(r.frist),
-      antal: antalAf(r.antal), dokument: id(r.dokument),
+      antal: antalAf(r.antal), dokument: id(r.dokument), tekst: KUNDE_TRIN.includes(r.k) ? kort(r.tekst) : null,
     })),
     venter: liste(p.venter).filter((x) => VENTER_TRIN.includes(x.trin) && (x.trin !== 'punkt' || tekst(x.titel))).map((x) => utenNull({
       id: id(x.id), trin: x.trin, antal: x.trin === 'tegninger' ? helt(x.antal) : null, titel: x.trin === 'punkt' ? x.titel : null,

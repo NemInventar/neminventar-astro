@@ -184,7 +184,7 @@ s({ id: '404-u1', gruppe: 'Øvrige (udgivelse 1 og 2)', titel: 'U1 · 404 (side.
 s({ id: '404', gruppe: 'Øvrige (udgivelse 1 og 2)', titel: 'U2 · 404 (side.404, runde 4, 3: "Min side" i headeren)', server: 'u2', nu: NU, sti: '/findes-ikke/' });
 
 // ---------- projektportalen (B2B, Fable 16-12-2026 + plan 2, K3) ----------
-// Udgivelse 2 (log ind og Min side). Eksemplerne og de fire pilotformer (test/fixtures.mjs PILOT_FORMER) ved 1440, 375, 360 og
+// Udgivelse 2 (log ind og Min side). Eksemplerne og pilotformerne (test/fixtures.mjs PILOT_FORMER, fire sager + 26915 med kundetrinene) ved 1440, 375, 360 og
 // 320 px; tom liste, ukendt projekt og broen nede. axe, vandret rulning og afskårne celler måles som på de andre skærme.
 const PP = 'Projektportalen · ';
 const PP_BREDDER = ['1440', '375', '360', '320'];
@@ -194,7 +194,7 @@ for (const p of [...EKSEMPLER, ...PILOT_FORMER]) {
 }
 s({ id: 'projekt-ukendt', gruppe: `${PP}Projektsiden — fejl`, titel: 'Ukendt projekt (eller ikke jeres)', server: 'u2', nu: NU, sti: '/projekt/?nr=99999', session: true, efter: klar });
 s({ id: 'projekt-nede', gruppe: `${PP}Projektsiden — fejl`, titel: 'Broen nede: Prøv igen', server: 'u2', nu: NU, sti: '/projekt/?nr=26901', session: true, foer: (st) => { st.projekt = 'nede'; }, efter: klar });
-s({ id: 'min-side-b2b', gruppe: `${PP}Min side`, titel: 'Erhvervskunde: eksemplerne og de fire pilotformer', server: 'u2', nu: NU, sti: '/min-side/', session: true, foer: (st) => { st.minSide = 'b2b'; }, efter: klar, bredder: PP_BREDDER });
+s({ id: 'min-side-b2b', gruppe: `${PP}Min side`, titel: 'Erhvervskunde: eksemplerne og pilotformerne', server: 'u2', nu: NU, sti: '/min-side/', session: true, foer: (st) => { st.minSide = 'b2b'; }, efter: klar, bredder: PP_BREDDER });
 
 // ---------- kør ----------
 mkdirSync(UD, { recursive: true });
