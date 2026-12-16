@@ -20,7 +20,10 @@ interface GuideText {
   body: string;
   faq: { q: string; a: string }[];
   highlights: { k: string; v: string }[];
-  image_alts: Record<string, { alt: string; caption?: string }>;
+  // Pr. billede (nøgle = billedets src på den danske side): alt og billedtekst på sproget, evt. en tegning på sproget
+  // (src), et anker i den oversatte tekst (afsnit, se lib/guide-billeder.ts) og skjul, når teksten, billedet hører til,
+  // endnu ikke er oversat.
+  image_alts: Record<string, { alt?: string; caption?: string; src?: string; afsnit?: string; skjul?: boolean }>;
   seo_title: string;
   seo_description: string;
   keywords: string[];
@@ -49,7 +52,7 @@ export function guidesFor(lang: GuideLang, daPages: WebLanding[]): GuideI18n[] {
     out.push({
       ...tekst,
       lang,
-      images: (da.images ?? []).map((im) => ({ ...im, ...(image_alts[im.src] ?? {}) })),
+      images: (da.images ?? []).filter((im) => !image_alts[im.src]?.skjul).map((im) => ({ ...im, ...(image_alts[im.src] ?? {}) })),
       related_slugs: da.related_slugs ?? [],
       updated_at: da.updated_at,
       web_display_order: da.web_display_order,
