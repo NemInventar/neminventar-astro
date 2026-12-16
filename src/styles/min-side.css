@@ -4,13 +4,23 @@
    Under 1180 px skjuler site.css linket i headeren (.nav-links a:not(.nav-cta):not(.nav-tel)); det står så øverst i menuen. */
 .nav-links .nav-min{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:600}
 .nav-links .nav-min svg{color:var(--warm)}
-/* Med "Min side" er linjen et link længere: afstanden 24 px over 1300 px og 16 px fra 1181 til 1300 px, så headeren holder sig
-   inden for rammen ved alle bredder over 1180 px (Fable port 3, nr. 14 — før sluttede "Få en pris" 18 px uden for rammen ved
-   1440 og ca. 30 px for tidligt ved 1181–1300). Den engelske linje er længere ("Lockers with bench", "How we work") og stod
-   10 px uden for ved 1181 med 16 px: 14 px op til 1240 px (målt i konto-skærmbillederne, header-login-en).
-   Uden "Min side" er afstanden sitets egen (30/20 px). */
+/* Med "Min side" er linjen et link længere: afstanden 18 px over 1300 px, 12 px fra 1241 og 10 px nedefter, så headeren holder
+   sig inden for rammen (Fable port 3, nr. 14). Uden "Min side" er afstanden sitets egen. */
 .nav-links:has(.nav-min){gap:18px}
 @media(max-width:1300px){.nav-links:has(.nav-min){gap:12px}}
 @media(max-width:1240px){.nav-links:has(.nav-min){gap:10px}}
-@media(max-width:1180px){.nav-links:has(.nav-min){gap:20px}}
-@media(max-width:680px){.nav-links:has(.nav-min){gap:10px}}
+/* Er der ikke plads til hele linjen, tager menuknappen over tidligere end sitets 1180 px (samme regel som site.css: linkene
+   skjules, "Min side" står øverst i menuen). Med "Til arkitekter" i menuen (december 2026) gik "Send tegninger eller udbud"
+   56 px uden for rammen ved 1181 px og 2 px ved 1261 px på dansk og 36–131 px ved 1181–1366 px på engelsk, som er længere ("Send drawings or
+   tender", "For architects"). Grænserne er målt i konto-skærmbillederne (header-login, header-login-en). */
+@media(max-width:1280px){
+  .nav-links:has(.nav-min) a:not(.nav-cta):not(.nav-tel){display:none}
+  .nav-in:has(.nav-min) .nav-menu{display:block}
+  .nav-links:has(.nav-min){gap:20px}
+}
+@media(max-width:1420px){
+  .nav-links:has(.nav-min):lang(en) a:not(.nav-cta):not(.nav-tel){display:none}
+  .nav-in:has(.nav-min):lang(en) .nav-menu{display:block}
+  .nav-links:has(.nav-min):lang(en){gap:20px}
+}
+@media(max-width:680px){.nav-links:has(.nav-min),.nav-links:has(.nav-min):lang(en){gap:10px}}

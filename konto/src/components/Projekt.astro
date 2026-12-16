@@ -1,8 +1,11 @@
 ---
 // Projektsiden (B2B-portalen, Fable 16-12-2026). Indholdet hentes fra /api/projekt af scripts/projekt-side.js;
-// /projekt/?nr=demo viser det opdigtede eksempel uden at spørge API'et.
+// /projekt/?nr=demo viser det opdigtede eksempel uden at spørge API'et. Mens der hentes, står en linje, som en skærmlæser
+// også læser (Fable plan 2, fejl 10) — scriptet erstatter den.
+import { t } from '../lib/tekst.mjs';
+const { lang } = Astro.props as { lang: 'da' | 'en' };
 ---
-<div id="rod" aria-busy="true"></div>
+<div id="rod" aria-busy="true"><p class="henter" role="status">{t(lang, 'projekt.henter')}</p></div>
 <script>
   import '../scripts/projekt-side.js';
 </script>

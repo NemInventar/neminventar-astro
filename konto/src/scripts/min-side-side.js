@@ -5,7 +5,7 @@ import {
 } from '../lib/min-side-visning.mjs';
 import { fejlBesked, beskedHtml } from '../lib/login-visning.mjs';
 import { loginAdresse, minSideAdresse } from '../lib/adresser.mjs';
-import { t } from '../lib/tekst.mjs';
+import { t, esc } from '../lib/tekst.mjs';
 
 const sp = cfg.sprog;
 const rod = document.getElementById('rod');
@@ -189,10 +189,12 @@ rod.addEventListener('click', (e) => {
       raekke.querySelector('[data-handling="slet-design"]').focus();
       break;
     case 'igen':
-      // "Prøv igen" (Fable port 3, nr. 24): hent Min side igen uden at genindlæse
+      // "Prøv igen" (Fable port 3, nr. 24): hent Min side igen uden at genindlæse — "Henter Min side …" imens, og bagefter
+      // fokus på overskriften (Fable plan 2, fejl 10)
       e.preventDefault();
       rod.setAttribute('aria-busy', 'true');
-      start();
+      rod.innerHTML = `<p class="henter" role="status">${esc(t(sp, 'side.henter'))}</p>`;
+      start().then(() => document.getElementById('side-h1')?.focus());
       break;
     default: break;
   }

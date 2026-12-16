@@ -1,7 +1,10 @@
 ---
-// Min side (Fable b, c3–c7, d3). Indholdet hentes fra /api/min-side af scripts/min-side-side.js.
+// Min side (Fable b, c3–c7, d3). Indholdet hentes fra /api/min-side af scripts/min-side-side.js. Mens der hentes, står en
+// linje, som en skærmlæser også læser (Fable plan 2, fejl 10) — scriptet erstatter den.
+import { t } from '../lib/tekst.mjs';
+const { lang } = Astro.props as { lang: 'da' | 'en' };
 ---
-<div id="rod" aria-busy="true"></div>
+<div id="rod" aria-busy="true"><p class="henter" role="status">{t(lang, 'side.henter')}</p></div>
 <script>
   import '../scripts/min-side-side.js';
 </script>

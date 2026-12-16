@@ -117,6 +117,9 @@ export function filtrerOrdre(o, visning) {
 export const PROJEKT_TRIN = Object.freeze(['tilbud_sendt', 'aftale', 'farveproever', 'budget', 'mockup_3d', 'mockup', 'afklaret',
   'tegninger_klar', 'tegninger_godkendt', 'produktionsklar', 'materialer', 'produceret', 'pakket', 'leveret', 'monteret', 'afleveret']);
 export const TRIN_STATUS = Object.freeze(['naaet', 'igang', 'venter_paa_dig', 'kommer', 'udgaar']);
+// Det, vi venter på fra kunden (= konto/src/lib/projekt-rejse.mjs VENTER_TRIN). Teksten skriver siden selv (tekster
+// venter.trin.*); kun 'punkt' har sin egen tekst fra broen (projektlederens kundetekst, gennem broens ordvagt).
+export const VENTER_TRIN = Object.freeze(['tegninger', 'farveproever', 'budget', 'mockup_3d', 'mockup', 'punkt']);
 const dato = (x) => (typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null);
 const liste = (x) => (Array.isArray(x) ? x.filter(erObj) : []);
 const id = (x) => (typeof x === 'string' || (typeof x === 'number' && Number.isFinite(x)) ? x : null);
@@ -140,9 +143,13 @@ export function filtrerProjekt(p) {
     titel: tekst(p.titel),
     adresse: erObj(p.adresse) ? plukket(p.adresse, { postnr: 'tekst', by: 'tekst' }) : null,
     rejse: liste(p.rejse).filter((r) => PROJEKT_TRIN.includes(r.k) && TRIN_STATUS.includes(r.status)).map((r) => utenNull({
-      k: r.k, status: r.status, dato: dato(r.dato), planlagt: dato(r.planlagt), frist: dato(r.frist), antal: antalAf(r.antal), dokument: id(r.dokument),
+      k: r.k, status: r.status, dato: dato(r.dato), planlagt: dato(r.planlagt), plan_slut: dato(r.plan_slut), frist: dato(r.frist),
+      antal: antalAf(r.antal), dokument: id(r.dokument),
     })),
-    venter: liste(p.venter).filter((x) => tekst(x.titel)).map((x) => ({ id: id(x.id), titel: x.titel, frist: dato(x.frist), dokument: id(x.dokument) })),
+    venter: liste(p.venter).filter((x) => VENTER_TRIN.includes(x.trin) && (x.trin !== 'punkt' || tekst(x.titel))).map((x) => utenNull({
+      id: id(x.id), trin: x.trin, antal: x.trin === 'tegninger' ? helt(x.antal) : null, titel: x.trin === 'punkt' ? x.titel : null,
+      frist: dato(x.frist), dokument: id(x.dokument),
+    })),
     punkter: liste(p.punkter).filter((x) => tekst(x.titel)).map((x) => ({
       id: id(x.id), titel: x.titel, hos: af(x.hos, ['os', 'dig'], 'os'), frist: dato(x.frist), status: af(x.status, ['aaben', 'lukket'], 'aaben'),
     })),
@@ -157,6 +164,7 @@ export function filtrerProjekt(p) {
     })),
     rater: liste(p.rater).filter((x) => tekst(x.titel)).map((x) => ({
       titel: x.titel, forfald: dato(x.forfald), status: af(x.status, ['planlagt', 'faktureret', 'betalt'], 'planlagt'),
+      ...(x.status === 'betalt' && dato(x.betalt) ? { betalt: dato(x.betalt) } : {}),
     })),
     kontakt: email && tekst(k.navn)
       ? { navn: k.navn, email, telefon: '+45 42 42 26 84' }

@@ -4,6 +4,7 @@ import { cfg, api, spor, lager, SESSION, vis, fokusVedFoldUd } from './faelles.j
 import { renderProjekt, renderProjektFejl } from '../lib/projekt-visning.mjs';
 import { PROJEKT_AFKLARING } from '../lib/projekt-eksempel.mjs';
 import { loginAdresse, projektAdresse } from '../lib/adresser.mjs';
+import { t, esc } from '../lib/tekst.mjs';
 
 const sp = cfg.sprog;
 const rod = document.getElementById('rod');
@@ -39,12 +40,16 @@ async function start() {
 
 fokusVedFoldUd(rod);
 
-rod.addEventListener('click', (e) => {
+// "Prøv igen": linjen "Henter projektet …" mens der hentes, og bagefter fokus på overskriften, så en skærmlæser hører,
+// hvad der kom (Fable plan 2, fejl 10). Ikke ved første indlæsning: dér starter man øverst på siden.
+rod.addEventListener('click', async (e) => {
   const knap = e.target instanceof Element ? e.target.closest('[data-handling="igen"]') : null;
   if (!knap) return;
   e.preventDefault();
   rod.setAttribute('aria-busy', 'true');
-  start();
+  rod.innerHTML = `<p class="henter" role="status">${esc(t(sp, 'projekt.henter'))}</p>`;
+  await start();
+  document.getElementById('side-h1')?.focus();
 });
 
 start();

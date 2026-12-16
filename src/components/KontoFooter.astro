@@ -19,7 +19,7 @@ const T = en
 const dansk = en ? 'da' : undefined;   // de juridiske sider er danske: hreflang på linket
 ---
 <footer class="kfoot"><div class="kfoot-in">
-  <span>© {aar} Nem Inventar ApS · CVR 45085473 · Mågevej 73, st. tv., 2400 København NV · <a href={`tel:${PHONE_TEL}`}>{PHONE}</a> · <a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
+  <span>© {aar} Nem Inventar ApS · CVR 45085473 · Mågevej 73, st., 2400 København NV · <a href={`tel:${PHONE_TEL}`}>{PHONE}</a> · <a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
   <span>{visMinSide && <><a href={T.minHref}>{T.min}</a> · </>}<a href={`${rod}handelsbetingelser/`} hreflang={dansk}>{T.hb}</a> · <a href={`${rod}privatlivspolitik/`} hreflang={dansk}>{T.pp}</a> · <a href={`${rod}cookiepolitik/`} hreflang={dansk}>{T.cp}</a> · <a href={en ? `${rod}en/` : rod}>{T.til}</a></span>
 </div></footer>
 

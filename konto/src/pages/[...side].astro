@@ -27,5 +27,5 @@ const TITEL = { login: 'login.h1', 'min-side': 'side.h1', projekt: 'projekt.h2' 
 const titel = `${t(lang, TITEL[slags])} · Nem Inventar`;
 ---
 <KontoLayout titel={titel} side={slags} lang={lang}>
-  {slags === 'login' ? <LogInd lang={lang} /> : slags === 'projekt' ? <Projekt /> : <MinSide />}
+  {slags === 'login' ? <LogInd lang={lang} /> : slags === 'projekt' ? <Projekt lang={lang} /> : <MinSide lang={lang} />}
 </KontoLayout>

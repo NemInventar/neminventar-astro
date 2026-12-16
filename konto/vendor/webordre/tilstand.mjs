@@ -13,7 +13,7 @@ import { kbhDato, plusDage, ugeDatoer, ugeTekst, dagTekst, datoTekst, kortDatoTe
 import { kr } from './beloeb.mjs';
 
 export const TELEFON = '+45 42 42 26 84';
-export const AFHENT_ADRESSE = 'Mågevej 73, st. tv., 2400 København NV';
+export const AFHENT_ADRESSE = 'Mågevej 73, st., 2400 København NV';
 
 // Faste tekster, ordret fra Fable d4 (nøglerne er Fables). Tekster med pladsholdere står som funktioner nedenfor.
 export const TEKST = Object.freeze({
@@ -29,7 +29,7 @@ export const TEKST = Object.freeze({
   // Fable port 3 (12-11-2026), nr. 4 og 6: tomme felter i forløbet ligner en fejl, og en annulleret bestilling slutter med
   // en række med flueben
   'forloeb.ugeIkke': 'Ikke bekræftet endnu.',
-  'forloeb.hentetVenter': 'På Mågevej 73, st. tv., 2400 København NV, efter aftale.',
+  'forloeb.hentetVenter': 'På Mågevej 73, st., 2400 København NV, efter aftale.',
   'forloeb.hentetKlar': 'Ring på +45 42 42 26 84 og aftal et tidspunkt.',
   'forloeb.annulleret': 'Annulleret',
   'forloeb.fortrudt': 'Fortrudt',
