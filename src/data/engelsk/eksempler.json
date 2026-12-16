@@ -5,11 +5,11 @@
  },
  "et-skab-boeg-blaa-laage": {
   "titel": "One beech cabinet with a blue inset door",
-  "tekst": "60 × 210 × 60 cm in beech veneer with clear oil. The door is oiled blue and sits flush with the cabinet. It opens with a push, so there is no handle. Four loose shelves."
+  "tekst": "60 × 210 × 60 cm in beech veneer with clear oil. The door is stained blue and sits flush with the cabinet. It opens with a push, so there is no handle. Four loose shelves."
  },
  "et-skab-ask-fern-laage": {
   "titel": "One ash cabinet with a green inset door",
-  "tekst": "60 × 210 × 60 cm in ash veneer with clear oil. The door is oiled in Fern and sits flush with the cabinet, with a finger pull routed into the edge. Hat shelf and hanging rail."
+  "tekst": "60 × 210 × 60 cm in ash veneer with clear oil. The door is stained in Fern and sits flush with the cabinet, with a finger pull routed into the edge. Hat shelf and hanging rail."
  },
  "et-skab-kryds-tyrolerblaa": {
   "titel": "Plywood wardrobe with a Tyrolean blue door",
@@ -33,7 +33,7 @@
  },
  "skabsvaeg-sovevaerelse": {
   "titel": "Wardrobe wall for the bedroom",
-  "tekst": "Four 60 cm cabinets in ash veneer oiled in Cotton White with slotted handles. Two with a hanging rail, one with four shelves and one with a hanging rail and drawers. 240 cm wide and 240 cm high."
+  "tekst": "Four 60 cm cabinets in ash veneer stained in Cotton White with slotted handles. Two with a hanging rail, one with four shelves and one with a hanging rail and drawers. 240 cm wide and 240 cm high."
  },
  "skabsvaeg-sovevaerelse-eg-indeliggende": {
   "titel": "Oak wardrobe wall for the bedroom with inset doors",
@@ -41,7 +41,7 @@
  },
  "skabsvaeg-sovevaerelse-boeg-fern": {
   "titel": "Beech wardrobe wall for the bedroom with green doors",
-  "tekst": "Four 60 cm cabinets in beech veneer with clear oil. The doors are oiled in Fern, sit flush with the cabinets and open with a push. Two with a hanging rail, one with four shelves and one with a hanging rail and drawers. 240 cm wide and 240 cm high."
+  "tekst": "Four 60 cm cabinets in beech veneer with clear oil. The doors are stained in Fern, sit flush with the cabinets and open with a push. Two with a hanging rail, one with four shelves and one with a hanging rail and drawers. 240 cm wide and 240 cm high."
  },
  "skabsvaeg-180-fjordgroen": {
   "titel": "180 cm plywood wardrobe wall with fjord green doors",
@@ -49,7 +49,7 @@
  },
  "skabsvaeg-moerk-eg": {
   "titel": "Dark oak wardrobe wall with bench",
-  "tekst": "Six 60 cm cabinets in oak veneer oiled in Dark Roast: two closed cabinets with inset doors, an open wardrobe with hat shelf, hanging rail and two drawers, and a bench three cabinets wide with one drawer per cabinet and a cushion. 360 cm wide and 200 cm high."
+  "tekst": "Six 60 cm cabinets in oak veneer stained in Dark Roast: two closed cabinets with inset doors, an open wardrobe with hat shelf, hanging rail and two drawers, and a bench three cabinets wide with one drawer per cabinet and a cushion. 360 cm wide and 200 cm high."
  },
  "skabsvaeg-overskabe": {
   "titel": "Cabinet wall with overhead cabinets",
@@ -57,7 +57,7 @@
  },
  "entre-med-baenk": {
   "titel": "Hallway with bench, open wardrobe and cabinet",
-  "tekst": "A 100 cm bench with two drawers and a cushion, an open wardrobe with hat shelf, hanging rail and drawers at the bottom, and a closed cabinet with a door without a handle. Oak veneer oiled in Cocoa."
+  "tekst": "A 100 cm bench with two drawers and a cushion, an open wardrobe with hat shelf, hanging rail and drawers at the bottom, and a closed cabinet with a door without a handle. Oak veneer stained in Cocoa."
  },
  "entre-baenk-mellem-garderober": {
   "titel": "Hallway with a bench between two open wardrobes",
@@ -73,11 +73,11 @@
  },
  "garderobe-boernevaerelse": {
   "titel": "Wardrobe for the children's room",
-  "tekst": "Two 50 cm cabinets, 180 cm high, in birch plywood. The doors are oiled blue and have wooden handles in oak. Hat shelf, hanging rail and two drawers in each cabinet."
+  "tekst": "Two 50 cm cabinets, 180 cm high, in birch plywood. The doors are stained blue and have wooden handles in oak. Hat shelf, hanging rail and two drawers in each cabinet."
  },
  "skabsvaeg-groen": {
-  "titel": "Wardrobe wall in green oil",
-  "tekst": "Five 60 cm cabinets in pine plywood oiled in Fern, without handles. Four with hat shelf and hanging rail, one with four shelves. 300 cm wide."
+  "titel": "Wardrobe wall stained green",
+  "tekst": "Five 60 cm cabinets in pine plywood stained in Fern, without handles. Four with hat shelf and hanging rail, one with four shelves. 300 cm wide."
  },
  "garderobevaeg-shinnoki": {
   "titel": "Wardrobe wall in Shinnoki",
@@ -89,19 +89,19 @@
  },
  "garderobevaeg-aabne-midte": {
   "titel": "Wardrobe wall with open cabinets in the middle",
-  "tekst": "Five 76 cm cabinets in beech veneer with clear oil, only 40 cm deep. The three in the middle are open with four shelves. The two outer ones have inset doors oiled in Fern that open with a push. 380 cm wide."
+  "tekst": "Five 76 cm cabinets in beech veneer with clear oil, only 40 cm deep. The three in the middle are open with four shelves. The two outer ones have inset doors stained in Fern that open with a push. 380 cm wide."
  },
  "indeliggende-eg": {
   "titel": "Inset doors in oak veneer",
   "tekst": "Two 50 cm wardrobes in oak veneer. The doors sit flush with the cabinet and have a finger pull routed into the edge. Hat shelf, hanging rail and two drawers in each."
  },
  "roedbrun-olie": {
-  "titel": "Plywood with red-brown oil",
-  "tekst": "Three cabinets in pine plywood, oiled in one of our eight stock colours. The grain shows through the colour, and the edge shows the layers."
+  "titel": "Plywood stained red-brown",
+  "tekst": "Three cabinets in pine plywood, stained in one of our seven standard colours. The grain shows through the colour, and the edge shows the layers."
  },
  "hoejskabe-cocoa": {
-  "titel": "Two oak tall cabinets with Cocoa oil",
-  "tekst": "Two 60 cm cabinets in oak veneer oiled in Cocoa with black bar handles and four loose shelves in each. 120 cm wide and 210 cm high."
+  "titel": "Two oak tall cabinets stained in Cocoa",
+  "tekst": "Two 60 cm cabinets in oak veneer stained in Cocoa with black bar handles and four loose shelves in each. 120 cm wide and 210 cm high."
  },
  "to-skabe-et-aabent": {
   "titel": "Two plywood cabinets with doors and one open",
@@ -121,7 +121,7 @@
  },
  "ask-sorte-greb": {
   "titel": "Light ash with black handles and an overhead cabinet",
-  "tekst": "Two 50 cm wardrobes in ash veneer oiled in Cotton White with black bar handles. Wardrobe with two drawers at the bottom and a 40 cm overhead cabinet on top."
+  "tekst": "Two 50 cm wardrobes in ash veneer stained in Cotton White with black bar handles. Wardrobe with two drawers at the bottom and a 40 cm overhead cabinet on top."
  },
  "birk-hvide-laager": {
   "titel": "Birch with white laminate doors and wooden handles",
@@ -145,11 +145,11 @@
  },
  "skobaenk-hvid-ask": {
   "titel": "Long shoe bench in white ash",
-  "tekst": "160 cm shoe bench in ash veneer oiled in Cotton White with a shoe shelf under the seat and a cushion on top."
+  "tekst": "160 cm shoe bench in ash veneer stained in Cotton White with a shoe shelf under the seat and a cushion on top."
  },
  "baenk-lang-moerk-eg": {
   "titel": "Long dark oak bench with three drawers",
-  "tekst": "160 cm bench in oak veneer oiled in Dark Roast with three drawers without handles and a cushion in grey upholstery fabric."
+  "tekst": "160 cm bench in oak veneer stained in Dark Roast with three drawers without handles and a cushion in grey upholstery fabric."
  },
  "omklaedningsbaenk-kompakt": {
   "titel": "Changing-room bench in compact laminate",
@@ -157,7 +157,7 @@
  },
  "lockers": {
   "titel": "Plywood lockers",
-  "tekst": "12 compartments in pine plywood with blue oil on the doors, on a plinth and with key locks."
+  "tekst": "12 compartments in pine plywood with blue-stained doors, on a plinth and with key locks."
  },
  "elevskabe": {
   "titel": "Pupil lockers for schools",
@@ -165,7 +165,7 @@
  },
  "skolegang-fem-farver": {
   "titel": "School corridor with doors in five colours",
-  "tekst": "60 compartments of 40 × 50 cm in pine plywood on a bench with shoe compartments. The doors are oiled in five colours in turn, column by column, with combination locks instead of handles. The wall is approx. 193 cm high with the bench."
+  "tekst": "60 compartments of 40 × 50 cm in pine plywood on a bench with shoe compartments. The doors are stained in five colours in turn, column by column, with combination locks instead of handles. The wall is approx. 193 cm high with the bench."
  },
  "personaleskabe": {
   "titel": "Staff lockers with code locks",
@@ -173,7 +173,7 @@
  },
  "lockers-cocoa-laager": {
   "titel": "Birch office lockers with brown doors",
-  "tekst": "Ten compartments of 35 × 45 cm in birch plywood with doors oiled in Cocoa, institutional hinges and key locks."
+  "tekst": "Ten compartments of 35 × 45 cm in birch plywood with doors stained in Cocoa, institutional hinges and key locks."
  },
  "lockers-kompakt": {
   "titel": "Compact laminate lockers for changing rooms",
@@ -193,7 +193,7 @@
  },
  "lockers-kontor": {
   "titel": "Office lockers with electronic locks",
-  "tekst": "Eight tall compartments in birch plywood with doors oiled in Charcoal, designer handles in bronze, a coat hook in each compartment and electronic locks that open with a tag or a card."
+  "tekst": "Eight tall compartments in birch plywood with doors stained in Charcoal, designer handles in bronze, a coat hook in each compartment and electronic locks that open with a tag or a card."
  },
  "skolegang-siddepladser": {
   "titel": "School corridor with seating",
@@ -209,7 +209,7 @@
  },
  "lockers-ramme-roedbrune-laager": {
   "titel": "Lockers with frame and red-brown doors",
-  "tekst": "24 compartments in pine plywood in two units with a 35 mm plywood frame around each, doors oiled red-brown and code locks."
+  "tekst": "24 compartments in pine plywood in two units with a 35 mm plywood frame around each, doors stained red-brown and code locks."
  },
  "sportshal-huller-baenk": {
   "titel": "Sports hall with ventilated doors and bench",
@@ -217,15 +217,15 @@
  },
  "elevskabe-baenke-groenne-laager": {
   "titel": "Pupil lockers with benches and green doors",
-  "tekst": "18 compartments of 30 × 40 cm in pine plywood in three units. The doors are oiled in Fern, and after each unit stands a 100 cm bench with backrest and cushion. Institutional hinges and key locks."
+  "tekst": "18 compartments of 30 × 40 cm in pine plywood in three units. The doors are stained in Fern, and after each unit stands a 100 cm bench with backrest and cushion. Institutional hinges and key locks."
  },
  "kontor-hvid-indeliggende": {
   "titel": "White office lockers with inset doors",
-  "tekst": "18 compartments in pine plywood oiled in Cotton White. The doors sit inside the frame, without handles, with code locks and hinges that open fully to the side and close softly."
+  "tekst": "18 compartments in pine plywood stained in Cotton White. The doors sit inside the frame, without handles, with code locks and hinges that open fully to the side and close softly."
  },
  "moerk-vaeg-lyse-laager": {
   "titel": "Dark wall with light doors",
-  "tekst": "24 compartments in pine plywood, with the cabinet oiled in Charcoal and the doors in clear oil. No handles, with code locks. Hangs on the wall without a plinth."
+  "tekst": "24 compartments in pine plywood, with the cabinet stained in Charcoal and the doors in clear oil. No handles, with code locks. Hangs on the wall without a plinth."
  },
  "spa-hoeje-terra": {
   "titel": "Tall dark stone lockers for spa and wellness",
@@ -233,7 +233,7 @@
  },
  "ramme-dark-roast-elektronisk": {
   "titel": "Lockers with frame and doors in Dark Roast",
-  "tekst": "20 compartments in pine plywood with doors oiled in Dark Roast, a plywood frame around each unit, designer handles, hinges that close softly and electronic locks."
+  "tekst": "20 compartments in pine plywood with doors stained in Dark Roast, a plywood frame around each unit, designer handles, hinges that close softly and electronic locks."
  },
  "omklaedning-ventileret-skorum": {
   "titel": "Changing room with ventilated doors and shoe compartments",
@@ -241,11 +241,11 @@
  },
  "elevskabe-roedbrun-hvide-laager": {
   "titel": "Red-brown pupil lockers with white doors",
-  "tekst": "24 compartments of 30 × 40 cm in pine plywood. The cabinet is oiled red-brown and the doors in Cotton White, hung alternately left and right, so the doors open in pairs. Key locks."
+  "tekst": "24 compartments of 30 × 40 cm in pine plywood. The cabinet is stained red-brown and the doors in Cotton White, hung alternately left and right, so the doors open in pairs. Key locks."
  },
  "mobilskab-fern-32": {
   "titel": "Phone cabinet in Fern with 32 compartments",
-  "tekst": "32 small compartments in pine plywood oiled in Fern, four columns and eight tiers, with padlocks. Hangs on the wall by the classroom door."
+  "tekst": "32 small compartments in pine plywood stained in Fern, four columns and eight tiers, with padlocks. Hangs on the wall by the classroom door."
  },
  "personale-hvid-kompakt": {
   "titel": "Staff lockers in white compact laminate",
@@ -257,11 +257,11 @@
  },
  "lav-raekke-cocoa": {
   "titel": "Low row of lockers at window height",
-  "tekst": "Ten compartments of 40 × 45 cm in one row in birch plywood with doors oiled in Cocoa, without handles and with code locks. The top can be used as a shelf under the window."
+  "tekst": "Ten compartments of 40 × 45 cm in one row in birch plywood with doors stained in Cocoa, without handles and with code locks. The top can be used as a shelf under the window."
  },
  "roede-huller-skorum": {
   "titel": "Red-brown doors with holes above shoe compartments",
-  "tekst": "16 compartments in pine plywood with doors oiled red-brown and holes over the whole door, without handles and with code locks. Shoe compartments sit below. Institutional hinges."
+  "tekst": "16 compartments in pine plywood with doors stained red-brown and holes over the whole door, without handles and with code locks. Shoe compartments sit below. Institutional hinges."
  },
  "blaa-skolegang-baenk-imellem": {
   "titel": "Blue school corridor with benches in between",
@@ -277,7 +277,7 @@
  },
  "dark-roast-lyse-laager": {
   "titel": "Staff lockers in Dark Roast with light doors",
-  "tekst": "12 lockers of 40 × 90 cm. The cabinet is oiled in Dark Roast and the doors in clear oil, with designer handles, hinges that close softly, code locks and a hook in each."
+  "tekst": "12 lockers of 40 × 90 cm. The cabinet is stained in Dark Roast and the doors in clear oil, with designer handles, hinges that close softly, code locks and a hook in each."
  },
  "udstyrsskabe-ventileret": {
   "titel": "Ventilated kit lockers for sailing and scout clubs",
@@ -285,19 +285,19 @@
  },
  "charcoal-birk-elektronisk": {
   "titel": "Birch office lockers with Charcoal doors and electronic locks",
-  "tekst": "24 compartments of 35 × 40 cm in birch plywood with doors oiled in Charcoal, without handles, hung alternately left and right, and with electronic locks that open with a tag or a card."
+  "tekst": "24 compartments of 35 × 40 cm in birch plywood with doors stained in Charcoal, without handles, hung alternately left and right, and with electronic locks that open with a tag or a card."
  },
  "boernehave-fern-aabne": {
   "titel": "Kindergarten cloakroom in Fern on a bench",
-  "tekst": "Eight open cloakroom compartments of 30 × 100 cm in pine plywood oiled in Fern, with shelf and hook, on a bench with shoe compartments under the seat."
+  "tekst": "Eight open cloakroom compartments of 30 × 100 cm in pine plywood stained in Fern, with shelf and hook, on a bench with shoe compartments under the seat."
  },
  "gymnasium-ramme-hvide-laager": {
   "titel": "Tall framed lockers with white doors for upper secondary school",
-  "tekst": "24 compartments of 30 × 90 cm in pine plywood in two units with a frame around each and doors oiled in Cotton White. No handles, with code locks and institutional hinges."
+  "tekst": "24 compartments of 30 × 90 cm in pine plywood in two units with a frame around each and doors stained in Cotton White. No handles, with code locks and institutional hinges."
  },
  "mobilskab-hvid-laererrum": {
   "titel": "Phone cabinet in Cotton White for the teachers' room",
-  "tekst": "20 small compartments in pine plywood oiled in Cotton White, four columns and five tiers, with key locks. Hangs on the wall."
+  "tekst": "20 small compartments in pine plywood stained in Cotton White, four columns and five tiers, with key locks. Hangs on the wall."
  },
  "elevskabe-paa-baenk-blaa": {
   "titel": "Pupil lockers on a bench with blue doors",
@@ -305,19 +305,19 @@
  },
  "cocoa-elevskabe-baenk-efter": {
   "titel": "Pupil lockers in Cocoa with a bench after each unit",
-  "tekst": "36 compartments of 30 × 40 cm in pine plywood with doors oiled in Cocoa, divided into units with a 120 cm bench with cushion after each. No handles, with code locks and institutional hinges."
+  "tekst": "36 compartments of 30 × 40 cm in pine plywood with doors stained in Cocoa, divided into units with a 120 cm bench with cushion after each. No handles, with code locks and institutional hinges."
  },
  "charcoal-indeliggende-klare": {
   "titel": "Charcoal cabinet with light inset doors",
-  "tekst": "15 compartments in pine plywood, with the cabinet oiled in Charcoal and the clear-oiled doors sitting inside the frame. No handles, with code locks and hinges that close softly."
+  "tekst": "15 compartments in pine plywood, with the cabinet stained in Charcoal and the clear-oiled doors sitting inside the frame. No handles, with code locks and hinges that close softly."
  },
  "fern-huller-top-klub": {
   "titel": "Green club lockers with holes at the top",
-  "tekst": "12 compartments in pine plywood oiled in Fern, with holes at the top of the door to let air in, a hook in each and hasps for padlocks. Institutional hinges."
+  "tekst": "12 compartments in pine plywood stained in Fern, with holes at the top of the door to let air in, a hook in each and hasps for padlocks. Institutional hinges."
  },
  "mobilskab-charcoal-40": {
   "titel": "Phone cabinet in Charcoal with 40 compartments",
-  "tekst": "40 small compartments in pine plywood oiled in Charcoal, five columns and eight tiers, with padlocks. For a year group that hands in their phones in the morning."
+  "tekst": "40 small compartments in pine plywood stained in Charcoal, five columns and eight tiers, with padlocks. For a year group that hands in their phones in the morning."
  },
  "vaerksted-udstyrsskabe": {
   "titel": "Tall equipment lockers for workshop and storeroom",
@@ -325,7 +325,7 @@
  },
  "birk-cotton-white-personale": {
   "titel": "Birch staff lockers with white doors",
-  "tekst": "12 lockers of 35 × 90 cm in birch plywood with doors oiled in Cotton White, stainless steel handles, key locks and a hook in each. The doors are hung alternately left and right."
+  "tekst": "12 lockers of 35 × 90 cm in birch plywood with doors stained in Cotton White, stainless steel handles, key locks and a hook in each. The doors are hung alternately left and right."
  },
  "lav-terra-spa": {
   "titel": "Low dark stone lockers for spa and wellness",
@@ -333,27 +333,27 @@
  },
  "roedbrun-lockervaeg": {
   "titel": "Red-brown locker wall without handles",
-  "tekst": "18 compartments of 35 × 45 cm in pine plywood, with the whole cabinet oiled red-brown. No handles, with code locks and institutional hinges."
+  "tekst": "18 compartments of 35 × 45 cm in pine plywood, with the whole cabinet stained red-brown. No handles, with code locks and institutional hinges."
  },
  "smalle-hoeje-birk-charcoal": {
   "titel": "Narrow tall birch lockers with Charcoal doors",
-  "tekst": "Eight lockers of 30 × 180 cm in birch plywood with doors oiled in Charcoal, designer handles, hinges that close softly, electronic locks and a hook in each."
+  "tekst": "Eight lockers of 30 × 180 cm in birch plywood with doors stained in Charcoal, designer handles, hinges that close softly, electronic locks and a hook in each."
  },
  "akustikvaeg": {
   "titel": "Acoustic wall in birch plywood",
   "tekst": "302 × 240 cm of perforated panels. The holes reduce reverberation in, for example, a classroom or a meeting room."
  },
  "akustik-groen": {
-  "titel": "Acoustic wall in green oil",
-  "tekst": "Five panels of 60 × 240 cm in pine plywood oiled in Fern with evenly spaced holes. 302 cm wide."
+  "titel": "Acoustic wall stained green",
+  "tekst": "Five panels of 60 × 240 cm in pine plywood stained in Fern with evenly spaced holes. 302 cm wide."
  },
  "akustik-over-sofa": {
   "titel": "Acoustic panels in the reception",
   "tekst": "Three panels of 60 × 120 cm in birch plywood with clear oil, 90 cm above the floor. The panel area is 181 cm wide."
  },
  "akustik-moedelokale": {
-  "titel": "Dark-oiled acoustic panels for the meeting room",
-  "tekst": "Four panels of 60 × 120 cm in plywood oiled in Charcoal with a dense hole pattern, fitted edge to edge above the meeting table."
+  "titel": "Dark-stained acoustic panels for the meeting room",
+  "tekst": "Four panels of 60 × 120 cm in plywood stained in Charcoal with a dense hole pattern, fitted edge to edge above the meeting table."
  },
  "akustik-klasselokale": {
   "titel": "Fire-retardant acoustic wall for the classroom",
@@ -369,7 +369,7 @@
  },
  "akustik-striber-cocoa": {
   "titel": "Acoustic wall with stripes in Cocoa",
-  "tekst": "Four panels of 60 × 240 cm in pine plywood oiled in Cocoa, where the holes form stripes. 240 cm wide."
+  "tekst": "Four panels of 60 × 240 cm in pine plywood stained in Cocoa, where the holes form stripes. 240 cm wide."
  },
  "akustik-fint": {
   "titel": "Acoustic wall with fine holes",

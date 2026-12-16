@@ -21,7 +21,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Ét skab i bøg med blå, indeliggende låge",
-    "tekst": "60 × 210 × 60 cm i bøgefinér med klar olie. Lågen er olieret blå og sidder plant i skabet. Den åbner med et tryk, så der ikke er noget greb. Fire løse hylder.",
+    "tekst": "60 × 210 × 60 cm i bøgefinér med klar olie. Lågen er bejdset blå og sidder plant i skabet. Den åbner med et tryk, så der ikke er noget greb. Fire løse hylder.",
     "rum": "kontor",
     "st": {
       "n": 1,
@@ -44,7 +44,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Ét skab i ask med grøn, indeliggende låge",
-    "tekst": "60 × 210 × 60 cm i askefinér med klar olie. Lågen er olieret i Fern og sidder plant i skabet, med fingergreb fræset i kanten. Hattehylde og bøjlestang.",
+    "tekst": "60 × 210 × 60 cm i askefinér med klar olie. Lågen er bejdset i Fern og sidder plant i skabet, med fingergreb fræset i kanten. Hattehylde og bøjlestang.",
     "rum": "kontor",
     "st": {
       "n": 1,
@@ -171,7 +171,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Skabsvæg til soveværelset",
-    "tekst": "Fire skabe på 60 cm i askefinér olieret i Cotton White med slidsede greb. To med bøjlestang, ét med fire hylder og ét med bøjlestang og skuffer. 240 cm bred og 240 cm høj.",
+    "tekst": "Fire skabe på 60 cm i askefinér bejdset i Cotton White med slidsede greb. To med bøjlestang, ét med fire hylder og ét med bøjlestang og skuffer. 240 cm bred og 240 cm høj.",
     "rum": "bolig",
     "st": {
       "n": 4,
@@ -269,7 +269,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Skabsvæg til soveværelset i bøg med grønne låger",
-    "tekst": "Fire skabe på 60 cm i bøgefinér med klar olie. Lågerne er olieret i Fern, sidder plant i skabene og åbner med et tryk. To med bøjlestang, ét med fire hylder og ét med bøjlestang og skuffer. 240 cm bred og 240 cm høj.",
+    "tekst": "Fire skabe på 60 cm i bøgefinér med klar olie. Lågerne er bejdset i Fern, sidder plant i skabene og åbner med et tryk. To med bøjlestang, ét med fire hylder og ét med bøjlestang og skuffer. 240 cm bred og 240 cm høj.",
     "rum": "bolig",
     "st": {
       "n": 4,
@@ -330,7 +330,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Skabsvæg i mørk eg med bænk",
-    "tekst": "Seks skabe på 60 cm i egefinér olieret i Dark Roast: to lukkede skabe med indeliggende låger, et åbent garderobeskab med hattehylde, bøjlestang og to skuffer, og en bænk over tre skabes bredde med en skuffe pr. skab og hynde. 360 cm bred og 200 cm høj.",
+    "tekst": "Seks skabe på 60 cm i egefinér bejdset i Dark Roast: to lukkede skabe med indeliggende låger, et åbent garderobeskab med hattehylde, bøjlestang og to skuffer, og en bænk over tre skabes bredde med en skuffe pr. skab og hynde. 360 cm bred og 200 cm høj.",
     "rum": "bolig",
     "st": {
       "n": 6,
@@ -393,7 +393,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Entré med bænk, åben garderobe og skab",
-    "tekst": "En bænk på 100 cm med to skuffer og hynde, et åbent garderobeskab med hattehylde, bøjlestang og skuffer forneden og et lukket skab med låge uden greb. Egefinér olieret i Cocoa.",
+    "tekst": "En bænk på 100 cm med to skuffer og hynde, et åbent garderobeskab med hattehylde, bøjlestang og skuffer forneden og et lukket skab med låge uden greb. Egefinér bejdset i Cocoa.",
     "rum": "bolig",
     "st": {
       "n": 3,
@@ -509,7 +509,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Garderobe til børneværelset",
-    "tekst": "To skabe på 50 cm og 180 cm høje i birkekrydsfiner. Lågerne er olieret i blå og har trægreb i eg. Hattehylde, bøjlestang og to skuffer i hvert skab.",
+    "tekst": "To skabe på 50 cm og 180 cm høje i birkekrydsfiner. Lågerne er bejdset i blå og har trægreb i eg. Hattehylde, bøjlestang og to skuffer i hvert skab.",
     "rum": "bolig",
     "st": {
       "n": 2,
@@ -529,8 +529,8 @@
     "id": "skabsvaeg-groen",
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
-    "titel": "Skabsvæg i grøn olie",
-    "tekst": "Fem skabe på 60 cm i fyrrekrydsfiner olieret i Fern, uden greb. Fire med hattehylde og bøjlestang, ét med fire hylder. 300 cm bred.",
+    "titel": "Skabsvæg bejdset grøn",
+    "tekst": "Fem skabe på 60 cm i fyrrekrydsfiner bejdset i Fern, uden greb. Fire med hattehylde og bøjlestang, ét med fire hylder. 300 cm bred.",
     "rum": "kontor",
     "st": {
       "n": 5,
@@ -626,7 +626,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Garderobevæg med åbne skabe i midten",
-    "tekst": "Fem skabe på 76 cm i bøgefinér med klar olie, kun 40 cm dybe. De tre i midten er åbne med fire hylder. De to yderste har indeliggende låger olieret i Fern, der åbner med et tryk. 380 cm bred.",
+    "tekst": "Fem skabe på 76 cm i bøgefinér med klar olie, kun 40 cm dybe. De tre i midten er åbne med fire hylder. De to yderste har indeliggende låger bejdset i Fern, der åbner med et tryk. 380 cm bred.",
     "rum": "kontor",
     "st": {
       "n": 5,
@@ -680,8 +680,8 @@
     "id": "roedbrun-olie",
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
-    "titel": "Krydsfiner med rødbrun olie",
-    "tekst": "Tre skabe i fyrrekrydsfiner, olieret i en af vores otte lagerfarver. Åren ses gennem farven, og kanten viser lagene.",
+    "titel": "Krydsfiner bejdset rødbrun",
+    "tekst": "Tre skabe i fyrrekrydsfiner, bejdset i en af vores syv standardfarver. Åren ses gennem farven, og kanten viser lagene.",
     "rum": "klasselokale",
     "st": {
       "n": 3,
@@ -700,8 +700,8 @@
     "id": "hoejskabe-cocoa",
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
-    "titel": "To højskabe i eg med Cocoa-olie",
-    "tekst": "To skabe på 60 cm i egefinér olieret i Cocoa med sorte bøjlegreb og fire løse hylder i hvert. 120 cm bred og 210 cm høj.",
+    "titel": "To højskabe i eg bejdset i Cocoa",
+    "tekst": "To skabe på 60 cm i egefinér bejdset i Cocoa med sorte bøjlegreb og fire løse hylder i hvert. 120 cm bred og 210 cm høj.",
     "rum": "kontor",
     "st": {
       "n": 2,
@@ -803,7 +803,7 @@
     "produkt": "hoejskab",
     "gruppe": "Højskabe",
     "titel": "Lys ask med sorte greb og overskab",
-    "tekst": "To garderobeskabe på 50 cm i askefinér olieret i Cotton White med sorte bøjlegreb. Garderobe med to skuffer forneden og et overskab på 40 cm ovenpå.",
+    "tekst": "To garderobeskabe på 50 cm i askefinér bejdset i Cotton White med sorte bøjlegreb. Garderobe med to skuffer forneden og et overskab på 40 cm ovenpå.",
     "rum": "kontor",
     "st": {
       "n": 2,
@@ -925,7 +925,7 @@
     "produkt": "baenk",
     "gruppe": "Bænke",
     "titel": "Lang skobænk i hvid ask",
-    "tekst": "160 cm skobænk i askefinér olieret i Cotton White med skohylde under sædet og hynde ovenpå.",
+    "tekst": "160 cm skobænk i askefinér bejdset i Cotton White med skohylde under sædet og hynde ovenpå.",
     "rum": "omklaedning",
     "st": {
       "b": 160,
@@ -944,7 +944,7 @@
     "produkt": "baenk",
     "gruppe": "Bænke",
     "titel": "Lang bænk med tre skuffer i mørk eg",
-    "tekst": "160 cm bænk i egefinér olieret i Dark Roast med tre skuffer uden greb og hynde i gråt møbelstof.",
+    "tekst": "160 cm bænk i egefinér bejdset i Dark Roast med tre skuffer uden greb og hynde i gråt møbelstof.",
     "rum": "kontor",
     "st": {
       "b": 160,
@@ -1011,7 +1011,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Grønne lockers over en skobænk",
-    "tekst": "34 rum på 40 × 90 cm i birkekrydsfiner, 17 søjler og to rækker, på en bænk med skorum. Lågerne er olieret i Fern med fræset greb, kodelås og ventilationshuller foroven, og der er en krog i hvert rum.",
+    "tekst": "34 rum på 40 × 90 cm i birkekrydsfiner, 17 søjler og to rækker, på en bænk med skorum. Lågerne er bejdset i Fern med fræset greb, kodelås og ventilationshuller foroven, og der er en krog i hvert rum.",
     "rum": "omklaedning",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/3304d719-bb85-4939-be27-73d004a2493e-maerket.jpg",
@@ -1056,7 +1056,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Mørkegrønne låger over skohylden",
-    "tekst": "42 rum på 35 × 45 cm i birkekrydsfiner, 14 søjler og tre rækker, over en åben skohylde. Lågerne er olieret i Fern med ventilationshuller foroven og kodelås.",
+    "tekst": "42 rum på 35 × 45 cm i birkekrydsfiner, 14 søjler og tre rækker, over en åben skohylde. Lågerne er bejdset i Fern med ventilationshuller foroven og kodelås.",
     "rum": "skolegang",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796982733238.jpg",
@@ -1101,7 +1101,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Rødbrune låger med kodelås",
-    "tekst": "32 rum på 35 × 55 cm i birkekrydsfiner, 16 søjler og to rækker, over en åben skohylde. Lågerne er olieret i rødbrun med ventilationshuller foroven og kodelås.",
+    "tekst": "32 rum på 35 × 55 cm i birkekrydsfiner, 16 søjler og to rækker, over en åben skohylde. Lågerne er bejdset i rødbrun med ventilationshuller foroven og kodelås.",
     "rum": "skolegang",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796982702550.jpg",
@@ -1146,7 +1146,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Lockers i to rækker med skorum",
-    "tekst": "12 rum på 40 × 90 cm i birkekrydsfiner olieret i Cotton White, seks søjler og to rækker over en skohylde. Lågerne er olieret i rødbrun med fræset greb og kodelås.",
+    "tekst": "12 rum på 40 × 90 cm i birkekrydsfiner bejdset i Cotton White, seks søjler og to rækker over en skohylde. Lågerne er bejdset i rødbrun med fræset greb og kodelås.",
     "rum": "skolegang",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/e4347108-c628-4fa4-84fb-3ca6c42f1400-maerket.jpg",
@@ -1191,7 +1191,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Kontorlockers i Dark Roast med elektronisk lås",
-    "tekst": "27 rum på 45 × 50 cm i birkekrydsfiner, ni søjler og tre rækker. Lågerne er olieret i Dark Roast, uden greb, og åbnes med elektronisk lås. Bænken på billedet er ikke med i prisen.",
+    "tekst": "27 rum på 45 × 50 cm i birkekrydsfiner, ni søjler og tre rækker. Lågerne er bejdset i Dark Roast, uden greb, og åbnes med elektronisk lås. Bænken på billedet er ikke med i prisen.",
     "rum": "kontor",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796505221876.jpg",
@@ -1281,7 +1281,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Sorte lockers bag scenen",
-    "tekst": "Otte rum på 45 × 100 cm i birkekrydsfiner olieret i Charcoal, fire søjler og to rækker, med fræset greb og nøglelås. Sminkebordet på billedet er ikke med.",
+    "tekst": "Otte rum på 45 × 100 cm i birkekrydsfiner bejdset i Charcoal, fire søjler og to rækker, med fræset greb og nøglelås. Sminkebordet på billedet er ikke med.",
     "rum": "omklaedning",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794340707935.jpg",
@@ -1326,7 +1326,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Grønne lockers med fræset greb og kodelås",
-    "tekst": "Fem rum på 50 × 80 cm i birkekrydsfiner olieret i Fern, på én række, med fræset greb og kodelås. Billedet viser en enkelt låge tæt på.",
+    "tekst": "Fem rum på 50 × 80 cm i birkekrydsfiner bejdset i Fern, på én række, med fræset greb og kodelås. Billedet viser en enkelt låge tæt på.",
     "rum": "kontor",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794340195319.jpg",
@@ -1461,7 +1461,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Høje rødbrune skabe med huller i lågerne",
-    "tekst": "Fem skabe på 50 × 170 cm i fyrrekrydsfiner olieret i rødbrun, med huller over hele lågen, institutionshængsler, kodelås og en hylde og en krog i hvert. Bænken på billedet er ikke med i prisen.",
+    "tekst": "Fem skabe på 50 × 170 cm i fyrrekrydsfiner bejdset i rødbrun, med huller over hele lågen, institutionshængsler, kodelås og en hylde og en krog i hvert. Bænken på billedet er ikke med i prisen.",
     "rum": "omklaedning",
     "fremhaevet": true,
     "st": {
@@ -1504,7 +1504,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Medarbejderskabe med grønne låger",
-    "tekst": "30 rum på 35 × 45 cm i birkekrydsfiner, ti søjler og tre rækker. Lågerne er olieret i Fern med fræset greb, kodelås og institutionshængsler.",
+    "tekst": "30 rum på 35 × 45 cm i birkekrydsfiner, ti søjler og tre rækker. Lågerne er bejdset i Fern med fræset greb, kodelås og institutionshængsler.",
     "rum": "kontor",
     "fremhaevet": true,
     "st": {
@@ -1547,7 +1547,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Høje skabe i Dark Roast til lobbyen",
-    "tekst": "Otte rum på 50 × 80 cm i birkekrydsfiner olieret i Dark Roast, fire søjler og to rækker, med designgreb, hængsler med blød lukning og elektronisk lås.",
+    "tekst": "Otte rum på 50 × 80 cm i birkekrydsfiner bejdset i Dark Roast, fire søjler og to rækker, med designgreb, hængsler med blød lukning og elektronisk lås.",
     "rum": "kontor",
     "fremhaevet": true,
     "st": {
@@ -1590,7 +1590,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Lockers i krydsfiner",
-    "tekst": "12 rum i fyrrekrydsfiner med blå olie på lågerne, på sokkel og med nøglelås.",
+    "tekst": "12 rum i fyrrekrydsfiner med blåbejdsede låger, på sokkel og med nøglelås.",
     "rum": "skolegang",
     "st": {
       "soejler": 6,
@@ -1631,7 +1631,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Skolegang med låger i fem farver",
-    "tekst": "60 rum på 40 × 50 cm i fyrrekrydsfiner på en bænk med skorum. Lågerne er olieret i fem farver skiftevis, søjle for søjle, og har kodelås i stedet for greb. Væggen er ca. 193 cm høj med bænken.",
+    "tekst": "60 rum på 40 × 50 cm i fyrrekrydsfiner på en bænk med skorum. Lågerne er bejdset i fem farver skiftevis, søjle for søjle, og har kodelås i stedet for greb. Væggen er ca. 193 cm høj med bænken.",
     "rum": "skolegang",
     "st": {
       "soejler": 20,
@@ -1673,7 +1673,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Kontorlockers i birk med brune låger",
-    "tekst": "Ti rum på 35 × 45 cm i birkekrydsfiner med låger olieret i Cocoa, institutionshængsler og nøglelås.",
+    "tekst": "Ti rum på 35 × 45 cm i birkekrydsfiner med låger bejdset i Cocoa, institutionshængsler og nøglelås.",
     "rum": "kontor",
     "st": {
       "soejler": 5,
@@ -1775,7 +1775,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Kontorlockers med elektronisk lås",
-    "tekst": "Otte høje rum i birkekrydsfiner med låger olieret i Charcoal, designgreb i bronze, frakkekrog i hvert rum og elektronisk lås, der åbnes med brik eller kort.",
+    "tekst": "Otte høje rum i birkekrydsfiner med låger bejdset i Charcoal, designgreb i bronze, frakkekrog i hvert rum og elektronisk lås, der åbnes med brik eller kort.",
     "rum": "kontor",
     "st": {
       "soejler": 4,
@@ -1867,7 +1867,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Lockers med ramme og rødbrune låger",
-    "tekst": "24 rum i fyrrekrydsfiner i to elementer med en ramme i 35 mm krydsfiner om hvert, låger olieret i rødbrun og kodelås.",
+    "tekst": "24 rum i fyrrekrydsfiner i to elementer med en ramme i 35 mm krydsfiner om hvert, låger bejdset i rødbrun og kodelås.",
     "rum": "skolegang",
     "st": {
       "soejler": 12,
@@ -1914,7 +1914,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Elevskabe med bænke og grønne låger",
-    "tekst": "18 rum på 30 × 40 cm i fyrrekrydsfiner i tre elementer. Lågerne er olieret i Fern, og efter hvert element står en bænk på 100 cm med ryg og hynde. Institutionshængsler og nøglelås.",
+    "tekst": "18 rum på 30 × 40 cm i fyrrekrydsfiner i tre elementer. Lågerne er bejdset i Fern, og efter hvert element står en bænk på 100 cm med ryg og hynde. Institutionshængsler og nøglelås.",
     "rum": "skolegang",
     "st": {
       "soejler": 9,
@@ -1941,7 +1941,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Hvide kontorlockers med indeliggende låger",
-    "tekst": "18 rum i fyrrekrydsfiner olieret i Cotton White. Lågerne ligger inde i rammen, uden greb, med kodelås og hængsler, der åbner helt til side og lukker blødt.",
+    "tekst": "18 rum i fyrrekrydsfiner bejdset i Cotton White. Lågerne ligger inde i rammen, uden greb, med kodelås og hængsler, der åbner helt til side og lukker blødt.",
     "rum": "kontor",
     "st": {
       "soejler": 6,
@@ -1964,7 +1964,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Mørk væg med lyse låger",
-    "tekst": "24 rum i fyrrekrydsfiner, hvor skabet er olieret i Charcoal og lågerne i klar olie. Uden greb, med kodelås. Hænger på væggen uden sokkel.",
+    "tekst": "24 rum i fyrrekrydsfiner, hvor skabet er bejdset i Charcoal og lågerne i klar olie. Uden greb, med kodelås. Hænger på væggen uden sokkel.",
     "rum": "kontor",
     "st": {
       "soejler": 6,
@@ -2011,7 +2011,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Lockers med ramme og låger i Dark Roast",
-    "tekst": "20 rum i fyrrekrydsfiner med låger olieret i Dark Roast, en ramme i krydsfiner om hvert element, designgreb, hængsler med blød lukning og elektronisk lås.",
+    "tekst": "20 rum i fyrrekrydsfiner med låger bejdset i Dark Roast, en ramme i krydsfiner om hvert element, designgreb, hængsler med blød lukning og elektronisk lås.",
     "rum": "omklaedning",
     "st": {
       "soejler": 10,
@@ -2059,7 +2059,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Elevskabe i rødbrun med hvide låger",
-    "tekst": "24 rum på 30 × 40 cm i fyrrekrydsfiner. Skabet er olieret rødbrunt og lågerne i Cotton White, hængt skiftevis til venstre og højre, så lågerne åbner parvis. Nøglelås.",
+    "tekst": "24 rum på 30 × 40 cm i fyrrekrydsfiner. Skabet er bejdset rødbrunt og lågerne i Cotton White, hængt skiftevis til venstre og højre, så lågerne åbner parvis. Nøglelås.",
     "rum": "skolegang",
     "st": {
       "soejler": 8,
@@ -2083,7 +2083,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Mobilskab i Fern med 32 rum",
-    "tekst": "32 små rum i fyrrekrydsfiner olieret i Fern, fire søjler og otte rækker, med hængelås. Hænger på væggen ved klassens dør.",
+    "tekst": "32 små rum i fyrrekrydsfiner bejdset i Fern, fire søjler og otte rækker, med hængelås. Hænger på væggen ved klassens dør.",
     "rum": "skolegang",
     "st": {
       "soejler": 4,
@@ -2151,7 +2151,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Lav lockerrække i vindueshøjde",
-    "tekst": "Ti rum på 40 × 45 cm på én række i birkekrydsfiner med låger olieret i Cocoa, uden greb og med kodelås. Toppen kan bruges som hylde under vinduet.",
+    "tekst": "Ti rum på 40 × 45 cm på én række i birkekrydsfiner med låger bejdset i Cocoa, uden greb og med kodelås. Toppen kan bruges som hylde under vinduet.",
     "rum": "kontor",
     "st": {
       "soejler": 10,
@@ -2174,7 +2174,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Rødbrune låger med huller over skorum",
-    "tekst": "16 rum i fyrrekrydsfiner med låger olieret rødbrunt og huller over hele lågen, uden greb og med kodelås. Under rummene står skorum. Institutionshængsler.",
+    "tekst": "16 rum i fyrrekrydsfiner med låger bejdset rødbrunt og huller over hele lågen, uden greb og med kodelås. Under rummene står skorum. Institutionshængsler.",
     "rum": "skolegang",
     "st": {
       "soejler": 8,
@@ -2273,7 +2273,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Personaleskabe i Dark Roast med lyse låger",
-    "tekst": "12 skabe på 40 × 90 cm. Skabet er olieret i Dark Roast og lågerne i klar olie, med designgreb, hængsler med blød lukning, kodelås og en krog i hvert.",
+    "tekst": "12 skabe på 40 × 90 cm. Skabet er bejdset i Dark Roast og lågerne i klar olie, med designgreb, hængsler med blød lukning, kodelås og en krog i hvert.",
     "rum": "omklaedning",
     "st": {
       "soejler": 6,
@@ -2320,7 +2320,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Kontorlockers i birk med Charcoal-låger og elektronisk lås",
-    "tekst": "24 rum på 35 × 40 cm i birkekrydsfiner med låger olieret i Charcoal, uden greb, hængt skiftevis til venstre og højre og med elektronisk lås, der åbnes med brik eller kort.",
+    "tekst": "24 rum på 35 × 40 cm i birkekrydsfiner med låger bejdset i Charcoal, uden greb, hængt skiftevis til venstre og højre og med elektronisk lås, der åbnes med brik eller kort.",
     "rum": "kontor",
     "st": {
       "soejler": 8,
@@ -2344,7 +2344,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Børnehavens garderobe i Fern på bænk",
-    "tekst": "Otte åbne garderoberum på 30 × 100 cm i fyrrekrydsfiner olieret i Fern, med hylde og krog, på en bænk med skorum under sædet.",
+    "tekst": "Otte åbne garderoberum på 30 × 100 cm i fyrrekrydsfiner bejdset i Fern, med hylde og krog, på en bænk med skorum under sædet.",
     "rum": "skolegang",
     "st": {
       "soejler": 8,
@@ -2367,7 +2367,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Høje lockers med ramme og hvide låger til gymnasiet",
-    "tekst": "24 rum på 30 × 90 cm i fyrrekrydsfiner i to elementer med en ramme om hvert og låger olieret i Cotton White. Uden greb, med kodelås og institutionshængsler.",
+    "tekst": "24 rum på 30 × 90 cm i fyrrekrydsfiner i to elementer med en ramme om hvert og låger bejdset i Cotton White. Uden greb, med kodelås og institutionshængsler.",
     "rum": "skolegang",
     "st": {
       "soejler": 12,
@@ -2393,7 +2393,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Mobilskab i Cotton White til lærerværelset",
-    "tekst": "20 små rum i fyrrekrydsfiner olieret i Cotton White, fire søjler og fem rækker, med nøglelås. Hænger på væggen.",
+    "tekst": "20 små rum i fyrrekrydsfiner bejdset i Cotton White, fire søjler og fem rækker, med nøglelås. Hænger på væggen.",
     "rum": "kontor",
     "st": {
       "soejler": 4,
@@ -2440,7 +2440,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Elevskabe i Cocoa med en bænk efter hvert element",
-    "tekst": "36 rum på 30 × 40 cm i fyrrekrydsfiner med låger olieret i Cocoa, delt i elementer med en bænk på 120 cm med hynde efter hvert. Uden greb, med kodelås og institutionshængsler.",
+    "tekst": "36 rum på 30 × 40 cm i fyrrekrydsfiner med låger bejdset i Cocoa, delt i elementer med en bænk på 120 cm med hynde efter hvert. Uden greb, med kodelås og institutionshængsler.",
     "rum": "skolegang",
     "st": {
       "soejler": 12,
@@ -2468,7 +2468,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Charcoal-skab med indeliggende lyse låger",
-    "tekst": "15 rum i fyrrekrydsfiner, hvor skabet er olieret i Charcoal og lågerne i klar olie ligger inde i rammen. Uden greb, med kodelås og hængsler, der lukker blødt.",
+    "tekst": "15 rum i fyrrekrydsfiner, hvor skabet er bejdset i Charcoal og lågerne i klar olie ligger inde i rammen. Uden greb, med kodelås og hængsler, der lukker blødt.",
     "rum": "kontor",
     "st": {
       "soejler": 5,
@@ -2493,7 +2493,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Grønne klublockers med huller i toppen",
-    "tekst": "12 rum i fyrrekrydsfiner olieret i Fern, med huller i toppen af lågen, så luften kan komme ind, en krog i hvert og beslag til hængelås. Institutionshængsler.",
+    "tekst": "12 rum i fyrrekrydsfiner bejdset i Fern, med huller i toppen af lågen, så luften kan komme ind, en krog i hvert og beslag til hængelås. Institutionshængsler.",
     "rum": "omklaedning",
     "st": {
       "soejler": 6,
@@ -2516,7 +2516,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Mobilskab i Charcoal med 40 rum",
-    "tekst": "40 små rum i fyrrekrydsfiner olieret i Charcoal, fem søjler og otte rækker, med hængelås. Til en årgang, der afleverer telefonerne om morgenen.",
+    "tekst": "40 små rum i fyrrekrydsfiner bejdset i Charcoal, fem søjler og otte rækker, med hængelås. Til en årgang, der afleverer telefonerne om morgenen.",
     "rum": "skolegang",
     "st": {
       "soejler": 5,
@@ -2558,7 +2558,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Personaleskabe i birk med hvide låger",
-    "tekst": "12 skabe på 35 × 90 cm i birkekrydsfiner med låger olieret i Cotton White, rustfrie greb, nøglelås og en krog i hvert. Lågerne er hængt skiftevis til venstre og højre.",
+    "tekst": "12 skabe på 35 × 90 cm i birkekrydsfiner med låger bejdset i Cotton White, rustfrie greb, nøglelås og en krog i hvert. Lågerne er hængt skiftevis til venstre og højre.",
     "rum": "kontor",
     "st": {
       "soejler": 6,
@@ -2603,7 +2603,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Rødbrun lockervæg uden greb",
-    "tekst": "18 rum på 35 × 45 cm i fyrrekrydsfiner olieret rødbrunt på hele skabet. Uden greb, med kodelås og institutionshængsler.",
+    "tekst": "18 rum på 35 × 45 cm i fyrrekrydsfiner bejdset rødbrunt på hele skabet. Uden greb, med kodelås og institutionshængsler.",
     "rum": "skolegang",
     "st": {
       "soejler": 6,
@@ -2625,7 +2625,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Smalle høje skabe i birk med Charcoal-låger",
-    "tekst": "Otte skabe på 30 × 180 cm i birkekrydsfiner med låger olieret i Charcoal, designgreb, hængsler med blød lukning, elektronisk lås og en krog i hvert.",
+    "tekst": "Otte skabe på 30 × 180 cm i birkekrydsfiner med låger bejdset i Charcoal, designgreb, hængsler med blød lukning, elektronisk lås og en krog i hvert.",
     "rum": "omklaedning",
     "st": {
       "soejler": 8,
@@ -2660,8 +2660,8 @@
     "id": "akustik-groen",
     "produkt": "akustik",
     "gruppe": "Akustik",
-    "titel": "Akustikvæg i grøn olie",
-    "tekst": "Fem paneler på 60 × 240 cm i fyrrekrydsfiner olieret i Fern med jævnt fordelte huller. 302 cm bred.",
+    "titel": "Akustikvæg bejdset grøn",
+    "tekst": "Fem paneler på 60 × 240 cm i fyrrekrydsfiner bejdset i Fern med jævnt fordelte huller. 302 cm bred.",
     "rum": "moedelokale",
     "st": {
       "b": 302,
@@ -2692,8 +2692,8 @@
     "id": "akustik-moedelokale",
     "produkt": "akustik",
     "gruppe": "Akustik",
-    "titel": "Akustikpaneler i mørk olie til mødelokalet",
-    "tekst": "Fire paneler på 60 × 120 cm i krydsfiner olieret i Charcoal med et tæt hulmønster, sat kant i kant over mødebordet.",
+    "titel": "Mørkbejdsede akustikpaneler til mødelokalet",
+    "tekst": "Fire paneler på 60 × 120 cm i krydsfiner bejdset i Charcoal med et tæt hulmønster, sat kant i kant over mødebordet.",
     "rum": "moedelokale",
     "st": {
       "b": 240,
@@ -2765,7 +2765,7 @@
     "produkt": "akustik",
     "gruppe": "Akustik",
     "titel": "Akustikvæg med striber i Cocoa",
-    "tekst": "Fire paneler på 60 × 240 cm i fyrrekrydsfiner olieret i Cocoa, hvor hullerne danner striber. 240 cm bred.",
+    "tekst": "Fire paneler på 60 × 240 cm i fyrrekrydsfiner bejdset i Cocoa, hvor hullerne danner striber. 240 cm bred.",
     "rum": "reception",
     "st": {
       "b": 240,
