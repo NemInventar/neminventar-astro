@@ -83,5 +83,37 @@
       "pris": "3 skabe som disse: 38.820 kr. plus moms",
       "href": "https://designer.neminventar.dk/designer?p=hoejskab&t=eyJiIjo1MCwiZCI6NjAsImgiOjIyMCwibiI6MywidCI6InNrYWIiLCJoeSI6NCwib2IiOjEsInNvIjoxLCJic2siOjIsImhuZyI6MCwiaHkxIjo0LCJoeTIiOjQsIm1hdCI6ImFzayIsInJhbSI6MCwidG9wIjowLCJmZmluIjoiZWciLCJma3J5Ijoia3J5ZHMiLCJmbWF0IjoiZWciLCJncmViIjoicHVzaCIsImluZGUiOiJnYXJkZXJvYmVfc2t1ZmZlciIsImluZGwiOjAsIm1pZHQiOjAsImZhcnZlIjp7ImVnIjoibmF0dXIiLCJhc2siOiJjaGFyY29hbCIsImJpcmsiOiJuYXR1ciIsImJvZWciOiJuYXR1ciIsImRla29yIjoibHlzLWVnIiwia3J5ZHMiOiJuYXR1ciIsImxhYWdlIjoiYmxhYSIsImtvbXBha3QiOiJsaWdodC1ncmV5IiwibGFtaW5hdCI6ImxpZ2h0LWdyZXkiLCJzaGlubm9raSI6Im5hdHVyYWwtb2FrIn0sImZyb250Ijoic29tIiwiaHluZGUiOjEsImluZGUxIjoiaHlsZGVyIiwiaW5kZTIiOiJnYXJkZXJvYmUiLCJza3VmZmUiOiJzdGFuZGFyZCIsInNrdWZmZTEiOiJzdGFuZGFyZCIsInNrdWZmZTIiOiJzdGFuZGFyZCIsImhhZW5nc2VsIjoidiIsIm1vbnRlcmluZyI6ImZyaSJ9"
     }
+  ],
+  "akustikpaneler": [
+    {
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796938539845.jpg",
+      "alt": "Kontorhus med fordybelsesnicher bygget ind i en væg af blåbejdset perforeret birkekrydsfiner",
+      "caption": "Nicher i blåbejdset birkekrydsfiner"
+    },
+    {
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796938261646.jpg",
+      "alt": "Reception med lobbyvæg og skranke i mørkebrun bejdset perforeret birkekrydsfiner",
+      "caption": "Lobbyvæg og skranke i samme træ"
+    },
+    {
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796938599136.jpg",
+      "alt": "Kantine med en polstret bænk langs en væg i rødbrun bejdset perforeret birkekrydsfiner",
+      "caption": "Bænk langs væggen i kantinen"
+    },
+    {
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1797020784312.jpg",
+      "alt": "Lounge med en bænk foran en væg i blåbejdset fyrrekrydsfiner, hvor hullerne bliver færre ned mod gulvet",
+      "caption": "Hullerne bliver færre ned mod gulvet"
+    },
+    {
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796938565955.jpg",
+      "alt": "Auditorium med siddetrin i brunbejdset birkekrydsfiner og perforerede forkanter på trinene",
+      "caption": "Perforerede forkanter på trinene"
+    },
+    {
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796938582739.jpg",
+      "alt": "Mødesal med en væg i grønbejdset perforeret fyrrekrydsfiner, hvor hvert andet panel er en skabslåge",
+      "caption": "Hvert andet panel er en låge"
+    }
   ]
 }
