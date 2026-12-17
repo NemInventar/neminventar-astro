@@ -48,7 +48,7 @@ ERP-funktionen `fn_konto_projekt_data(email, nr)` (ni-apps `sql/2026-12-16-proje
 
 1. ~~Rigtige data, læs~~ (16-12-2026): `kunde_adgang` + `fn_konto_projekt_data`, broen i `konto-bro-staging`, Worker-ruterne bag `PROJEKT_AKTIV` (true på staging, false i produktionen). Pilot: js@ på Mørkhøj, Gregors garderobe, Neat Nordic og JSP vindueskarme (Joachim: Mørkhøj er ikke nødvendigvis den bedste case — "en af de nye"). Broen udrulles til staging med Supabase MCP indtil videre (Joachim 16-12: GitHub-hemmelighederne til min-side-staging.yml er tomme).
    - Venter (Joachim 16-12: kan vente): "Hvor er jeres ting" — lastbilerne til Danmark har ingen sag koblet på (`projekter` tom), så leveringslisten er tom.
-2. Kundetrin: `kunde_trin` + indtastning i ERP for trin 3–6, og "hos kunden" på afklaringspunkter.
+2. Kundetrin: `kunde_trin` for trin 3–6 og "hos kunden" på afklaringspunkter. Projektlederen sætter dem på ni-apps `/afklaringer/kundeportal/`, en side for sig i OmNI's udtryk (17-12-2026: ikke en blok i progress-appens panel og ikke i OmNI til at starte med; ni-apps PR #576). Kundens tekst går gennem kundetekst-vagten både dér og i broen.
 3. Dokumenter: kortlivede links; 3D-kundesiden som dokument.
 4. Første rigtige kunde: `PROJEKT_AKTIV=true`, én sag, én kontakt.
 
