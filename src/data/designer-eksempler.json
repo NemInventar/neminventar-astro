@@ -1412,6 +1412,31 @@
     }
   },
   {
+    "id": "fyr-omklaedning-baenk",
+    "produkt": "locker",
+    "gruppe": "Lockers",
+    "titel": "Lockerskab i fyrrekrydsfiner til omklædning",
+    "tekst": "40 rum på 30 × 40 cm i fyrrekrydsfiner i klar olie, ti søjler og fire rækker, på en bænk med skorum under sædet. Fræset greb, nøglelås og institutionshængsler.",
+    "rum": "omklaedning",
+    "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790719966071.jpg",
+    "st": {
+      "soejler": 10,
+      "raekker": 4,
+      "b": 30,
+      "h": 40,
+      "d": 45,
+      "mat": "kryds",
+      "farve": {
+        "kryds": "natur"
+      },
+      "front": "som",
+      "greb": "fraeset",
+      "laas": "noegle",
+      "haengsel": "institution",
+      "sokkel": "baenk"
+    }
+  },
+  {
     "id": "sort-kompakt-fitness",
     "produkt": "locker",
     "gruppe": "Lockers",
