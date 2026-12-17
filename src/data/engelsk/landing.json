@@ -1699,14 +1699,6 @@
     "alt": "Foyer with walls in perforated birch plywood from floor to ceiling and a built-in bench along the wall",
     "caption": "Perforated birch plywood with clear oil in the foyer"
    },
-   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/beb73a90-4f93-46f7-8175-085a33436821-ren.jpg": {
-    "alt": "Reception with a wall in birch plywood with clear oil, where small holes form waves across the whole wall",
-    "caption": "Waves of small holes in clear-oiled birch"
-   },
-   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/designer/2026-12/6e0f1065-7c70-4b00-a09c-d51749e78976-ren.jpg": {
-    "alt": "Reception with a wall in pine plywood with clear oil, where the holes form a zigzag pattern",
-    "caption": "Zigzag of holes in clear-oiled pine"
-   },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1792083419707.jpg": {
     "alt": "Meeting room with acoustic panels in perforated birch plywood, with a logo left smooth in the wood without holes",
     "caption": "Logo smooth in perforated birch plywood"
@@ -1779,7 +1771,7 @@
    "acoustic wall",
    "acoustic panels Denmark"
   ],
-  "kilde": "d68dde3356d9"
+  "kilde": "a877aa84aa84"
  },
  {
   "da_slug": "inventar-til-arkitekter",
