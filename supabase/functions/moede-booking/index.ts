@@ -9,13 +9,16 @@
 //                                     leadet får en linje, og chatten Henvendelser får besked
 //   action "status"                 → app-id og om kalenderne kan nås (til opsætningen af adgangen)
 // dry_run på "book" regner alt ud uden at oprette mødet.
+// v2 (17-12-2026, Joachim: "lav 1" = bookingen efter "Få et tilbud" i designeren): designeren må kalde funktionen
+//   (designer.neminventar.dk, reserven ni-designer.pages.dev og den lokale server på 4417). Designerens kilde:
+//   ni-apps public/prisbog/designer/core/moede.js. Ellers uændret.
 // Adgang: Graph-appen fra MS_GRAPH_* (samme som contact-form). Kalenderadgangen gives i Exchange med RBAC for Applications,
 // afgrænset til moede@, js@ og kontakt@ (Joachim 09-12-2026: Teams kræver, at mødet ligger i jeres egne kalendere).
 // verify_jwt=false (offentligt endpoint; nøglen er adgangen). Deployes via Supabase MCP: index.ts + tider.ts.
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { DAGE, hvem, ledigeDage, lokal, starttider, VARIGHED_MIN, type Interval, type Person } from "./tider.ts";
 
-const VERSION = 1;
+const VERSION = 2;
 const FAELLES = "moede@neminventar.dk";
 const FOLK = ["js@neminventar.dk", "kontakt@neminventar.dk"];
 const NAVN: Record<string, string> = { "js@neminventar.dk": "Joachim", "kontakt@neminventar.dk": "Milot" };
@@ -31,6 +34,8 @@ const CLIENT_SECRET = Deno.env.get("MS_GRAPH_CLIENT_SECRET") || "";
 
 const ALLOWED_ORIGINS = new Set([
   "https://neminventar.dk", "https://www.neminventar.dk", "http://localhost:4321", "http://127.0.0.1:4321",
+  // designeren (v2): offentlig, reserve og lokal server under udvikling (den interne sender dry_run og får ingen nøgle)
+  "https://designer.neminventar.dk", "https://ni-designer.pages.dev", "http://localhost:4417", "http://127.0.0.1:4417",
 ]);
 const PREVIEW_ORIGIN = /^https:\/\/[a-z0-9-]+\.neminventar-preview\.pages\.dev$/;
 function corsHeaders(origin: string | null) {
