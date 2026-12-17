@@ -1699,10 +1699,6 @@
     "alt": "Foyer with walls in perforated birch plywood from floor to ceiling and a built-in bench along the wall",
     "caption": "Perforated birch plywood with clear oil in the foyer"
    },
-   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796508897609.jpg": {
-    "alt": "Long corridor with a wall in perforated plywood with clear oil and a bench in front of the wall",
-    "caption": "Plywood with clear oil along the corridor"
-   },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1792083303405.jpg": {
     "alt": "Meeting corner in an office with acoustic panels in birch plywood, where the holes become fewer further up the wall",
     "caption": "Perforation that goes from dense to smooth wood"
@@ -1710,6 +1706,10 @@
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1792083419707.jpg": {
     "alt": "Meeting room with acoustic panels in perforated birch plywood, with a logo left smooth in the wood without holes",
     "caption": "Logo smooth in perforated birch plywood"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1792083269213.jpg": {
+    "alt": "School library with an acoustic wall in perforated birch plywood with clear oil from floor to ceiling, reading chairs and a bookcase",
+    "caption": "Perforated birch plywood from floor to ceiling"
    },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796938539845.jpg": {
     "alt": "Office building with focus niches built into a wall of blue-stained perforated birch plywood",
@@ -1771,7 +1771,7 @@
    "acoustic wall",
    "acoustic panels Denmark"
   ],
-  "kilde": "b103a97c7dca"
+  "kilde": "e7a284002645"
  },
  {
   "da_slug": "inventar-til-arkitekter",
