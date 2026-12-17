@@ -248,7 +248,10 @@ const eksAf = (im?: { src: string; eks?: string | null }) => {
 const heroEks = eksAf(hero);
 // Under indledningen: annoncens pris (det første annoncebillede, så siden åbner med det tal, annoncen lovede) og én diskret
 // linje med en aktuel sag (src/data/landing-top.json). Knappen viser annoncens billede i galleriet med pris og link.
-const fraPris = skabelon ? forrestRen[0]?.pris?.match(/^\d+ søjler som disse: (.+)$/)?.[1] : undefined;
+// Lockers står pr. søjle ("5 søjler som disse: …"), akustik pr. m² ("7,2 m² som denne: …", Annoncer/lav_forrest.py).
+const fraMatch = skabelon ? forrestRen[0]?.pris?.match(/^(?:\d+ søjler som disse|[\d,]+ m² som denne): (.+)$/) : undefined;
+const fraPris = fraMatch?.[1];
+const fraKnap = fraMatch?.[0].includes(' m² ') ? 'Se væggen og prisen' : 'Se skabet og prisen';
 const topCaseRaa = skabelon ? (TOP as Record<string, { case?: { tekst: string; sag: string } }>)[daPage.slug]?.case : undefined;
 const topCase = topCaseRaa && { tekst: topCaseRaa.tekst, href: `${base}${sagHref(lang, topCaseRaa.sag)}` };
 const galleriEks = images.some((im) => eksAf(im));
@@ -445,7 +448,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.kicker && <span class="kicker">{page.kicker}</span>}
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
-          {fraPris && <p class="lp-fra"><b>Fra {fraPris}</b> <button type="button" id="lp-fra-vis">Se skabet og prisen</button></p>}
+          {fraPris && <p class="lp-fra"><b>Fra {fraPris}</b> <button type="button" id="lp-fra-vis">{fraKnap}</button></p>}
           {topCase && <p class="lp-case"><span>Aktuel case:</span> {topCase.tekst} <a href={topCase.href}>Læs om projektet her</a></p>}
           {skabelon ? (
             // Skabelonens boks i stedet for knaprækken og faktaboksen: tre veje til en snak, overslaget og mere viden.
