@@ -1,5 +1,5 @@
 {
- "regnet": "2026-12-15T11:36:21+00:00",
+ "regnet": "2026-12-17T21:24:02+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "privat, inkl. moms, ekskl. levering — designerens egen prismodel (scripts/designer_eksempler.py)",
  "priser": {
@@ -197,6 +197,11 @@
    "inkl": 53700,
    "ex": 42960,
    "gitter": "2026-11-08T10:23:18+00:00"
+  },
+  "fyr-omklaedning-baenk": {
+   "inkl": 125000,
+   "ex": 100000,
+   "gitter": "2026-12-17T12:03:01+00:00"
   },
   "garderobe-boernevaerelse": {
    "inkl": 31950,

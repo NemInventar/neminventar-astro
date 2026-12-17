@@ -21,6 +21,7 @@ import { eksempelPrisTekst } from '../../lib/eksempelpris';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
 import STEDER from '../../data/landing-steder.json';
+import TOP from '../../data/landing-top.json';
 import type { WebLanding, WebCase, WebProduct, WebColor, WebImage } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
 import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi, renKopi } from '../../lib/catalog';
@@ -245,6 +246,11 @@ const eksAf = (im?: { src: string; eks?: string | null }) => {
   return e ? { id: e.id, produkt: e.produkt, href: eLink(e), pris: prisTekst(e.id) } : null;
 };
 const heroEks = eksAf(hero);
+// Under indledningen: annoncens pris (det første annoncebillede, så siden åbner med det tal, annoncen lovede) og én diskret
+// linje med en aktuel sag (src/data/landing-top.json). Knappen viser annoncens billede i galleriet med pris og link.
+const fraPris = skabelon ? forrestRen[0]?.pris?.match(/^\d+ søjler som disse: (.+)$/)?.[1] : undefined;
+const topCaseRaa = skabelon ? (TOP as Record<string, { case?: { tekst: string; sag: string } }>)[daPage.slug]?.case : undefined;
+const topCase = topCaseRaa && { tekst: topCaseRaa.tekst, href: `${base}${sagHref(lang, topCaseRaa.sag)}` };
 const galleriEks = images.some((im) => eksAf(im));
 // Båndet under toppen: alle sidens eksempler og inspirationsbilleder på én række, der kan scrolles sidelæns. Intet link til
 // Pris og 3D, før den side viser det hele. Fotos fra leverancerne står ikke i båndet; dem viser sagssiderne.
@@ -439,6 +445,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.kicker && <span class="kicker">{page.kicker}</span>}
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
+          {fraPris && <p class="lp-fra"><b>Fra {fraPris}</b> <button type="button" id="lp-fra-vis">Se skabet og prisen</button></p>}
+          {topCase && <p class="lp-case"><span>Aktuel case:</span> {topCase.tekst} <a href={topCase.href}>Læs om projektet her</a></p>}
           {skabelon ? (
             // Skabelonens boks i stedet for knaprækken og faktaboksen: tre veje til en snak, overslaget og mere viden.
             <div class="lp-ref">
@@ -770,6 +778,11 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     if (/[?&](gclid|gbraid|wbraid|fbclid|msclkid)=|[?&]utm_medium=(cpc|ppc|paid)/i.test(location.search)) {
       document.querySelector<HTMLButtonElement>('.lp-thumbs .thumb[data-forrest]')?.click();
     }
+    // "Fra … pr. søjle" under indledningen viser det skab, prisen gælder
+    document.getElementById('lp-fra-vis')?.addEventListener('click', () => {
+      document.querySelector<HTMLButtonElement>('.lp-thumbs .thumb[data-forrest]')?.click();
+      fig?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
 
     // Båndet: pilene scroller ét skærmfuldt kort ad gangen; ved enderne bliver pilen grå.
     document.querySelectorAll<HTMLElement>('.lp-baand').forEach((b) => {
@@ -900,6 +913,13 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-ref > a + .lp-ref-h{border-top:1px solid var(--line);padding-top:12px}
     .lp-ref :global(.callback-form){border-top:1px solid var(--line);border-radius:0;box-shadow:none}
     @media(max-width:1020px){.pd .detail-body > .lp-ref{order:2;align-self:stretch;margin-top:20px}}
+    .lp-fra{margin:14px 0 0;font-size:17px;color:var(--ink)}
+    .lp-fra b{font-weight:600}
+    .lp-fra button{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;cursor:pointer}
+    .lp-case{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+    .lp-case span{font-weight:600}
+    .lp-case a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+    @media(max-width:1020px){.pd .detail-body > .lp-fra,.pd .detail-body > .lp-case{order:1}}
     @media(max-width:520px){.lp-ref > a, .lp-ref :global(.lp-ref-raekke){grid-template-columns:1fr;gap:2px}.lp-ref > a span, .lp-ref :global(.lp-ref-raekke span){text-align:left;font-size:14px}}
     /* Blok 2: materialet */
     .lp-mat{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
