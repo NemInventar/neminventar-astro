@@ -14,6 +14,7 @@ import S from '../data/engelsk/sager.json';
 import L from '../data/engelsk/landing.json';
 import E from '../data/engelsk/eksempler.json';
 import H from '../data/engelsk/holdet.json';
+import M from '../data/engelsk/materiale.json';
 import GUIDES from '../data/guides-i18n.en.json';
 import type { WebCase, WebImage, WebLanding, WebPartners, WebProduct } from './supabase';
 import { landingSti, sagSti, typeSti, designerSprog, type Lang } from './stier';
@@ -145,15 +146,28 @@ export function sagPaaEngelsk(c: WebCase): MedStatus<WebCase> | null {
 }
 export const sagerPaaEngelsk = (cs: WebCase[]): WebCase[] => cs.map(sagPaaEngelsk).filter((c): c is WebCase => !!c);
 
+// Skabelonens materialeblok på engelsk (src/data/engelsk/materiale.json): sidens egen tekst (nøglen = den danske slug),
+// ellers den fælles. kilde = fingeraftrykket af den danske tekst, den er oversat fra; passer det ikke, er siden forældet.
+export const MATERIALE_EN = M as Record<string, { kilde: string; tekst: string }>;
+export const materialeKilde = (dansk: string) => fingeraftryk([dansk]);
+export function materialePaaEngelsk(l: WebLanding): { tekst: string; foraeldet: boolean } | null {
+  if (!l.materiale_tekst) return null;
+  const nu = materialeKilde(l.materiale_tekst);
+  const e = MATERIALE_EN[l.slug] ?? Object.values(MATERIALE_EN).find((x) => x.kilde === nu) ?? MATERIALE_EN.faelles;
+  return { tekst: e.tekst, foraeldet: e.kilde !== nu };
+}
+
 export type LandingPaaEngelsk = MedStatus<WebLanding> & { en_slug: string };
 export function landingPaaEngelsk(l: WebLanding): LandingPaaEngelsk | null {
   const e = LANDING_EN.find((x) => x.da_slug === l.slug);
   if (!e) return null;
+  const mat = materialePaaEngelsk(l);
   return {
     ...l, en_slug: e.slug, nav_label: e.nav_label, kicker: e.kicker, h1: e.h1, lead: e.lead, body: e.body, faq: e.faq,
     highlights: e.highlights, keywords: e.keywords, seo_title: e.seo_title, seo_description: e.seo_description,
     images: altPaa(l.images ?? [], e.image_alts) as WebImage[],
-    foraeldet: foraeldet(e.kilde, landingKilde(l)),
+    materiale_tekst: mat?.tekst ?? null,
+    foraeldet: foraeldet(e.kilde, landingKilde(l)) || !!mat?.foraeldet,
   };
 }
 

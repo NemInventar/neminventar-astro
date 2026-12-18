@@ -1020,5 +1020,112 @@
    "moisture resistant chipboard",
    "can chipboard get wet"
   ]
+ },
+ {
+  "da_slug": "bejdset-olieret-eller-lakeret",
+  "slug": "stained-oiled-or-lacquered",
+  "nav_label": "Stained, oiled or lacquered",
+  "kicker": "Guide · Finishes",
+  "h1": "Stained, oiled or lacquered wood?",
+  "lead": "Stain gives colour, oil protects, and lacquer lays a film on top of the wood. On built-in furniture in plywood, we use stain and oil from Rubio Monocoat as standard, because the grain can be seen, and because wear can be repaired where it happens.",
+  "body": "When built-in furniture in wood needs a finish, there are three ways: stain, oil and lacquer. Each does its own job, and in practice they are combined. Stain gives colour. Oil and lacquer protect.\n\n## Stain gives the colour\n\nStain soaks into the wood and colours it without closing the surface, so the grain can still be seen. That is why stained plywood looks like wood and not like a painted surface. Stain does not protect on its own, so it always needs oil or lacquer on top.\n\n## Oil sits in the wood\n\nWe use [Rubio Monocoat](https://www.rubiomonocoat.dk/). The oil, [Oil Plus 2C](https://www.rubiomonocoat.dk/oil-plus-2c), is a hardwax oil with a hardener, applied in one coat. According to the manufacturer, it bonds to the top fibres of the wood, so no film forms. The surface becomes matt and takes daily cleaning, and a worn or scratched spot can be sanded and oiled again without treating the whole surface.\n\n## Lacquer lays a film on top\n\nLacquer lays a hard film on top of the wood. It protects more than oil and can give more gloss and a fully closed surface. On the other hand, a lacquered surface cannot be spot-repaired neatly. New lacquer rarely blends with the old, so the spot shows with a visible edge, and once the film is worn or scratched, the whole surface is usually sanded and re-lacquered. If a lacquered door or end panel has to be re-lacquered, we usually take it down and lacquer it lying flat, because lacquer runs easily on a vertical surface.\n\n## When we choose lacquer, and when we choose oil\n\nLacquer is right where the surface needs the most protection and is sheltered from knocks. Oil is right where the knocks come, and where someone looks after the surface. If the tender requires lacquer, we lacquer with furniture lacquer in two coats.\n\n## Colours\n\nThe plywood gets clear oil or one of seven standard colours. Four are from Rubio Monocoat's colour chart: Cotton White (white-pigmented), Cocoa (brown), Dark Roast (dark brown) and Fern (green). Red-brown, blue and dark grey are our own colours, and Rubio Monocoat mixed the red-brown and the blue for us for Mørkhøj Skole. If the furniture has to match the architect's colour sample, a project colour can be made. That takes time, so the colour has to be agreed early, and for series we make a sample piece on the right board, which is approved before production.\n\n## How we stain and oil\n\nThe wood is sanded and made dust-free. In Cotton White, Cocoa, Dark Roast and Fern, the colour is mixed into the oil, so colour and protection are applied in one coat. Red-brown and blue first get the water-based stain [Precolor Easy](https://www.rubiomonocoat.dk/precolor-easy), dosed by a fixed amount per part, so the colour is the same from piece to piece. The stain dries overnight, and the next day the wood fibres raised by the water are sanded down. The oil is buffed in as one coat, and the excess is wiped off. Each piece has a slip that follows it from colour to oil: when, how much and who.\n\nAccording to the manufacturer, the oil is dry after 24 hours and fully cured after five days. Until then, the surface must be protected from water and cleaning agents.\n\nAccording to Rubio Monocoat, both the stain and the oil are free of volatile organic compounds (VOC), and the oil carries the indoor air labels Indoor Air Comfort Gold and Greenguard Gold. The documentation is on [the manufacturer's certificates page](https://www.rubiomonocoat.com/en/certificates), and we include it in the building's material log.\n\nIn wet rooms and by showers, we use compact laminate instead of wood, whatever the finish. How oiled wood compares with the other materials is set out in the overview [plywood, MDF or chipboard](/krydsfiner-mdf-eller-spaanplade).",
+  "faq": [
+   {
+    "q": "Which oil and stain do you use?",
+    "a": "Rubio Monocoat. The oil is [Oil Plus 2C](https://www.rubiomonocoat.dk/oil-plus-2c), a hardwax oil with a hardener, applied in one coat. In most of the standard colours, the colour is mixed into the oil. Red-brown and blue get the water-based stain [Precolor Easy](https://www.rubiomonocoat.dk/precolor-easy) under the oil."
+   },
+   {
+    "q": "What is the difference between stained and oiled wood?",
+    "a": "Stain gives colour, oil protects. Stained wood always needs oil or lacquer on top. Oiled wood can be left without colour or get its colour from a stain under the oil."
+   },
+   {
+    "q": "Is oil or lacquer best for school furniture?",
+    "a": "For furniture that is used hard, we choose oil, because wear can be repaired locally. Lacquer protects more and is right where the surface is sheltered from knocks."
+   },
+   {
+    "q": "Can a lacquered surface be repaired on site?",
+    "a": "Not neatly. A spot repair usually leaves a visible edge, so the whole surface is sanded and re-lacquered. An oiled surface, on the other hand, can be sanded and oiled where it is worn."
+   },
+   {
+    "q": "Is the oil suitable for schools and kindergartens?",
+    "a": "According to the manufacturer, the oil and the stain are free of VOC, and the oil is tested to the toy safety standard EN 71-3. The documentation is on [the manufacturer's certificates page](https://www.rubiomonocoat.com/en/certificates)."
+   },
+   {
+    "q": "Can stained plywood get the same colour as the architect's sample?",
+    "a": "Yes, as a project colour. Plywood absorbs differently, so we make a sample piece on the board that will be used before the colour is approved."
+   },
+   {
+    "q": "How is oiled furniture maintained?",
+    "a": "With water and a mild cleaning agent once the oil is fully cured. If the surface becomes dull or worn, it is refreshed with a maintenance oil, e.g. [Universal Maintenance Oil](https://www.rubiomonocoat.dk/universal-maintenance-oil), where the wear is."
+   },
+   {
+    "q": "Can stained and oiled wood be used in wet rooms?",
+    "a": "Not where water hits directly. There we use compact laminate, which does not soak up water."
+   }
+  ],
+  "highlights": [
+   {
+    "k": "Stain",
+    "v": "Colours the wood, does not protect on its own"
+   },
+   {
+    "k": "Oil",
+    "v": "Rubio Monocoat, one coat, no film"
+   },
+   {
+    "k": "Lacquer",
+    "v": "Protects most, a spot repair shows"
+   },
+   {
+    "k": "Repair",
+    "v": "Oil can be repaired locally"
+   },
+   {
+    "k": "Cured",
+    "v": "Fully after five days"
+   },
+   {
+    "k": "Colours",
+    "v": "Seven standard colours + project colour"
+   }
+  ],
+  "image_alts": {
+   "/billeder/morkhoj/22_klasserum-hoejskabe-blaa-og-vindueskarm-med-hynde.jpg": {
+    "alt": "Tall cabinets in blue-stained plywood and a window sill with a cushion in a classroom",
+    "caption": "Tall cabinets and a seat on the window sill"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796545362317.jpg": {
+    "alt": "Six identical oak doors side by side, each with its own finish: clear oil, white stain, dark stain, black stain, golden stain and gloss lacquer",
+    "caption": "The same oak in six finishes"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796540752452.jpg": {
+    "alt": "Tall cabinets in black-stained birch plywood, where the door edges stand out as light lines, and an open door shows the light cabinet inside",
+    "caption": "Black stain and light edges"
+   },
+   "/billeder/morkhoj/27_hoejskab-blaa-krydsfiner-og-siddepladser.jpg": {
+    "alt": "Tall cabinet in blue-stained plywood between two seats",
+    "caption": "Tall cabinet between seats"
+   },
+   "/billeder/materialer/lak-eller-olie-reparation.png": {
+    "alt": "Drawing of two surfaces: an oiled surface that is sanded and oiled on site, and a lacquered surface where a spot repair shows a visible edge, and which is therefore re-lacquered lying flat",
+    "caption": "Oil is repaired on site. Lacquer gets a visible edge and is re-lacquered lying flat"
+   }
+  },
+  "seo_title": "Stained, oiled or lacquered wood? | Nem Inventar",
+  "seo_description": "Stain gives colour, oil protects, and lacquer lays a film. How we finish plywood with Rubio Monocoat in built-in furniture, and when we choose which.",
+  "keywords": [
+   "stained wood",
+   "wood stain",
+   "stained plywood",
+   "staining plywood",
+   "hardwax oil",
+   "rubio monocoat",
+   "rubio monocoat oil plus 2c",
+   "rubio monocoat precolor easy",
+   "oil or lacquer",
+   "lacquered wood",
+   "oiled plywood",
+   "wood finishes for built-in furniture"
+  ]
  }
 ]

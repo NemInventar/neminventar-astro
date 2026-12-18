@@ -54,7 +54,7 @@ const LOCKERBEREGNER_SIDER = new Set([
 // Landingssideskabelonen (16-12-2026, Joachim om /lockers): 1 top med boksen Klar til at snakke? · Hurtigt overslag? ·
 // Mere viden, 2 materialet (landing_web.materiale_tekst), 3 eksempler fra det enkle til det farverige, 4 kontaktformularen,
 // 5 projekter, 6 det, I skal vide (teksten), 7 spørgsmål, 8 se også + kontakt. Lockerberegneren, faktaboksen, knaprækken
-// og designer-eksemplerne som egen blok er taget ud. Kun dansk. Blok 2 er den fælles tekst (app_config web_materiale_tekst,
+// og designer-eksemplerne som egen blok er taget ud. Blok 2 er den fælles tekst (app_config web_materiale_tekst,
 // sat ind af v_web_landing_pages), medmindre siden har sin egen. En side tilføjes, når teksten er læst igennem for
 // sætninger, der peger på blokke, der flytter, og gentagelser af materialeblokken (skill kundetekst-tjek).
 const SKABELON_SIDER = new Set([
@@ -74,7 +74,8 @@ const SKABELON_SIDER = new Set([
   // 17-12-2026: annoncens landingsside for Erhverv - akustik, med egen materialetekst
   'akustikpaneler',
 ]);
-const skabelon = !en && SKABELON_SIDER.has(daPage.slug);
+// Også på engelsk (18-12-2026): samme opbygning, teksterne i S herunder og materialeblokken i src/data/engelsk/materiale.json.
+const skabelon = SKABELON_SIDER.has(daPage.slug);
 // hreflang: den engelske udgave (oversat, håndskrevet eller guide) og guidernes tyske udgave.
 const enSti = landingEnSti(daPage.slug);
 const sprog = [
@@ -112,6 +113,34 @@ const T = en ? {
   tegninger: 'Sådan ser tegningerne ud →', faq: 'Spørgsmål og svar', faqH: ['Det bliver vi ofte', 'spurgt om.'], seOgsaa: 'Se også:', dansk: '', land: 'Danmark',
   svar: 'Vi besvarer mails inden for en arbejdsdag.',
   billeder: 'Billeder', baand: 'Eksempler og inspiration', forrige: 'Forrige', naeste: 'Næste', eksPris: 'plus moms og levering', seAlleLockers: 'Se alle lockers med pris',
+};
+// Skabelonens faste tekster (boksen i toppen, materialeblokken, båndet, formularen på siden).
+const S = en ? {
+  fra: 'From', aktuel: 'Current project:', laes: 'Read about the project',
+  klar: 'Ready to talk?', opkald: { titel: 'Book a call', tekst: 'We call you →' }, ring: 'Call',
+  formular: 'Contact form', overslag: 'A quick budget price?', aabn3d: 'Open our 3D designer', aabn3dS: 'Build it and see the price straight away →',
+  viden: 'More to read', ressourcer: 'Resources', ressourcerS: 'Specification text, IFC, material guide and maintenance →',
+  materialet: 'The material', baandH: ['From the plain to the', 'colourful.'], godt: 'Good to know',
+  kontakt: 'Contact', kfH: ['Let us talk about your', 'project.'], kfSub: 'You are welcome to send drawings or the whole tender.', vedr: 'Re:',
+  hellere: 'Rather talk? Book a call', salg: 'Sales and quotes',
+  trin: [
+    ['We read the material', 'Measurements, drawings, specifications or the bill of quantities, attached here or as an invitation to the tender in |https://www.dalux.com/| or |https://ibinder.com/en/|. We ask the questions that need answering before the price.'],
+    ['Drawing and price', 'You get your solution in 3D and a price you can compare with the tender or the budget. The architect can have the 3D model as IFC.'],
+    ['We build and deliver', 'In our own production, delivered to the site schedule, typically 8–12 weeks from order.'],
+  ],
+} : {
+  fra: 'Fra', aktuel: 'Aktuel case:', laes: 'Læs om projektet her',
+  klar: 'Klar til at snakke?', opkald: { titel: 'Bestil et opkald', tekst: 'Vi ringer jer op →' }, ring: 'Ring',
+  formular: 'Kontaktformular', overslag: 'Hurtigt overslag?', aabn3d: 'Åbn vores 3D-designer', aabn3dS: 'Byg væggen og se prisen med det samme →',
+  viden: 'Mere viden', ressourcer: 'Ressourcer', ressourcerS: 'Beskrivelsestekst, IFC, materialeguide og vedligehold →',
+  materialet: 'Materialet', baandH: ['Fra det enkle til det', 'farverige.'], godt: 'Godt at vide',
+  kontakt: 'Kontakt', kfH: ['Lad os tale om jeres', 'projekt.'], kfSub: 'Send os gerne tegninger eller hele udbuddet.', vedr: 'Vedr.',
+  hellere: 'Hellere tale sammen? Bestil et opkald', salg: 'Salg og tilbud',
+  trin: [
+    ['Vi læser materialet', 'Mål, tegninger, beskrivelse eller tilbudsliste, vedhæftet her eller som invitation til udbuddet i |https://www.dalux.com/da/| eller |https://ibinder.com/da/|. Vi stiller de spørgsmål, der skal afklares før prisen.'],
+    ['Tegning og pris', 'I får jeres løsning i 3D og en pris, I kan holde op mod udbuddet eller budgettet. Arkitekten kan få 3D-modellen som IFC.'],
+    ['Vi bygger og leverer', 'I vores egenproduktion, leveret efter byggepladsens tidsplan, typisk 8–12 uger fra ordre.'],
+  ],
 };
 const label = (kind: string) => imgLabel(kind, lang);
 
@@ -234,7 +263,7 @@ const materiale: MatDel[] = !skabelon ? [] : (page.materiale_tekst ?? '').split(
   if (s.startsWith('## ')) { const t = s.slice(3).trim(); const i = t.lastIndexOf(' '); return { h2: i > 0 ? [t.slice(0, i), t.slice(i + 1)] : ['', t] }; }
   if (s.startsWith('### ')) return { h3: s.slice(4).trim() };
   const m = s.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)$/);
-  if (m) return { link: { t: m[1], href: m[2].startsWith('/') ? base + m[2].slice(1) : m[2] } };
+  if (m) return { link: { t: m[1], href: m[2].startsWith('/') ? base + (en ? enHref(m[2]) : m[2].slice(1)) : m[2] } };
   return { p: s };
 });
 const matH2 = materiale.find((d) => d.h2)?.h2;
@@ -258,7 +287,9 @@ const heroEks = eksAf(hero);
 const fraMatch = skabelon ? forrestRen[0]?.pris?.match(/^(?:\d+ søjler som disse|[\d,]+ m² som denne): (.+)$/) : undefined;
 const fraPris = fraMatch?.[1];
 const fraKnap = fraMatch?.[0].includes(' m² ') ? 'Se væggen og prisen' : 'Se skabet og prisen';
-const topCaseRaa = skabelon ? (TOP as Record<string, { case?: { tekst: string; sag: string } }>)[daPage.slug]?.case : undefined;
+// På engelsk kun med en engelsk linje (tekst_en) og en sag, der findes på engelsk.
+const topCaseDa = skabelon ? (TOP as Record<string, { case?: { tekst: string; tekst_en?: string; sag: string } }>)[daPage.slug]?.case : undefined;
+const topCaseRaa = !topCaseDa ? undefined : !en ? topCaseDa : topCaseDa.tekst_en && harSagEn(topCaseDa.sag) ? { ...topCaseDa, tekst: topCaseDa.tekst_en } : undefined;
 // behold_top: sidens første billede er selv annoncens billede (akustik: foyeren), så et annonceklik skifter ikke hovedbilledet.
 const beholdTop = !!(TOP as Record<string, { behold_top?: boolean }>)[daPage.slug]?.behold_top;
 const topCase = topCaseRaa && { tekst: topCaseRaa.tekst, href: `${base}${sagHref(lang, topCaseRaa.sag)}` };
@@ -456,19 +487,19 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.kicker && <span class="kicker">{page.kicker}</span>}
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
-          {fraPris && <p class="lp-fra"><b>Fra {fraPris}</b> <button type="button" id="lp-fra-vis">{fraKnap}</button></p>}
-          {topCase && <p class="lp-case"><span>Aktuel case:</span> {topCase.tekst} <a href={topCase.href}>Læs om projektet her</a></p>}
+          {fraPris && <p class="lp-fra"><b>{S.fra} {fraPris}</b> <button type="button" id="lp-fra-vis">{fraKnap}</button></p>}
+          {topCase && <p class="lp-case"><span>{S.aktuel}</span> {topCase.tekst} <a href={topCase.href}>{S.laes}</a></p>}
           {skabelon ? (
             // Skabelonens boks i stedet for knaprækken og faktaboksen: tre veje til en snak, overslaget og mere viden.
             <div class="lp-ref">
-              <div class="lp-ref-h">Klar til at snakke?</div>
-              <CallbackForm client:load raekke={{ titel: 'Bestil et opkald', tekst: 'Vi ringer jer op →' }} />
-              <a href="tel:+4542422684"><b>Ring</b><span>+45 42 42 26 84 →</span></a>
-              <a href="#kontaktformular"><b>Kontaktformular</b><span>{T.svar.replace(/\.$/, '')} ↓</span></a>
-              {overslagHref && <div class="lp-ref-h">Hurtigt overslag?</div>}
-              {overslagHref && <a href={overslagHref} data-eks={eks0?.id} data-produkt={eks0?.produkt} data-side={sideNavn}><b>Åbn vores 3D-designer</b><span>Byg væggen og se prisen med det samme →</span></a>}
-              {ressourcerHref && <div class="lp-ref-h">Mere viden</div>}
-              {ressourcerHref && <a href={ressourcerHref}><b>Ressourcer</b><span>Beskrivelsestekst, IFC, materialeguide og vedligehold →</span></a>}
+              <div class="lp-ref-h">{S.klar}</div>
+              {en ? <CallbackForm client:load lang="en" raekke={S.opkald} /> : <CallbackForm client:load raekke={S.opkald} />}
+              <a href="tel:+4542422684"><b>{S.ring}</b><span>+45 42 42 26 84 →</span></a>
+              <a href="#kontaktformular"><b>{S.formular}</b><span>{T.svar.replace(/\.$/, '')} ↓</span></a>
+              {overslagHref && <div class="lp-ref-h">{S.overslag}</div>}
+              {overslagHref && <a href={overslagHref} data-eks={eks0?.id} data-produkt={eks0?.produkt} data-side={sideNavn}><b>{S.aabn3d}</b><span>{S.aabn3dS}</span></a>}
+              {ressourcerHref && <div class="lp-ref-h">{S.viden}</div>}
+              {ressourcerHref && <a href={ressourcerHref}><b>{S.ressourcer}</b><span>{S.ressourcerS}</span></a>}
             </div>
           ) : (<>
           <div class="detail-cta">
@@ -493,13 +524,13 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         // Skabelonens blok 2: hvorfor materialet, og hvordan overfladen ændrer udtrykket. Leder over i eksemplerne.
         <div class="lp-mat">
           <div>
-            <span class="label">Materialet</span>
+            <span class="label">{S.materialet}</span>
             <h2>{matH2[0]} <em>{matH2[1]}</em></h2>
           </div>
           <div class="lp-mat-tekst">
             {materiale.filter((d) => !d.h2).map((d) => d.h3 ? <h3>{d.h3}</h3>
               : d.link ? <a class="ulink" href={d.link.href}>{d.link.t} →</a>
-              : <p>{segs(d.p!).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
+              : <p>{segs(d.p!).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>)}
           </div>
         </div>
       )}
@@ -508,7 +539,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         <div class="lp-baand">
           <div class="lp-baand-top">
             {skabelon
-              ? <div><span class="label">{T.baand}</span><h2 class="lp-baand-h">Fra det enkle til det <em>farverige.</em></h2></div>
+              ? <div><span class="label">{T.baand}</span><h2 class="lp-baand-h">{S.baandH[0]} <em>{S.baandH[1]}</em></h2></div>
               : <h2 class="lp-baand-h">{T.baand}</h2>}
             {alleHref && <a class="lp-baand-alle" href={alleHref}>{T.seAlleLockers} <span aria-hidden="true">→</span></a>}
             <div class="lp-baand-pil">
@@ -604,21 +635,20 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     <section class="sec lp-kontakt" id="kontaktformular"><div class="wrap">
       <div class="lp-kontakt-grid">
         <div class="lp-kf">
-          <span class="label">Kontakt</span>
-          <h2>Lad os tale om jeres <em>projekt.</em></h2>
-          <p class="lp-kf-sub">Send os gerne tegninger eller hele udbuddet.</p>
-          <ContactForm client:visible besked={`Vedr. ${page.nav_label}`} />
+          <span class="label">{S.kontakt}</span>
+          <h2>{S.kfH[0]} <em>{S.kfH[1]}</em></h2>
+          <p class="lp-kf-sub">{S.kfSub}</p>
+          {en ? <ContactForm client:visible lang="en" besked={`${S.vedr} ${page.nav_label}`} /> : <ContactForm client:visible besked={`${S.vedr} ${page.nav_label}`} />}
         </div>
         <aside class="contact-info lp-kf-info">
           <a href="tel:+4542422684" class="contact-tel">+45 42 42 26 84</a>
-          <CallbackForm client:visible label="Hellere tale sammen? Bestil et opkald" />
+          {en ? <CallbackForm client:visible lang="en" label={S.hellere} /> : <CallbackForm client:visible label={S.hellere} />}
           <div class="ksteps">
-            <div class="step"><span class="sn">1</span><div><b>Vi læser materialet</b><p>Mål, tegninger, beskrivelse eller tilbudsliste, vedhæftet her eller som invitation til udbuddet i <a href="https://www.dalux.com/da/" target="_blank" rel="noopener">Dalux</a> eller <a href="https://ibinder.com/da/" target="_blank" rel="noopener">iBinder</a>. Vi stiller de spørgsmål, der skal afklares før prisen.</p></div></div>
-            <div class="step"><span class="sn">2</span><div><b>Tegning og pris</b><p>I får jeres løsning i 3D og en pris, I kan holde op mod udbuddet eller budgettet. Arkitekten kan få 3D-modellen som IFC.</p></div></div>
-            <div class="step"><span class="sn">3</span><div><b>Vi bygger og leverer</b><p>I vores egenproduktion, leveret efter byggepladsens tidsplan, typisk 8–12 uger fra ordre.</p></div></div>
+            {/* |adresse| i teksten bliver et link til Dalux eller iBinder (som JSX, så linket får sidens egen stil) */}
+            {S.trin.map(([t, p], i) => <div class="step"><span class="sn">{i + 1}</span><div><b>{t}</b><p>{p.split('|').map((d, j) => j % 2 ? <a href={d} target="_blank" rel="noopener">{d.includes('dalux') ? 'Dalux' : 'iBinder'}</a> : d)}</p></div></div>)}
           </div>
           <div class="lines">
-            <span class="k">Salg og tilbud</span>
+            <span class="k">{S.salg}</span>
             <a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a>
           </div>
         </aside>
@@ -644,7 +674,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   // Skabelonen viser projekterne før teksten ("Har de gjort det før?" før "Hvad skal vi tage stilling til?").
   const tekst = !isGuide && paragraphs.length > 0 && (
     <section class="sec lp-tekst"><div class="wrap">
-      {skabelon && <span class="label lp-tekst-label">Godt at vide</span>}
+      {skabelon && <span class="label lp-tekst-label">{S.godt}</span>}
       <div class="prose lp-prose">
         {(() => {
           const afsnit = (para: string) => {

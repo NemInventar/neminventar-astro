@@ -70,6 +70,30 @@ def mal(arg):
     return slags, slug
 
 
+# Skabelonens materialeblok (src/data/engelsk/materiale.json): nøglen er "faelles" eller den danske slug for en side med
+# sin egen tekst. Fingeraftrykket er af den danske materiale_tekst alene (materialeKilde i src/lib/engelsk.ts).
+MAT = DATA / "materiale.json"
+
+
+def mat_dansk(noegle, land):
+    """Den danske materialetekst bag en nøgle: sidens egen, eller den fælles (den tekst flest sider har)."""
+    if noegle != "faelles":
+        return (land.get(noegle) or {}).get("materiale_tekst") or ""
+    egne = set(json.loads(MAT.read_text(encoding="utf-8"))) - {"faelles"}
+    tekster = [l["materiale_tekst"] for s, l in land.items() if l.get("materiale_tekst") and s not in egne]
+    return max(set(tekster), key=tekster.count) if tekster else ""
+
+
+if "--opdater" in sys.argv and sys.argv[sys.argv.index("--opdater") + 1].startswith("materiale/"):
+    noegle = sys.argv[sys.argv.index("--opdater") + 1].split("/", 1)[1]
+    m = json.loads(MAT.read_text(encoding="utf-8"))
+    if noegle not in m:
+        sys.exit(f"materiale/{noegle} står ikke i src/data/engelsk/materiale.json")
+    m[noegle]["kilde"] = fp([mat_dansk(noegle, hent("v_web_landing_pages"))])
+    MAT.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"materiale/{noegle}: fingeraftryk {m[noegle]['kilde']} gemt i src/data/engelsk/materiale.json")
+    sys.exit(0)
+
 if "--kilde" in sys.argv or "--opdater" in sys.argv:
     opdater = "--opdater" in sys.argv
     slags, slug = mal(sys.argv[sys.argv.index("--opdater" if opdater else "--kilde") + 1])
@@ -100,4 +124,12 @@ for slags in VIEW:
             print(f"mangler   {slags}/{slug}"); n += 1
         elif e.get("kilde") and e["kilde"] != KILDE[slags](row):
             print(f"forældet  {slags}/{slug}  (den danske tekst er rettet efter oversættelsen)"); n += 1
+land, m = hent("v_web_landing_pages"), json.loads(MAT.read_text(encoding="utf-8"))
+kendte = {v["kilde"] for v in m.values()}
+for noegle, v in m.items():
+    if v["kilde"] != fp([mat_dansk(noegle, land)]):
+        print(f"forældet  materiale/{noegle}  (den danske materialetekst er rettet efter oversættelsen)"); n += 1
+for slug, l in land.items():
+    if l.get("materiale_tekst") and slug not in m and fp([l["materiale_tekst"]]) not in kendte:
+        print(f"mangler   materiale/{slug}  (siden har sin egen materialetekst; læg den i src/data/engelsk/materiale.json)"); n += 1
 print(f"{n} at gøre" if n else "Alt er oversat og ajour.")
