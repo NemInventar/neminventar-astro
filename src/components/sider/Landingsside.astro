@@ -258,12 +258,12 @@ const galleriEks = images.some((im) => eksAf(im));
 // Båndet under toppen: alle sidens eksempler og inspirationsbilleder på én række, der kan scrolles sidelæns. Intet link til
 // Pris og 3D, før den side viser det hele. Fotos fra leverancerne står ikke i båndet; dem viser sagssiderne.
 // Først billeder med pris (annoncebillederne og eksemplerne fra designeren), så inspirationen med "Få pris på denne".
-type Kort ={ src: string; stor: string; alt: string; titel: string; pris?: string; href: string; cta: string; ai: boolean; tag: string; geks?: string; produkt?: string };
+type Kort ={ src: string; mid: string; stor: string; alt: string; titel: string; pris?: string; href: string; cta: string; ai: boolean; tag: string; geks?: string; produkt?: string };
 const fraBillede = (im: Billede): Kort => {
   const ex = eksAf(im);
   const href = im.pris && im.href ? im.href : ex ? ex.href : `${base}${kontaktMedEmne(lang, `${page.nav_label}: ${im.caption ?? ''}`)}`;
   return {
-    src: cdn(im.src, 600), stor: cdn(im.src, 1600), alt: im.alt, titel: im.caption ?? im.alt, pris: im.pris ?? ex?.pris, href,
+    src: cdn(im.src, 600), mid: cdn(im.src, 1000), stor: cdn(im.src, 1600), alt: im.alt, titel: im.caption ?? im.alt, pris: im.pris ?? ex?.pris, href,
     cta: im.pris && im.href ? T.bygTilsvarende : ex ? T.aabn : T.faaPris, ai: erAi(im.kind), tag: label(im.kind),
     geks: im.pris && im.href ? 'annoncebillede' : ex?.id, produkt: ex?.produkt,
   };
@@ -273,7 +273,7 @@ const fraEksempel = (e: (typeof EKS)[number]): Kort => {
   const titel = en ? (EKSEMPEL_EN[e.id] as { titel?: string } | undefined)?.titel ?? e.titel : e.titel;
   // eksemplernes billeder er AI-rumbilleder (fra 11-12-2026), så de får mærket som de andre visualiseringer
   return {
-    src: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 600), stor: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 1600), alt: titel, titel,
+    src: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 600), mid: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 1000), stor: cdn(`/billeder/designer-eksempler/${e.id}.jpg`, 1600), alt: titel, titel,
     pris: prisTekst(e.id),
     href: eLink(e), cta: `${T.bygVidere} →`, ai: true, tag: label('visualisering'), geks: e.id, produkt: e.produkt,
   };
@@ -385,7 +385,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   {g.figs.map((im) => (
                     <figure class="rfig" data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={im.caption ?? undefined}>
                       <span class={`rfig-ph${im.kind === 'tegning' ? ' contain' : ''}`}>
-                        <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 680px) 50vw, 340px" alt={im.alt} loading="lazy" decoding="async" />
+                        <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w, ${cdn(im.src, 1600)} 1600w`} sizes="(max-width: 680px) 50vw, 340px" alt={im.alt} loading="lazy" decoding="async" />
                         {erAi(im.kind) && <AiMaerke lang={lang} />}
                       </span>
                       {(!erAi(im.kind) || im.caption) && <figcaption><span>{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}</span></figcaption>}
@@ -415,7 +415,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         <div class="gallery lp-gal">
           {hero && (
             <figure class="pd-main lp-fig" id="main-fig" data-ai={erAi(hero.kind) ? '1' : undefined} data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
-              <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} alt={hero.alt} fetchpriority="high" />
+              <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} srcset={`${cdn(hero.src, 1200)} 1200w, ${cdn(hero.src, 1600)} 1600w`} sizes="(max-width: 1020px) 100vw, 58vw" alt={hero.alt} fetchpriority="high" />
               {/* Begge mærker står i HTML'en; det valgte billede bestemmer, hvilket der vises (AI-mærket eller Foto/Tegning). */}
               <AiMaerke lang={lang} id="main-ai" />
               <span class="ptag" id="main-tag">{label(hero.kind)}</span>
@@ -512,7 +512,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             {baand.map((k) => (
               <figure class="lp-bk">
                 <div class="lp-bk-ph" data-lb={k.stor} data-lb-tag={k.tag} data-lb-cap={k.titel}>
-                  <img src={k.src} alt={k.alt} width="600" height="450" loading="lazy" decoding="async" />
+                  {/* srcset med den store udgave: skarpt på store skærme, og Google Billeder får 1600 px at se (18-12-2026) */}
+                  <img src={k.src} srcset={`${k.src} 600w, ${k.mid} 1000w, ${k.stor} 1600w`} sizes="(max-width: 680px) 78vw, 340px" alt={k.alt} width="600" height="450" loading="lazy" decoding="async" />
                   {k.ai && <AiMaerke lang={lang} />}
                 </div>
                 <figcaption>
@@ -561,7 +562,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             return (
               <figure class="rfig" data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={[im.caption, im.pris].filter(Boolean).join(' · ') || undefined}>
                 <span class={`rfig-ph${im.kind === 'tegning' ? ' contain' : ''}`}>
-                  <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w`} sizes="(max-width: 680px) 50vw, 420px" alt={im.alt} loading="lazy" decoding="async" />
+                  <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w, ${cdn(im.src, 1600)} 1600w`} sizes="(max-width: 680px) 50vw, 420px" alt={im.alt} loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </span>
                 <figcaption>
@@ -754,6 +755,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       if (!fig || !main || !d.src) return;
       main.style.opacity = '0';
       main.onload = () => { main.style.opacity = '1'; };
+      main.srcset = d.stor ? `${d.src} 1200w, ${d.stor} 1600w` : ''; // før src, ellers vinder det gamle srcset
       main.src = d.src;
       main.alt = d.alt ?? '';
       if (main.complete) main.style.opacity = '1';
