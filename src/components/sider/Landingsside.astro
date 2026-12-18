@@ -155,8 +155,14 @@ const forrest: Billede[] = en ? [] : (((FORREST as unknown as Record<string, Omi
 // vises som deres rene kopi (renKopi). Siden sætter selv visualiseringsmærket på.
 const RENT = new Map(EKS.filter((e) => (e as { kilde?: string }).kilde).map((e) => [(e as { kilde?: string }).kilde!, `/billeder/designer-eksempler/${e.id}.jpg`]));
 const rens = (im: Billede): Billede => (RENT.has(im.src) ? { ...im, src: RENT.get(im.src)! } : renKopi(im));
-const egne: Billede[] = (page.images ?? []).filter((im) => im.kind !== 'video').map(rens);
-const forrestRen: Billede[] = forrest.map(rens);
+const egneAlle: Billede[] = (page.images ?? []).filter((im) => im.kind !== 'video').map(rens);
+// Et annoncebillede, der også står i sidens egen billedliste, vises kun én gang (18-12-2026: seks billeder stod to gange i
+// båndet på /akustikpaneler). Har annoncens udgave pris og link, er det den, der bliver; ellers sidens egen.
+const forrestAlle: Billede[] = forrest.map(rens);
+const egneSrc = new Set(egneAlle.map((im) => im.src));
+const forrestRen: Billede[] = forrestAlle.filter((im) => !egneSrc.has(im.src) || !!(im.pris && im.href));
+const forrestSrc = new Set(forrestRen.map((im) => im.src));
+const egne: Billede[] = egneAlle.filter((im) => !forrestSrc.has(im.src));
 // Skabelonen: sidens egne billeder først, så de simple skabe i naturtræ står øverst (Joachim 16-12-2026: "så folk ikke tror
 // vi kun laver de der unikke farverige"); rækkefølgen i landing_web.images går fra det enkle til det farverige. Annoncens
 // billeder kommer bagefter, og kommer man fra en annonce, skifter scriptet nederst hovedbilledet til annoncens.
