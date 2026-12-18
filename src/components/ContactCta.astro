@@ -16,7 +16,25 @@ const medSpor = (sti: string, spor: 'skitse' | 'udbud') => `${base}${sti}?spor=$
 const udbud = medSpor('kontakt', 'udbud');
 const maal = medSpor('kontakt', 'skitse');
 ---
-{lang === 'en' ? (
+{lang === 'en' && variant === 'formular' ? (
+  <section class="sec sec-dark" id="contact"><div class="wrap">
+    <div class="sec-head rv" style="align-items:flex-start">
+      <div>
+        <span class="label">Contact</span>
+        <h2>Let us talk about your <em>project.</em></h2>
+        <p class="lede">You are welcome to send drawings or the whole tender. We reply in English, and documents in Danish or English are both fine.</p>
+      </div>
+    </div>
+    <div class="cta2-actions rv">
+      <a href="#kontaktformular" class="btn btn-light">To the form <span class="arr">↑</span></a>
+      <a href={`tel:${PHONE_TEL}`} class="btn btn-dark-ghost">{PHONE}</a>
+    </div>
+    <div class="clines rv">
+      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
+      <span>Nem Inventar ApS · Mågevej 73, st. · 2400 Copenhagen NV · Denmark · VAT DK45085473</span>
+    </div>
+  </div></section>
+) : lang === 'en' ? (
   <section class="sec sec-dark" id="contact"><div class="wrap">
     <div class="sec-head rv" style="align-items:flex-start">
       <div>
