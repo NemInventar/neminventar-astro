@@ -214,6 +214,62 @@ export function beskrivelser(filer) {
   return new Map([...best].map(([k, v]) => [k, v.stem]));
 }
 
+// ── Låste filnavne (18-12-2026) ──────────────────────────────────────────────────────────────────────────────────────
+// Filnavnet laves af alt-teksten, så en rettet alt-tekst gav billedet en ny adresse, og Google Billeder begyndte forfra
+// med det. Derfor beholder et billede det navn, det først blev udgivet under: buildet læser sitets eget sitemap
+// (forrige udgivelse) og genbruger navnene derfra. `src/data/billed-navne.json` ({ "<kilde-id>": "<navn>" }) går forud og
+// bruges til et bevidst navneskift. Kan sitemappet ikke hentes, bruges alt-teksten som før (med en ADVAR).
+const LAAS_SITEMAP = 'https://neminventar.dk/sitemap-index.xml';
+
+/** Kilde-id (8 hex) for en kilde: Supabase object-URL eller 'lokal:<sti>'. Samme id som i filnavn() og lokaltFilnavn(). */
+export function idAfKilde(kilde) {
+  if (kilde.startsWith('lokal:')) return sha1(kilde).slice(0, 8);
+  const u = new URL(kilde);
+  return sha1(u.origin + decodeURIComponent(u.pathname).replace('/render/image/', '/object/')).slice(0, 8);
+}
+
+/** Navnene i et billed-sitemap: Map kilde-id → beskrivelse. Det første navn for et id gælder. */
+export function navneFraSitemap(xml, ind = new Map()) {
+  for (const m of xml.matchAll(/<image:loc>[^<]*\/_b\/([A-Za-z0-9_.~%-]+?)-([0-9a-f]{8})-(?:w\d+|x|orig)(?:-[0-9a-f]{6})?\.[a-z0-9]+<\/image:loc>/g)) {
+    if (!ind.has(m[2])) ind.set(m[2], m[1]);
+  }
+  return ind;
+}
+
+/** Sætter de låste navne ind i beskrivelserne (Map kilde → navn). Billeder uden lås beholder navnet fra alt-teksten. */
+export function laasNavne(beskr, laas) {
+  if (!laas?.size) return beskr;
+  for (const k of beskr.keys()) {
+    const s = laas.get(idAfKilde(k));
+    if (s) beskr.set(k, s);
+  }
+  return beskr;
+}
+
+/** Henter de låste navne: filen i repoet først, så det udgivne sitemap. Fejler aldrig. */
+export async function hentLaas({ root, log = console, sitemap = LAAS_SITEMAP } = {}) {
+  const laas = new Map();
+  try {
+    const fil = JSON.parse(await fs.readFile(path.join(root, 'src', 'data', 'billed-navne.json'), 'utf8'));
+    for (const [id, navn] of Object.entries(fil)) if (/^[0-9a-f]{8}$/.test(id) && typeof navn === 'string' && navn) laas.set(id, navn);
+  } catch { /* ingen fil: kun sitemappet */ }
+  const fraFil = laas.size;
+  try {
+    const hentTekst = async (u) => {
+      const r = await fetch(u, { signal: AbortSignal.timeout(15_000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status} ${u}`);
+      return r.text();
+    };
+    const indeks = await hentTekst(sitemap);
+    const filer = [...indeks.matchAll(/<loc>([^<]+\.xml)<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+    for (const f of filer.length ? filer : [sitemap]) navneFraSitemap(f === sitemap ? indeks : await hentTekst(f), laas);
+    log.info(`lokale-billeder: ${laas.size} låste filnavne (${fraFil} fra billed-navne.json, resten fra det udgivne sitemap)`);
+  } catch (e) {
+    log.warn(`lokale-billeder: ADVAR kunne ikke hente det udgivne sitemap (${e?.message ?? e}) — nye navne følger alt-teksten`);
+  }
+  return laas;
+}
+
 /** Det gamle filnavn med en ny beskrivelse: <stem>-<id>-<variant>.<ext> → <ny stem>-<id>-<variant>.<ext>. */
 export function medStem(gammelt, stem) {
   const m = gammelt.match(/-([0-9a-f]{8}-(?:w\d+|x|orig)(?:-[0-9a-f]{6})?\.[a-z0-9]+)$/);
@@ -330,7 +386,7 @@ async function pulje(opgaver, n, fn) {
   }));
 }
 
-export async function lokaliser({ dist, cache, base = '/', site, log = console }) {
+export async function lokaliser({ dist, cache, base = '/', site, log = console, laas = null }) {
   const t0 = Date.now();
   const nu = new Date().toISOString();
   const filer = [];
@@ -355,7 +411,7 @@ export async function lokaliser({ dist, cache, base = '/', site, log = console }
   filer.sort((a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0)); // stabile filnavne, uanset readdir-rækkefølgen
   const maerkede = await maerkLokaleAi(dist);
   if (!jobs.size && !lokaleJobs.size) { log.info('lokale-billeder: ingen Supabase-billeder i dist'); return { jobs: 0, lokaleAi: maerkede }; }
-  const beskr = beskrivelser(filer);
+  const beskr = laasNavne(beskrivelser(filer), laas);
 
   const filmappe = path.join(cache, 'filer');
   await fs.mkdir(filmappe, { recursive: true });
@@ -541,6 +597,7 @@ export default function lokaleBilleder() {
             dist: fileURLToPath(dir),
             cache: process.env.LOKALE_BILLEDER_CACHE || path.join(root, '.cache', 'lokale-billeder'),
             base, site, log,
+            laas: process.env.LAAS_BILLEDNAVNE === '0' ? null : await hentLaas({ root, log }),
           });
         } catch (e) {
           // Aldrig et rødt build på grund af billeder: siden virker stadig med Supabase-URL'erne.

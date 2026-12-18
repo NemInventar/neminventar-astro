@@ -25,9 +25,22 @@ export function billederPaaSide(html, site, base = '/') {
     const nøgle = id ? id[1] : navn;
     const bredde = id?.[2]?.startsWith('w') ? Number(id[2].slice(1)) : 0;
     const g = pr.get(nøgle);
-    if (!g || bredde > g.bredde) pr.set(nøgle, { url: u.href, bredde });
+    if (!g || bredde > g.bredde) pr.set(nøgle, { url: u.href, bredde, ext: path.posix.extname(navn) });
   }
-  return [...pr.values()];
+  // Den største udgave, siden selv henviser til (18-12-2026): srcset, data-stor og data-lb (klik for stort billede) peger på
+  // w1600, mens <img src> er w600. Google Billeder foretrækker store billeder, så sitemappet nævner den bredeste udgave af
+  // samme billede i samme format. Kun billeder, der også står som <img> på siden, og kun adresser i sidens egen /_b/.
+  const stiRe = new RegExp(`(?:${rod.origin.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})?${rod.pathname.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}${MAPPE}/[A-Za-z0-9_.~%-]+-([0-9a-f]{8})-w(\\d+)(?:-[0-9a-f]{6})?(\\.[a-z0-9]+)`, 'g');
+  for (const m of html.matchAll(stiRe)) {
+    const g = pr.get(m[1]);
+    const bredde = Number(m[2]);
+    if (!g || m[3] !== g.ext || bredde <= g.bredde) continue;
+    // adressen skal stå for sig selv (ikke som del af et andet domænes URL)
+    const foer = html.slice(Math.max(0, m.index - 1), m.index);
+    if (/[A-Za-z0-9_.~%-]/.test(foer)) continue;
+    g.url = new URL(m[0], rod).href; g.bredde = bredde;
+  }
+  return [...pr.values()].map(({ url, bredde }) => ({ url, bredde }));
 }
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

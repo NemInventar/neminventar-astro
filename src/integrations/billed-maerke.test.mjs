@@ -8,7 +8,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { maerkAi, laesKildeType, AI_KILDE_TYPE } from './billed-xmp.mjs';
 import { billederPaaSide } from './billed-sitemap.mjs';
-import { altVed, beskrivStem, beskrivelser, medStem, sideNavn, lokaliser, findUrler, kildeAf } from './lokale-billeder.mjs';
+import { altVed, beskrivStem, beskrivelser, medStem, sideNavn, lokaliser, findUrler, kildeAf, idAfKilde, navneFraSitemap, laasNavne, lokaltFilnavn } from './lokale-billeder.mjs';
 
 const S = 'https://guhbrpektblabndqttgp.supabase.co';
 const R = (navn, w) => `${S}/storage/v1/render/image/public/quote-renders/a/${navn}?width=${w}&resize=contain&quality=72`;
@@ -95,6 +95,33 @@ test('billederPaaSide: ét pr. kilde-id (bredeste), kun /_b/, absolutte adresser
     '<img src="/billeder/foto.jpg"><img src="https://eksempel.dk/_b/x-bbbbbbbb-w800.webp">';
   const b = billederPaaSide(html, 'https://neminventar.dk', '/');
   assert.deepEqual(b.map((x) => x.url), ['https://neminventar.dk/_b/lockers-blaa-6532f585-w1200.webp', 'https://neminventar.dk/_b/andet-aaaaaaaa-w800.webp']);
+});
+
+test('billederPaaSide: den største udgave, siden henviser til (srcset, data-stor), kommer i sitemappet', () => {
+  const html = '<img src="/_b/lockers-blaa-6532f585-w600.webp" srcset="/_b/lockers-blaa-6532f585-w600.webp 600w, /_b/lockers-blaa-6532f585-w1600.webp 1600w">' +
+    '<button data-stor="/_b/kun-knap-cccccccc-w1600.webp"></button>' +
+    '<meta property="og:image" content="https://neminventar.dk/_b/lockers-blaa-6532f585-w2000.jpg">' +
+    '<a href="https://eksempel.dk/_b/lockers-blaa-6532f585-w3000.webp">x</a>' +
+    '<figure data-lb="/_b/andet-aaaaaaaa-w1600.webp"><img src="/_b/andet-aaaaaaaa-w800.webp"></figure>';
+  const b = billederPaaSide(html, 'https://neminventar.dk', '/');
+  assert.deepEqual(b, [
+    { url: 'https://neminventar.dk/_b/lockers-blaa-6532f585-w1600.webp', bredde: 1600 },
+    { url: 'https://neminventar.dk/_b/andet-aaaaaaaa-w1600.webp', bredde: 1600 },
+  ], 'ikke jpg fra meta, ikke et fremmed domæne, ikke et billede uden <img>');
+});
+
+test('låste navne: et billede beholder sit udgivne filnavn, selv om alt-teksten rettes', () => {
+  const u = R('9bbf66ed_1794344779048.jpg', 800);
+  const html = `<img src="${u}" alt="Helt ny alt-tekst til billedet">`;
+  const filer = [{ rel: 'garderobeskab/index.html', tekst: html, fund: findUrler(html, '.html') }];
+  const id = idAfKilde(kildeAf(u));
+  assert.match(id, /^[0-9a-f]{8}$/);
+  const laas = navneFraSitemap(`<image:loc>https://neminventar.dk/_b/lockers-blaa-olierede-laager-${id}-w1600.webp</image:loc><image:loc>https://neminventar.dk/_b/andet-navn-${id}-w600.webp</image:loc>`);
+  assert.equal(laas.get(id), 'lockers-blaa-olierede-laager', 'første navn i sitemappet gælder');
+  const b = laasNavne(beskrivelser(filer), laas);
+  assert.equal(b.get(kildeAf(u)), 'lockers-blaa-olierede-laager');
+  assert.equal(laasNavne(beskrivelser(filer), new Map()).get(kildeAf(u)), 'helt-ny-alt-tekst-til-billedet', 'uden lås: alt-teksten');
+  assert.equal(idAfKilde('lokal:billeder/morkhoj/foto.jpg'), lokaltFilnavn('billeder/morkhoj/foto.jpg', 800, 72, 'webp').match(/-([0-9a-f]{8})-w800/)[1]);
 });
 
 test('lokaliser: beskrivende navne, gamle navne består, AI-mærke i begge, billed-sitemap, lokale AI-billeder mærkes', async (t) => {
