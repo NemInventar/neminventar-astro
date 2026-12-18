@@ -1,6 +1,6 @@
 {
- "regnet": "2026-11-08T13:25:50+00:00",
- "gitter": "2026-11-08T10:23:18+00:00",
+ "regnet": "2026-12-18T07:20:34+00:00",
+ "gitter": "2026-12-17T22:29:53+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "pris pr. rum i en væg på 6 søjler (personale 4), hængsel institution · privat, inkl./ekskl. moms, ekskl. levering (scripts/locker_beregner_priser.py)",
  "rum": {
@@ -157,8 +157,8 @@
    "rum": 18
   },
   "standard/kryds/haengelaas": {
-   "inkl": 2925,
-   "ex": 2340,
+   "inkl": 2875,
+   "ex": 2300,
    "rum": 12
   },
   "standard/kryds/noegle": {
@@ -192,8 +192,8 @@
    "rum": 12
   },
   "standard/birk/elektronisk": {
-   "inkl": 4300,
-   "ex": 3440,
+   "inkl": 4375,
+   "ex": 3500,
    "rum": 12
   },
   "standard/kompakt/haengelaas": {
@@ -222,13 +222,13 @@
    "rum": 12
   },
   "hoej/kryds/noegle": {
-   "inkl": 4050,
-   "ex": 3240,
+   "inkl": 3975,
+   "ex": 3180,
    "rum": 12
   },
   "hoej/kryds/kode": {
-   "inkl": 4475,
-   "ex": 3580,
+   "inkl": 4425,
+   "ex": 3540,
    "rum": 12
   },
   "hoej/kryds/elektronisk": {
@@ -237,8 +237,8 @@
    "rum": 12
   },
   "hoej/birk/haengelaas": {
-   "inkl": 4600,
-   "ex": 3680,
+   "inkl": 4550,
+   "ex": 3640,
    "rum": 12
   },
   "hoej/birk/noegle": {
@@ -277,8 +277,8 @@
    "rum": 12
   },
   "personale/kryds/haengelaas": {
-   "inkl": 4775,
-   "ex": 3820,
+   "inkl": 4725,
+   "ex": 3780,
    "rum": 8
   },
   "personale/kryds/noegle": {
