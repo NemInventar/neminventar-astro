@@ -6,6 +6,7 @@
     }
   },
   "akustikpaneler": {
+    "behold_top": true,
     "case": {
       "tekst": "Akustikpaneler i tekstil og glastavler i klasserummene på Mørkhøj Skole sammen med Ason A/S og Rønnow Arkitekter.",
       "sag": "morkhoj-skole"

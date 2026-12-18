@@ -259,6 +259,8 @@ const fraMatch = skabelon ? forrestRen[0]?.pris?.match(/^(?:\d+ søjler som diss
 const fraPris = fraMatch?.[1];
 const fraKnap = fraMatch?.[0].includes(' m² ') ? 'Se væggen og prisen' : 'Se skabet og prisen';
 const topCaseRaa = skabelon ? (TOP as Record<string, { case?: { tekst: string; sag: string } }>)[daPage.slug]?.case : undefined;
+// behold_top: sidens første billede er selv annoncens billede (akustik: foyeren), så et annonceklik skifter ikke hovedbilledet.
+const beholdTop = !!(TOP as Record<string, { behold_top?: boolean }>)[daPage.slug]?.behold_top;
 const topCase = topCaseRaa && { tekst: topCaseRaa.tekst, href: `${base}${sagHref(lang, topCaseRaa.sag)}` };
 const galleriEks = images.some((im) => eksAf(im));
 // Båndet under toppen: alle sidens eksempler og inspirationsbilleder på én række, der kan scrolles sidelæns. Intet link til
@@ -436,7 +438,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             <a class="btn btn-ghost lp-eks" id="main-eks" hidden={!heroEks} href={heroEks?.href ?? '#'} data-geks={heroEks?.id ?? ''} data-produkt={heroEks?.produkt} data-side={sideNavn}>{T.bygVidere} <span class="arr">→</span></a>
           )}
           {raekke.length > 1 && (
-            <div class="lp-thumbs" role="group" aria-label={T.billeder}>
+            <div class="lp-thumbs" data-behold-top={beholdTop ? '1' : undefined} role="group" aria-label={T.billeder}>
               {raekke.map((im, i) => { const ex = eksAf(im); return (
                 <button type="button" class={`thumb${i === 0 ? ' active' : ''}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={im.alt}
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
@@ -787,7 +789,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     // Skabelonen viser de simple skabe først. Kommer man fra en annonce (klik-id eller betalt utm), står annoncens billede
     // stadig først, så klikket lander på det, man trykkede på.
     if (/[?&](gclid|gbraid|wbraid|fbclid|msclkid)=|[?&]utm_medium=(cpc|ppc|paid)/i.test(location.search)) {
-      document.querySelector<HTMLButtonElement>('.lp-thumbs .thumb[data-forrest]')?.click();
+      if (!document.querySelector(".lp-thumbs[data-behold-top]")) document.querySelector<HTMLButtonElement>('.lp-thumbs .thumb[data-forrest]')?.click();
     }
     // "Fra … pr. søjle" under indledningen viser det skab, prisen gælder
     document.getElementById('lp-fra-vis')?.addEventListener('click', () => {
