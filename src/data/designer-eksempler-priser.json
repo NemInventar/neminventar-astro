@@ -1,5 +1,5 @@
 {
- "regnet": "2026-12-17T21:24:02+00:00",
+ "regnet": "2026-12-18T06:51:49+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "privat, inkl. moms, ekskl. levering — designerens egen prismodel (scripts/designer_eksempler.py)",
  "priser": {
@@ -24,8 +24,8 @@
    "gitter": "2026-11-08T10:23:18+00:00"
   },
   "akustik-boelger": {
-   "inkl": 30250,
-   "ex": 24200,
+   "inkl": 33250,
+   "ex": 26600,
    "gitter": "2026-11-17T08:31:28+00:00"
   },
   "akustik-fint": {
