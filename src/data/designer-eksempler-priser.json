@@ -1,5 +1,5 @@
 {
- "regnet": "2026-12-18T07:14:05+00:00",
+ "regnet": "2026-12-18T11:52:55+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "privat, inkl. moms, ekskl. levering — designerens egen prismodel (scripts/designer_eksempler.py)",
  "priser": {
@@ -26,47 +26,47 @@
   "akustik-boelger": {
    "inkl": 33250,
    "ex": 26600,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustik-fint": {
-   "inkl": 30300,
-   "ex": 24240,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "inkl": 30350,
+   "ex": 24280,
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustik-groen": {
    "inkl": 27725,
    "ex": 22180,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustik-klasselokale": {
-   "inkl": 34925,
-   "ex": 27940,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "inkl": 35050,
+   "ex": 28040,
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustik-moedelokale": {
    "inkl": 11725,
    "ex": 9380,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustik-over-sofa": {
    "inkl": 7800,
    "ex": 6240,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustik-striber-cocoa": {
    "inkl": 21600,
    "ex": 17280,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustik-trekanter": {
-   "inkl": 25225,
-   "ex": 20180,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "inkl": 25175,
+   "ex": 20140,
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "akustikvaeg": {
    "inkl": 25925,
    "ex": 20740,
-   "gitter": "2026-11-17T08:31:28+00:00"
+   "gitter": "2026-12-18T11:37:08+00:00"
   },
   "ask-sorte-greb": {
    "inkl": 39050,
