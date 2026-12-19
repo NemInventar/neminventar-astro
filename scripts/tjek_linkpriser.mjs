@@ -71,7 +71,9 @@ async function kilder(kun) {
     const g = JSON.parse(readFileSync(f, 'utf8'));
     for (const o of liste(g)) if (o && typeof o === 'object') felter(`guide-${sprog}`, daSlug(o), o);
   }
-  return kun ? ud.filter((k) => kun.has(k.slug)) : ud;
+  // Oversættelser af sider, der er taget af nettet, bygges ikke og tjekkes ikke.
+  const ude = new Set(ud.filter((k) => k.sprog === 'da').map((k) => k.slug));
+  return ud.filter((k) => ude.has(k.slug) && (!kun || kun.has(k.slug)));
 }
 
 async function main() {
@@ -93,12 +95,15 @@ async function main() {
       const naermest = [...ok.keys()].sort((a, b) => Math.abs(a - l.beloeb) - Math.abs(b - l.beloeb))[0];
       raekker.push({
         sprog: k.sprog, slug: k.slug, felt: k.felt, paa_siden: l.beloeb, designer: naermest ?? null, enhed: ok.get(naermest) ?? null,
-        status: !svar.ok ? 'motoren svarede ikke' : ok.has(l.beloeb) ? 'ok' : l.beloeb === kantsten ? 'levering til kantsten er regnet med' : 'afviger',
+        // fejl "produkt": motoren regner ikke produktet (akustik), så beløbet kan ikke efterprøves her
+        status: svar.fejl === 'produkt' ? 'kan ikke tjekkes' : !svar.ok ? 'motoren svarede ikke' : ok.has(l.beloeb) ? 'ok'
+          : l.beloeb === kantsten ? 'levering til kantsten er regnet med'
+          : naermest && Math.round(naermest * 1.25) === l.beloeb ? 'står inkl. moms' : 'afviger',
         href: l.href,
       });
     }
   }
-  const fejl = raekker.filter((r) => r.status !== 'ok');
+  const fejl = raekker.filter((r) => r.status !== 'ok' && r.status !== 'kan ikke tjekkes');
   for (const r of raekker) console.log(`${r.status === 'ok' ? 'OK  ' : 'FEJL'} ${r.sprog.padEnd(8)} ${r.slug.padEnd(36)} ${r.felt.padEnd(10)} side ${String(r.paa_siden).padStart(7)} · designer ${String(r.designer).padStart(7)} ${r.enhed ?? ''}${r.status === 'ok' ? '' : ` · ${r.status}`}`);
   console.log(`\n${raekker.length} beløb med link · ${fejl.length} afviger`);
   if (arg('--json')) writeFileSync(arg('--json'), JSON.stringify(raekker, null, 2));
