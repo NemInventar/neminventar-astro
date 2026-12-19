@@ -31,7 +31,7 @@ import { figGrupper, placerBilleder, talKolonner } from '../../lib/guide-billede
 import { side, kontaktMedEmne, designerSprog } from '../../lib/stier';
 import {
   landingPaaEngelsk, sagerPaaEngelsk, produkterPaaEngelsk, landingHref, landingEnSti, typeHref, harTypeEn, harSagEn,
-  enHref, enHrefErDansk, EKSEMPEL_EN, sagHref, type LandingPaaEngelsk,
+  enHref, enHrefErDansk, EKSEMPEL_EN, GUIDE_NAVN, sagHref, type LandingPaaEngelsk,
 } from '../../lib/engelsk';
 
 interface Props { page: WebLanding; pages: WebLanding[]; cases: WebCase[]; products: WebProduct[]; colors: WebColor[]; lang?: 'da' | 'en' }
@@ -51,12 +51,8 @@ const LOCKERBEREGNER_SIDER = new Set([
   'lockers', 'hvad-koster-lockers', 'omklaedningsskabe', 'omklaedning', 'lockers-til-kontor',
   'lockers-til-hotel-spa-og-fitness', 'lockers-til-arkitekter',
 ]);
-// Landingssideskabelonen (16-12-2026, Joachim om /lockers): 1 top med boksen Klar til at snakke? · Hurtigt overslag? ·
-// Mere viden, 2 materialet (landing_web.materiale_tekst), 3 eksempler fra det enkle til det farverige, 4 kontaktformularen,
-// 5 projekter, 6 det, I skal vide (teksten), 7 spørgsmål, 8 se også + kontakt. Lockerberegneren, faktaboksen, knaprækken
-// og designer-eksemplerne som egen blok er taget ud. Blok 2 er den fælles tekst (app_config web_materiale_tekst,
-// sat ind af v_web_landing_pages), medmindre siden har sin egen. En side tilføjes, når teksten er læst igennem for
-// sætninger, der peger på blokke, der flytter, og gentagelser af materialeblokken (skill kundetekst-tjek).
+// Skabelonen viser et fagligt afsnit fra sidens egen tekst før eksemplerne.
+// Den fælles materialetekst følger efter projekter og fagtekst. Akustik har sit eget materialeafsnit.
 const SKABELON_SIDER = new Set([
   'lockers', 'omklaedningsskabe',
   // hold C 16-12-2026
@@ -91,7 +87,6 @@ const T = en ? {
   alt: '← Everything we make', konkret: 'Working on a specific room?', konkretP: 'Send drawings or measurements, and we will choose the material with you and come back with a price.',
   send: 'Send drawings or measurements', bygTilsvarende: 'Build a similar one in the designer →', bygVidere: 'Build on this one in the designer', bygSelv: 'Build it yourself in the designer',
   aabn: 'Open in the designer →', tilsvarende: 'Build a similar one →', faaPris: 'Get a price for this →',
-  note: (href: string) => `The pictures show what we can build. The price depends on size, material and lock. Where a picture has no price, press "Get a price for this", or <a href="${href}">send us your measurements</a>.`,
   dds: 'Design it yourself', ddsH: ['Build it yourself in the', 'designer.'], ddsLede: 'Start from an example and change the size, material and layout. Send it to us, and you get a quote and a drawing to your measurements.',
   alleEks: 'All examples →', projLabel: 'From our projects', projH: ['What we have', 'built.'], projLede: 'Projects where the furniture was drawn for the room, built in our own production and delivered to the site schedule.',
   alleProj: 'All projects →', invLabel: 'Products', invH: ['Types from the', 'catalogue.'], invLede: 'The construction is worked out. The measurements are yours: you choose size, material and colour, and we draw it in 3D before we build.',
@@ -104,7 +99,6 @@ const T = en ? {
   alt: '← Alt vi laver', konkret: 'Står I med et konkret rum?', konkretP: 'Send tegninger eller mål, så vælger vi materialet sammen med jer og vender tilbage med pris.',
   send: 'Send tegninger eller mål', bygTilsvarende: 'Byg en tilsvarende i designeren →', bygVidere: 'Byg videre på denne i designeren', bygSelv: 'Byg den selv i designeren',
   aabn: 'Åbn i designeren →', tilsvarende: 'Byg en tilsvarende →', faaPris: 'Få pris på denne →',
-  note: null as null | ((href: string) => string),
   dds: 'Design det selv', ddsH: ['Byg den selv i', 'designeren.'], ddsLede: 'Start fra et eksempel, og ret mål, materiale og indretning. Send det til os, så får du tilbud og tegning på dine mål.',
   alleEks: 'Alle eksempler →', projLabel: 'Fra vores projekter', projH: ['Det har vi', 'bygget.'], projLede: 'Sager, hvor inventaret er tegnet til rummet, bygget i vores egenproduktion og leveret efter byggepladsens tidsplan.',
   alleProj: 'Alle projekter →', invLabel: 'Inventar', invH: ['Typer fra', 'kataloget.'], invLede: 'Konstruktionen er løst. Målene er jeres: I vælger mål, materiale og farve, og vi tegner det i 3D, før vi bygger.',
@@ -118,7 +112,7 @@ const T = en ? {
 const S = en ? {
   fra: 'From', aktuel: 'Current project:', laes: 'Read about the project',
   klar: 'Ready to talk?', opkald: { titel: 'Book a call', tekst: 'We call you →' }, ring: 'Call',
-  formular: 'Contact form', overslag: 'A quick budget price?', aabn3d: 'Open our 3D designer', aabn3dS: 'Build it and see the price straight away →',
+  formular: 'Contact form', overslag: 'A quick budget price?', aabn3d: 'Open our 3D designer',
   viden: 'More to read', ressourcer: 'Resources', ressourcerS: 'Specification text, IFC, material guide and maintenance →',
   materialet: 'The material', baandH: ['From the plain to the', 'colourful.'], godt: 'Good to know',
   kontakt: 'Contact', kfH: ['Let us talk about your', 'project.'], kfSub: 'You are welcome to send drawings or the whole tender.', vedr: 'Re:',
@@ -131,7 +125,7 @@ const S = en ? {
 } : {
   fra: 'Fra', aktuel: 'Aktuel case:', laes: 'Læs om projektet her',
   klar: 'Klar til at snakke?', opkald: { titel: 'Bestil et opkald', tekst: 'Vi ringer jer op →' }, ring: 'Ring',
-  formular: 'Kontaktformular', overslag: 'Hurtigt overslag?', aabn3d: 'Åbn vores 3D-designer', aabn3dS: 'Byg væggen og se prisen med det samme →',
+  formular: 'Kontaktformular', overslag: 'Hurtigt overslag?', aabn3d: 'Åbn vores 3D-designer',
   viden: 'Mere viden', ressourcer: 'Ressourcer', ressourcerS: 'Beskrivelsestekst, IFC, materialeguide og vedligehold →',
   materialet: 'Materialet', baandH: ['Fra det enkle til det', 'farverige.'], godt: 'Godt at vide',
   kontakt: 'Kontakt', kfH: ['Lad os tale om jeres', 'projekt.'], kfSub: 'Send os gerne tegninger eller hele udbuddet.', vedr: 'Vedr.',
@@ -254,7 +248,38 @@ const kontaktHref = `${base}${kontaktMedEmne(lang, page.nav_label)}`;
 // Eksempler fra designeren (landing_web.designer_eksempler): det første er hovedknappen øverst, alle vises som kort under teksten.
 // På engelsk kun eksempler med engelsk tekst.
 const eks = DESIGNER_URL ? (page.designer_eksempler ?? []).filter((id) => EKS.some((e) => e.id === id) && (!en || EKSEMPEL_EN[id])) : [];
-const eks0 = EKS.find((e) => e.id === eks[0]);
+// På skolesiden åbner vi en skolegarderobe frem for mobilskabet.
+const startId = daPage.slug === 'inventar-til-skoler' ? eks.find(id => id !== 'mobil-lockers') : eks[0];
+const eks0 = EKS.find((e) => e.id === startId);
+const modelNavn = eks0 && (en ? EKSEMPEL_EN[eks0.id]?.titel : eks0.titel);
+const fagLinks: Record<string, string[]> = {
+  'akustikpaneler': ['akustikpaneler-i-stof', 'akustikvaegge-perforeret-krydsfiner', 'efterklangstid'],
+  'akustikpaneler-i-stof': ['akustikpaneler', 'akustik-og-glastavler'],
+  'akustikvaegge-perforeret-krydsfiner': ['beregning-af-lydabsorption', 'efterklangstid'],
+  'inventar-til-svanemaerket-byggeri': ['siddenicher-og-baenke', 'inventar-til-arkitekter'],
+  'siddenicher-og-baenke': ['inventar-til-svanemaerket-byggeri'],
+  'inventar-til-skoler': ['garderober', 'inventar-til-faglokaler', 'akustikpaneler'],
+  'inventar-til-daginstitutioner': ['troldegarderober', 'skohylder'],
+  'inventar-til-hovedentreprenoerer': ['forespoergsel-paa-fast-inventar', 'vaerkstedstegninger-og-3d-model'],
+  'inventar-ved-renovering': ['vaerkstedstegninger-og-3d-model', 'forespoergsel-paa-fast-inventar'],
+  'vaerkstedstegninger-og-3d-model': ['inventar-til-arkitekter', 'forespoergsel-paa-fast-inventar'],
+  'omklaedning': ['omklaedningsskabe', 'inventar-ved-renovering', 'inventar-til-svoemmehaller'],
+  'omklaedningsskabe': ['omklaedning', 'siddenicher-og-baenke'],
+  'garderobeskab': ['omklaedningsskabe', 'inventar-til-idraetshaller'],
+  'tekoekkener-og-koekkenoer': ['rustfri-staal-bordplader', 'inventar-til-faglokaler'],
+};
+const genveje = (fagLinks[daPage.slug] ?? []).flatMap(slug => {
+  const match = pages.find(p => p.slug === slug);
+  if (!match || (en && !landingEnSti(slug))) return [];
+  const navn = en ? GUIDE_NAVN[slug] ?? match.nav_label : match.nav_label;
+  return [{ navn, href: base + landingHref(lang, slug).replace(/\/?$/, '/') }];
+});
+const laase = ['lockers','omklaedningsskabe','mobilskab','lockers-til-kontor','lockers-til-hotel-spa-og-fitness','toiletbaase'].includes(daPage.slug);
+const prisGrundlag = laase
+  ? (en ? 'The price depends on dimensions, material and lock.' : 'Prisen afhænger af mål, materiale og lås.')
+  : daPage.slug.startsWith('akustik')
+    ? (en ? 'The price depends on the area and type of panel.' : 'Prisen afhænger af arealet og typen af panel.')
+    : (en ? 'The price depends on the dimensions and materials.' : 'Prisen afhænger af mål og materialer.');
 const eLink = (e: Parameters<typeof eksempelLink>[0]) => designerSprog(eksempelLink(e), lang);
 // Skabelonens blok 2 (landing_web.materiale_tekst): "## " = overskriften (sidste ord i kursiv), "### " = mellemoverskrift,
 // et afsnit med kun et [link](/sti) = linket under teksten, resten er afsnit (links i dem som i brødteksten).
@@ -267,8 +292,17 @@ const materiale: MatDel[] = !skabelon ? [] : (page.materiale_tekst ?? '').split(
   return { p: s };
 });
 const matH2 = materiale.find((d) => d.h2)?.h2;
+const egetMateriale = daPage.slug === 'akustikpaneler';
+// Flyt et helt, kort afsnit, så tekst og links kun forekommer én gang.
+// Bevar prisoversigter og tabeller sammen med deres forklaringer.
+const emne = skabelon && !egetMateriale && blokke[1]?.afsnit.length &&
+  !blokke[1].afsnit.some(p => tabel(p)) && blokke[1].afsnit.join(' ').length <= 1200
+  ? blokke.splice(1, 1)[0] : null;
 // Boksen i toppen: overslaget i designeren (sidens første eksempel) og ressourcerne på sidens første produkttype.
-const overslagHref = eks0 ? eLink(eks0) : DESIGNER_URL || null;
+// Uden en konkret model er der intet link: så er formularen vejen. En model uden offentlig pris (bænken) åbnes stadig i 3D,
+// men lover ikke et overslag.
+const overslagHref = eks0 && modelNavn ? eLink(eks0) : null;
+const overslagH = eks0 && eksempelPrisTekst(eks0.id, lang) ? S.overslag : en ? 'See it in 3D' : 'Se den i 3D';
 const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].slug)}#ressourcer` : null;
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
@@ -286,7 +320,8 @@ const heroEks = eksAf(hero);
 // Lockers står pr. søjle ("5 søjler som disse: …"), akustik pr. m² ("7,2 m² som denne: …", Annoncer/lav_forrest.py).
 const fraMatch = skabelon ? forrestRen[0]?.pris?.match(/^(?:\d+ søjler som disse|[\d,]+ m² som denne): (.+)$/) : undefined;
 const fraPris = fraMatch?.[1];
-const fraKnap = fraMatch?.[0].includes(' m² ') ? 'Se væggen og prisen' : 'Se skabet og prisen';
+const fraKnap = forrestRen[0]?.caption || 'Se eksemplet';
+const fraOmfang = fraMatch?.[0].split(' som ')[0];
 // På engelsk kun med en engelsk linje (tekst_en) og en sag, der findes på engelsk.
 const topCaseDa = skabelon ? (TOP as Record<string, { case?: { tekst: string; tekst_en?: string; sag: string } }>)[daPage.slug]?.case : undefined;
 const topCaseRaa = !topCaseDa ? undefined : !en ? topCaseDa : topCaseDa.tekst_en && harSagEn(topCaseDa.sag) ? { ...topCaseDa, tekst: topCaseDa.tekst_en } : undefined;
@@ -487,17 +522,25 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.kicker && <span class="kicker">{page.kicker}</span>}
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
-          {fraPris && <p class="lp-fra"><b>{S.fra} {fraPris}</b> <button type="button" id="lp-fra-vis">{fraKnap}</button></p>}
+          {fraPris && <p class="lp-fra"><b>{S.fra} {fraPris}</b><br /><button type="button" id="lp-fra-vis">Se {fraOmfang} · {fraKnap} ↑</button></p>}
           {topCase && <p class="lp-case"><span>{S.aktuel}</span> {topCase.tekst} <a href={topCase.href}>{S.laes}</a></p>}
+          {daPage.slug === 'inventar-til-skoler' && !topCase && relCases.filter(c => c.slug === 'morkhoj-skole').map(c =>
+            <a class="lp-skole" href={base + sagHref(lang, c.slug)}>
+              {c.hero_image_url && <img src={cdn(c.hero_image_url, 400)} alt="" width="90" height="62" />}
+              <span>{en ? 'School project' : 'Skoleprojekt'}<strong>{c.name} →</strong></span>
+            </a>)}
+          {!!genveje.length && <nav class="lp-genveje" aria-label={en ? 'Related topics' : 'Se også'}>
+            {genveje.map(g => <a href={g.href}>{g.navn} →</a>)}
+          </nav>}
           {skabelon ? (
             // Skabelonens boks i stedet for knaprækken og faktaboksen: tre veje til en snak, overslaget og mere viden.
             <div class="lp-ref">
               <div class="lp-ref-h">{S.klar}</div>
               {en ? <CallbackForm client:load lang="en" raekke={S.opkald} /> : <CallbackForm client:load raekke={S.opkald} />}
               <a href="tel:+4542422684"><b>{S.ring}</b><span>+45 42 42 26 84 →</span></a>
-              <a href="#kontaktformular"><b>{S.formular}</b><span>{T.svar.replace(/\.$/, '')} ↓</span></a>
-              {overslagHref && <div class="lp-ref-h">{S.overslag}</div>}
-              {overslagHref && <a href={overslagHref} data-eks={eks0?.id} data-produkt={eks0?.produkt} data-side={sideNavn}><b>{S.aabn3d}</b><span>{S.aabn3dS}</span></a>}
+              <a href="#kontaktformular"><b>{overslagHref ? S.formular : T.send}</b><span>{T.svar.replace(/\.$/, '')} ↓</span></a>
+              {overslagHref && <div class="lp-ref-h">{overslagH}</div>}
+              {overslagHref && <a href={overslagHref} data-eks={eks0?.id} data-produkt={eks0?.produkt} data-side={sideNavn}><b>{S.aabn3d}</b><span>{modelNavn} →</span></a>}
               {ressourcerHref && <div class="lp-ref-h">{S.viden}</div>}
               {ressourcerHref && <a href={ressourcerHref}><b>{S.ressourcer}</b><span>{S.ressourcerS}</span></a>}
             </div>
@@ -520,8 +563,20 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
 
       {rolig && <Vaerktoejskasse lang={lang} />}
 
-      {skabelon && matH2 && (
-        // Skabelonens blok 2: hvorfor materialet, og hvordan overfladen ændrer udtrykket. Leder over i eksemplerne.
+      {emne && (
+        <div class="lp-mat lp-emne">
+          <div>
+            <span class="label">{page.nav_label}</span>
+            <h2>{emne.h}</h2>
+          </div>
+          <div class="lp-mat-tekst">
+            {emne.afsnit.map(p => <p>{segs(p).map(g => g.href
+              ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t)}</p>)}
+            <a class="ulink" href="#fagtekst">{S.godt} ↓</a>
+          </div>
+        </div>
+      )}
+      {egetMateriale && matH2 && (
         <div class="lp-mat">
           <div>
             <span class="label">{S.materialet}</span>
@@ -563,10 +618,10 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               </figure>
             ))}
           </div>
-          {baand.some((k) => k.ai) && (en
-        ? <p class="lp-note" set:html={T.note!(kontaktHref)} />
-        : <p class="lp-note">Billederne viser, hvad vi kan bygge. Prisen afhænger af mål, materiale og lås. Står der ingen pris ved et billede, så tryk på "Få pris på denne", eller <a href={kontaktHref}>send os jeres mål</a>.</p>
-      )}
+          {baand.some(k => k.ai) && <p class="lp-note">
+            {prisGrundlag}{' '}
+            <a href={skabelon ? '#kontaktformular' : kontaktHref}>{T.send} →</a>
+          </p>}
         </div>
       )}
 
@@ -673,7 +728,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   {(() => {
   // Skabelonen viser projekterne før teksten ("Har de gjort det før?" før "Hvad skal vi tage stilling til?").
   const tekst = !isGuide && paragraphs.length > 0 && (
-    <section class="sec lp-tekst"><div class="wrap">
+    <section class="sec lp-tekst" id="fagtekst"><div class="wrap">
       {skabelon && <span class="label lp-tekst-label">{S.godt}</span>}
       <div class="prose lp-prose">
         {(() => {
@@ -710,6 +765,19 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   );
   return skabelon ? [projekter, tekst] : [tekst, projekter];
   })()}
+
+  {skabelon && !egetMateriale && matH2 && (
+    <div class="wrap">
+      <details class="lp-sek lp-materialevalg">
+        <summary><h2 class="lp-h2">{matH2.join(' ').trim()}</h2></summary>
+        <div class="lp-mat-tekst">
+            {materiale.filter((d) => !d.h2).map((d) => d.h3 ? <h3>{d.h3}</h3>
+              : d.link ? <a class="ulink" href={d.link.href}>{d.link.t} →</a>
+              : <p>{segs(d.p!).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>)}
+          </div>
+      </details>
+    </div>
+  )}
 
   {relProducts.length > 0 && (
     <section class="sec inv" id="katalog"><div class="wrap">
@@ -897,9 +965,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-note{margin-top:16px;font-size:15px;color:var(--muted);max-width:80ch}
     .lp-note a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     @media(max-width:680px){.lp-billeder .img-tag span{display:none}.lp-billeder .img-tag b{margin-right:0}.lp-billeder .img-tag:not(:has(b)){display:none}.lp-byg{display:none}}
-    /* Første skærm på mobil (13-12-2026, handoff fd557a2a): annoncens klik lander her. Prisen under billedet og
-       "Send tegninger eller mål" skal kunne ses uden at scrolle på 390 × 844. Knapperne står lige under overskriften,
-       indledningen efter dem; HTML-rækkefølgen er uændret (læsere og søgemaskiner får overskrift, indledning, knapper). */
+    /* Mobil følger læserækkefølgen. Telefonen er stadig tilgængelig i topbjælken. */
     @media(max-width:1020px){
       .pd{padding-top:20px}
       .crumbrow{margin-bottom:14px}
@@ -907,7 +973,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       .pd .detail-body{display:flex;flex-direction:column;align-items:flex-start}
       .pd .detail-body > h1{order:1}
       .pd .detail-body > .detail-cta{order:2;align-self:stretch;margin-top:20px}
-      .pd .detail-body > .lead{order:3;margin-top:24px}
+      .pd .detail-body > .lead{order:1;margin-top:12px;font-size:16px;line-height:1.55}
+      .pd .detail-body > .lp-genveje,.pd .detail-body > .lp-skole{order:1}
       .pd .detail-body > .lp-svar{order:2;margin-top:10px}
       .pd .detail-body > .lp-facts-top{order:4;align-self:stretch}
     }
@@ -956,15 +1023,25 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-ref > a + .lp-ref-h{border-top:1px solid var(--line);padding-top:12px}
     .lp-ref :global(.callback-form){border-top:1px solid var(--line);border-radius:0;box-shadow:none}
     @media(max-width:1020px){.pd .detail-body > .lp-ref{order:2;align-self:stretch;margin-top:20px}}
+    .lp-genveje{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px}
+    .lp-genveje a,.lp-skole{font-size:15px;line-height:1.5;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--warm-soft);padding:5px 0}
+    .lp-genveje a:hover,.lp-skole:hover{text-decoration-color:currentColor}
+    .lp-skole{display:flex;align-items:center;gap:14px;margin-top:14px;text-decoration:none}
+    .lp-skole img{border-radius:8px;object-fit:cover}
+    .lp-skole strong{display:block;text-decoration:underline;text-underline-offset:3px}
     .lp-fra{margin:14px 0 0;font-size:17px;color:var(--ink)}
     .lp-fra b{font-weight:600}
-    .lp-fra button{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;cursor:pointer}
+    .lp-fra button{border:0;background:none;padding:4px 0;text-align:left;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;cursor:pointer}
     .lp-case{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
     .lp-case span{font-weight:600}
     .lp-case a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
     @media(max-width:1020px){.pd .detail-body > .lp-fra,.pd .detail-body > .lp-case{order:1}}
     @media(max-width:520px){.lp-ref > a, .lp-ref :global(.lp-ref-raekke){grid-template-columns:1fr;gap:2px}.lp-ref > a span, .lp-ref :global(.lp-ref-raekke span){text-align:left;font-size:14px}}
-    /* Blok 2: materialet */
+    #fagtekst{scroll-margin-top:80px}
+    .lp-materialevalg{margin:0 auto 44px}
+    .lp-materialevalg .lp-mat-tekst{margin-top:22px}
+    .lp-fra::first-line{line-height:1.55}
+    /* Sidens faglige afsnit og materialevalg */
     .lp-mat{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
     .lp-mat h2{font-size:clamp(28px,3vw,42px)}
     .lp-mat-tekst{max-width:680px}
