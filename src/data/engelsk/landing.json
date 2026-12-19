@@ -2008,18 +2008,6 @@
    }
   ],
   "image_alts": {
-   "/billeder/designer-eksempler/akustik-fint.jpg": {
-    "alt": "Reception with an acoustic wall in clear-oiled birch plywood with fine, closely spaced holes",
-    "caption": "Acoustic wall with fine holes"
-   },
-   "/billeder/designer-eksempler/akustik-klasselokale.jpg": {
-    "alt": "Classroom with a long row of fire-retardant perforated plywood acoustic panels on the wall",
-    "caption": "Fire-retardant acoustic wall for the classroom"
-   },
-   "/billeder/designer-eksempler/akustik-over-sofa.jpg": {
-    "alt": "Reception with three acoustic panels in clear-oiled perforated birch plywood above the desk",
-    "caption": "Acoustic panels in the reception"
-   },
    "/billeder/designer-eksempler/akustik-moedelokale.jpg": {
     "alt": "Meeting room with four dark-stained perforated plywood panels above the table",
     "caption": "Dark-stained acoustic panels for the meeting room"
@@ -2087,6 +2075,10 @@
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796509017011.jpg": {
     "alt": "Meeting room with two walls of fabric-covered acoustic panels in dark blue wool in tall, narrow fields and an oak wall shelf",
     "caption": "Dark blue textile in the meeting room"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1797668151956.jpg": {
+    "alt": "Lounge with a whole acoustic wall in clear-oiled perforated pine plywood, where smooth bands draw contour lines across the panels, and a built-in bench along the wall",
+    "caption": "Acoustic wall with contour lines from floor to ceiling"
    }
   },
   "seo_title": "Acoustic panels in plywood and textile | Nem Inventar",
@@ -2100,7 +2092,7 @@
    "acoustic wall",
    "acoustic panels Denmark"
   ],
-  "kilde": "37964bf8fa70"
+  "kilde": "0d4a8f1ed306"
  },
  {
   "da_slug": "inventar-til-arkitekter",
