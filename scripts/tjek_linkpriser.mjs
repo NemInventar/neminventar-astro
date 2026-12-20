@@ -16,13 +16,14 @@ const API = 'https://api.neminventar.dk/pris';
 export const MONTERET = new Set(['lockers-til-hotel-spa-og-fitness']);
 
 const LINK = /\[([^\]]+)\]\((https:\/\/designer\.neminventar\.dk\/designer[^)\s]*)\)/g;
-const BELOEB = /(?:DKK\s*)?(\d{1,3}(?:[.,]\d{3})+|\d{3,})(?:\s*kr\.?)?/;
+// Beløbet står lige ved valutaen ("9.000 kr.", "DKK 9,000"), så et mål i linkteksten ("210 cm") ikke læses som pris.
+const BELOEB = /(?:DKK\s*(\d{1,3}(?:[.,]\d{3})+|\d+))|(?:(\d{1,3}(?:[.,]\d{3})+|\d+)\s*kr)/;
 
 // Alle [tekst](designerlink) i en tekst, med beløbet i linkteksten (null = linket bærer ingen pris).
 export function linkPriser(tekst) {
   const ud = [];
   for (const m of String(tekst ?? '').matchAll(LINK)) {
-    const b = /\d/.test(m[1]) && /kr|DKK/i.test(m[1]) ? m[1].match(BELOEB) : null;
+    const b0 = m[1].match(BELOEB), b = b0 ? [b0[0], b0[1] ?? b0[2]] : null;
     const u = new URL(m[2]);
     ud.push({ tekst: m[1], href: m[2], p: u.searchParams.get('p'), t: u.searchParams.get('t'), beloeb: b ? Number(b[1].replace(/[.,]/g, '')) : null });
   }
@@ -104,7 +105,7 @@ async function main() {
     }
   }
   const fejl = raekker.filter((r) => r.status !== 'ok' && r.status !== 'kan ikke tjekkes');
-  for (const r of raekker) console.log(`${r.status === 'ok' ? 'OK  ' : 'FEJL'} ${r.sprog.padEnd(8)} ${r.slug.padEnd(36)} ${r.felt.padEnd(10)} side ${String(r.paa_siden).padStart(7)} · designer ${String(r.designer).padStart(7)} ${r.enhed ?? ''}${r.status === 'ok' ? '' : ` · ${r.status}`}`);
+  for (const r of raekker) console.log(`${r.status === 'ok' ? 'OK  ' : r.status === 'kan ikke tjekkes' ? '--  ' : 'FEJL'}${r.sprog.padEnd(8)} ${r.slug.padEnd(36)} ${r.felt.padEnd(10)} side ${String(r.paa_siden).padStart(7)} · designer ${String(r.designer).padStart(7)} ${r.enhed ?? ''}${r.status === 'ok' ? '' : ` · ${r.status}`}`);
   console.log(`\n${raekker.length} beløb med link · ${fejl.length} afviger`);
   if (arg('--json')) writeFileSync(arg('--json'), JSON.stringify(raekker, null, 2));
   process.exit(fejl.length ? 1 : 0);
