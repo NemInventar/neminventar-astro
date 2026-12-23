@@ -4,7 +4,6 @@
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
-import { eksempelLink } from '../../lib/forside';
 import { kontaktMedEmne } from '../../lib/stier';
 import { SKABE, afsendesIso, afsendesTekst, billede, farverAf, hovedside, koeb, kr, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
 
@@ -63,7 +62,7 @@ const jsonLd = [{
         </div>
         <p class="ss-lev ss-betal">Betal med kort eller MobilePay. 14 dages <a href={`${base}handelsbetingelser/`}>fortrydelsesret</a>. Køber du for en virksomhed, så få et tilbud.</p>
         <dl class="ss-spec">{spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <p class="ss-lev">Andre mål, birk, krog eller kodelås laver vi til virksomheder og institutioner. <a href={eksempelLink({ produkt: 'locker', st: s.st })}>Åbn skabet i designeren</a>, og ret det.</p>
+        <p class="ss-lev">Vil du have andre mål, birk, krog eller kodelås? <a href={koeb(s)}>Åbn skabet i designeren</a>, og ret det. Prisen følger med. Skabe i dine egne mål har ingen fortrydelsesret.</p>
       </div>
     </div>
   </div></section>

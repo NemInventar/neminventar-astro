@@ -554,7 +554,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
         </div>
       )}
       {/* Privat: beskeden i stedet for felterne, ingen videre (11-12-2026: vi sælger ikke til private) */}
-      {privat ? <p className="privat-nej" role="status">{T.privNej}{lang === 'da' && <> Vores <a href={`${import.meta.env.BASE_URL}standardskabe/`}>standardskabe</a> kan private dog købe direkte.</>}</p> : (<>
+      {privat ? <p className="privat-nej" role="status">{T.privNej}{lang === 'da' && <> Lockers kan private dog købe direkte: se vores <a href={`${import.meta.env.BASE_URL}standardskabe/`}>standardskabe</a>, eller tegn dine egne i designeren.</>}</p> : (<>
       <div className="field">
         <label htmlFor="cf-message" className="trin-q">{privat ? T.msgPriv : T.msgBiz}</label>
         <textarea id="cf-message" name="message" required rows={5} value={form.message} onChange={update}
