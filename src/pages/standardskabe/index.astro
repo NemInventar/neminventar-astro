@@ -8,11 +8,11 @@ const base = import.meta.env.BASE_URL;
 const hoved = SKABE.filter((s) => hovedside(s).id === s.id);
 const lavest = Math.min(...SKABE.map((s) => s.inkl));
 ---
-<Base title="Garderobeskabe, omklædningsskabe og elevskabe i træ | Nem Inventar" description={`Skabe i olieret fyrrekrydsfiner i faste mål, fra ét til 16 rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`}>
+<Base title="Standardskabe i træ med fast pris | Nem Inventar" description={`Garderobe-, omklædnings- og elevskabe i olieret fyrrekrydsfiner i faste mål, fra ét til 16 rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`}>
   <section class="sec"><div class="wrap">
     <div class="sec-head"><div>
       <span class="label">Standardskabe</span>
-      <h1>Skabe i træ <em>med fast pris.</em></h1>
+      <h1>Standardskabe i træ <em>med fast pris.</em></h1>
       <p class="lede">Fyrrekrydsfiner med olie, nøglelås og fræset greb. Vælg antal rum og farve, og se prisen med det samme.</p>
     </div></div>
     {TYPER.map((t) => (
@@ -25,6 +25,7 @@ const lavest = Math.min(...SKABE.map((s) => s.inkl));
             <p class="ss-kr"><strong>Fra {kr(Math.min(...farverAf(s).map((x) => x.inkl)))} kr.</strong> inkl. moms</p>
           </a>))}</div>
       </section>))}
+    <p class="ss-type">Skal skabene fylde en hel væg eller have andre mål? Se <a href={`${base}lockers/`}>lockers efter mål</a>.</p>
   </div></section>
   <ContactCta subject="Standardskabe" lang="da" />
   <style>

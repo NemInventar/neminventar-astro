@@ -14,9 +14,9 @@ const url = new URL(base + sti(s), site).href;
 const foto = new URL(base + billede(s).slice(1), site).href;
 const spec: [string, string][] = [
   ['Mål', `${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt med sokkel og låge`],
-  ['Rum', `${s.rum} rum, hvert ca. ${s.inde.b} cm bredt og ${s.inde.h} cm højt indvendigt`],
+  ['Rum', `${s.rum} rum, ${s.rum > 1 ? 'hvert ' : ''}ca. ${s.inde.b} cm bredt og ${s.inde.h} cm højt indvendigt`],
   ['Materiale', 'Fyrrekrydsfiner, 18 mm, med olie'],
-  ['Låger', s.farve === 'Natur' ? 'Klar olie, så træet ses' : `${s.farve} olie på træet`],
+  ['Låger', s.olie],
   ['Greb', 'Fræset i lågen'],
   ['Lås', 'Nøglelås på hvert rum'],
   ['Indretning', 'Uden krog og hylder. Begge dele kan vælges til i designeren'],
@@ -36,7 +36,7 @@ const jsonLd = [{
     { '@type': 'ListItem', position: 3, name: s.titel, item: url }],
 }];
 ---
-<Base title={`${s.titel} | Nem Inventar`} description={beskrivelse} image={foto} jsonLd={jsonLd} canonicalSti={sti(hovedside(s))}>
+<Base title={s.titel} description={beskrivelse} image={foto} jsonLd={jsonLd} canonicalSti={sti(hovedside(s))}>
   <section class="pd"><div class="wrap">
     <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a></div>
     <div class="pd-grid">

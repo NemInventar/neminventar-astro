@@ -43,7 +43,13 @@ with sync_playwright() as p:
         r, g, b = im.split(); lys = ImageChops.lighter(ImageChops.lighter(r, g), b); mrk = ImageChops.darker(ImageChops.darker(r, g), b)
         maske = ImageChops.subtract(lys, mrk).point(lambda v: 255 if v > 18 else 0).filter(ImageFilter.MinFilter(5))
         x0, y0, x1, y1 = maske.getbbox()
-        side = round(max(x1 - x0, y1 - y0) * 1.14); kv = Image.new("RGB", (side, side), "#fff")
+        side = round(max(x1 - x0, y1 - y0) * 1.1); kv = Image.new("RGB", (side, side), "#fff")
+        # rent hvidt gulv, og skyggen toner ud før kanten i stedet for at blive skåret over
+        im = im.point(lambda v: min(255, round(v * 255 / 247)))
+        kant = min(im.width, (x0 + x1) // 2 + side // 2); ton = Image.new("L", im.size, 0); bred = max(1, kant - x1)
+        ton.paste(Image.linear_gradient("L").rotate(90).resize((bred, im.height)), (x1, 0))
+        if kant < im.width: ton.paste(255, (kant, 0, im.width, im.height))
+        im.paste("#fff", (0, 0), ton)
         cx, cy = (x0 + x1) // 2, (y0 + y1) // 2
         kv.paste(im.crop((max(0, cx - side // 2), max(0, cy - side // 2), min(im.width, cx + side // 2), min(im.height, cy + side // 2))),
                  (max(0, side // 2 - cx), max(0, side // 2 - cy)))
