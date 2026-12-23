@@ -639,21 +639,31 @@ const katalog = KATALOG_TOP.map((k) => {
   // Lockers eller Akustik — hvert produkt én gang pr. sidevisning (fremvist). Ikke efter et tryk på "Prøv det selv i 3D".
   // En ældre indlejring ignorerer valget.
   const fremvist = new Set<Prod>();
+  // brudt = det sidste forsøg fejlede (netværk, eller en indlejring, der ikke kender produktet endnu). Så prøver den næste fane
+  // selv igen — ellers stod alle fanerne stille, til siden blev genindlæst (Milot 23-12-2026).
+  let brudt = false;
   async function load3d(fremvis = false) {
     if (d3 || loading || !canvasEl || !stage) return;
-    if (fremvis) fremvist.add(cur);
-    loading = true; toggle && (toggle.textContent = EN ? 'Loading 3D …' : 'Henter 3D …');
+    const p = cur;
+    if (fremvis) fremvist.add(p);
+    loading = true; brudt = false;
+    if (toggle) { toggle.hidden = false; toggle.textContent = EN ? 'Loading 3D …' : 'Henter 3D …'; }
     try {
       const mod = await hent();
       // luft: computer — teksten på 3D'en forneden · telefon — hintet og teksten foroven, knappen forneden
-      d3 = await mod.indlejr(canvasEl, { produkt: cur, tilstand: til(cur), luft: { top: mobil ? 100 : 16, bund: 56 }, fremvis });
-      d3.on('aendret', ({ spec: sp, titel, linjer, tilstand }) => { d3spec = kortSpec(sp, titel, linjer); fraDesigner(tilstand); sync(); });
-      if (vis3d) { stage.classList.add('is-3d'); if (hint) hint.hidden = false; }
-      toggle && (toggle.textContent = vis3d ? I_RUM : KNAP_3D);
+      const ny = await mod.indlejr(canvasEl, { produkt: p, tilstand: til(p), luft: { top: mobil ? 100 : 16, bund: 56 }, fremvis });
+      if (p !== cur) ny.ryd(); // fanen blev skiftet imens
+      else {
+        d3 = ny;
+        d3.on('aendret', ({ spec: sp, titel, linjer, tilstand }) => { d3spec = kortSpec(sp, titel, linjer); fraDesigner(tilstand); sync(); });
+        if (vis3d) { stage.classList.add('is-3d'); if (hint) hint.hidden = false; }
+        toggle && (toggle.textContent = vis3d ? I_RUM : KNAP_3D);
+      }
     } catch {
-      d3 = null;
+      d3 = null; brudt = true; fremvist.delete(p);
       toggle && (toggle.hidden = true); // stillbilledet bliver stående
     } finally { loading = false; }
+    if (p !== cur) load3d(auto3d && !fremvist.has(cur));
   }
   toggle?.addEventListener('click', () => {
     if (!d3) { vis3d = true; load3d(false); return; }
@@ -668,7 +678,11 @@ const katalog = KATALOG_TOP.map((k) => {
     document.querySelectorAll('#hpProd button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     stage!.dataset.produkt = cur;
     // et andet produkt = en ny indlejring (API'et skifter ikke produkt)
-    if (d3 && fra !== cur) { d3.ryd(); d3 = null; d3spec = ''; stage!.classList.remove('is-3d'); load3d(auto3d && !fremvist.has(cur)); }
+    if (fra !== cur && (d3 || brudt)) {
+      d3?.ryd(); d3 = null; d3spec = ''; stage!.classList.remove('is-3d');
+      if (hint) hint.hidden = true; // til den nye 3D er klar
+      load3d(auto3d && !fremvist.has(cur));
+    }
     sync();
   }));
   if (wow) toggle && (toggle.textContent = KNAP_3D);
