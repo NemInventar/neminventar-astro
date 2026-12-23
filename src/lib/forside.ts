@@ -94,8 +94,10 @@ export function emneGruppe(slug: string): 'inventar' | 'materialer' | 'arbejdsfo
 
 // Bevisbjælken: ét tal fra hver af fire forskellige sager.
 export const BEVIS_SAGER = ['morkhoj-skole', 'bolholmen-stenlose', 'idraetspark-koebenhavn', 'daginstitution-vinge'];
-// Projekter-afsnittet: tre sager af forskellig art (skole · boliger · idræt). Her nævnes Mørkhøj ved navn.
-export const PROJEKTER = ['morkhoj-skole', 'bolholmen-stenlose', 'idraetspark-koebenhavn'];
+// Projekter-afsnittet: sager af forskellig art (skole · boliger · idræt · skole). Her nævnes Mørkhøj ved navn. Den fjerde er
+// Hou Skole (Milot 23-12-2026: på en bred skærm har rækken fire pladser, og den sidste stod tom). På skærme med tre pladser
+// i rækken er den skjult (.projekter-udvalg i Forside.astro), så der aldrig står ét kort alene på en ny linje.
+export const PROJEKTER = ['morkhoj-skole', 'bolholmen-stenlose', 'idraetspark-koebenhavn', 'hou-skole'];
 
 type MedBilleder = { primary_image: string | null; images_meta: { url: string; color: string | null }[] | null };
 export function billedeAf(p: MedBilleder, kuloer?: string): string {

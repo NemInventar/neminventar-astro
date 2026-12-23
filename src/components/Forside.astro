@@ -213,6 +213,8 @@ const itemList = {
     .docs b{color:var(--ink);font-weight:600;margin-right:6px}
     .docs .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink);text-decoration:none}
     .projekter-udvalg{background:var(--soft);border-block:1px solid var(--line)}
+    /* fire kort fylder rækken ved 4 kolonner (fra 1500 px) og 2 kolonner (641-1020 px). Ved 3 kolonner vises de tre første */
+    @media(min-width:1021px) and (max-width:1499.98px){.projekter-udvalg .pgrid :global(.pcard:nth-child(n+4)){display:none}}
     .surf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 28px;margin-top:28px}
     .surf div{border-top:1px solid var(--line);padding-top:12px}
     .surf b{font-family:'Archivo',sans-serif;font-size:17px;display:block}
