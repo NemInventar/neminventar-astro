@@ -26,11 +26,11 @@ const AI_T = AI_TITEL[lang];
 const T = en ? {
   kick: 'Fixed furniture for construction', h1a: 'See it before we', h1em: 'build', h1b: 'it.',
   lead: 'Lockers, wardrobes, tall cabinets and benches for schools, institutions, sports halls and homes. Modelled in 3D by engineers and built in our own production.',
-  veje: 'Three ways in', design: 'Design it yourself', designS: 'Lockers, tall cabinets, benches and acoustic walls in 3D. Size, colour and quantity.',
+  veje: 'Three ways in', design: 'Design it yourself', designS: 'Lockers, tall cabinets, benches, bathroom vanities and acoustic walls in 3D. Size, colour and quantity.',
   katalog: 'Choose from the catalogue', katalogS: 'Types from our deliveries, built to measure for your rooms.',
   send: 'Send us the material', sendS: 'A sketch, the tender or just an email. Reply within one working day.',
   assure: ['Installed by us', 'Delivered to the site schedule', 'Supplies certified buildings'],
-  produkt: 'Product', locker: 'Lockers', hoejskab: 'Cabinet', baenk: 'Bench', akustik: 'Acoustics',
+  produkt: 'Product', locker: 'Lockers', hoejskab: 'Cabinet', baenk: 'Bench', badmoebel: 'Vanity', akustik: 'Acoustics', materiale: 'Material', eg: 'Oak', fyr: 'Pine plywood', kompakt: 'Compact',
   note: 'To measure · drawing and price within one working day',
   hint: '3D · drag to rotate · tap a door', toggle: 'See in 3D', ret: 'Edit', retNavn: 'the lockers', ret2: 'yourself in the designer', alle: 'See all examples',
   kuloer: 'Colour', dim: 'Number of compartments',
@@ -44,11 +44,11 @@ const T = en ? {
 } : {
   kick: 'Fast inventar til byggeri', h1a: 'Se det, før vi', h1em: 'bygger', h1b: 'det.',
   lead: 'Lockers, garderober, højskabe og bænke til skoler, institutioner, idrætshaller og boliger. Tegnet i 3D af ingeniører og bygget i vores egenproduktion.',
-  veje: 'Tre veje ind', design: 'Design det selv', designS: 'Lockers, højskabe, bænke og akustikvægge i 3D. Mål, kulør og antal.',
+  veje: 'Tre veje ind', design: 'Design det selv', designS: 'Lockers, højskabe, bænke, bademøbler og akustikvægge i 3D. Mål, kulør og antal.',
   katalog: 'Vælg fra kataloget', katalogS: 'Typer fra vores leverancer, bygget på mål til jeres rum.',
   send: 'Send os materialet', sendS: 'En skitse, udbuddet eller bare en mail. Svar inden for én arbejdsdag.',
   assure: ['Monteret af os', 'Leveret efter byggepladsens tidsplan', 'Leverer til certificeret byggeri'],
-  produkt: 'Produkt', locker: 'Lockers', hoejskab: 'Højskab', baenk: 'Bænk', akustik: 'Akustik',
+  produkt: 'Produkt', locker: 'Lockers', hoejskab: 'Højskab', baenk: 'Bænk', badmoebel: 'Bademøbel', akustik: 'Akustik', materiale: 'Materiale', eg: 'Eg', fyr: 'Fyrrekrydsfiner', kompakt: 'Kompakt',
   note: 'Til mål · tegning og pris inden for én arbejdsdag',
   hint: '3D · træk for at dreje · tryk på en låge', toggle: 'Se i 3D', ret: 'Du kan selv ændre', retNavn: 'lockerne', ret2: 'i designeren', alle: 'Se alle eksempler',
   kuloer: 'Kulør', dim: 'Antal rum',
@@ -74,6 +74,9 @@ const STILL = {
   // bænken (Milot 27-10-2026: "Sørg også for, at bænke er vist i den øverste bjælke af designeren på forsiden"): designerens egen
   // 3D af bænken, som indlejringen starter den (100 cm egefinér, to skuffer og hynde) — så skiftet til 3D'en ikke springer
   baenk: { src: `${base}forside/baenk-eg.jpg`, tag: AI_TAG, alt: en ? 'Bench in oak veneer with two drawers and a cushion' : 'Bænk i egefinér med to skuffer og hynde', pos: '50% 50%' },
+  // bademøblet (Milot 23-12-2026: badeværelsesmøblerne skal også kunne vælges i feltet på selve forsiden): designerens egen 3D,
+  // som indlejringen starter den (100 cm massiv eg, to skuffer over hinanden). Vasken viser bare skabet og sælges ikke med
+  badmoebel: { src: `${base}forside/bademoebel-eg.jpg`, tag: AI_TAG, alt: en ? 'Wall-hung bathroom vanity in solid oak with two drawers, shown with a washbasin' : 'Væghængt vaskeskab i massiv eg med to skuffer, vist med en vask', pos: '50% 50%' },
   // samme visualisering som landingssiden /akustikvaegge-perforeret-krydsfiner (landing_web_2026_09_24)
   akustik: { src: cdn('https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790250138590.png', 1400), tag: AI_TAG, alt: en ? 'Acoustic wall in perforated birch plywood in a music room' : 'Akustikvæg i perforeret birkekrydsfiner i et musiklokale', pos: '50% 40%' },
 };
@@ -144,6 +147,7 @@ const katalog = KATALOG_TOP.map((k) => {
           <button type="button" aria-pressed="true" data-k="locker">{T.locker}</button>
           <button type="button" aria-pressed="false" data-k="hoejskab">{T.hoejskab}</button>
           <button type="button" aria-pressed="false" data-k="baenk">{T.baenk}</button>
+          <button type="button" aria-pressed="false" data-k="badmoebel">{T.badmoebel}</button>
           <button type="button" aria-pressed="false" data-k="akustik">{T.akustik}</button>
         </div>
         <span class="hp-note">{T.note}</span>
@@ -203,6 +207,15 @@ const katalog = KATALOG_TOP.map((k) => {
               <button type="button" data-bw="100" aria-pressed="true">100</button><button type="button" data-bw="120" aria-pressed="false">120</button><button type="button" data-bw="160" aria-pressed="false">160</button>
             </div>
             <div class="hp-step"><button type="button" data-d="r,-1" aria-label={T.faerreSkuffer}>−</button><output data-o="r">2</output><button type="button" data-d="r,1" aria-label={T.flereSkuffer}>+</button></div>
+          </div>
+          <!-- bademøbel (23-12-2026): bredden og materialet — kulørerne ved siden af er olien på træet -->
+          <div class="hp-steps stak" data-for="badmoebel" hidden>
+            <div class="hp-seg sm" id="hpVb" role="group" aria-label={T.bredde}>
+              <button type="button" data-vb="60" aria-pressed="false">60</button><button type="button" data-vb="80" aria-pressed="false">80</button><button type="button" data-vb="100" aria-pressed="true">100</button><button type="button" data-vb="130" aria-pressed="false">130</button>
+            </div>
+            <div class="hp-seg sm" id="hpVm" role="group" aria-label={T.materiale}>
+              <button type="button" data-vm="egmassiv" aria-pressed="true">{T.eg}</button><button type="button" data-vm="kryds" aria-pressed="false">{T.fyr}</button><button type="button" data-vm="kompakt" aria-pressed="false">{T.kompakt}</button>
+            </div>
           </div>
           <!-- akustik: bredder, der går op i hele paneler à 60 cm med 5 mm fuge (3, 5, 7 og 9 paneler), og de fire hulmønstre -->
           <div class="hp-steps stak" data-for="akustik" hidden>
@@ -282,8 +295,9 @@ const katalog = KATALOG_TOP.map((k) => {
   .hp-seg button{border:0;background:none;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer}
   .hp-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
   .hp-seg.sm button{padding:6px 10px;font-size:13px}
-  /* telefon (06-11-2026): de fire produktfaner skal være inden for panelet — på 390 px skar kanten den sidste af, mest på engelsk */
-  @media (max-width:420px){#hpProd button{padding:7px 9px}}
+  /* telefon: produktfanerne skal være inden for panelet (06-11-2026: på 390 px skar kanten den sidste af). Med bademøblet er de
+     fem (23-12-2026) og kan ikke stå på én linje under 520 px, så de deler sig over to linjer, der fylder bredden ud */
+  @media (max-width:520px){#hpProd{display:flex;flex-wrap:wrap;width:100%;border-radius:22px}#hpProd button{flex:1 1 auto;padding:8px 9px}}
 
   .hp-stage{position:relative;aspect-ratio:16/11;max-width:100%;background:linear-gradient(180deg,#EFE8DA 0%,#EAE2D2 72%,#DCD3C3 72.2%,#D6CDBC 100%)}
   .hp-still{position:absolute;inset:0;margin:0;transition:opacity .35s}
@@ -329,7 +343,7 @@ const katalog = KATALOG_TOP.map((k) => {
   .hp-step button:disabled{opacity:.3;cursor:default}
   .hp-step output{min-width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
   .hp-read{justify-self:end;text-align:right}
-  .hp-spec{font-size:13.5px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+  .hp-spec{text-wrap:balance;font-size:13.5px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
   .hp-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 18px 16px;border-top:1px solid var(--line);background:var(--paper)}
   .hp-lnk2{margin-left:14px !important}
   .hp-lnk{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--ink);text-decoration-color:var(--warm-soft);text-underline-offset:3px}
@@ -439,7 +453,7 @@ const katalog = KATALOG_TOP.map((k) => {
   type Still = { src: string; tag: string; alt: string; pos: string; t?: Record<string, unknown> };
   const { d: STILL = {}, m: STILL_M = {} }: { d?: Record<string, Still>; m?: Record<string, Still> } = JSON.parse(document.getElementById('hp-still')?.textContent || '{}');
   const stillSrc = document.getElementById('hpStillSrc') as HTMLSourceElement | null;
-  type Prod = 'locker' | 'hoejskab' | 'akustik' | 'baenk';
+  type Prod = 'locker' | 'hoejskab' | 'akustik' | 'baenk' | 'badmoebel';
   // 3D'en kommer af sig selv med fremvisningen — på computer og fra 23-10-2026 også på telefon (Milot: "Det skal komme på samme
   // måde som hjemmesiden på pc, altså nærmest med det samme"). Kun med grafikkort: uden hardwareacceleration tegner browseren
   // 3D på processoren, og det frøs en hel browser (07-10-2026). Med datasparetilstand hentes 3D først ved tryk.
@@ -464,8 +478,13 @@ const katalog = KATALOG_TOP.map((k) => {
     akustik: { c: 302, r: 1, h: 2.4, kuloer: 'natur', t: 'standard' },
     // bænken (27-10-2026): c = bredden i cm, r = skuffer under sædet — designerens standard (100 cm egefinér, to skuffer)
     baenk: { c: 100, r: 2, h: 0.42, kuloer: 'natur', mat: 'eg' },
+    // bademøblet (23-12-2026): c = bredden i cm — designerens startform (100 cm massiv eg, to skuffer over hinanden)
+    badmoebel: { c: 100, r: 1, h: 0.5, kuloer: 'natur', mat: 'egmassiv' },
   };
-  const LIM = { locker: { c: [1, 10], r: [1, 3] }, hoejskab: { c: [1, 8], r: [1, 1] }, akustik: { c: [181, 544], r: [1, 1] }, baenk: { c: [60, 160], r: [0, 3] } } as const;
+  // bademøblets træ med olie i sidens kulører. Kompakt og valnød har ikke olien, så dér er ingen kulør trykket ind, og et tryk på
+  // en kulør går til massiv eg. Kompakten starter i designerens hvide med sort kerne
+  const VASK_OLIE = ['egmassiv', 'kryds', 'birk'], VASK_KOMPAKT = 'alpine-white';
+  const LIM = { locker: { c: [1, 10], r: [1, 3] }, hoejskab: { c: [1, 8], r: [1, 1] }, akustik: { c: [181, 544], r: [1, 1] }, baenk: { c: [60, 160], r: [0, 3] }, badmoebel: { c: [40, 200], r: [1, 3] } } as const;
   // Hulmønstrene som i designeren (ni-apps produkter/akustik/produkt.js, TAETHED): designeren udleder mønstret af hul,
   // afstand og mønster, så alle tre sendes — ellers bliver det "Tilpasset"
   const HUL: Record<string, { hul: number; cc: number; moenster: string; navn: string }> = {
@@ -482,6 +501,7 @@ const katalog = KATALOG_TOP.map((k) => {
     // akustik og lockers (25-10-2026): pladen og lågerne, som fremvisningen efterlod dem — en kulør-knap farver det, man ser
     if (p === 'akustik') { const { navn, ...hul } = HUL[s.t || 'standard'], mat = s.mat || 'birk'; return { mat, b: s.c, ...hul, farve: { [mat]: s.kuloer } }; }
     if (p === 'baenk') { const mat = s.mat || 'eg'; return { mat, b: s.c, bsk: s.r, farve: { [mat]: s.kuloer } }; }
+    if (p === 'badmoebel') { const mat = s.mat || 'egmassiv'; return { mat, b: s.c, ...(s.kuloer ? { farve: { [mat]: s.kuloer } } : {}) }; }
     if (p === 'locker') return s.front === 'farve' ? { mat: 'kryds', soejler: s.c, raekker: s.r, front: 'farve', farve: { laage: s.kuloer } } : { mat: 'kryds', soejler: s.c, raekker: s.r, farve: { kryds: s.kuloer } };
     const mat = s.mat || 'kryds';
     if (s.front === 'farve') return { mat, n: s.c, h: Math.round(s.h * 100), front: 'farve', farve: { laage: s.kuloer } };
@@ -497,12 +517,15 @@ const katalog = KATALOG_TOP.map((k) => {
     s.front = laage ? 'farve' : undefined;
     if (typeof t.mat === 'string') s.mat = t.mat;
     if (typeof k === 'string') s.kuloer = k;
+    else if (cur === 'badmoebel') s.kuloer = ''; // valnød har ingen kulør
     if (cur === 'hoejskab') {
       if (Number.isFinite(t.n)) s.c = t.n;
       if (Number.isFinite(t.h)) s.h = t.h / 100;
     } else if (cur === 'baenk') {
       if (Number.isFinite(t.b)) s.c = t.b;
       if (Number.isFinite(t.bsk)) s.r = t.bsk;
+    } else if (cur === 'badmoebel') {
+      if (Number.isFinite(t.b)) s.c = t.b;
     } else if (cur === 'locker') {
       if (Number.isFinite(t.soejler)) s.c = t.soejler;
       if (Number.isFinite(t.raekker)) s.r = t.raekker;
@@ -513,8 +536,8 @@ const katalog = KATALOG_TOP.map((k) => {
     }
   }
   const PRODUKTNAVN: Record<Prod, string> = EN
-    ? { locker: 'lockers', hoejskab: 'tall cabinets', akustik: 'acoustic panels', baenk: 'benches' }
-    : { locker: 'lockers', hoejskab: 'højskabe', akustik: 'akustikpaneler', baenk: 'bænke' };
+    ? { locker: 'lockers', hoejskab: 'tall cabinets', akustik: 'acoustic panels', baenk: 'benches', badmoebel: 'bathroom vanities' }
+    : { locker: 'lockers', hoejskab: 'højskabe', akustik: 'akustikpaneler', baenk: 'bænke', badmoebel: 'bademøbler' };
   let cur: Prod = 'locker';
   let d3: Indlejring | null = null;
   let d3spec = '', loading = false;
@@ -529,10 +552,12 @@ const katalog = KATALOG_TOP.map((k) => {
     }
     if (EN) {
       if (cur === 'baenk') return `Bench ${s.c} × 42 × 40 cm · ${s.r ? `${s.r} ${s.r === 1 ? 'drawer' : 'drawers'}` : 'open under the seat'}`;
+      if (cur === 'badmoebel') return `Vanity unit ${s.c} × 50 × 46 cm, without washbasin`;
       if (cur === 'akustik') return `Acoustic panels · ${s.c} × 240 cm · ${Math.round((s.c + 0.5) / 60.5)} panels · holes ${HUL[s.t || 'standard'].navn.toLowerCase()}`;
       return `${s.c} ${s.c === 1 ? 'tall cabinet' : 'tall cabinets'} · ${s.c * 60} × ${Math.round(s.h * 100)} × 60 cm`;
     }
     if (cur === 'baenk') return `Bænk ${s.c} × 42 × 40 cm · ${s.r ? `${s.r} ${s.r === 1 ? 'skuffe' : 'skuffer'}` : 'åben under sædet'}`;
+    if (cur === 'badmoebel') return `Vaskeskab ${s.c} × 50 × 46 cm, uden vask`;
     if (cur === 'akustik') return `Akustikpaneler · ${s.c} × 240 cm · ${Math.round((s.c + 0.5) / 60.5)} paneler · huller ${HUL[s.t || 'standard'].navn.toLowerCase()}`;
     return `${s.c} ${s.c === 1 ? 'højskab' : 'højskabe'} · ${s.c * 60} × ${Math.round(s.h * 100)} × 60 cm`;
   }
@@ -556,8 +581,8 @@ const katalog = KATALOG_TOP.map((k) => {
   }
   // teksten på 3D'en: "Du kan selv ændre skabene i designeren" — navnet følger produktet og antallet
   const RET_NAVN = (p: Prod, s: Tilstand) => EN
-    ? (p === 'akustik' ? 'the acoustic wall' : p === 'baenk' ? 'the bench' : p === 'locker' ? (s.c * s.r === 1 ? 'the locker' : 'the lockers') : s.c === 1 ? 'the cabinet' : 'the cabinets')
-    : (p === 'akustik' ? 'akustikvæggen' : p === 'baenk' ? 'bænken' : p === 'locker' ? (s.c * s.r === 1 ? 'lockeren' : 'lockerne') : s.c === 1 ? 'skabet' : 'skabene');
+    ? (p === 'akustik' ? 'the acoustic wall' : p === 'baenk' ? 'the bench' : p === 'badmoebel' ? 'the vanity' : p === 'locker' ? (s.c * s.r === 1 ? 'the locker' : 'the lockers') : s.c === 1 ? 'the cabinet' : 'the cabinets')
+    : (p === 'akustik' ? 'akustikvæggen' : p === 'baenk' ? 'bænken' : p === 'badmoebel' ? 'bademøblet' : p === 'locker' ? (s.c * s.r === 1 ? 'lockeren' : 'lockerne') : s.c === 1 ? 'skabet' : 'skabene');
   function sync() {
     const s = S[cur];
     sw.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.slug === s.kuloer)));
@@ -565,10 +590,10 @@ const katalog = KATALOG_TOP.map((k) => {
     $('hpColname')!.textContent = navn;
     document.querySelectorAll<HTMLElement>('.hp-steps').forEach((el) => { el.hidden = el.dataset.for !== cur; });
     $('hpDimLbl')!.textContent = EN
-      ? (cur === 'locker' ? 'Number of compartments' : cur === 'akustik' ? 'Width (cm) and holes' : cur === 'baenk' ? 'Width (cm) and drawers' : 'Number and height')
-      : (cur === 'locker' ? 'Antal rum' : cur === 'akustik' ? 'Bredde (cm) og huller' : cur === 'baenk' ? 'Bredde (cm) og skuffer' : 'Antal og højde');
+      ? (cur === 'locker' ? 'Number of compartments' : cur === 'akustik' ? 'Width (cm) and holes' : cur === 'baenk' ? 'Width (cm) and drawers' : cur === 'badmoebel' ? 'Width (cm) and material' : 'Number and height')
+      : (cur === 'locker' ? 'Antal rum' : cur === 'akustik' ? 'Bredde (cm) og huller' : cur === 'baenk' ? 'Bredde (cm) og skuffer' : cur === 'badmoebel' ? 'Bredde (cm) og materiale' : 'Antal og højde');
     const drej = EN ? '3D · drag to rotate' : '3D · træk for at dreje';
-    if (hint) hint.lastChild!.textContent = cur === 'akustik' || cur === 'baenk' ? drej : `${drej} · ${EN ? 'tap a door' : 'tryk på en låge'}`;
+    if (hint) hint.lastChild!.textContent = cur === 'akustik' || cur === 'baenk' || cur === 'badmoebel' ? drej : `${drej} · ${EN ? 'tap a door' : 'tryk på en låge'}`;
     document.querySelectorAll<HTMLElement>(`.hp-steps[data-for="${cur}"] output`).forEach((o) => { o.textContent = String(s[o.dataset.o as 'c' | 'r']); });
     document.querySelectorAll<HTMLButtonElement>(`.hp-steps[data-for="${cur}"] [data-d]`).forEach((b) => {
       const [k, d] = b.dataset.d!.split(','); const lim = (LIM[cur] as any)[k] as readonly [number, number];
@@ -577,6 +602,8 @@ const katalog = KATALOG_TOP.map((k) => {
     document.querySelectorAll<HTMLButtonElement>('#hpH button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.h! === S.hoejskab.h)));
     document.querySelectorAll<HTMLButtonElement>('#hpB button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.b! === S.akustik.c)));
     document.querySelectorAll<HTMLButtonElement>('#hpBw button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.bw! === S.baenk.c)));
+    document.querySelectorAll<HTMLButtonElement>('#hpVb button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.vb! === S.badmoebel.c)));
+    document.querySelectorAll<HTMLButtonElement>('#hpVm button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vm === S.badmoebel.mat)));
     document.querySelectorAll<HTMLButtonElement>('#hpHul button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.t === S.akustik.t)));
     spec!.textContent = specTekst();
     const retNavn = $('hpRetNavn');
@@ -645,7 +672,11 @@ const katalog = KATALOG_TOP.map((k) => {
     sync();
   }));
   if (wow) toggle && (toggle.textContent = KNAP_3D);
-  sw.forEach((b) => b.addEventListener('click', () => { roert = true; S[cur].kuloer = b.dataset.slug!; sync(); d3?.saet(til(cur)); }));
+  sw.forEach((b) => b.addEventListener('click', () => {
+    roert = true;
+    if (cur === 'badmoebel' && !VASK_OLIE.includes(S.badmoebel.mat!)) S.badmoebel.mat = 'egmassiv';
+    S[cur].kuloer = b.dataset.slug!; sync(); d3?.saet(til(cur));
+  }));
   document.querySelectorAll<HTMLButtonElement>('.hp-steps [data-d]').forEach((b) => b.addEventListener('click', () => {
     roert = true;
     const [k, d] = b.dataset.d!.split(','); const s = S[cur]; const lim = (LIM[cur] as any)[k] as readonly [number, number];
@@ -654,14 +685,20 @@ const katalog = KATALOG_TOP.map((k) => {
   document.querySelectorAll<HTMLButtonElement>('#hpH button').forEach((b) => b.addEventListener('click', () => { roert = true; S.hoejskab.h = +b.dataset.h!; sync(); d3?.saet(til('hoejskab')); }));
   document.querySelectorAll<HTMLButtonElement>('#hpB button').forEach((b) => b.addEventListener('click', () => { S.akustik.c = +b.dataset.b!; sync(); d3?.saet(til('akustik')); }));
   document.querySelectorAll<HTMLButtonElement>('#hpBw button').forEach((b) => b.addEventListener('click', () => { roert = true; S.baenk.c = +b.dataset.bw!; sync(); d3?.saet(til('baenk')); }));
+  document.querySelectorAll<HTMLButtonElement>('#hpVb button').forEach((b) => b.addEventListener('click', () => { roert = true; S.badmoebel.c = +b.dataset.vb!; sync(); d3?.saet(til('badmoebel')); }));
+  document.querySelectorAll<HTMLButtonElement>('#hpVm button').forEach((b) => b.addEventListener('click', () => {
+    roert = true;
+    const s = S.badmoebel; s.mat = b.dataset.vm!;
+    s.kuloer = s.mat === 'kompakt' ? VASK_KOMPAKT : har(s.kuloer) ? s.kuloer : 'natur'; sync(); d3?.saet(til('badmoebel'));
+  }));
   document.querySelectorAll<HTMLButtonElement>('#hpHul button').forEach((b) => b.addEventListener('click', () => { S.akustik.t = b.dataset.t!; sync(); d3?.saet(til('akustik')); }));
   $('hpTilbud')?.addEventListener('click', (e) => {
     e.preventDefault();
     const navn = sw.find((x) => x.dataset.slug === S[cur].kuloer)?.getAttribute('aria-label') ?? '';
     const link = $<HTMLAnchorElement>('hpDesigner')?.href;
     const detail = EN
-      ? `Re: ${PRODUKTNAVN[cur]} from the front page: ${specTekst()} · ${S[cur].front === 'farve' ? 'doors in' : 'colour'} ${navn.toLowerCase()}.${link ? ` Designer link: ${link}` : ''}`
-      : `Vedr. ${PRODUKTNAVN[cur]} fra forsiden: ${specTekst()} · ${S[cur].front === 'farve' ? 'låger i' : 'kulør'} ${navn.toLowerCase()}.${link ? ` Designer-link: ${link}` : ''}`;
+      ? `Re: ${PRODUKTNAVN[cur]} from the front page: ${specTekst()}${navn ? ` · ${S[cur].front === 'farve' ? 'doors in' : 'colour'} ${navn.toLowerCase()}` : ''}.${link ? ` Designer link: ${link}` : ''}`
+      : `Vedr. ${PRODUKTNAVN[cur]} fra forsiden: ${specTekst()}${navn ? ` · ${S[cur].front === 'farve' ? 'låger i' : 'kulør'} ${navn.toLowerCase()}` : ''}.${link ? ` Designer-link: ${link}` : ''}`;
     (window as unknown as { niTilbud?: string }).niTilbud = detail; // læses af SendPanel, hvis det hydreres efter dette klik
     window.dispatchEvent(new CustomEvent('ni:tilbud', { detail }));
     vis('send', true);
