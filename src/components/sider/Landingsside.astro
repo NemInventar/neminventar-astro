@@ -14,6 +14,7 @@ import ContactCta from '../ContactCta.astro';
 import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
+import Standardskabe from '../Standardskabe.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
@@ -777,6 +778,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
+  {!en && ['lockers', 'omklaedningsskabe', 'garderobeskab', 'hvad-koster-lockers'].includes(daPage.slug) && <Standardskabe />}
   <ContactCta subject={page.nav_label} lang={lang} variant={skabelon ? 'formular' : 'short'} />
 
   <Lysboks lang={lang} />

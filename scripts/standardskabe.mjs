@@ -19,33 +19,34 @@ const gitter = JSON.parse(readFileSync(path.join(D, 'prisgitter-locker.json'), '
 const model = lavPris({ D: gitter, MOMS: k.MOMS, web: salg, salg });
 
 const TYPER = [
-  { id: 'garderobeskab', navn: 'Garderobeskab', flertal: 'Garderobeskabe', raekker: 1, h: 180, d: 50, soejler: [1, 2, 3, 4], brug: 'Ét højt rum pr. person til jakke, taske og sko.' },
-  { id: 'omklaedningsskab', navn: 'Omklædningsskab', flertal: 'Omklædningsskabe', raekker: 2, h: 90, d: 50, soejler: [1, 2, 3, 4], brug: 'To rum over hinanden, så to personer deles om bredden.' },
+  { id: 'garderobeskab', navn: 'Garderobeskab', flertal: 'Garderobeskabe', raekker: 1, h: 180, d: 50, soejler: [1, 2, 3, 4], brug: 'Ét højt rum pr. person.' },
+  { id: 'omklaedningsskab', navn: 'Omklædningsskab', flertal: 'Omklædningsskabe', raekker: 2, h: 90, d: 50, soejler: [1, 2, 3, 4], brug: 'To rum over hinanden, så to personer deler én søjle.' },
   { id: 'personaleskab', navn: 'Personaleskab', flertal: 'Personaleskabe', raekker: 3, h: 60, d: 45, soejler: [1, 2, 3, 4], brug: 'Tre rum over hinanden til taske, trøje og madpakke.' },
   { id: 'elevskab', navn: 'Elevskab', flertal: 'Elevskabe', raekker: 4, h: 45, d: 45, soejler: [1, 2, 3, 4], brug: 'Fire rum over hinanden til bøger, computer og taske.' },
 ];
 const FARVER = [
-  { id: 'fyr', kulør: 'natur', navn: 'fyr med klar olie', farve: 'Natur' },
-  { id: 'groen', kulør: 'fern', navn: 'fyr med grønne låger', farve: 'Grøn' },
-  { id: 'blaa', kulør: 'blaa', navn: 'fyr med blå låger', farve: 'Blå' },
-  { id: 'roedbrun', kulør: 'roedbrun', navn: 'fyr med rødbrune låger', farve: 'Rødbrun' },
-  { id: 'moerkebrun', kulør: 'dark-roast', navn: 'fyr med mørkebrune låger', farve: 'Mørkebrun' },
-  { id: 'hvid', kulør: 'cotton-white', navn: 'fyr med hvide låger', farve: 'Hvid' },
+  { id: 'fyr', kulør: 'natur', navn: 'fyr', farve: 'Natur', olie: 'Klar olie, så træet ses' },
+  { id: 'groen', kulør: 'fern', navn: 'grønne låger', farve: 'Grøn', olie: 'Grøn olie (Fern)' },
+  { id: 'blaa', kulør: 'blaa', navn: 'blå låger', farve: 'Blå', olie: 'Blå olie' },
+  { id: 'roedbrun', kulør: 'roedbrun', navn: 'rødbrune låger', farve: 'Rødbrun', olie: 'Rødbrun olie' },
+  { id: 'moerkebrun', kulør: 'dark-roast', navn: 'mørkebrune låger', farve: 'Mørkebrun', olie: 'Mørkebrun olie (Dark Roast)' },
+  { id: 'hvid', kulør: 'cotton-white', navn: 'hvide låger', farve: 'Hvid', olie: 'Hvid olie (Cotton White)' },
 ];
 // udvendige mål: gavlen i enden, toppen og soklen lægges til, og lågen (18 mm) ligger foran skabet · indvendigt: rummet mellem pladerne
 const B = 30, T = 1.8, SOKKEL = 11;
 const ud = [];
 for (const t of TYPER) for (const n of t.soejler) for (const f of FARVER) {
   const st = { soejler: n, raekker: t.raekker, b: B, h: t.h, d: t.d, mat: 'kryds', front: f.id === 'fyr' ? 'som' : 'farve',
-    farve: { kryds: 'natur', laage: f.kulør === 'natur' ? 'blaa' : f.kulør }, haengsel: 'standard', greb: 'fraeset', laas: 'noegle' };
+    farve: { kryds: 'natur', laage: f.kulør === 'natur' ? 'blaa' : f.kulør }, haengsel: 'standard', greb: 'fraeset', laas: 'noegle',
+    laasPlads: t.raekker === 1 ? 'midt' : 'naa' };   // låsen i øverste række sad ellers 185 cm over gulvet; samme pris
   const hel = P.regler({ ...P.standard, ...st });
   for (const [x, v] of Object.entries(st)) if (JSON.stringify(hel[x]) !== JSON.stringify(v) && typeof v !== 'object') throw new Error(`${t.id} ${n}: designeren ændrer ${x}`);
   const v = model.vare(hel, { kunde: 'privat' });
   if (!v.ok) throw new Error(`${t.id} ${n} ${f.id}: ingen pris`);
   const rum = n * t.raekker, ex = Math.round(v.ex);
   ud.push({
-    id: `${t.id}-${rum}-rum-${f.id}`, type: t.id, gruppe: `${t.id}-${rum}-rum`, farve: f.farve,
-    titel: `${rum === 1 ? t.navn : t.flertal} i træ, ${rum} rum, ${f.navn}`, brug: t.brug,
+    id: `${t.id}-${rum}-rum-${f.id}`, type: t.id, gruppe: `${t.id}-${rum}-rum`, farve: f.farve, olie: f.olie,
+    titel: `${t.navn} i træ med ${rum} rum, ${f.navn}`, brug: t.brug,
     rum, soejler: n, raekker: t.raekker, rumB: B, rumH: t.h, maal: { b: Math.round(n * B + T), h: Math.round(t.raekker * t.h + T + SOKKEL), d: Math.round(t.d + T) }, inde: { b: Math.round(B - T), h: Math.round(t.h - T) },
     ex, inkl: Math.round(ex * k.MOMS), st,
   });
