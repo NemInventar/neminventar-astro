@@ -9,7 +9,8 @@ export const TYPER = DATA.typer;
 export const kr = (n: number) => n.toLocaleString('da-DK');
 export const billede = (s: Skab) => `/billeder/standardskabe/${s.id}.jpg`;
 export const sti = (s: { id: string }) => `standardskabe/${s.id}/`;
-export const designer = (s: Skab) => eksempelLink({ produkt: 'locker', st: s.st });
+/** Købsknappen: designeren åbner med skabet, prisen inkl. moms og "Bestil og betal" (kun standardskabene, ni-apps erStandardskab). */
+export const koeb = (s: Skab) => `${eksempelLink({ produkt: 'locker', st: s.st })}&kunde=privat`;
 /** Samme skab i de andre farver (også skabet selv), og samme type og farve i de andre størrelser. */
 export const farverAf = (s: Skab) => SKABE.filter((x) => x.gruppe === s.gruppe);
 export const stoerrelserAf = (s: Skab) => SKABE.filter((x) => x.type === s.type && x.farve === s.farve);
