@@ -1,0 +1,1569 @@
+{
+ "gitter": "2026-12-17T22:29:53+00:00",
+ "note": "ekskl. moms og levering, hele væggen · vist = prisen på det, billedet viser · st = den udgave, linket åbner (scripts/locker_fra_priser.mjs)",
+ "eksempler": {
+  "groenne-laager-skobaenk": {
+   "ex": 206720,
+   "vist": 218280,
+   "st": {
+    "soejler": 17,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "fern"
+    },
+    "laager": "med",
+    "front": "farve",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "baenk",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "top",
+    "huller": "top",
+    "krog": "krog",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "moerkegroenne-laager-skohylde": {
+   "ex": 119280,
+   "vist": 134400,
+   "st": {
+    "soejler": 14,
+    "raekker": 3,
+    "b": 35,
+    "h": 45,
+    "d": 40,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "fern"
+    },
+    "laager": "med",
+    "front": "farve",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "skohylde",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "top",
+    "huller": "top",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "ingen",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "roedbrune-laager-skohylde": {
+   "ex": 112000,
+   "vist": 122880,
+   "st": {
+    "soejler": 16,
+    "raekker": 2,
+    "b": 35,
+    "h": 55,
+    "d": 40,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "roedbrun"
+    },
+    "laager": "med",
+    "front": "farve",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "skohylde",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "laasPlads": "top",
+    "huller": "top",
+    "krog": "ingen",
+    "daekside": "h",
+    "hylder": "ingen",
+    "skohylder": "ingen",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "roedbrune-laager-skorum": {
+   "ex": 65040,
+   "vist": 69360,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "cotton-white",
+     "kompakt": "light-grey",
+     "laage": "roedbrun"
+    },
+    "laager": "med",
+    "front": "farve",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "skohylde",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "kontor-dark-roast-elektronisk": {
+   "ex": 81540,
+   "vist": 105840,
+   "st": {
+    "soejler": 9,
+    "raekker": 3,
+    "b": 45,
+    "h": 50,
+    "d": 45,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "dark-roast"
+    },
+    "laager": "med",
+    "front": "farve",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "birk-skolegang-haengelaas": {
+   "ex": 93520,
+   "vist": 94640,
+   "st": {
+    "soejler": 14,
+    "raekker": 2,
+    "b": 35,
+    "h": 85,
+    "d": 45,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "charcoal-bag-scenen": {
+   "ex": 41120,
+   "vist": 41120,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 45,
+    "h": 100,
+    "d": 50,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "charcoal",
+     "kompakt": "light-grey",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "fern-fraeset-greb-kodelaas": {
+   "ex": 25900,
+   "vist": 27600,
+   "st": {
+    "soejler": 5,
+    "raekker": 1,
+    "b": 50,
+    "h": 80,
+    "d": 50,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "fern",
+     "kompakt": "light-grey",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "personale-birk-krog-hylde": {
+   "ex": 73080,
+   "vist": 73080,
+   "st": {
+    "soejler": 6,
+    "raekker": 3,
+    "b": 45,
+    "h": 70,
+    "d": 50,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "krog",
+    "daekside": "ingen",
+    "hylder": "en",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "kontor-skyline-birk": {
+   "ex": 92760,
+   "vist": 100320,
+   "st": {
+    "soejler": 13,
+    "raekker": 2,
+    "b": 35,
+    "h": 90,
+    "d": 45,
+    "mat": "birk",
+    "placering": "inde",
+    "side": "h",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa",
+    "top": "skyline",
+    "aaben": "nogle",
+    "haengsel": "standard"
+   }
+  },
+  "fyr-omklaedning-baenk": {
+   "ex": 89600,
+   "vist": 101600,
+   "st": {
+    "soejler": 10,
+    "raekker": 4,
+    "b": 30,
+    "h": 40,
+    "d": 45,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "natur"
+    },
+    "front": "som",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "sokkel": "baenk"
+   }
+  },
+  "sort-kompakt-fitness": {
+   "ex": 164880,
+   "vist": 198720,
+   "st": {
+    "soejler": 18,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "black",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "hoeje-roedbrune-huller": {
+   "ex": 49600,
+   "vist": 54600,
+   "st": {
+    "soejler": 5,
+    "raekker": 1,
+    "b": 50,
+    "h": 170,
+    "d": 60,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "roedbrun",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "laasPlads": "top",
+    "huller": "overalt",
+    "krog": "krog",
+    "daekside": "ingen",
+    "hylder": "en",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "medarbejderskabe-fern": {
+   "ex": 73200,
+   "vist": 94200,
+   "st": {
+    "soejler": 10,
+    "raekker": 3,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "light-grey",
+     "laage": "fern"
+    },
+    "laager": "med",
+    "front": "farve",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "skift",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "bagageskabe-dark-roast": {
+   "ex": 40480,
+   "vist": 58560,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 50,
+    "h": 80,
+    "d": 60,
+    "mat": "birk",
+    "farve": {
+     "kryds": "natur",
+     "birk": "dark-roast",
+     "kompakt": "light-grey",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "lockers": {
+   "ex": 33120,
+   "vist": 33120,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    }
+   }
+  },
+  "elevskabe": {
+   "ex": 44160,
+   "vist": 51360,
+   "st": {
+    "soejler": 8,
+    "raekker": 3,
+    "b": 30,
+    "h": 40,
+    "d": 40,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "greb": "fraeset"
+   }
+  },
+  "skolegang-fem-farver": {
+   "ex": 205200,
+   "vist": 225600,
+   "st": {
+    "soejler": 20,
+    "raekker": 3,
+    "b": 40,
+    "h": 50,
+    "d": 40,
+    "mat": "kryds",
+    "front": "farve",
+    "laagefarver": "fem",
+    "placering": "inde",
+    "sokkel": "baenk",
+    "skohylder": "ingen",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "haengsel": "standard"
+   }
+  },
+  "personaleskabe": {
+   "ex": 32640,
+   "vist": 38240,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "laas": "noegle",
+    "greb": "fraeset",
+    "krog": "krog",
+    "haengsel": "standard"
+   }
+  },
+  "lockers-cocoa-laager": {
+   "ex": 25400,
+   "vist": 29000,
+   "st": {
+    "soejler": 5,
+    "raekker": 2,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "cocoa"
+    },
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "greb": "fraeset"
+   }
+  },
+  "lockers-kompakt": {
+   "ex": 38100,
+   "vist": 40500,
+   "st": {
+    "soejler": 5,
+    "raekker": 3,
+    "b": 30,
+    "h": 50,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "light-grey"
+    },
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "greb": "fraeset"
+   }
+  },
+  "omklaedningsskabe-fitness": {
+   "ex": 46080,
+   "vist": 52560,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "chicago-concrete"
+    },
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "greb": "fraeset"
+   }
+  },
+  "lockers-sort-kompakt": {
+   "ex": 45000,
+   "vist": 45000,
+   "st": {
+    "soejler": 6,
+    "raekker": 3,
+    "b": 30,
+    "h": 50,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "black"
+    },
+    "laas": "noegle"
+   }
+  },
+  "mobil-lockers": {
+   "ex": 30000,
+   "vist": 30000,
+   "st": {
+    "soejler": 3,
+    "raekker": 10,
+    "b": 26,
+    "h": 16,
+    "d": 28,
+    "mat": "kryds",
+    "sokkel": "uden",
+    "laas": "haengelaas"
+   }
+  },
+  "lockers-kontor": {
+   "ex": 36640,
+   "vist": 54560,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "charcoal"
+    },
+    "greb": "fraeset",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "krog": "krog"
+   }
+  },
+  "skolegang-siddepladser": {
+   "ex": 110200,
+   "vist": 141880,
+   "st": {
+    "soejler": 16,
+    "raekker": 3,
+    "b": 30,
+    "h": 40,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "baenke": "efter",
+    "blok": 8,
+    "bl": 150,
+    "hynde": "med",
+    "ramme": "ramme"
+   }
+  },
+  "omklaedning-baenk-efter": {
+   "ex": 91480,
+   "vist": 103000,
+   "st": {
+    "soejler": 16,
+    "raekker": 2,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "birk",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "baenke": "efter",
+    "blok": 8,
+    "bl": 120,
+    "greb": "fraeset"
+   }
+  },
+  "aabne-garderoberum-boernehave": {
+   "ex": 36000,
+   "vist": 36000,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 60,
+    "d": 40,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "blaa"
+    },
+    "laager": "uden",
+    "hylder": "en",
+    "krog": "krog",
+    "sokkel": "baenk"
+   }
+  },
+  "lockers-ramme-roedbrune-laager": {
+   "ex": 60960,
+   "vist": 69600,
+   "st": {
+    "soejler": 12,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "laage": "roedbrun"
+    },
+    "laas": "noegle",
+    "greb": "fraeset",
+    "blok": 6,
+    "ramme": "ramme",
+    "haengsel": "standard"
+   }
+  },
+  "sportshal-huller-baenk": {
+   "ex": 99060,
+   "vist": 109940,
+   "st": {
+    "soejler": 16,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 50,
+    "mat": "kryds",
+    "huller": "overalt",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "baenke": "imellem",
+    "blok": 8,
+    "bl": 200,
+    "hynde": "med",
+    "greb": "fraeset"
+   }
+  },
+  "elevskabe-baenke-groenne-laager": {
+   "ex": 55740,
+   "vist": 61140,
+   "st": {
+    "soejler": 9,
+    "raekker": 2,
+    "b": 30,
+    "h": 40,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "baenke": "efter",
+    "blok": 3,
+    "bl": 100,
+    "hynde": "med",
+    "greb": "fraeset"
+   }
+  },
+  "kontor-hvid-indeliggende": {
+   "ex": 43920,
+   "vist": 61920,
+   "st": {
+    "soejler": 6,
+    "raekker": 3,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "cotton-white"
+    },
+    "placering": "inde",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "haengsel": "standard"
+   }
+  },
+  "moerk-vaeg-lyse-laager": {
+   "ex": 48960,
+   "vist": 58560,
+   "st": {
+    "soejler": 6,
+    "raekker": 4,
+    "b": 40,
+    "h": 40,
+    "d": 43,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "charcoal",
+     "laage": "natur"
+    },
+    "front": "farve",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "sokkel": "uden",
+    "haengsel": "standard"
+   }
+  },
+  "spa-hoeje-terra": {
+   "ex": 58800,
+   "vist": 66240,
+   "st": {
+    "soejler": 6,
+    "raekker": 1,
+    "b": 40,
+    "h": 180,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "terra"
+    },
+    "laas": "noegle",
+    "krog": "krog",
+    "hylder": "en",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "ramme-dark-roast-elektronisk": {
+   "ex": 65200,
+   "vist": 111200,
+   "st": {
+    "soejler": 10,
+    "raekker": 2,
+    "b": 35,
+    "h": 60,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "laage": "dark-roast"
+    },
+    "greb": "fraeset",
+    "haengsel": "standard",
+    "laas": "noegle",
+    "blok": 5,
+    "ramme": "ramme"
+   }
+  },
+  "omklaedning-ventileret-skorum": {
+   "ex": 43440,
+   "vist": 51840,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 40,
+    "mat": "kryds",
+    "huller": "top",
+    "hylder": "to",
+    "sokkel": "skohylde",
+    "skohylder": "en",
+    "daekside": "begge",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "greb": "fraeset"
+   }
+  },
+  "elevskabe-roedbrun-hvide-laager": {
+   "ex": 44160,
+   "vist": 51360,
+   "st": {
+    "soejler": 8,
+    "raekker": 3,
+    "b": 30,
+    "h": 40,
+    "d": 40,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "roedbrun",
+     "laage": "cotton-white"
+    },
+    "front": "farve",
+    "side": "skift",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "greb": "fraeset"
+   }
+  },
+  "mobilskab-fern-32": {
+   "ex": 33920,
+   "vist": 33920,
+   "st": {
+    "soejler": 4,
+    "raekker": 8,
+    "b": 26,
+    "h": 16,
+    "d": 28,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "fern"
+    },
+    "sokkel": "uden",
+    "laas": "haengelaas"
+   }
+  },
+  "personale-hvid-kompakt": {
+   "ex": 50800,
+   "vist": 56800,
+   "st": {
+    "soejler": 5,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "alpine-white"
+    },
+    "laas": "noegle",
+    "krog": "krog",
+    "hylder": "en",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "golfskabe": {
+   "ex": 40200,
+   "vist": 50200,
+   "st": {
+    "soejler": 5,
+    "raekker": 1,
+    "b": 50,
+    "h": 130,
+    "d": 60,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "dark-roast"
+    },
+    "greb": "fraeset",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "krog": "krog"
+   }
+  },
+  "lav-raekke-cocoa": {
+   "ex": 30600,
+   "vist": 40200,
+   "st": {
+    "soejler": 10,
+    "raekker": 1,
+    "b": 40,
+    "h": 45,
+    "d": 45,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "cocoa"
+    },
+    "greb": "fraeset",
+    "laas": "noegle",
+    "haengsel": "standard"
+   }
+  },
+  "roede-huller-skorum": {
+   "ex": 59520,
+   "vist": 69760,
+   "st": {
+    "soejler": 8,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "huller": "overalt",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "sokkel": "skohylde",
+    "skohylder": "en"
+   }
+  },
+  "blaa-skolegang-baenk-imellem": {
+   "ex": 112120,
+   "vist": 126520,
+   "st": {
+    "soejler": 16,
+    "raekker": 3,
+    "b": 30,
+    "h": 40,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "baenke": "imellem",
+    "blok": 8,
+    "bl": 150,
+    "hynde": "med",
+    "ramme": "ramme",
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "aabne-spillerpladser": {
+   "ex": 47640,
+   "vist": 47640,
+   "st": {
+    "soejler": 6,
+    "raekker": 1,
+    "b": 50,
+    "h": 150,
+    "d": 50,
+    "mat": "kryds",
+    "laager": "uden",
+    "hylder": "en",
+    "krog": "krog",
+    "sokkel": "baenk"
+   }
+  },
+  "hvid-kompakt-skorum": {
+   "ex": 58080,
+   "vist": 64560,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 35,
+    "h": 80,
+    "d": 45,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "alpine-white"
+    },
+    "laas": "haengelaas",
+    "krog": "krog",
+    "haengsel": "standard",
+    "sokkel": "skohylde",
+    "skohylder": "en",
+    "greb": "fraeset"
+   }
+  },
+  "dark-roast-lyse-laager": {
+   "ex": 47760,
+   "vist": 68160,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "dark-roast",
+     "laage": "natur"
+    },
+    "greb": "fraeset",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "krog": "krog"
+   }
+  },
+  "udstyrsskabe-ventileret": {
+   "ex": 35200,
+   "vist": 37440,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 50,
+    "h": 160,
+    "d": 60,
+    "mat": "kryds",
+    "huller": "overalt",
+    "hylder": "en",
+    "krog": "krog",
+    "daekside": "begge",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "charcoal-birk-elektronisk": {
+   "ex": 56160,
+   "vist": 92160,
+   "st": {
+    "soejler": 8,
+    "raekker": 3,
+    "b": 35,
+    "h": 40,
+    "d": 45,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "charcoal"
+    },
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "side": "skift",
+    "haengsel": "standard"
+   }
+  },
+  "boernehave-fern-aabne": {
+   "ex": 38720,
+   "vist": 38720,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 30,
+    "h": 100,
+    "d": 40,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "fern"
+    },
+    "laager": "uden",
+    "hylder": "en",
+    "krog": "krog",
+    "sokkel": "baenk"
+   }
+  },
+  "gymnasium-ramme-hvide-laager": {
+   "ex": 90720,
+   "vist": 107520,
+   "st": {
+    "soejler": 12,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "greb": "fraeset",
+    "laas": "noegle",
+    "blok": 6,
+    "ramme": "ramme",
+    "haengsel": "standard"
+   }
+  },
+  "mobilskab-hvid-laererrum": {
+   "ex": 21200,
+   "vist": 21200,
+   "st": {
+    "soejler": 4,
+    "raekker": 5,
+    "b": 26,
+    "h": 16,
+    "d": 28,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "cotton-white"
+    },
+    "sokkel": "uden",
+    "laas": "noegle"
+   }
+  },
+  "elevskabe-paa-baenk-blaa": {
+   "ex": 47040,
+   "vist": 52800,
+   "st": {
+    "soejler": 8,
+    "raekker": 2,
+    "b": 30,
+    "h": 40,
+    "d": 40,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "sokkel": "baenk",
+    "skohylder": "en",
+    "saede": 35,
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "cocoa-elevskabe-baenk-efter": {
+   "ex": 84200,
+   "vist": 109400,
+   "st": {
+    "soejler": 12,
+    "raekker": 3,
+    "b": 30,
+    "h": 40,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cocoa"
+    },
+    "baenke": "efter",
+    "blok": 6,
+    "bl": 120,
+    "hynde": "med",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "haengsel": "standard"
+   }
+  },
+  "charcoal-indeliggende-klare": {
+   "ex": 36600,
+   "vist": 51600,
+   "st": {
+    "soejler": 5,
+    "raekker": 3,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "charcoal",
+     "laage": "natur"
+    },
+    "placering": "inde",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "haengsel": "standard"
+   }
+  },
+  "fern-huller-top-klub": {
+   "ex": 38160,
+   "vist": 42480,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 50,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "fern"
+    },
+    "huller": "top",
+    "krog": "krog",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "mobilskab-charcoal-40": {
+   "ex": 42400,
+   "vist": 42400,
+   "st": {
+    "soejler": 5,
+    "raekker": 8,
+    "b": 26,
+    "h": 16,
+    "d": 28,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "charcoal"
+    },
+    "sokkel": "uden",
+    "laas": "haengelaas"
+   }
+  },
+  "vaerksted-udstyrsskabe": {
+   "ex": 40160,
+   "vist": 42960,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 50,
+    "h": 180,
+    "d": 60,
+    "mat": "kryds",
+    "hylder": "to",
+    "krog": "krog",
+    "daekside": "begge",
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "birk-cotton-white-personale": {
+   "ex": 49920,
+   "vist": 53520,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 35,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "cotton-white"
+    },
+    "greb": "fraeset",
+    "laas": "noegle",
+    "krog": "krog",
+    "side": "skift",
+    "haengsel": "standard"
+   }
+  },
+  "lav-terra-spa": {
+   "ex": 25280,
+   "vist": 29760,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 40,
+    "h": 45,
+    "d": 45,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "terra"
+    },
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "greb": "fraeset"
+   }
+  },
+  "roedbrun-lockervaeg": {
+   "ex": 39600,
+   "vist": 51120,
+   "st": {
+    "soejler": 6,
+    "raekker": 3,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "roedbrun"
+    },
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "haengsel": "standard"
+   }
+  },
+  "smalle-hoeje-birk-charcoal": {
+   "ex": 57440,
+   "vist": 80640,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "charcoal"
+    },
+    "greb": "fraeset",
+    "haengsel": "standard",
+    "laas": "noegle",
+    "krog": "krog"
+   }
+  }
+ },
+ "annoncer": {
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344810108.jpg": {
+   "ex": 34000,
+   "vist": 34600,
+   "st": {
+    "soejler": 5,
+    "raekker": 2,
+    "b": 35,
+    "h": 90,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344779048.jpg": {
+   "ex": 85600,
+   "vist": 100000,
+   "st": {
+    "soejler": 10,
+    "raekker": 4,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344827146.jpg": {
+   "ex": 119840,
+   "vist": 123200,
+   "st": {
+    "soejler": 14,
+    "raekker": 4,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794340233887.jpg": {
+   "ex": 64800,
+   "vist": 86400,
+   "st": {
+    "soejler": 10,
+    "raekker": 1,
+    "b": 35,
+    "h": 180,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "cocoa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794340185082.jpg": {
+   "ex": 68000,
+   "vist": 96000,
+   "st": {
+    "soejler": 10,
+    "raekker": 2,
+    "b": 35,
+    "h": 90,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "charcoal"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794341246169.jpg": {
+   "ex": 72640,
+   "vist": 73120,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 35,
+    "h": 180,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "sokkel": "baenk"
+   }
+  }
+ }
+}

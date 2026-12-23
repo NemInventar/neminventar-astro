@@ -6,7 +6,7 @@
 // sammen med designerens egen tunnel (fn_plausible_tunnel) viser det, hvad folk vil have, og hvilken side de kom fra.
 // Prisen (Joachim 20-10-2026: "der må der gerne stå pris på") er designerens egen for netop den konfiguration — privat, inkl.
 // moms, ekskl. levering — regnet af samme script (src/data/designer-eksempler-priser.json). Sitet viser den ekskl. moms, og
-// lockers pr. søjle som annoncebillederne (lib/eksempelpris.ts). Et produkt uden pris i designeren (endnu) får ingen prislinje. filter = knapper over kortene, der viser ét produkt ad gangen (Joachim 20-10-2026: "så man kan
+// lockers med en fra-pris pr. søjle, hvor linket åbner den udgave, prisen gælder (lib/eksempelpris.ts). Et produkt uden pris i designeren (endnu) får ingen prislinje. filter = knapper over kortene, der viser ét produkt ad gangen (Joachim 20-10-2026: "så man kan
 // filtrere på lockers, osv."); valget står i adressen (#lockers), så et link kan pege direkte på fx lockerne.
 import EKS from '../data/designer-eksempler.json';
 import PRISER from '../data/designer-eksempler-priser.json';
@@ -15,7 +15,7 @@ import { designerSprog, kontaktMedEmne } from '../lib/stier';
 import { AI_MAERKE } from '../lib/catalog';
 import { EKSEMPEL_EN } from '../lib/engelsk';
 import { cdn } from '../lib/img';
-import { eksempelPris } from '../lib/eksempelpris';   // lockers pr. søjle som annoncebillederne
+import { eksempelPris, fraEksempel } from '../lib/eksempelpris';   // lockers: fra-pris pr. søjle
 import AiMaerke from './AiMaerke.astro';   // visualiseringsmærket, samme som på alle andre visualiseringer
 
 // lang 'en': titel og tekst fra src/data/engelsk/eksempler.json; et eksempel uden engelsk tekst vises ikke på engelsk.
@@ -30,7 +30,7 @@ const { ids, side, overskrift = 'h2', filter = false, sted = false, lang = 'da',
 const base = import.meta.env.BASE_URL;
 const en = lang === 'en';
 const H = overskrift;
-const eksempelLink = (e: Parameters<typeof eksempelLinkDa>[0]) => designerSprog(eksempelLinkDa(e), lang);
+const eksempelLink = (e: (typeof EKS)[number]) => designerSprog(eksempelLinkDa(fraEksempel(e)), lang);   // lockers: den udgave, fra-prisen gælder
 const NAVN: Record<string, string> = en
   ? { hoejskab: 'Tall cabinet', baenk: 'Bench', locker: 'Lockers', akustik: 'Acoustics' }
   : { hoejskab: 'Højskab', baenk: 'Bænk', locker: 'Lockers', akustik: 'Akustik' };

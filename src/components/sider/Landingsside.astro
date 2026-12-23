@@ -17,7 +17,7 @@ import Lockerberegner from '../Lockerberegner.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
-import { eksempelPrisTekst } from '../../lib/eksempelpris';
+import { annonceFra, eksempelPrisTekst, fraEksempel as fraUdgave } from '../../lib/eksempelpris';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
 import STEDER from '../../data/landing-steder.json';
@@ -178,7 +178,8 @@ const overskrift = (s: string) => (s.startsWith('## ') ? plain(s.slice(3).trim()
 // Billeder med tekst brændt ind vises som deres rene kopi (renKopi), så alle visualiseringer kun har sitets eget mærke.
 type Billede = WebImage & { pris?: string; href?: string };
 const forrest: Billede[] = en ? [] : (((FORREST as unknown as Record<string, Omit<Billede, 'kind'>[]>)[daPage.slug]) ?? [])
-  .map((f) => ({ ...f, kind: 'visualisering' }) as Billede);
+  // lockers: fra-prisen og den udgave, den gælder (Joachim 23-12-2026), i stedet for prisen på det viste
+  .map((f) => { const fra = f.pris && f.href ? annonceFra(f.src) : null; return { ...f, ...(fra && { pris: fra.pris, href: `${eksempelLink({ produkt: 'locker', st: fra.st })}&kunde=erhverv` }), kind: 'visualisering' } as Billede; });
 // Et inspirationsbillede, der er bygget som eksempel (eksemplets "kilde" = billedets adresse), vises med eksemplets rene
 // kopi (/billeder/designer-eksempler/<id>.jpg), så billedet får eksemplets pris og link. Andre billeder med tekst brændt ind
 // vises som deres rene kopi (renKopi). Siden sætter selv visualiseringsmærket på.
@@ -255,7 +256,7 @@ const kontaktHref = `${base}${kontaktMedEmne(lang, page.nav_label)}`;
 // På engelsk kun eksempler med engelsk tekst.
 const eks = DESIGNER_URL ? (page.designer_eksempler ?? []).filter((id) => EKS.some((e) => e.id === id) && (!en || EKSEMPEL_EN[id])) : [];
 const eks0 = EKS.find((e) => e.id === eks[0]);
-const eLink = (e: Parameters<typeof eksempelLink>[0]) => designerSprog(eksempelLink(e), lang);
+const eLink = (e: (typeof EKS)[number]) => designerSprog(eksempelLink(fraUdgave(e)), lang);
 // Skabelonens blok 2 (landing_web.materiale_tekst): "## " = overskriften (sidste ord i kursiv), "### " = mellemoverskrift,
 // et afsnit med kun et [link](/sti) = linket under teksten, resten er afsnit (links i dem som i brødteksten).
 type MatDel = { h2?: [string, string]; h3?: string; link?: { t: string; href: string }; p?: string };
@@ -273,7 +274,7 @@ const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
 // Knappen og eksemplets pris under hovedbilledet følger med, når man skifter billede.
-// lockers pr. søjle som annoncebillederne, andre produkter hele prisen (lib/eksempelpris.ts)
+// lockers med fra-pris pr. søjle, andre produkter hele prisen (lib/eksempelpris.ts)
 const prisTekst = (id: string) => eksempelPrisTekst(id, lang);
 const eksAf = (im?: { src: string; eks?: string | null }) => {
   const id = im ? im.eks ?? im.src.match(/\/billeder\/designer-eksempler\/([a-z0-9-]+)\.jpg$/)?.[1] : undefined;
@@ -283,8 +284,8 @@ const eksAf = (im?: { src: string; eks?: string | null }) => {
 const heroEks = eksAf(hero);
 // Under indledningen: annoncens pris (det første annoncebillede, så siden åbner med det tal, annoncen lovede) og én diskret
 // linje med en aktuel sag (src/data/landing-top.json). Knappen viser annoncens billede i galleriet med pris og link.
-// Lockers står pr. søjle ("5 søjler som disse: …"), akustik pr. m² ("7,2 m² som denne: …", Annoncer/lav_forrest.py).
-const fraMatch = skabelon ? forrestRen[0]?.pris?.match(/^(?:\d+ søjler som disse|[\d,]+ m² som denne): (.+)$/) : undefined;
+// Lockers står med en fra-pris pr. søjle ("Fra 6.800 kr. pr. søjle …"), akustik pr. m² ("7,2 m² som denne: …", Annoncer/lav_forrest.py).
+const fraMatch = skabelon ? forrestRen[0]?.pris?.match(/^(?:Fra|[\d,]+ m² som denne:) (.+)$/) : undefined;
 const fraPris = fraMatch?.[1];
 const fraKnap = fraMatch?.[0].includes(' m² ') ? 'Se væggen og prisen' : 'Se skabet og prisen';
 // På engelsk kun med en engelsk linje (tekst_en) og en sag, der findes på engelsk.

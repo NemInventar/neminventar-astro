@@ -14,6 +14,7 @@ import AiMaerke from '../../components/AiMaerke.astro';
 import { cdn } from '../../lib/img';
 import { morkhoj } from '../../lib/catalog';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
+import { fraEksempel } from '../../lib/eksempelpris';
 import { getWebLandingPages } from '../../lib/supabase';
 import { guidesFor, guidePath } from '../../lib/guides-i18n';
 import EKS from '../../data/designer-eksempler.json';
@@ -87,7 +88,7 @@ const VIS: { id: string; alt: string; cap: string }[] = [
 ];
 const visuals = VIS.flatMap((v) => {
   const e = EKS.find((x) => x.id === v.id);
-  return e ? [{ ...v, src: `/billeder/designer-eksempler/${v.id}.jpg`, href: DESIGNER_URL ? `${eksempelLink(e)}&lang=en` : null }] : [];
+  return e ? [{ ...v, src: `/billeder/designer-eksempler/${v.id}.jpg`, href: DESIGNER_URL ? `${eksempelLink(fraEksempel(e))}&lang=en` : null }] : [];
 });
 
 // Spørgsmål og svar. Links: [tekst](https://…) eller [tekst](/sti). Samme tekst går ud som FAQPage.

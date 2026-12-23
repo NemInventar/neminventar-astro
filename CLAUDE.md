@@ -166,7 +166,7 @@ npm run preview  # serv dist/ lokalt
 
 `.env` skal findes lokalt (se Sikkerhed). Uden den fejler build med en tydelig astro:env-fejl.
 
-**Priser fra designeren:** `scripts/produkt_priser.py` (fra-priser på produktsiderne) og `scripts/designer_eksempler.py` (eksempler). Ændres lockergitteret i designeren, skal også `scripts/locker_beregner_priser.py` køres (lockerberegneren, `src/data/locker-beregner.json`).
+**Priser fra designeren:** `scripts/produkt_priser.py` (fra-priser på produktsiderne) og `scripts/designer_eksempler.py` (eksempler). Ændres lockergitteret i designeren, skal også `scripts/locker_beregner_priser.py` køres (lockerberegneren, `src/data/locker-beregner.json`) og `node scripts/locker_fra_priser.mjs <ni-apps-mappe>` (fra-priserne på lockers, `src/data/locker-fra-priser.json`). Lockers vises altid med en fra-pris, aldrig prisen med de dyreste beslag (Joachim 23-12-2026).
 
 ---
 
