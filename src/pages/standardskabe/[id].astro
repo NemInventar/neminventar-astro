@@ -49,7 +49,7 @@ const jsonLd = [{
         <h1>{s.titel}</h1>
         <p class="lead">{s.brug}</p>
         <p class="ss-pris" id="pris"><strong>{kr(s.inkl)} kr.</strong> inkl. moms <span>({kr(s.ex)} kr. plus moms)</span></p>
-        <p class="ss-lev">Hele skabet samlet. Levering til kantsten: {kr(Math.ceil(s.lev))} kr. Vi kan også bære det ind.</p>
+        <p class="ss-lev">Hele skabet samlet. Levering til kantsten: {s.lev.toLocaleString('da-DK', { minimumFractionDigits: s.lev % 1 ? 2 : 0 })} kr. Vi kan også bære det ind.</p>
         <p class="ss-lev"><strong>Bygges på bestilling.</strong> Bestiller du i dag, forventer vi at sende det omkring <time datetime={afsendesIso}>{afsendesTekst}</time>.</p>
         <div class="ss-valg" role="group" aria-label="Farve"><b>Farve</b><div class="ss-farver">
           {farverAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-farve" aria-current={x.id === s.id ? 'true' : undefined}><img src={cdn(billede(x), 240)} alt="" width="120" height="120" loading="lazy" /><span>{x.farve}</span></a>)}
@@ -70,12 +70,13 @@ const jsonLd = [{
   <ContactCta subject={s.titel} lang="da" />
   <style>
     .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
-    .ss-betal{margin-top:14px}.ss-lev a{color:inherit;text-decoration:underline}
+    .ss-lev a{color:inherit;text-decoration:underline}
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
     .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}
     .ss-foto img{display:block;width:100%;height:auto}
     .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}.ss-pris span{color:var(--muted);white-space:nowrap}
     .ss-lev{color:var(--muted);font-size:15px;margin:0 0 18px}
+    p.ss-betal{margin-top:16px}
     .ss-valg{margin:0 0 18px}.ss-valg b{display:block;font-size:14px;margin-bottom:8px}.ss-valg>div{display:flex;flex-wrap:wrap;gap:8px}
     .ss-valg a{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:13.5px;text-align:center}
     .ss-valg a:hover{border-color:var(--warm-soft)}.ss-valg a[aria-current]{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
