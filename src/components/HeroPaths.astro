@@ -11,6 +11,7 @@ import { isPhoto, morkhoj, productImage, AI_TITEL, AI_MAERKE, AI_KORT } from '..
 import { KATALOG_TOP, DESIGNER_URL, designerLink, billedeAf } from '../lib/forside';
 import { varianterAf, prisHref, variantTilbud, typeTilbud } from '../lib/varianter';
 import SendPanel from './SendPanel';
+import { LOCKER_START, LOCKER_PLAN, LOCKER_START_MAAL } from '../lib/forside-lockers';
 import { typeHref, kuloerNavn } from '../lib/engelsk';
 import { designerSprog } from '../lib/stier';
 import { PHONE, PHONE_TEL } from '../lib/contact';
@@ -37,7 +38,7 @@ const T = en ? {
   faerreSoejler: 'Fewer columns', flereSoejler: 'More columns', faerreRum: 'Fewer compartments in height', flereRum: 'More compartments in height',
   faerreSkabe: 'Fewer cabinets', flereSkabe: 'More cabinets', hoejde: 'Height in cm', bredde: 'Width in cm', faerreSkuffer: 'Fewer drawers', flereSkuffer: 'More drawers',
   hul: 'Hole pattern', spredt: 'Sparse', standard: 'Standard', taet: 'Dense', fint: 'Fine',
-  spec: '12 lockers · 182 × 203 cm · with bench and shoe shelves', designer: 'Build it yourself in the designer', tilbud: 'Get a quote for this', eksempler: 'See examples →', ifc: 'Download IFC →',
+  spec: `${LOCKER_START.soejler * LOCKER_START.raekker} lockers · ${LOCKER_START_MAAL}`, femFarver: 'Five colours', designer: 'Build it yourself in the designer', tilbud: 'Get a quote for this', eksempler: 'See examples →', ifc: 'Download IFC →',
   katalogT: 'The catalogue', katalogN: 'All types are built to measure', aabn: 'Open in the designer', pris: 'Get a price for this', foto: 'Photo', vis: 'Visualisation',
   seInventar: 'See the products', sendUdbud: 'Send drawings or tender documents', ring: 'Architect or contractor? Call',
   cfoot: 'Visualisations and photos of types we build.', alleTyper: 'See all types →', alleTyperHref: `${base}en/products/`,
@@ -55,7 +56,7 @@ const T = en ? {
   faerreSoejler: 'Færre søjler', flereSoejler: 'Flere søjler', faerreRum: 'Færre rum i højden', flereRum: 'Flere rum i højden',
   faerreSkabe: 'Færre skabe', flereSkabe: 'Flere skabe', hoejde: 'Højde i cm', bredde: 'Bredde i cm', faerreSkuffer: 'Færre skuffer', flereSkuffer: 'Flere skuffer',
   hul: 'Hulmønster', spredt: 'Spredt', standard: 'Standard', taet: 'Tæt', fint: 'Fint',
-  spec: '12 lockers · 182 × 203 cm · med bænk og skohylder', designer: 'Byg selv i designeren', tilbud: 'Få et tilbud på denne', eksempler: 'Se eksempler →', ifc: 'Hent IFC →',
+  spec: `${LOCKER_START.soejler * LOCKER_START.raekker} lockers · ${LOCKER_START_MAAL}`, femFarver: 'Fem farver', designer: 'Byg selv i designeren', tilbud: 'Få et tilbud på denne', eksempler: 'Se eksempler →', ifc: 'Hent IFC →',
   katalogT: 'Kataloget', katalogN: 'Alle typer bygges på mål', aabn: 'Åbn i designeren', pris: 'Få pris på denne', foto: 'Foto', vis: 'Visualisering',
   seInventar: 'Se inventar', sendUdbud: 'Send tegninger eller udbud', ring: 'Arkitekt eller entreprenør? Ring',
   cfoot: 'Visualiseringer og fotos af typer, vi bygger.', alleTyper: 'Se alle typer →', alleTyperHref: `${base}inventar`,
@@ -63,9 +64,9 @@ const T = en ? {
 
 // Dark Roast med (Milot 23-10-2026): fremvisningen ender i rumbilledets mørke eg, og knapperne følger med. Lockerne starter i
 // rødbrun, højskabet i blå (de 4 skabe) (S i scriptet) — den trykkede knap i HTML'en er lockernes, som er udgangspunktet.
+// 23-12-2026: lockerne starter i fem farver (lib/forside-lockers.ts), så ingen knap er trykket, og navnet er "Fem farver".
 const KUL = ['roedbrun', 'blaa', 'fern', 'natur', 'charcoal', 'dark-roast'];
 const kul = KUL.map((s) => colors.find((c) => c.slug === s)).filter((c): c is WebColor => !!c);
-const kulStart = kul.find((c) => c.slug === 'roedbrun') ?? kul[0];
 
 const hoejskabRender = products.find((p) => p.slug === 'hoejskab-krydsfiner');
 const STILL = {
@@ -185,15 +186,15 @@ const katalog = KATALOG_TOP.map((k) => {
       <div class="hp-ctrl">
         <div>
           <span class="hp-lbl">{T.kuloer}</span>
-          <div class="hp-sw" id="hpSw">{kul.map((c, i) => <button type="button" data-hex={c.swatch_hex} data-slug={c.slug} aria-label={c.label} title={c.label} aria-pressed={c === kulStart ? 'true' : 'false'} style={`background:${c.swatch_hex}`}></button>)}</div>
-          <div class="hp-colname" id="hpColname">{kulStart?.label}</div>
+          <div class="hp-sw" id="hpSw">{kul.map((c, i) => <button type="button" data-hex={c.swatch_hex} data-slug={c.slug} aria-label={c.label} title={c.label} aria-pressed="false" style={`background:${c.swatch_hex}`}></button>)}</div>
+          <div class="hp-colname" id="hpColname" data-fem={T.femFarver}>{T.femFarver}</div>
         </div>
         <div>
           <span class="hp-lbl" id="hpDimLbl">{T.dim}</span>
           <div class="hp-steps" data-for="locker">
-            <div class="hp-step"><button type="button" data-d="c,-1" aria-label={T.faerreSoejler}>−</button><output data-o="c">6</output><button type="button" data-d="c,1" aria-label={T.flereSoejler}>+</button></div>
+            <div class="hp-step"><button type="button" data-d="c,-1" aria-label={T.faerreSoejler}>−</button><output data-o="c">{LOCKER_START.soejler}</output><button type="button" data-d="c,1" aria-label={T.flereSoejler}>+</button></div>
             <span class="x" aria-hidden="true">×</span>
-            <div class="hp-step"><button type="button" data-d="r,-1" aria-label={T.faerreRum}>−</button><output data-o="r">2</output><button type="button" data-d="r,1" aria-label={T.flereRum}>+</button></div>
+            <div class="hp-step"><button type="button" data-d="r,-1" aria-label={T.faerreRum}>−</button><output data-o="r">{LOCKER_START.raekker}</output><button type="button" data-d="r,1" aria-label={T.flereRum}>+</button></div>
           </div>
           <div class="hp-steps" data-for="hoejskab" hidden>
             <div class="hp-step"><button type="button" data-d="c,-1" aria-label={T.faerreSkabe}>−</button><output data-o="c">4</output><button type="button" data-d="c,1" aria-label={T.flereSkabe}>+</button></div>
@@ -404,7 +405,8 @@ const katalog = KATALOG_TOP.map((k) => {
   // Eget domæne (07-10-2026): firmafiltre blokerer ofte *.pages.dev. ni-designer.pages.dev svarer stadig som reserve.
   import { INDLEJR_URL as INDLEJR } from '../lib/forside';
   type Indlejring = { saet(t: Record<string, unknown>): void; on(n: 'aendret', fn: (d: { spec: string; titel: string; linjer?: [string, string][] }) => void): () => void; permalink(): string; ryd(): void };
-  type Tilstand = { c: number; r: number; h: number; kuloer: string; t?: string; mat?: string; front?: 'farve' };
+  // design = hele lockerdesignet, som designeren sidst viste det (fraDesigner), så en ny 3D starter i det og ikke i standarden
+  type Tilstand = { c: number; r: number; h: number; kuloer: string; t?: string; mat?: string; front?: 'farve'; design?: Record<string, any> };
   const $ =<T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
   // Sidens sprog (<html lang>): den engelske forside har samme top. Designerens egen spec er dansk, så på engelsk skrives
   // læsefeltet altid ud fra knapperne — de følger designeren (fraDesigner).
@@ -451,7 +453,8 @@ const katalog = KATALOG_TOP.map((k) => {
   const stillImg = $<HTMLImageElement>('hpStillImg'), stillTag = $('hpStillTag'), spec = $('hpSpec'), hint = $('hpHint');
   const sw = Array.from(document.querySelectorAll<HTMLButtonElement>('#hpSw button'));
   type Still = { src: string; tag: string; alt: string; pos: string; t?: Record<string, unknown> };
-  const { d: STILL = {}, m: STILL_M = {} }: { d?: Record<string, Still>; m?: Record<string, Still> } = JSON.parse(document.getElementById('hp-still')?.textContent || '{}');
+  // l = lockerens startdesign og fremvisning (lib/forside-lockers.ts), bygget med siden
+  const { d: STILL = {}, m: STILL_M = {}, l: LOCKER }: { d?: Record<string, Still>; m?: Record<string, Still>; l: { start: Record<string, any>; plan: object; maal: string } } = JSON.parse(document.getElementById('hp-still')?.textContent || '{}');
   const stillSrc = document.getElementById('hpStillSrc') as HTMLSourceElement | null;
   type Prod = 'locker' | 'hoejskab' | 'akustik' | 'baenk' | 'badmoebel';
   // 3D'en kommer af sig selv med fremvisningen — på computer og fra 23-10-2026 også på telefon (Milot: "Det skal komme på samme
@@ -473,7 +476,8 @@ const katalog = KATALOG_TOP.map((k) => {
   // lågernes, og en kulør-knap farver lågerne (som "Højskab med bejdsede krydsfinerlåger" i kataloget).
   const har = (slug: string) => sw.some((b) => b.dataset.slug === slug);
   const S: Record<Prod, Tilstand> = {
-    locker: { c: 6, r: 2, h: 2.1, kuloer: har('roedbrun') ? 'roedbrun' : sw[0]?.dataset.slug || 'roedbrun' },
+    // lockerne (23-12-2026): startdesignet i fem farver — kulør '' = flere farver, ingen knap er trykket
+    locker: { c: LOCKER.start.soejler, r: LOCKER.start.raekker, h: 2.1, kuloer: '', front: 'farve', design: LOCKER.start },
     hoejskab: wow ? { c: 6, r: 1, h: 2.0, kuloer: 'dark-roast', mat: 'eg' } : { c: 4, r: 1, h: 2.1, kuloer: har('blaa') ? 'blaa' : sw[0]?.dataset.slug || 'natur', mat: 'kryds' },
     akustik: { c: 302, r: 1, h: 2.4, kuloer: 'natur', t: 'standard' },
     // bænken (27-10-2026): c = bredden i cm, r = skuffer under sædet — designerens standard (100 cm egefinér, to skuffer)
@@ -502,7 +506,9 @@ const katalog = KATALOG_TOP.map((k) => {
     if (p === 'akustik') { const { navn, ...hul } = HUL[s.t || 'standard'], mat = s.mat || 'birk'; return { mat, b: s.c, ...hul, farve: { [mat]: s.kuloer } }; }
     if (p === 'baenk') { const mat = s.mat || 'eg'; return { mat, b: s.c, bsk: s.r, farve: { [mat]: s.kuloer } }; }
     if (p === 'badmoebel') { const mat = s.mat || 'egmassiv'; return { mat, b: s.c, ...(s.kuloer ? { farve: { [mat]: s.kuloer } } : {}) }; }
-    if (p === 'locker') return s.front === 'farve' ? { mat: 'kryds', soejler: s.c, raekker: s.r, front: 'farve', farve: { laage: s.kuloer } } : { mat: 'kryds', soejler: s.c, raekker: s.r, farve: { kryds: s.kuloer } };
+    // lockers: oven på hele designet, så det, man ser, bliver stående. Uden kulør (fem farver) røres farverne ikke; en kulør
+    // giver alle lågerne den farve. Flere rum end designet har plads til i højden retter designeren selv.
+    if (p === 'locker') return { ...s.design, soejler: s.c, raekker: s.r, ...(!s.kuloer ? {} : s.front === 'farve' ? { front: 'farve', laagefarver: 'en', farve: { ...s.design?.farve, laage: s.kuloer } } : { farve: { ...s.design?.farve, kryds: s.kuloer } }) };
     const mat = s.mat || 'kryds';
     if (s.front === 'farve') return { mat, n: s.c, h: Math.round(s.h * 100), front: 'farve', farve: { laage: s.kuloer } };
     return { mat, n: s.c, h: Math.round(s.h * 100), farve: { [mat]: s.kuloer } };
@@ -515,8 +521,10 @@ const katalog = KATALOG_TOP.map((k) => {
     if (!t) return;
     const s = S[cur], laage = t.front === 'farve', k = laage ? t.farve?.laage : t.farve?.[t.mat];
     s.front = laage ? 'farve' : undefined;
+    const flere = cur === 'locker' && laage && !!t.laagefarver && t.laagefarver !== 'en';
     if (typeof t.mat === 'string') s.mat = t.mat;
-    if (typeof k === 'string') s.kuloer = k;
+    if (flere) s.kuloer = ''; // en farve pr. søjle
+    else if (typeof k === 'string') s.kuloer = k;
     else if (cur === 'badmoebel') s.kuloer = ''; // valnød har ingen kulør
     if (cur === 'hoejskab') {
       if (Number.isFinite(t.n)) s.c = t.n;
@@ -527,6 +535,7 @@ const katalog = KATALOG_TOP.map((k) => {
     } else if (cur === 'badmoebel') {
       if (Number.isFinite(t.b)) s.c = t.b;
     } else if (cur === 'locker') {
+      s.design = t;
       if (Number.isFinite(t.soejler)) s.c = t.soejler;
       if (Number.isFinite(t.raekker)) s.r = t.raekker;
     } else {
@@ -547,8 +556,9 @@ const katalog = KATALOG_TOP.map((k) => {
     if (d3 && d3spec && !EN) return d3spec;
     const s = S[cur];
     if (cur === 'locker') {
-      const n = s.c * s.r, w = Math.round((s.c * 0.30 + 0.018) * 100), h = Math.round((0.43 + s.r * 0.80) * 100);
-      return `${n} ${n === 1 ? 'locker' : 'lockers'} · ${w} × ${h} cm · ${EN ? 'with bench and shoe shelves' : 'med bænk og skohylder'}`;
+      // målene er designerens egne ("Lockers 8 × 3 · 324 × 193 cm på bænk …"); før 3D'en er klar startdesignets
+      const n = s.c * s.r, maal = d3spec.match(/\d+ × \d+ cm/)?.[0] ?? (s.design === LOCKER.start && s.c === LOCKER.start.soejler && s.r === LOCKER.start.raekker ? LOCKER.maal : '');
+      return `${n} ${n === 1 ? 'locker' : 'lockers'}${maal ? ` · ${maal}` : ''}`;
     }
     if (EN) {
       if (cur === 'baenk') return `Bench ${s.c} × 42 × 40 cm · ${s.r ? `${s.r} ${s.r === 1 ? 'drawer' : 'drawers'}` : 'open under the seat'}`;
@@ -583,11 +593,12 @@ const katalog = KATALOG_TOP.map((k) => {
   const RET_NAVN = (p: Prod, s: Tilstand) => EN
     ? (p === 'akustik' ? 'the acoustic wall' : p === 'baenk' ? 'the bench' : p === 'badmoebel' ? 'the vanity' : p === 'locker' ? (s.c * s.r === 1 ? 'the locker' : 'the lockers') : s.c === 1 ? 'the cabinet' : 'the cabinets')
     : (p === 'akustik' ? 'akustikvæggen' : p === 'baenk' ? 'bænken' : p === 'badmoebel' ? 'bademøblet' : p === 'locker' ? (s.c * s.r === 1 ? 'lockeren' : 'lockerne') : s.c === 1 ? 'skabet' : 'skabene');
+  // kulørens navn: knappens, "Fem farver" på lockerne uden én kulør, ellers tomt (fx valnød)
+  const kuloerNavn = () => sw.find((b) => b.dataset.slug === S[cur].kuloer)?.getAttribute('aria-label') ?? (cur === 'locker' && !S.locker.kuloer ? $('hpColname')?.dataset.fem ?? '' : '');
   function sync() {
     const s = S[cur];
     sw.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.slug === s.kuloer)));
-    const navn = sw.find((b) => b.dataset.slug === s.kuloer)?.getAttribute('aria-label') ?? '';
-    $('hpColname')!.textContent = navn;
+    $('hpColname')!.textContent = kuloerNavn();
     document.querySelectorAll<HTMLElement>('.hp-steps').forEach((el) => { el.hidden = el.dataset.for !== cur; });
     $('hpDimLbl')!.textContent = EN
       ? (cur === 'locker' ? 'Number of compartments' : cur === 'akustik' ? 'Width (cm) and holes' : cur === 'baenk' ? 'Width (cm) and drawers' : cur === 'badmoebel' ? 'Width (cm) and material' : 'Number and height')
@@ -639,21 +650,31 @@ const katalog = KATALOG_TOP.map((k) => {
   // Lockers eller Akustik — hvert produkt én gang pr. sidevisning (fremvist). Ikke efter et tryk på "Prøv det selv i 3D".
   // En ældre indlejring ignorerer valget.
   const fremvist = new Set<Prod>();
+  // brudt = det sidste forsøg fejlede (netværk, eller en indlejring, der ikke kender produktet endnu). Så prøver den næste fane
+  // selv igen — ellers stod alle fanerne stille, til siden blev genindlæst (Milot 23-12-2026).
+  let brudt = false;
   async function load3d(fremvis = false) {
     if (d3 || loading || !canvasEl || !stage) return;
-    if (fremvis) fremvist.add(cur);
-    loading = true; toggle && (toggle.textContent = EN ? 'Loading 3D …' : 'Henter 3D …');
+    const p = cur;
+    if (fremvis) fremvist.add(p);
+    loading = true; brudt = false;
+    if (toggle) { toggle.hidden = false; toggle.textContent = EN ? 'Loading 3D …' : 'Henter 3D …'; }
     try {
       const mod = await hent();
       // luft: computer — teksten på 3D'en forneden · telefon — hintet og teksten foroven, knappen forneden
-      d3 = await mod.indlejr(canvasEl, { produkt: cur, tilstand: til(cur), luft: { top: mobil ? 100 : 16, bund: 56 }, fremvis });
-      d3.on('aendret', ({ spec: sp, titel, linjer, tilstand }) => { d3spec = kortSpec(sp, titel, linjer); fraDesigner(tilstand); sync(); });
-      if (vis3d) { stage.classList.add('is-3d'); if (hint) hint.hidden = false; }
-      toggle && (toggle.textContent = vis3d ? I_RUM : KNAP_3D);
+      const ny = await mod.indlejr(canvasEl, { produkt: p, tilstand: til(p), luft: { top: mobil ? 100 : 16, bund: 56 }, fremvis: fremvis && p === 'locker' ? LOCKER.plan : fremvis });
+      if (p !== cur) ny.ryd(); // fanen blev skiftet imens
+      else {
+        d3 = ny;
+        d3.on('aendret', ({ spec: sp, titel, linjer, tilstand }) => { d3spec = kortSpec(sp, titel, linjer); fraDesigner(tilstand); sync(); });
+        if (vis3d) { stage.classList.add('is-3d'); if (hint) hint.hidden = false; }
+        toggle && (toggle.textContent = vis3d ? I_RUM : KNAP_3D);
+      }
     } catch {
-      d3 = null;
+      d3 = null; brudt = true; fremvist.delete(p);
       toggle && (toggle.hidden = true); // stillbilledet bliver stående
     } finally { loading = false; }
+    if (p !== cur) load3d(auto3d && !fremvist.has(cur));
   }
   toggle?.addEventListener('click', () => {
     if (!d3) { vis3d = true; load3d(false); return; }
@@ -668,7 +689,11 @@ const katalog = KATALOG_TOP.map((k) => {
     document.querySelectorAll('#hpProd button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     stage!.dataset.produkt = cur;
     // et andet produkt = en ny indlejring (API'et skifter ikke produkt)
-    if (d3 && fra !== cur) { d3.ryd(); d3 = null; d3spec = ''; stage!.classList.remove('is-3d'); load3d(auto3d && !fremvist.has(cur)); }
+    if (fra !== cur && (d3 || brudt)) {
+      d3?.ryd(); d3 = null; d3spec = ''; stage!.classList.remove('is-3d');
+      if (hint) hint.hidden = true; // til den nye 3D er klar
+      load3d(auto3d && !fremvist.has(cur));
+    }
     sync();
   }));
   if (wow) toggle && (toggle.textContent = KNAP_3D);
@@ -680,7 +705,11 @@ const katalog = KATALOG_TOP.map((k) => {
   document.querySelectorAll<HTMLButtonElement>('.hp-steps [data-d]').forEach((b) => b.addEventListener('click', () => {
     roert = true;
     const [k, d] = b.dataset.d!.split(','); const s = S[cur]; const lim = (LIM[cur] as any)[k] as readonly [number, number];
-    (s as any)[k] = Math.max(lim[0], Math.min(lim[1], (s as any)[k] + +d)); sync(); d3?.saet(til(cur));
+    const foer = s.r;
+    (s as any)[k] = Math.max(lim[0], Math.min(lim[1], (s as any)[k] + +d));
+    // lockers: flere eller færre rum deler den samme højde — ellers voksede de høje designs forbi loftet, og knappen gjorde intet
+    if (cur === 'locker' && k === 'r' && s.design) s.design = { ...s.design, h: Math.round((s.design.h * foer) / s.r) };
+    sync(); d3?.saet(til(cur));
   }));
   document.querySelectorAll<HTMLButtonElement>('#hpH button').forEach((b) => b.addEventListener('click', () => { roert = true; S.hoejskab.h = +b.dataset.h!; sync(); d3?.saet(til('hoejskab')); }));
   document.querySelectorAll<HTMLButtonElement>('#hpB button').forEach((b) => b.addEventListener('click', () => { S.akustik.c = +b.dataset.b!; sync(); d3?.saet(til('akustik')); }));
@@ -694,7 +723,7 @@ const katalog = KATALOG_TOP.map((k) => {
   document.querySelectorAll<HTMLButtonElement>('#hpHul button').forEach((b) => b.addEventListener('click', () => { S.akustik.t = b.dataset.t!; sync(); d3?.saet(til('akustik')); }));
   $('hpTilbud')?.addEventListener('click', (e) => {
     e.preventDefault();
-    const navn = sw.find((x) => x.dataset.slug === S[cur].kuloer)?.getAttribute('aria-label') ?? '';
+    const navn = kuloerNavn();
     const link = $<HTMLAnchorElement>('hpDesigner')?.href;
     const detail = EN
       ? `Re: ${PRODUKTNAVN[cur]} from the front page: ${specTekst()}${navn ? ` · ${S[cur].front === 'farve' ? 'doors in' : 'colour'} ${navn.toLowerCase()}` : ''}.${link ? ` Designer link: ${link}` : ''}`
@@ -716,4 +745,4 @@ const katalog = KATALOG_TOP.map((k) => {
   if (!hasGL) toggle && (toggle.hidden = true);
   else if (auto3d) load3d(true);
 </script>
-<script is:inline type="application/json" id="hp-still" set:html={JSON.stringify({ d: STILL, m: STILL_M })} />
+<script is:inline type="application/json" id="hp-still" set:html={JSON.stringify({ d: STILL, m: STILL_M, l: { start: LOCKER_START, plan: LOCKER_PLAN, maal: LOCKER_START_MAAL } })} />
