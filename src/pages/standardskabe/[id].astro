@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
-import { SKABE, billede, designer, farverAf, hovedside, kr, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
+import { SKABE, afsendesIso, afsendesTekst, billede, designer, farverAf, hovedside, kr, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props as { s: Skab };
@@ -13,19 +13,20 @@ const base = import.meta.env.BASE_URL, site = Astro.site!;
 const url = new URL(base + sti(s), site).href;
 const foto = new URL(base + billede(s).slice(1), site).href;
 const spec: [string, string][] = [
-  ['Mål', `${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt med sokkel`],
-  ['Rum', `${s.rum} rum, hvert ${s.rumB} cm bredt og ${s.rumH} cm højt`],
+  ['Mål', `${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt med sokkel og låge`],
+  ['Rum', `${s.rum} rum, hvert ca. ${s.inde.b} cm bredt og ${s.inde.h} cm højt indvendigt`],
   ['Materiale', 'Fyrrekrydsfiner, 18 mm, med olie'],
   ['Låger', s.farve === 'Natur' ? 'Klar olie, så træet ses' : `${s.farve} olie på træet`],
   ['Greb', 'Fræset i lågen'],
   ['Lås', 'Nøglelås på hvert rum'],
+  ['Indretning', 'Uden krog og hylder. Begge dele kan vælges til i designeren'],
 ];
 const beskrivelse = `${s.titel}. ${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt. ${kr(s.inkl)} kr. inkl. moms. Bygget i egen produktion.`;
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'Product', name: s.titel, sku: `NI-${s.id}`, image: foto, url, description: `${s.brug} ${beskrivelse}`,
   material: 'Fyrrekrydsfiner', color: s.farve, brand: { '@type': 'Brand', name: 'Nem Inventar' },
   width: { '@type': 'QuantitativeValue', value: s.maal.b, unitCode: 'CMT' }, height: { '@type': 'QuantitativeValue', value: s.maal.h, unitCode: 'CMT' }, depth: { '@type': 'QuantitativeValue', value: s.maal.d, unitCode: 'CMT' },
-  offers: { '@type': 'Offer', url, price: s.inkl, priceCurrency: 'DKK', availability: 'https://schema.org/BackOrder', itemCondition: 'https://schema.org/NewCondition',
+  offers: { '@type': 'Offer', url, price: s.inkl, priceCurrency: 'DKK', availability: 'https://schema.org/BackOrder', availabilityStarts: afsendesIso, itemCondition: 'https://schema.org/NewCondition',
     priceSpecification: { '@type': 'UnitPriceSpecification', price: s.inkl, priceCurrency: 'DKK', valueAddedTaxIncluded: true },
     seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: new URL(base, site).href } },
 }, {
@@ -45,7 +46,8 @@ const jsonLd = [{
         <h1>{s.titel}</h1>
         <p class="lead">{s.brug}</p>
         <p class="ss-pris" id="pris"><strong>{kr(s.inkl)} kr.</strong> inkl. moms <span>({kr(s.ex)} kr. plus moms)</span></p>
-        <p class="ss-lev">Hele skabet samlet, uden levering. Vi bygger det på bestilling, typisk <span class="ss-hel">8–12 uger</span> fra ordre.</p>
+        <p class="ss-lev">Hele skabet samlet. Leveringen kommer oveni og ses i kurven.</p>
+        <p class="ss-lev"><strong>Bygges på bestilling.</strong> Bestiller du i dag, forventer vi at sende det omkring <time datetime={afsendesIso}>{afsendesTekst}</time>.</p>
         <div class="ss-valg" role="group" aria-label="Farve"><b>Farve</b><div class="ss-farver">
           {farverAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-farve" aria-current={x.id === s.id ? 'true' : undefined}><img src={cdn(billede(x), 240)} alt="" width="120" height="120" loading="lazy" /><span>{x.farve}</span></a>)}
         </div></div>
@@ -57,13 +59,13 @@ const jsonLd = [{
           <a class="btn btn-ghost" href={`${base}${kontaktMedEmne('da', s.titel)}`}>Få et tilbud</a>
         </div>
         <dl class="ss-spec">{spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <p class="ss-lev">Andre mål, birk eller kodelås? Åbn skabet i designeren, og ret det. Prisen følger med.</p>
+        <p class="ss-lev">Andre mål, birk, krog eller kodelås? Åbn skabet i designeren, og ret det. Prisen følger med.</p>
       </div>
     </div>
   </div></section>
   <ContactCta subject={s.titel} lang="da" />
   <style>
-    .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}.ss-hel{white-space:nowrap}
+    .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
     .ss-foto img{display:block;width:100%;height:auto}
     .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}.ss-pris span{color:var(--muted);white-space:nowrap}

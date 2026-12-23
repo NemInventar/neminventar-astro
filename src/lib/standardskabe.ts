@@ -15,3 +15,9 @@ export const farverAf = (s: Skab) => SKABE.filter((x) => x.gruppe === s.gruppe);
 export const stoerrelserAf = (s: Skab) => SKABE.filter((x) => x.type === s.type && x.farve === s.farve);
 /** Farven i klar olie er gruppens hovedside: farvesiderne ligner hinanden, så søgemaskinerne får én adresse pr. størrelse. */
 export const hovedside = (s: Skab) => farverAf(s)[0];
+
+/** Google viser kun bestillingsvarer, når den forventede afsendelsesdato står både i filen og på siden, og de skal være ens. Begge
+ *  regnes ved build (hver nat): i dag + 80 dage, den lange ende af vores 60-80 dage fra ordre (som ContactCta). */
+export const AFSENDES = new Date(Date.now() + 80 * 864e5);
+export const afsendesTekst = AFSENDES.toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
+export const afsendesIso = AFSENDES.toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
