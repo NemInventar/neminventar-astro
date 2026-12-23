@@ -1,11 +1,11 @@
 // Standardskabene (Joachim 23-12-2026: "lav en produktside så vi kan begynde at feature produkter oppe i den der bjælke. Vi
-// skal have mange produkter derop"): små skabe med faste mål, hver med sin egen side (/standardskabe/<id>/), pris og foto på
+// skal have mange produkter derop"): små skabe med faste mål, hver med sin egen side (/standardskabe/<id>/), pris og rendering på
 // hvid baggrund, så de kan ligge i Googles produktbjælke. Samme skab fra datafilen er: siden, prisen, fotoet, linket til
 // designeren og rækken i Google-filen. Prisen regnes af designerens EGEN prismodel og gitter, aldrig i hånden.
 //
 //   node scripts/standardskabe.mjs <ni-apps-mappe>
 // Google-filen (/standardskabe/google-produkter.tsv) laves af sitets eget build fra de samme data.
-// Derefter fotos af nye skabe: python scripts/standardskabe_fotos.py <ni-apps-mappe>
+// Derefter renderinger af nye skabe: python scripts/standardskabe_render.py <ni-apps-mappe>
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';

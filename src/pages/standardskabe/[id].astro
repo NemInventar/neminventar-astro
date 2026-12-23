@@ -40,7 +40,7 @@ const jsonLd = [{
   <section class="pd"><div class="wrap">
     <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a></div>
     <div class="pd-grid">
-      <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={s.titel} fetchpriority="high" /></figure>
+      <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={s.titel} fetchpriority="high" /><figcaption>3D-visualisering i skabets rigtige mål. Årerne i træet varierer fra skab til skab.</figcaption></figure>
       <div class="detail-body">
         <span class="kicker">Standardskab</span>
         <h1>{s.titel}</h1>
@@ -67,6 +67,7 @@ const jsonLd = [{
   <style>
     .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
+    .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}
     .ss-foto img{display:block;width:100%;height:auto}
     .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}.ss-pris span{color:var(--muted);white-space:nowrap}
     .ss-lev{color:var(--muted);font-size:15px;margin:0 0 18px}
