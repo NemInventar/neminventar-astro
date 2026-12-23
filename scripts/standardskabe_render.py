@@ -164,7 +164,7 @@ def stoerrelse(liste):
         for o in laager.values(): o.data.materials[0], o.data.materials[1] = fl[s["kuloer"]][:2]
         for o in skaer: o.data.materials[0] = fl[s["kuloer"]][2]
         r = tag(PRØVER); a_ = r[..., 3:] / 255
-        Image.fromarray(np.clip(r[..., :3] * a_ + bund * (1 - a_) + .5, 0, 255).astype(np.uint8)).point(lambda v: 255 if v > 246 else v).save(UD / f"{s['id']}.jpg", "JPEG", quality=90, optimize=True, progressive=True)
+        Image.fromarray(np.clip(r[..., :3] * a_ + bund * (1 - a_) + .5, 0, 255).astype(np.uint8)).save(UD / f"{s['id']}.jpg", "JPEG", quality=90, optimize=True, progressive=True)
         print("render", s["id"], flush=True)
 
 grupper = {}
