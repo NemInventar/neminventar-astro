@@ -55,7 +55,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Design lockers](https://designer.neminventar.dk/designer?p=locker): 3D-designer til lockers efter mål til skoler, omklædning, personalerum og kontorer. Man vælger antal rum, rummets bredde, højde og dybde, fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat, lås (beslag til hængelås, nøglelås, kodelås eller elektronisk lås med brik eller kort), bænke med ryg og hynde og ventilerede låger. Prisen står i designeren plus moms, mens man bygger. Levering, montage og opmåling vælges til.`,
     `- [Hvad koster lockers?](${abs('hvad-koster-lockers')}): Pris pr. rum regnet i designeren, og hvad materiale, lås, rummets størrelse og bænke betyder for prisen.`,
     `- [Lockers](${abs('lockers')}) · [Lockers til kontor](${abs('lockers-til-kontor')}) · [Omklædningsskabe](${abs('omklaedningsskabe')}) · [Mobilskab til skolen](${abs('mobilskab')})`,
-    '- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. En væg med 12 rum i fyrrekrydsfiner med nøglelås koster 2.300 kr. pr. rum plus moms, regnet i designeren 08-11-2026.',
+    '- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. En væg med 12 rum i fyrrekrydsfiner med nøglelås koster fra 1.940 kr. pr. rum plus moms, regnet i designeren 23-12-2026 med standardhængsel.',
     '',
     '## Målgrupper',
     ...segmenter.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`),

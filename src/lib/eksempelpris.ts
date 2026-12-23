@@ -3,12 +3,14 @@
 // træ og farve som billedet, men med de enkleste beslag (src/data/locker-fra-priser.json, scripts/locker_fra_priser.mjs).
 // Linket åbner præcis den udgave (fraEksempel), så designeren viser den pris, der står på kortet. Prisen er pr. søjle, når
 // væggens pris går op i antal søjler; ellers (bænke imellem, søjler i hver sin højde, én søjle) er det væggens pris.
+// Mobilskabe (små rum under 30 cm, mange over hinanden) står pr. rum: "10.000 kr. pr. søjle" får et skab til 1.000 kr. pr. rum
+// til at se dyrt ud, og siderne om mobilskabe regner selv pr. rum (23-12-2026).
 // Andre produkter: hele prisen på netop den udgave plus moms og levering (src/data/designer-eksempler-priser.json).
 import PRISER from '../data/designer-eksempler-priser.json';
 import FRA from '../data/locker-fra-priser.json';
 
 type Lang = 'da' | 'en';
-type Fra = { ex: number; vist: number; st: { soejler?: number; top?: string } };
+type Fra = { ex: number; vist: number; st: { soejler?: number; raekker?: number; h?: number; top?: string } };
 export type EksPris = { foer: string | null; kr: string; efter: string };
 const PRIS = PRISER.priser as Record<string, { ex: number } | undefined>;
 const FRA_EKS = FRA.eksempler as unknown as Record<string, Fra | undefined>;
@@ -23,9 +25,10 @@ function fraPris(f: Fra, lang: Lang): EksPris {
   // viser billedet dyrere beslag end prisen, siges det
   const beslag = f.ex < f.vist ? (en ? ', with standard fittings' : ', med standardbeslag') : '';
   const prSoejle = n > 1 && f.ex % n === 0;
+  const rum = n * Number(f.st.raekker ?? 0), prRum = prSoejle && Number(f.st.h ?? 99) < 30 && rum > 0 && f.ex % rum === 0;
   return {
-    foer: en ? 'From' : 'Fra', kr: kr(prSoejle ? f.ex / n : f.ex),
-    efter: (prSoejle ? (en ? 'per column plus VAT' : 'pr. søjle plus moms') : (en ? 'plus VAT and delivery' : 'plus moms og levering')) + beslag,
+    foer: en ? 'From' : 'Fra', kr: kr(prRum ? f.ex / rum : prSoejle ? f.ex / n : f.ex),
+    efter: (prRum ? (en ? 'per compartment plus VAT' : 'pr. rum plus moms') : prSoejle ? (en ? 'per column plus VAT' : 'pr. søjle plus moms') : (en ? 'plus VAT and delivery' : 'plus moms og levering')) + beslag,
   };
 }
 

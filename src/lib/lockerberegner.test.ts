@@ -35,7 +35,7 @@ test('linket koder den rigtige tilstand', () => {
   const r = beregn({ brugere: 24, rum: 'elev', mat: 'kryds', laas: 'kode' }, data)!;
   const url = designerUrl(r.tilstand);
   assert.match(url, /^https:\/\/designer\.neminventar\.dk\/designer\.html\?p=locker&t=/);
-  assert.deepEqual(decode(url), { soejler: 8, raekker: 3, b: 30, h: 40, d: 40, mat: 'kryds', laas: 'kode', haengsel: 'institution' });
+  assert.deepEqual(decode(url), { soejler: 8, raekker: 3, b: 30, h: 40, d: 40, mat: 'kryds', laas: 'kode', haengsel: 'standard' });
 });
 
 test('væglængden følger designerens formel (elementer højst én plade lange)', () => {
@@ -67,7 +67,7 @@ test('overslaget som tekst til mailen: valgene, rummene, væggen og prisen som p
   assert.match(linjer[6], /^Væg: ca\. [\d.]+ cm(, \d elementer)?$/);
   // 24 rum × 2.875 kr. og × 2.300 kr. (testdataene ovenfor)
   assert.equal(linjer[7], 'Prisoverslag: 55.200 kr. plus moms');
-  assert.equal(linjer.at(-1), 'Efter designerens priser, ekskl. levering og montage.');
+  assert.equal(linjer.at(-1), 'Efter designerens priser med standardhængsel og fræset greb, ekskl. levering og montage.');
   // uden væg-data: ingen væglinje, og intet "ekstra", når brugerne fylder søjlerne
   const e = { brugere: 24, rum: 'elev', mat: 'kryds', laas: 'kode' } as const;
   const te = overslagTekst(e, beregn(e, { ...data, vaeg: {} })!);

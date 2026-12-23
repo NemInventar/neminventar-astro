@@ -26,7 +26,7 @@
     "haengsel": "standard",
     "side": "v",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "laasPlads": "top",
     "huller": "top",
     "krog": "krog",
@@ -65,7 +65,7 @@
     "haengsel": "standard",
     "side": "v",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "laasPlads": "top",
     "huller": "top",
     "krog": "ingen",
@@ -82,7 +82,7 @@
   },
   "roedbrune-laager-skohylde": {
    "ex": 112000,
-   "vist": 122880,
+   "vist": 121600,
    "st": {
     "soejler": 16,
     "raekker": 2,
@@ -121,7 +121,7 @@
   },
   "roedbrune-laager-skorum": {
    "ex": 65040,
-   "vist": 69360,
+   "vist": 68640,
    "st": {
     "soejler": 6,
     "raekker": 2,
@@ -160,7 +160,7 @@
   },
   "kontor-dark-roast-elektronisk": {
    "ex": 81540,
-   "vist": 105840,
+   "vist": 89640,
    "st": {
     "soejler": 9,
     "raekker": 3,
@@ -199,7 +199,7 @@
   },
   "birk-skolegang-haengelaas": {
    "ex": 93520,
-   "vist": 94640,
+   "vist": 93520,
    "st": {
     "soejler": 14,
     "raekker": 2,
@@ -221,7 +221,7 @@
     "haengsel": "standard",
     "side": "v",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "laasPlads": "top",
     "huller": "ingen",
     "krog": "ingen",
@@ -299,7 +299,7 @@
     "haengsel": "standard",
     "side": "v",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "laasPlads": "top",
     "huller": "ingen",
     "krog": "ingen",
@@ -355,7 +355,7 @@
   },
   "kontor-skyline-birk": {
    "ex": 92760,
-   "vist": 100320,
+   "vist": 99980,
    "st": {
     "soejler": 13,
     "raekker": 2,
@@ -375,7 +375,7 @@
   },
   "fyr-omklaedning-baenk": {
    "ex": 89600,
-   "vist": 101600,
+   "vist": 93600,
    "st": {
     "soejler": 10,
     "raekker": 4,
@@ -395,7 +395,7 @@
   },
   "sort-kompakt-fitness": {
    "ex": 164880,
-   "vist": 198720,
+   "vist": 177120,
    "st": {
     "soejler": 18,
     "raekker": 2,
@@ -434,7 +434,7 @@
   },
   "hoeje-roedbrune-huller": {
    "ex": 49600,
-   "vist": 54600,
+   "vist": 52400,
    "st": {
     "soejler": 5,
     "raekker": 1,
@@ -472,7 +472,7 @@
   },
   "medarbejderskabe-fern": {
    "ex": 73200,
-   "vist": 94200,
+   "vist": 87000,
    "st": {
     "soejler": 10,
     "raekker": 3,
@@ -493,7 +493,7 @@
     "haengsel": "standard",
     "side": "skift",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "laasPlads": "top",
     "huller": "ingen",
     "krog": "ingen",
@@ -510,7 +510,7 @@
   },
   "bagageskabe-dark-roast": {
    "ex": 40480,
-   "vist": 58560,
+   "vist": 45760,
    "st": {
     "soejler": 4,
     "raekker": 2,
@@ -562,7 +562,7 @@
   },
   "elevskabe": {
    "ex": 44160,
-   "vist": 51360,
+   "vist": 46560,
    "st": {
     "soejler": 8,
     "raekker": 3,
@@ -596,13 +596,13 @@
     "sokkel": "baenk",
     "skohylder": "ingen",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "haengsel": "standard"
    }
   },
   "personaleskabe": {
    "ex": 32640,
-   "vist": 38240,
+   "vist": 36160,
    "st": {
     "soejler": 4,
     "raekker": 2,
@@ -618,7 +618,7 @@
   },
   "lockers-cocoa-laager": {
    "ex": 25400,
-   "vist": 29000,
+   "vist": 26400,
    "st": {
     "soejler": 5,
     "raekker": 2,
@@ -637,7 +637,7 @@
   },
   "lockers-kompakt": {
    "ex": 38100,
-   "vist": 40500,
+   "vist": 39600,
    "st": {
     "soejler": 5,
     "raekker": 3,
@@ -655,7 +655,7 @@
   },
   "omklaedningsskabe-fitness": {
    "ex": 46080,
-   "vist": 52560,
+   "vist": 51360,
    "st": {
     "soejler": 6,
     "raekker": 2,
@@ -703,7 +703,7 @@
   },
   "lockers-kontor": {
    "ex": 36640,
-   "vist": 54560,
+   "vist": 41760,
    "st": {
     "soejler": 4,
     "raekker": 2,
@@ -723,7 +723,7 @@
   },
   "skolegang-siddepladser": {
    "ex": 110200,
-   "vist": 141880,
+   "vist": 132280,
    "st": {
     "soejler": 16,
     "raekker": 3,
@@ -743,7 +743,7 @@
   },
   "omklaedning-baenk-efter": {
    "ex": 91480,
-   "vist": 103000,
+   "vist": 94680,
    "st": {
     "soejler": 16,
     "raekker": 2,
@@ -792,7 +792,7 @@
     "farve": {
      "laage": "roedbrun"
     },
-    "laas": "noegle",
+    "laas": "haengelaas",
     "greb": "fraeset",
     "blok": 6,
     "ramme": "ramme",
@@ -801,7 +801,7 @@
   },
   "sportshal-huller-baenk": {
    "ex": 99060,
-   "vist": 109940,
+   "vist": 102260,
    "st": {
     "soejler": 16,
     "raekker": 2,
@@ -821,7 +821,7 @@
   },
   "elevskabe-baenke-groenne-laager": {
    "ex": 55740,
-   "vist": 61140,
+   "vist": 57540,
    "st": {
     "soejler": 9,
     "raekker": 2,
@@ -845,7 +845,7 @@
   },
   "kontor-hvid-indeliggende": {
    "ex": 43920,
-   "vist": 61920,
+   "vist": 54000,
    "st": {
     "soejler": 6,
     "raekker": 3,
@@ -858,13 +858,13 @@
     },
     "placering": "inde",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "haengsel": "standard"
    }
   },
   "moerk-vaeg-lyse-laager": {
    "ex": 48960,
-   "vist": 58560,
+   "vist": 57600,
    "st": {
     "soejler": 6,
     "raekker": 4,
@@ -885,7 +885,7 @@
   },
   "spa-hoeje-terra": {
    "ex": 58800,
-   "vist": 66240,
+   "vist": 62400,
    "st": {
     "soejler": 6,
     "raekker": 1,
@@ -905,7 +905,7 @@
   },
   "ramme-dark-roast-elektronisk": {
    "ex": 65200,
-   "vist": 111200,
+   "vist": 79200,
    "st": {
     "soejler": 10,
     "raekker": 2,
@@ -919,14 +919,14 @@
     },
     "greb": "fraeset",
     "haengsel": "standard",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "blok": 5,
     "ramme": "ramme"
    }
   },
   "omklaedning-ventileret-skorum": {
    "ex": 43440,
-   "vist": 51840,
+   "vist": 48720,
    "st": {
     "soejler": 6,
     "raekker": 2,
@@ -946,7 +946,7 @@
   },
   "elevskabe-roedbrun-hvide-laager": {
    "ex": 44160,
-   "vist": 51360,
+   "vist": 46560,
    "st": {
     "soejler": 8,
     "raekker": 3,
@@ -984,7 +984,7 @@
   },
   "personale-hvid-kompakt": {
    "ex": 50800,
-   "vist": 56800,
+   "vist": 55200,
    "st": {
     "soejler": 5,
     "raekker": 2,
@@ -1004,7 +1004,7 @@
   },
   "golfskabe": {
    "ex": 40200,
-   "vist": 50200,
+   "vist": 44200,
    "st": {
     "soejler": 5,
     "raekker": 1,
@@ -1024,7 +1024,7 @@
   },
   "lav-raekke-cocoa": {
    "ex": 30600,
-   "vist": 40200,
+   "vist": 36200,
    "st": {
     "soejler": 10,
     "raekker": 1,
@@ -1037,13 +1037,13 @@
      "laage": "cocoa"
     },
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "haengsel": "standard"
    }
   },
   "roede-huller-skorum": {
    "ex": 59520,
-   "vist": 69760,
+   "vist": 65920,
    "st": {
     "soejler": 8,
     "raekker": 2,
@@ -1066,7 +1066,7 @@
   },
   "blaa-skolegang-baenk-imellem": {
    "ex": 112120,
-   "vist": 126520,
+   "vist": 116920,
    "st": {
     "soejler": 16,
     "raekker": 3,
@@ -1107,7 +1107,7 @@
   },
   "hvid-kompakt-skorum": {
    "ex": 58080,
-   "vist": 64560,
+   "vist": 63360,
    "st": {
     "soejler": 6,
     "raekker": 2,
@@ -1128,7 +1128,7 @@
   },
   "dark-roast-lyse-laager": {
    "ex": 47760,
-   "vist": 68160,
+   "vist": 56160,
    "st": {
     "soejler": 6,
     "raekker": 2,
@@ -1149,7 +1149,7 @@
   },
   "udstyrsskabe-ventileret": {
    "ex": 35200,
-   "vist": 37440,
+   "vist": 36000,
    "st": {
     "soejler": 4,
     "raekker": 1,
@@ -1168,7 +1168,7 @@
   },
   "charcoal-birk-elektronisk": {
    "ex": 56160,
-   "vist": 92160,
+   "vist": 68160,
    "st": {
     "soejler": 8,
     "raekker": 3,
@@ -1207,7 +1207,7 @@
   },
   "gymnasium-ramme-hvide-laager": {
    "ex": 90720,
-   "vist": 107520,
+   "vist": 101760,
    "st": {
     "soejler": 12,
     "raekker": 2,
@@ -1221,7 +1221,7 @@
      "laage": "cotton-white"
     },
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "blok": 6,
     "ramme": "ramme",
     "haengsel": "standard"
@@ -1246,7 +1246,7 @@
   },
   "elevskabe-paa-baenk-blaa": {
    "ex": 47040,
-   "vist": 52800,
+   "vist": 48640,
    "st": {
     "soejler": 8,
     "raekker": 2,
@@ -1269,7 +1269,7 @@
   },
   "cocoa-elevskabe-baenk-efter": {
    "ex": 84200,
-   "vist": 109400,
+   "vist": 100040,
    "st": {
     "soejler": 12,
     "raekker": 3,
@@ -1287,13 +1287,13 @@
     "bl": 120,
     "hynde": "med",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "haengsel": "standard"
    }
   },
   "charcoal-indeliggende-klare": {
    "ex": 36600,
-   "vist": 51600,
+   "vist": 45000,
    "st": {
     "soejler": 5,
     "raekker": 3,
@@ -1314,7 +1314,7 @@
   },
   "fern-huller-top-klub": {
    "ex": 38160,
-   "vist": 42480,
+   "vist": 40080,
    "st": {
     "soejler": 6,
     "raekker": 2,
@@ -1327,7 +1327,7 @@
     },
     "huller": "top",
     "krog": "krog",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "haengsel": "standard",
     "greb": "fraeset"
    }
@@ -1351,7 +1351,7 @@
   },
   "vaerksted-udstyrsskabe": {
    "ex": 40160,
-   "vist": 42960,
+   "vist": 41200,
    "st": {
     "soejler": 4,
     "raekker": 1,
@@ -1369,7 +1369,7 @@
   },
   "birk-cotton-white-personale": {
    "ex": 49920,
-   "vist": 53520,
+   "vist": 51120,
    "st": {
     "soejler": 6,
     "raekker": 2,
@@ -1382,7 +1382,7 @@
      "laage": "cotton-white"
     },
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "krog": "krog",
     "side": "skift",
     "haengsel": "standard"
@@ -1390,7 +1390,7 @@
   },
   "lav-terra-spa": {
    "ex": 25280,
-   "vist": 29760,
+   "vist": 28480,
    "st": {
     "soejler": 8,
     "raekker": 1,
@@ -1408,7 +1408,7 @@
   },
   "roedbrun-lockervaeg": {
    "ex": 39600,
-   "vist": 51120,
+   "vist": 46800,
    "st": {
     "soejler": 6,
     "raekker": 3,
@@ -1426,7 +1426,7 @@
   },
   "smalle-hoeje-birk-charcoal": {
    "ex": 57440,
-   "vist": 80640,
+   "vist": 64640,
    "st": {
     "soejler": 8,
     "raekker": 1,
@@ -1440,7 +1440,7 @@
     },
     "greb": "fraeset",
     "haengsel": "standard",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "krog": "krog"
    }
   }
@@ -1448,7 +1448,7 @@
  "annoncer": {
   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344810108.jpg": {
    "ex": 34000,
-   "vist": 34600,
+   "vist": 34000,
    "st": {
     "soejler": 5,
     "raekker": 2,
@@ -1463,12 +1463,12 @@
     },
     "haengsel": "standard",
     "greb": "fraeset",
-    "laas": "noegle"
+    "laas": "haengelaas"
    }
   },
   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344779048.jpg": {
    "ex": 85600,
-   "vist": 100000,
+   "vist": 97600,
    "st": {
     "soejler": 10,
     "raekker": 4,
@@ -1483,12 +1483,12 @@
     },
     "haengsel": "standard",
     "greb": "fraeset",
-    "laas": "noegle"
+    "laas": "haengelaas"
    }
   },
   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344827146.jpg": {
    "ex": 119840,
-   "vist": 123200,
+   "vist": 119840,
    "st": {
     "soejler": 14,
     "raekker": 4,
@@ -1503,12 +1503,12 @@
     },
     "haengsel": "standard",
     "greb": "fraeset",
-    "laas": "noegle"
+    "laas": "haengelaas"
    }
   },
   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794340233887.jpg": {
    "ex": 64800,
-   "vist": 86400,
+   "vist": 72400,
    "st": {
     "soejler": 10,
     "raekker": 1,
@@ -1522,12 +1522,12 @@
     },
     "haengsel": "standard",
     "greb": "fraeset",
-    "laas": "noegle"
+    "laas": "haengelaas"
    }
   },
   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794340185082.jpg": {
    "ex": 68000,
-   "vist": 96000,
+   "vist": 75200,
    "st": {
     "soejler": 10,
     "raekker": 2,
@@ -1542,12 +1542,12 @@
     },
     "haengsel": "standard",
     "greb": "fraeset",
-    "laas": "noegle"
+    "laas": "haengelaas"
    }
   },
   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794341246169.jpg": {
    "ex": 72640,
-   "vist": 73120,
+   "vist": 72640,
    "st": {
     "soejler": 8,
     "raekker": 1,
@@ -1561,7 +1561,7 @@
     },
     "haengsel": "standard",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "sokkel": "baenk"
    }
   }

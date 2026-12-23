@@ -36,20 +36,21 @@ const guide = (daSlug: string) => {
 const gCompact = guide('kompaktlaminat-eller-laminat');
 const gQuote = guide('forespoergsel-paa-fast-inventar');
 
-// Priser fra designeren 08-11-2026, kr. pr. rum ekskl. moms. Linket åbner præcis den væg.
+// Priser fra designeren 23-12-2026 (beslagpriserne fra samme dag), kr. pr. rum ekskl. moms, med STANDARDHÆNGSEL og fræset greb
+// (fra-priser, Joachim 23-12-2026). Linket åbner præcis den væg. Samme tal som den danske prisguide (/hvad-koster-lockers).
 const EUR_RATE = 7.46;
 const D = 'https://designer.neminventar.dk/designer?lang=en&p=locker&t=';
 const P = {
-  pine: { dkk: 2300, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoiaW5zdGl0dXRpb24iLCJsYWFzIjoibm9lZ2xlIn0' },
-  birch: { dkk: 2540, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJpbnN0aXR1dGlvbiIsImxhYXMiOiJub2VnbGUifQ' },
-  compact: { dkk: 2640, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrb21wYWt0IiwiaGFlbmdzZWwiOiJpbnN0aXR1dGlvbiIsImxhYXMiOiJub2VnbGUifQ' },
-  code: { dkk: 2640, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoiaW5zdGl0dXRpb24iLCJsYWFzIjoia29kZSJ9' },
-  electronic: { dkk: 3200, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoiaW5zdGl0dXRpb24iLCJsYWFzIjoiZWxla3Ryb25pc2sifQ' },
-  pupil: { dkk: 2000, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjozLCJiIjozMCwiaCI6NDAsImQiOjQwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoiaW5zdGl0dXRpb24iLCJsYWFzIjoibm9lZ2xlIn0' },
-  tall30: { dkk: 3240, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoiaW5zdGl0dXRpb24iLCJsYWFzIjoibm9lZ2xlIn0' },
-  tall40: { dkk: 3780, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjoyLCJiIjo0MCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoiaW5zdGl0dXRpb24iLCJsYWFzIjoibm9lZ2xlIn0' },
+  pine: { dkk: 1940, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
+  birch: { dkk: 2240, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
+  compact: { dkk: 2500, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrb21wYWt0IiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
+  code: { dkk: 2300, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoia29kZSJ9' },
+  electronic: { dkk: 2300, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoiZWxla3Ryb25pc2sifQ' },
+  pupil: { dkk: 1700, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjozLCJiIjozMCwiaCI6NDAsImQiOjQwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
+  tall30: { dkk: 2840, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
+  tall40: { dkk: 3420, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjoyLCJiIjo0MCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
   phone: { dkk: 1000, link: D + 'eyJzb2VqbGVyIjozLCJyYWVra2VyIjoxMCwiYiI6MjYsImgiOjE2LCJkIjoyOCwibWF0Ijoia3J5ZHMiLCJzb2trZWwiOiJ1ZGVuIiwibGFhcyI6ImhhZW5nZWxhYXMifQ' },
-  office: { dkk: 3000, link: D + 'eyJzb2VqbGVyIjo4LCJyYWVra2VyIjoyLCJiIjozNSwiaCI6NDUsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJpbnN0aXR1dGlvbiIsImxhYXMiOiJrb2RlIn0' },
+  office: { dkk: 2640, link: D + 'eyJzb2VqbGVyIjo4LCJyYWVra2VyIjoyLCJiIjozNSwiaCI6NDUsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJrb2RlIn0' },
 };
 const num = (x: number) => x.toLocaleString('en-GB');
 const dkk = (x: number) => `${num(x)} DKK`;
@@ -111,7 +112,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: 'How much does a locker cost per compartment?',
-    a: `In our designer, a wall of 12 compartments, each 30 cm wide and 50 cm high, in pine plywood with key locks costs [${dkk(P.pine.dkk)} per compartment](${P.pine.link}) excl. VAT (about ${eur(P.pine.dkk)} at ${EUR_RATE} DKK to the euro), without delivery and installation. Birch plywood costs ${dkk(P.birch.dkk)}, compact laminate ${dkk(P.compact.dkk)}, a code lock ${dkk(P.code.dkk)} and an electronic lock ${dkk(P.electronic.dkk)} per compartment. The prices were calculated on 8 November 2026.`,
+    a: `In our designer, a wall of 12 compartments, each 30 cm wide and 50 cm high, in pine plywood with key locks costs from [${dkk(P.pine.dkk)} per compartment](${P.pine.link}) excl. VAT (about ${eur(P.pine.dkk)} at ${EUR_RATE} DKK to the euro), without delivery and installation. Birch plywood costs ${dkk(P.birch.dkk)}, compact laminate ${dkk(P.compact.dkk)}, a code lock ${dkk(P.code.dkk)} and an electronic lock ${dkk(P.electronic.dkk)} per compartment. The prices were calculated on 23 December 2026 with standard hinges.`,
   },
   {
     q: 'Are wooden lockers or steel lockers better for a school?',
@@ -228,7 +229,7 @@ const jsonLd = [
     <div class="guide-aside">
       <div class="prose lp-prose rv">
         <h2 class="lp-h2">Lockers for schools, with bench and shoe shelf</h2>
-        <p>Pupil lockers have to be within reach of the youngest pupils and are opened many times a day. A compartment 30 cm wide and 40 cm high holds a school bag and a lunch box, and three tiers make a wall about 130 cm high. A wall of 12 such compartments in pine plywood with key locks costs <a href={P.pupil.link}>{dkk(P.pupil.dkk)} per compartment</a> excl. VAT (about {eur(P.pupil.dkk)}).</p>
+        <p>Pupil lockers have to be within reach of the youngest pupils and are opened many times a day. A compartment 30 cm wide and 40 cm high holds a school bag and a lunch box, and three tiers make a wall about 130 cm high. A wall of 12 such compartments in pine plywood with key locks costs from <a href={P.pupil.link}>{dkk(P.pupil.dkk)} per compartment</a> excl. VAT (about {eur(P.pupil.dkk)}).</p>
         <p>Open shoe shelves can sit under the lockers with a bench in front, so pupils can sit down to change shoes at their own locker. The bench can also stand between the units, with a backrest and a cushion. At Mørkhøj Skole the pupils’ lockers have code locks, so nobody has to keep track of keys. More on <a href={`${base}en/lockers-with-bench/`}>lockers with bench</a>.</p>
 
         <h2 class="lp-h2">Phone lockers for classrooms</h2>
@@ -236,18 +237,18 @@ const jsonLd = [
 
         <h2 class="lp-h2">Changing rooms and swimming halls: compact laminate (HPL)</h2>
         <p>In a changing room, users come and go all day. A hasp for the user’s own padlock is the simplest lock there: nobody hands out or collects keys, and the compartment is free as soon as the padlock is off. Ventilated doors let air through, so wet clothes and towels can dry.</p>
-        <p>Near the showers and in swimming halls we build the lockers in compact laminate, which is high-pressure laminate (HPL) all the way through. There is no core that can absorb water and swell, so it stands up to water and daily washing. On a wall of 12 compartments it costs <a href={P.compact.link}>{dkk(P.compact.dkk)} per compartment</a> excl. VAT (about {eur(P.compact.dkk)}), against {dkk(P.pine.dkk)} in pine plywood.{gCompact && <> The difference from ordinary laminate is explained in our guide <a href={gCompact.href}>{gCompact.t}</a>.</>}</p>
+        <p>Near the showers and in swimming halls we build the lockers in compact laminate, which is high-pressure laminate (HPL) all the way through. There is no core that can absorb water and swell, so it stands up to water and daily washing. On a wall of 12 compartments it costs from <a href={P.compact.link}>{dkk(P.compact.dkk)} per compartment</a> excl. VAT (about {eur(P.compact.dkk)}), against {dkk(P.pine.dkk)} in pine plywood.{gCompact && <> The difference from ordinary laminate is explained in our guide <a href={gCompact.href}>{gCompact.t}</a>.</>}</p>
         <p>Where the showers are in a separate room, the lockers can be plywood, oiled or lacquered. The lockers with 150 compartments for the changing rooms at Sundby Idrætspark are in lacquered plywood.</p>
 
         <h2 class="lp-h2">Staff lockers in birch plywood with code locks</h2>
-        <p>Staff rooms need a taller compartment with room for a jacket and a bag. A compartment 40 cm wide and 90 cm high holds both, and two tiers give two lockers per column. In pine plywood with key locks it costs <a href={P.tall40.link}>{dkk(P.tall40.dkk)} per compartment</a> excl. VAT (about {eur(P.tall40.dkk)}).</p>
+        <p>Staff rooms need a taller compartment with room for a jacket and a bag. A compartment 40 cm wide and 90 cm high holds both, and two tiers give two lockers per column. In pine plywood with key locks it costs from <a href={P.tall40.link}>{dkk(P.tall40.dkk)} per compartment</a> excl. VAT (about {eur(P.tall40.dkk)}).</p>
         <p>Birch plywood is lighter than pine and has a finer surface. When the same person uses the locker every day, a code lock or a key lock fits. On a wall of 12 compartments, birch adds {dkk(P.birch.dkk - P.pine.dkk)} per compartment to the price in pine, and a code lock adds {dkk(P.code.dkk - P.pine.dkk)} to the price with a key lock.</p>
 
         <h2 class="lp-h2">Office lockers with electronic locks</h2>
         <p>In an office with flexible desks, the locker is where the laptop, the bag and the papers stay overnight. A compartment 35 cm wide and 45 cm high takes a bag and a laptop. Sixteen such compartments in birch plywood with code locks cost <a href={P.office.link}>{dkk(P.office.dkk)} per compartment</a> excl. VAT (about {eur(P.office.dkk)}). The lockers can also have an electronic lock that opens with a tag or a card; on a wall of 12 compartments in pine plywood it costs <a href={P.electronic.link}>{dkk(P.electronic.dkk)} per compartment</a> (about {eur(P.electronic.dkk)}).</p>
 
         <h2 class="lp-h2" id="price">Price per compartment</h2>
-        <p>Lockers are priced per compartment, meaning one door with one lock. The prices below were calculated in our designer on 8 November 2026, excluding VAT, delivery and installation. Each price links to that exact configuration in the designer, where you can change it. Euro amounts are approximate, at {EUR_RATE} DKK to the euro.</p>
+        <p>Lockers are priced per compartment, meaning one door with one lock. The prices below were calculated in our designer on 23 December 2026 with standard hinges and a milled finger grip, excluding VAT, delivery and installation. Other hinges and handles can be chosen in the designer and add a little to the price. Each price links to that exact configuration in the designer, where you can change it. Euro amounts are approximate, at {EUR_RATE} DKK to the euro.</p>
         <div class="lp-tabel"><table>
           <thead><tr><th>Wall of 12 compartments, 30 × 50 cm</th><th>DKK per compartment, excl. VAT</th><th>Approx. EUR</th></tr></thead>
           <tbody>{tableMaterial.map((r) => <tr><td>{r.t}</td><td><a href={r.p.link}>{num(r.p.dkk)}</a></td><td>{eur(r.p.dkk)}</td></tr>)}</tbody>
@@ -262,7 +263,7 @@ const jsonLd = [
         <p>Steel lockers are usually sold as finished modules in fixed sizes, and the price per compartment is then often lower than for lockers built to measure. Steel takes knocks well. Plywood is quieter when a door is closed hard, and a scratch in oiled plywood can be sanded and re-oiled on site instead of replacing the door. Lockers built to measure can fill the wall, also around columns and in niches, and the doors can be oiled in the school’s or the company’s colours. Near showers we use compact laminate.</p>
 
         <h2 class="lp-h2">Locks, hinges and doors</h2>
-        <p>The lock decides who holds the key. The lockers can have a hasp for the user’s own padlock, a key lock, a code lock, or an electronic lock that opens with a tag or a card. The hinges are institutional hinges, made for doors that are opened many times a day for years. Doors can be plain or ventilated, and the carcass can stand in clear oil with stained doors.</p>
+        <p>The lock decides who holds the key. The lockers can have a hasp for the user’s own padlock, a key lock, a code lock, or an electronic lock that opens with a tag or a card. The lockers can have institutional hinges, made for doors that are opened many times a day for years. Doors can be plain or ventilated, and the carcass can stand in clear oil with stained doors.</p>
 
         <h2 class="lp-h2">3D drawings and IFC models for architects</h2>
         <p>We model the lockers in 3D from the room and the number of users. You approve the drawing before production, and the parts list for production comes from the same model, so a change follows all the way through. Architects can download the model as IFC for Revit and ArchiCAD from the <a href={designer}>designer</a> and use it in the tender documents.</p>
