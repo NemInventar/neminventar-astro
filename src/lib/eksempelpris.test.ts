@@ -23,11 +23,21 @@ test('eksemplet med grønne lockers over en skobænk: 17 søjler à 12.840 kr.',
   assert.equal(PRIS[e.id].ex / 17, 12840);
 });
 
-test('næsten alle locker-eksempler går op i søjlerne; de få, der ikke gør, har bænke imellem', () => {
+test('næsten alle locker-eksempler går op i søjlerne; de få, der ikke gør, har bænke imellem eller søjler i hver sin højde', () => {
   const lockers = EKS.filter((e) => e.produkt === 'locker' && PRIS[e.id]);
   const ikke = lockers.filter((e) => PRIS[e.id].ex % (e.st.soejler ?? 1) !== 0);
   assert.ok(lockers.length - ikke.length >= 50, `${lockers.length - ikke.length} går op`);
-  for (const e of ikke) assert.ok((e as { st: Record<string, unknown> }).st.baenke && (e as { st: Record<string, unknown> }).st.baenke !== 'ingen', e.id);
+  for (const e of ikke) {
+    const st = (e as { st: Record<string, unknown> }).st;
+    assert.ok((st.baenke && st.baenke !== 'ingen') || st.top === 'skyline', e.id);
+  }
+});
+
+test('skyline (søjler i hver sin højde): væggens pris, aldrig pr. søjle', () => {
+  assert.match(kilde, /e\?\.produkt === 'locker' && st\.top !== 'skyline'/);
+  const e = EKS.find((x) => x.id === 'kontor-skyline-birk')!;
+  assert.equal((e.st as { top?: string }).top, 'skyline');
+  assert.equal(PRIS[e.id].ex, 100320);
 });
 
 test('kortene, båndet og hovedbilledet bruger samme pris', () => {

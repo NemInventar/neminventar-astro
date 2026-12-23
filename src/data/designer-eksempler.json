@@ -1412,6 +1412,31 @@
     }
   },
   {
+    "id": "kontor-skyline-birk",
+    "produkt": "locker",
+    "gruppe": "Lockers",
+    "titel": "Personaleskabe i forskellig højde",
+    "tekst": "13 søjler i birkekrydsfiner, hver med sin egen højde. 21 skabe har låge og kodelås, og fem rum er åbne hylder til bøger og planter. Lågerne sidder inde i rammen, uden greb.",
+    "rum": "kontor",
+    "fremhaevet": true,
+    "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794203012113.jpg",
+    "st": {
+      "soejler": 13,
+      "raekker": 2,
+      "b": 35,
+      "h": 90,
+      "d": 45,
+      "mat": "birk",
+      "placering": "inde",
+      "side": "h",
+      "greb": "ingen",
+      "laas": "kode",
+      "laasPlads": "naa",
+      "top": "skyline",
+      "aaben": "nogle"
+    }
+  },
+  {
     "id": "fyr-omklaedning-baenk",
     "produkt": "locker",
     "gruppe": "Lockers",
