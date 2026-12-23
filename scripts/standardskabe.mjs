@@ -44,11 +44,14 @@ for (const t of TYPER) for (const n of t.soejler) for (const f of FARVER) {
   const v = model.vare(hel, { kunde: 'privat' });
   if (!v.ok) throw new Error(`${t.id} ${n} ${f.id}: ingen pris`);
   const rum = n * t.raekker, ex = Math.round(v.ex);
+  // leveringen til kantstenen, som designerens kurv og Google-filen viser den (inkl. moms, i hele ører)
+  const lev = Math.round(model.levering.pris([{ st: hel, antal: 1 }], { kunde: 'privat', form: 'samlet', trin: 'kantsten' }) * k.MOMS * 100) / 100;
+  if (!(lev > 0)) throw new Error(`${t.id} ${n}: ingen leveringspris`);
   ud.push({
     id: `${t.id}-${rum}-rum-${f.id}`, type: t.id, gruppe: `${t.id}-${rum}-rum`, farve: f.farve, olie: f.olie,
     titel: `${t.navn} i træ med ${rum} rum, ${f.navn}`, brug: t.brug,
     rum, soejler: n, raekker: t.raekker, rumB: B, rumH: t.h, maal: { b: Math.round(n * B + T), h: Math.round(t.raekker * t.h + T + SOKKEL), d: Math.round(t.d + T) }, inde: { b: Math.round(B - T), h: Math.round(t.h - T) },
-    ex, inkl: Math.round(ex * k.MOMS), st,
+    ex, inkl: Math.round(ex * k.MOMS), lev, st,
   });
 }
 writeFileSync(path.join(rod, 'src/data/standardskabe.json'), JSON.stringify({ gitter: gitter.regnet,
