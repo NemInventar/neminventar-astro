@@ -1,0 +1,3484 @@
+{
+ "gitter": "2026-12-17T22:29:53+00:00",
+ "note": "skrives af scripts/standardskabe.mjs · ret aldrig i hånden · ex/inkl = hele skabet uden levering",
+ "typer": [
+  {
+   "id": "garderobeskab",
+   "flertal": "Garderobeskabe",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko."
+  },
+  {
+   "id": "omklaedningsskab",
+   "flertal": "Omklædningsskabe",
+   "brug": "To rum over hinanden, så to personer deles om bredden."
+  },
+  {
+   "id": "personaleskab",
+   "flertal": "Personaleskabe",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke."
+  },
+  {
+   "id": "elevskab",
+   "flertal": "Elevskabe",
+   "brug": "Fire rum over hinanden til bøger, computer og taske."
+  }
+ ],
+ "skabe": [
+  {
+   "id": "garderobeskab-1-rum-fyr",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-1-rum",
+   "farve": "Natur",
+   "titel": "Garderobeskab i træ, 1 rum, fyr med klar olie",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 6580,
+   "inkl": 8225,
+   "st": {
+    "soejler": 1,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-1-rum-groen",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-1-rum",
+   "farve": "Grøn",
+   "titel": "Garderobeskab i træ, 1 rum, fyr med grønne låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7580,
+   "inkl": 9475,
+   "st": {
+    "soejler": 1,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-1-rum-blaa",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-1-rum",
+   "farve": "Blå",
+   "titel": "Garderobeskab i træ, 1 rum, fyr med blå låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7580,
+   "inkl": 9475,
+   "st": {
+    "soejler": 1,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-1-rum-roedbrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-1-rum",
+   "farve": "Rødbrun",
+   "titel": "Garderobeskab i træ, 1 rum, fyr med rødbrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7580,
+   "inkl": 9475,
+   "st": {
+    "soejler": 1,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-1-rum-moerkebrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-1-rum",
+   "farve": "Mørkebrun",
+   "titel": "Garderobeskab i træ, 1 rum, fyr med mørkebrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7580,
+   "inkl": 9475,
+   "st": {
+    "soejler": 1,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-1-rum-hvid",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-1-rum",
+   "farve": "Hvid",
+   "titel": "Garderobeskab i træ, 1 rum, fyr med hvide låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7580,
+   "inkl": 9475,
+   "st": {
+    "soejler": 1,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-2-rum-fyr",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-2-rum",
+   "farve": "Natur",
+   "titel": "Garderobeskabe i træ, 2 rum, fyr med klar olie",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 11880,
+   "inkl": 14850,
+   "st": {
+    "soejler": 2,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-2-rum-groen",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-2-rum",
+   "farve": "Grøn",
+   "titel": "Garderobeskabe i træ, 2 rum, fyr med grønne låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13480,
+   "inkl": 16850,
+   "st": {
+    "soejler": 2,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-2-rum-blaa",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-2-rum",
+   "farve": "Blå",
+   "titel": "Garderobeskabe i træ, 2 rum, fyr med blå låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13480,
+   "inkl": 16850,
+   "st": {
+    "soejler": 2,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-2-rum-roedbrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-2-rum",
+   "farve": "Rødbrun",
+   "titel": "Garderobeskabe i træ, 2 rum, fyr med rødbrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13480,
+   "inkl": 16850,
+   "st": {
+    "soejler": 2,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-2-rum-moerkebrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-2-rum",
+   "farve": "Mørkebrun",
+   "titel": "Garderobeskabe i træ, 2 rum, fyr med mørkebrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13480,
+   "inkl": 16850,
+   "st": {
+    "soejler": 2,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-2-rum-hvid",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-2-rum",
+   "farve": "Hvid",
+   "titel": "Garderobeskabe i træ, 2 rum, fyr med hvide låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13480,
+   "inkl": 16850,
+   "st": {
+    "soejler": 2,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-3-rum-fyr",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-3-rum",
+   "farve": "Natur",
+   "titel": "Garderobeskabe i træ, 3 rum, fyr med klar olie",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 17040,
+   "inkl": 21300,
+   "st": {
+    "soejler": 3,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-3-rum-groen",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-3-rum",
+   "farve": "Grøn",
+   "titel": "Garderobeskabe i træ, 3 rum, fyr med grønne låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 19320,
+   "inkl": 24150,
+   "st": {
+    "soejler": 3,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-3-rum-blaa",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-3-rum",
+   "farve": "Blå",
+   "titel": "Garderobeskabe i træ, 3 rum, fyr med blå låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 19320,
+   "inkl": 24150,
+   "st": {
+    "soejler": 3,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-3-rum-roedbrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-3-rum",
+   "farve": "Rødbrun",
+   "titel": "Garderobeskabe i træ, 3 rum, fyr med rødbrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 19320,
+   "inkl": 24150,
+   "st": {
+    "soejler": 3,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-3-rum-moerkebrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-3-rum",
+   "farve": "Mørkebrun",
+   "titel": "Garderobeskabe i træ, 3 rum, fyr med mørkebrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 19320,
+   "inkl": 24150,
+   "st": {
+    "soejler": 3,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-3-rum-hvid",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-3-rum",
+   "farve": "Hvid",
+   "titel": "Garderobeskabe i træ, 3 rum, fyr med hvide låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 19320,
+   "inkl": 24150,
+   "st": {
+    "soejler": 3,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-4-rum-fyr",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-4-rum",
+   "farve": "Natur",
+   "titel": "Garderobeskabe i træ, 4 rum, fyr med klar olie",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 22320,
+   "inkl": 27900,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-4-rum-groen",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-4-rum",
+   "farve": "Grøn",
+   "titel": "Garderobeskabe i træ, 4 rum, fyr med grønne låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 25120,
+   "inkl": 31400,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-4-rum-blaa",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-4-rum",
+   "farve": "Blå",
+   "titel": "Garderobeskabe i træ, 4 rum, fyr med blå låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 25120,
+   "inkl": 31400,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-4-rum-roedbrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-4-rum",
+   "farve": "Rødbrun",
+   "titel": "Garderobeskabe i træ, 4 rum, fyr med rødbrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 25120,
+   "inkl": 31400,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-4-rum-moerkebrun",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-4-rum",
+   "farve": "Mørkebrun",
+   "titel": "Garderobeskabe i træ, 4 rum, fyr med mørkebrune låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 25120,
+   "inkl": 31400,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "garderobeskab-4-rum-hvid",
+   "type": "garderobeskab",
+   "gruppe": "garderobeskab-4-rum",
+   "farve": "Hvid",
+   "titel": "Garderobeskabe i træ, 4 rum, fyr med hvide låger",
+   "brug": "Ét højt rum pr. person til jakke, taske og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "rumB": 30,
+   "rumH": 180,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 25120,
+   "inkl": 31400,
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-2-rum-fyr",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-2-rum",
+   "farve": "Natur",
+   "titel": "Omklædningsskabe i træ, 2 rum, fyr med klar olie",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 6680,
+   "inkl": 8350,
+   "st": {
+    "soejler": 1,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-2-rum-groen",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-2-rum",
+   "farve": "Grøn",
+   "titel": "Omklædningsskabe i træ, 2 rum, fyr med grønne låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7760,
+   "inkl": 9700,
+   "st": {
+    "soejler": 1,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-2-rum-blaa",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-2-rum",
+   "farve": "Blå",
+   "titel": "Omklædningsskabe i træ, 2 rum, fyr med blå låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7760,
+   "inkl": 9700,
+   "st": {
+    "soejler": 1,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-2-rum-roedbrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-2-rum",
+   "farve": "Rødbrun",
+   "titel": "Omklædningsskabe i træ, 2 rum, fyr med rødbrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7760,
+   "inkl": 9700,
+   "st": {
+    "soejler": 1,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-2-rum-moerkebrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-2-rum",
+   "farve": "Mørkebrun",
+   "titel": "Omklædningsskabe i træ, 2 rum, fyr med mørkebrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7760,
+   "inkl": 9700,
+   "st": {
+    "soejler": 1,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-2-rum-hvid",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-2-rum",
+   "farve": "Hvid",
+   "titel": "Omklædningsskabe i træ, 2 rum, fyr med hvide låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 7760,
+   "inkl": 9700,
+   "st": {
+    "soejler": 1,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-4-rum-fyr",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-4-rum",
+   "farve": "Natur",
+   "titel": "Omklædningsskabe i træ, 4 rum, fyr med klar olie",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 12160,
+   "inkl": 15200,
+   "st": {
+    "soejler": 2,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-4-rum-groen",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-4-rum",
+   "farve": "Grøn",
+   "titel": "Omklædningsskabe i træ, 4 rum, fyr med grønne låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13920,
+   "inkl": 17400,
+   "st": {
+    "soejler": 2,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-4-rum-blaa",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-4-rum",
+   "farve": "Blå",
+   "titel": "Omklædningsskabe i træ, 4 rum, fyr med blå låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13920,
+   "inkl": 17400,
+   "st": {
+    "soejler": 2,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-4-rum-roedbrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-4-rum",
+   "farve": "Rødbrun",
+   "titel": "Omklædningsskabe i træ, 4 rum, fyr med rødbrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13920,
+   "inkl": 17400,
+   "st": {
+    "soejler": 2,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-4-rum-moerkebrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-4-rum",
+   "farve": "Mørkebrun",
+   "titel": "Omklædningsskabe i træ, 4 rum, fyr med mørkebrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13920,
+   "inkl": 17400,
+   "st": {
+    "soejler": 2,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-4-rum-hvid",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-4-rum",
+   "farve": "Hvid",
+   "titel": "Omklædningsskabe i træ, 4 rum, fyr med hvide låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 13920,
+   "inkl": 17400,
+   "st": {
+    "soejler": 2,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-6-rum-fyr",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-6-rum",
+   "farve": "Natur",
+   "titel": "Omklædningsskabe i træ, 6 rum, fyr med klar olie",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 17640,
+   "inkl": 22050,
+   "st": {
+    "soejler": 3,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-6-rum-groen",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-6-rum",
+   "farve": "Grøn",
+   "titel": "Omklædningsskabe i træ, 6 rum, fyr med grønne låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 20280,
+   "inkl": 25350,
+   "st": {
+    "soejler": 3,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-6-rum-blaa",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-6-rum",
+   "farve": "Blå",
+   "titel": "Omklædningsskabe i træ, 6 rum, fyr med blå låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 20280,
+   "inkl": 25350,
+   "st": {
+    "soejler": 3,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-6-rum-roedbrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-6-rum",
+   "farve": "Rødbrun",
+   "titel": "Omklædningsskabe i træ, 6 rum, fyr med rødbrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 20280,
+   "inkl": 25350,
+   "st": {
+    "soejler": 3,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-6-rum-moerkebrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-6-rum",
+   "farve": "Mørkebrun",
+   "titel": "Omklædningsskabe i træ, 6 rum, fyr med mørkebrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 20280,
+   "inkl": 25350,
+   "st": {
+    "soejler": 3,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-6-rum-hvid",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-6-rum",
+   "farve": "Hvid",
+   "titel": "Omklædningsskabe i træ, 6 rum, fyr med hvide låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 20280,
+   "inkl": 25350,
+   "st": {
+    "soejler": 3,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-8-rum-fyr",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-8-rum",
+   "farve": "Natur",
+   "titel": "Omklædningsskabe i træ, 8 rum, fyr med klar olie",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 23040,
+   "inkl": 28800,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-8-rum-groen",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-8-rum",
+   "farve": "Grøn",
+   "titel": "Omklædningsskabe i træ, 8 rum, fyr med grønne låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 26240,
+   "inkl": 32800,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-8-rum-blaa",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-8-rum",
+   "farve": "Blå",
+   "titel": "Omklædningsskabe i træ, 8 rum, fyr med blå låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 26240,
+   "inkl": 32800,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-8-rum-roedbrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-8-rum",
+   "farve": "Rødbrun",
+   "titel": "Omklædningsskabe i træ, 8 rum, fyr med rødbrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 26240,
+   "inkl": 32800,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-8-rum-moerkebrun",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-8-rum",
+   "farve": "Mørkebrun",
+   "titel": "Omklædningsskabe i træ, 8 rum, fyr med mørkebrune låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 26240,
+   "inkl": 32800,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "omklaedningsskab-8-rum-hvid",
+   "type": "omklaedningsskab",
+   "gruppe": "omklaedningsskab-8-rum",
+   "farve": "Hvid",
+   "titel": "Omklædningsskabe i træ, 8 rum, fyr med hvide låger",
+   "brug": "To rum over hinanden, så to personer deles om bredden.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "rumB": 30,
+   "rumH": 90,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "ex": 26240,
+   "inkl": 32800,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-3-rum-fyr",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-3-rum",
+   "farve": "Natur",
+   "titel": "Personaleskabe i træ, 3 rum, fyr med klar olie",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 3,
+   "soejler": 1,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 7260,
+   "inkl": 9075,
+   "st": {
+    "soejler": 1,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-3-rum-groen",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-3-rum",
+   "farve": "Grøn",
+   "titel": "Personaleskabe i træ, 3 rum, fyr med grønne låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 3,
+   "soejler": 1,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8280,
+   "inkl": 10350,
+   "st": {
+    "soejler": 1,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-3-rum-blaa",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-3-rum",
+   "farve": "Blå",
+   "titel": "Personaleskabe i træ, 3 rum, fyr med blå låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 3,
+   "soejler": 1,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8280,
+   "inkl": 10350,
+   "st": {
+    "soejler": 1,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-3-rum-roedbrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-3-rum",
+   "farve": "Rødbrun",
+   "titel": "Personaleskabe i træ, 3 rum, fyr med rødbrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 3,
+   "soejler": 1,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8280,
+   "inkl": 10350,
+   "st": {
+    "soejler": 1,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-3-rum-moerkebrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-3-rum",
+   "farve": "Mørkebrun",
+   "titel": "Personaleskabe i træ, 3 rum, fyr med mørkebrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 3,
+   "soejler": 1,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8280,
+   "inkl": 10350,
+   "st": {
+    "soejler": 1,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-3-rum-hvid",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-3-rum",
+   "farve": "Hvid",
+   "titel": "Personaleskabe i træ, 3 rum, fyr med hvide låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 3,
+   "soejler": 1,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8280,
+   "inkl": 10350,
+   "st": {
+    "soejler": 1,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-6-rum-fyr",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-6-rum",
+   "farve": "Natur",
+   "titel": "Personaleskabe i træ, 6 rum, fyr med klar olie",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 6,
+   "soejler": 2,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 13320,
+   "inkl": 16650,
+   "st": {
+    "soejler": 2,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-6-rum-groen",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-6-rum",
+   "farve": "Grøn",
+   "titel": "Personaleskabe i træ, 6 rum, fyr med grønne låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 6,
+   "soejler": 2,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 15120,
+   "inkl": 18900,
+   "st": {
+    "soejler": 2,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-6-rum-blaa",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-6-rum",
+   "farve": "Blå",
+   "titel": "Personaleskabe i træ, 6 rum, fyr med blå låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 6,
+   "soejler": 2,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 15120,
+   "inkl": 18900,
+   "st": {
+    "soejler": 2,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-6-rum-roedbrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-6-rum",
+   "farve": "Rødbrun",
+   "titel": "Personaleskabe i træ, 6 rum, fyr med rødbrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 6,
+   "soejler": 2,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 15120,
+   "inkl": 18900,
+   "st": {
+    "soejler": 2,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-6-rum-moerkebrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-6-rum",
+   "farve": "Mørkebrun",
+   "titel": "Personaleskabe i træ, 6 rum, fyr med mørkebrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 6,
+   "soejler": 2,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 15120,
+   "inkl": 18900,
+   "st": {
+    "soejler": 2,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-6-rum-hvid",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-6-rum",
+   "farve": "Hvid",
+   "titel": "Personaleskabe i træ, 6 rum, fyr med hvide låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 6,
+   "soejler": 2,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 15120,
+   "inkl": 18900,
+   "st": {
+    "soejler": 2,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-9-rum-fyr",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-9-rum",
+   "farve": "Natur",
+   "titel": "Personaleskabe i træ, 9 rum, fyr med klar olie",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 9,
+   "soejler": 3,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 19440,
+   "inkl": 24300,
+   "st": {
+    "soejler": 3,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-9-rum-groen",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-9-rum",
+   "farve": "Grøn",
+   "titel": "Personaleskabe i træ, 9 rum, fyr med grønne låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 9,
+   "soejler": 3,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 22140,
+   "inkl": 27675,
+   "st": {
+    "soejler": 3,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-9-rum-blaa",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-9-rum",
+   "farve": "Blå",
+   "titel": "Personaleskabe i træ, 9 rum, fyr med blå låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 9,
+   "soejler": 3,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 22140,
+   "inkl": 27675,
+   "st": {
+    "soejler": 3,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-9-rum-roedbrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-9-rum",
+   "farve": "Rødbrun",
+   "titel": "Personaleskabe i træ, 9 rum, fyr med rødbrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 9,
+   "soejler": 3,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 22140,
+   "inkl": 27675,
+   "st": {
+    "soejler": 3,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-9-rum-moerkebrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-9-rum",
+   "farve": "Mørkebrun",
+   "titel": "Personaleskabe i træ, 9 rum, fyr med mørkebrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 9,
+   "soejler": 3,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 22140,
+   "inkl": 27675,
+   "st": {
+    "soejler": 3,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-9-rum-hvid",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-9-rum",
+   "farve": "Hvid",
+   "titel": "Personaleskabe i træ, 9 rum, fyr med hvide låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 9,
+   "soejler": 3,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 22140,
+   "inkl": 27675,
+   "st": {
+    "soejler": 3,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-12-rum-fyr",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-12-rum",
+   "farve": "Natur",
+   "titel": "Personaleskabe i træ, 12 rum, fyr med klar olie",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 12,
+   "soejler": 4,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 25920,
+   "inkl": 32400,
+   "st": {
+    "soejler": 4,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-12-rum-groen",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-12-rum",
+   "farve": "Grøn",
+   "titel": "Personaleskabe i træ, 12 rum, fyr med grønne låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 12,
+   "soejler": 4,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 29040,
+   "inkl": 36300,
+   "st": {
+    "soejler": 4,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-12-rum-blaa",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-12-rum",
+   "farve": "Blå",
+   "titel": "Personaleskabe i træ, 12 rum, fyr med blå låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 12,
+   "soejler": 4,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 29040,
+   "inkl": 36300,
+   "st": {
+    "soejler": 4,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-12-rum-roedbrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-12-rum",
+   "farve": "Rødbrun",
+   "titel": "Personaleskabe i træ, 12 rum, fyr med rødbrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 12,
+   "soejler": 4,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 29040,
+   "inkl": 36300,
+   "st": {
+    "soejler": 4,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-12-rum-moerkebrun",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-12-rum",
+   "farve": "Mørkebrun",
+   "titel": "Personaleskabe i træ, 12 rum, fyr med mørkebrune låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 12,
+   "soejler": 4,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 29040,
+   "inkl": 36300,
+   "st": {
+    "soejler": 4,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "personaleskab-12-rum-hvid",
+   "type": "personaleskab",
+   "gruppe": "personaleskab-12-rum",
+   "farve": "Hvid",
+   "titel": "Personaleskabe i træ, 12 rum, fyr med hvide låger",
+   "brug": "Tre rum over hinanden til taske, trøje og madpakke.",
+   "rum": 12,
+   "soejler": 4,
+   "raekker": 3,
+   "rumB": 30,
+   "rumH": 60,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 29040,
+   "inkl": 36300,
+   "st": {
+    "soejler": 4,
+    "raekker": 3,
+    "b": 30,
+    "h": 60,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-4-rum-fyr",
+   "type": "elevskab",
+   "gruppe": "elevskab-4-rum",
+   "farve": "Natur",
+   "titel": "Elevskabe i træ, 4 rum, fyr med klar olie",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 4,
+   "soejler": 1,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8000,
+   "inkl": 10000,
+   "st": {
+    "soejler": 1,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-4-rum-groen",
+   "type": "elevskab",
+   "gruppe": "elevskab-4-rum",
+   "farve": "Grøn",
+   "titel": "Elevskabe i træ, 4 rum, fyr med grønne låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 4,
+   "soejler": 1,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8960,
+   "inkl": 11200,
+   "st": {
+    "soejler": 1,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-4-rum-blaa",
+   "type": "elevskab",
+   "gruppe": "elevskab-4-rum",
+   "farve": "Blå",
+   "titel": "Elevskabe i træ, 4 rum, fyr med blå låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 4,
+   "soejler": 1,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8960,
+   "inkl": 11200,
+   "st": {
+    "soejler": 1,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-4-rum-roedbrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-4-rum",
+   "farve": "Rødbrun",
+   "titel": "Elevskabe i træ, 4 rum, fyr med rødbrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 4,
+   "soejler": 1,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8960,
+   "inkl": 11200,
+   "st": {
+    "soejler": 1,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-4-rum-moerkebrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-4-rum",
+   "farve": "Mørkebrun",
+   "titel": "Elevskabe i træ, 4 rum, fyr med mørkebrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 4,
+   "soejler": 1,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8960,
+   "inkl": 11200,
+   "st": {
+    "soejler": 1,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-4-rum-hvid",
+   "type": "elevskab",
+   "gruppe": "elevskab-4-rum",
+   "farve": "Hvid",
+   "titel": "Elevskabe i træ, 4 rum, fyr med hvide låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 4,
+   "soejler": 1,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 8960,
+   "inkl": 11200,
+   "st": {
+    "soejler": 1,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-8-rum-fyr",
+   "type": "elevskab",
+   "gruppe": "elevskab-8-rum",
+   "farve": "Natur",
+   "titel": "Elevskabe i træ, 8 rum, fyr med klar olie",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 8,
+   "soejler": 2,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 15200,
+   "inkl": 19000,
+   "st": {
+    "soejler": 2,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-8-rum-groen",
+   "type": "elevskab",
+   "gruppe": "elevskab-8-rum",
+   "farve": "Grøn",
+   "titel": "Elevskabe i træ, 8 rum, fyr med grønne låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 8,
+   "soejler": 2,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 16800,
+   "inkl": 21000,
+   "st": {
+    "soejler": 2,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-8-rum-blaa",
+   "type": "elevskab",
+   "gruppe": "elevskab-8-rum",
+   "farve": "Blå",
+   "titel": "Elevskabe i træ, 8 rum, fyr med blå låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 8,
+   "soejler": 2,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 16800,
+   "inkl": 21000,
+   "st": {
+    "soejler": 2,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-8-rum-roedbrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-8-rum",
+   "farve": "Rødbrun",
+   "titel": "Elevskabe i træ, 8 rum, fyr med rødbrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 8,
+   "soejler": 2,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 16800,
+   "inkl": 21000,
+   "st": {
+    "soejler": 2,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-8-rum-moerkebrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-8-rum",
+   "farve": "Mørkebrun",
+   "titel": "Elevskabe i træ, 8 rum, fyr med mørkebrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 8,
+   "soejler": 2,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 16800,
+   "inkl": 21000,
+   "st": {
+    "soejler": 2,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-8-rum-hvid",
+   "type": "elevskab",
+   "gruppe": "elevskab-8-rum",
+   "farve": "Hvid",
+   "titel": "Elevskabe i træ, 8 rum, fyr med hvide låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 8,
+   "soejler": 2,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 16800,
+   "inkl": 21000,
+   "st": {
+    "soejler": 2,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-12-rum-fyr",
+   "type": "elevskab",
+   "gruppe": "elevskab-12-rum",
+   "farve": "Natur",
+   "titel": "Elevskabe i træ, 12 rum, fyr med klar olie",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 12,
+   "soejler": 3,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 22080,
+   "inkl": 27600,
+   "st": {
+    "soejler": 3,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-12-rum-groen",
+   "type": "elevskab",
+   "gruppe": "elevskab-12-rum",
+   "farve": "Grøn",
+   "titel": "Elevskabe i træ, 12 rum, fyr med grønne låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 12,
+   "soejler": 3,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 24480,
+   "inkl": 30600,
+   "st": {
+    "soejler": 3,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-12-rum-blaa",
+   "type": "elevskab",
+   "gruppe": "elevskab-12-rum",
+   "farve": "Blå",
+   "titel": "Elevskabe i træ, 12 rum, fyr med blå låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 12,
+   "soejler": 3,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 24480,
+   "inkl": 30600,
+   "st": {
+    "soejler": 3,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-12-rum-roedbrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-12-rum",
+   "farve": "Rødbrun",
+   "titel": "Elevskabe i træ, 12 rum, fyr med rødbrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 12,
+   "soejler": 3,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 24480,
+   "inkl": 30600,
+   "st": {
+    "soejler": 3,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-12-rum-moerkebrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-12-rum",
+   "farve": "Mørkebrun",
+   "titel": "Elevskabe i træ, 12 rum, fyr med mørkebrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 12,
+   "soejler": 3,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 24480,
+   "inkl": 30600,
+   "st": {
+    "soejler": 3,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-12-rum-hvid",
+   "type": "elevskab",
+   "gruppe": "elevskab-12-rum",
+   "farve": "Hvid",
+   "titel": "Elevskabe i træ, 12 rum, fyr med hvide låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 12,
+   "soejler": 3,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 24480,
+   "inkl": 30600,
+   "st": {
+    "soejler": 3,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-16-rum-fyr",
+   "type": "elevskab",
+   "gruppe": "elevskab-16-rum",
+   "farve": "Natur",
+   "titel": "Elevskabe i træ, 16 rum, fyr med klar olie",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 16,
+   "soejler": 4,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 28800,
+   "inkl": 36000,
+   "st": {
+    "soejler": 4,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-16-rum-groen",
+   "type": "elevskab",
+   "gruppe": "elevskab-16-rum",
+   "farve": "Grøn",
+   "titel": "Elevskabe i træ, 16 rum, fyr med grønne låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 16,
+   "soejler": 4,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 32000,
+   "inkl": 40000,
+   "st": {
+    "soejler": 4,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-16-rum-blaa",
+   "type": "elevskab",
+   "gruppe": "elevskab-16-rum",
+   "farve": "Blå",
+   "titel": "Elevskabe i træ, 16 rum, fyr med blå låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 16,
+   "soejler": 4,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 32000,
+   "inkl": 40000,
+   "st": {
+    "soejler": 4,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-16-rum-roedbrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-16-rum",
+   "farve": "Rødbrun",
+   "titel": "Elevskabe i træ, 16 rum, fyr med rødbrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 16,
+   "soejler": 4,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 32000,
+   "inkl": 40000,
+   "st": {
+    "soejler": 4,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-16-rum-moerkebrun",
+   "type": "elevskab",
+   "gruppe": "elevskab-16-rum",
+   "farve": "Mørkebrun",
+   "titel": "Elevskabe i træ, 16 rum, fyr med mørkebrune låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 16,
+   "soejler": 4,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 32000,
+   "inkl": 40000,
+   "st": {
+    "soejler": 4,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  },
+  {
+   "id": "elevskab-16-rum-hvid",
+   "type": "elevskab",
+   "gruppe": "elevskab-16-rum",
+   "farve": "Hvid",
+   "titel": "Elevskabe i træ, 16 rum, fyr med hvide låger",
+   "brug": "Fire rum over hinanden til bøger, computer og taske.",
+   "rum": 16,
+   "soejler": 4,
+   "raekker": 4,
+   "rumB": 30,
+   "rumH": 45,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 45
+   },
+   "ex": 32000,
+   "inkl": 40000,
+   "st": {
+    "soejler": 4,
+    "raekker": 4,
+    "b": 30,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle"
+   }
+  }
+ ]
+}

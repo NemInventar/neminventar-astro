@@ -1,0 +1,80 @@
+---
+// Ét standardskab: foto på hvid baggrund, pris med moms først (Google viser prisen med moms i Danmark, som på /produkter/),
+// mål, farver og størrelser. Prisen på siden, i Product/Offer og i Google-filen er samme tal fra samme datafil.
+import Base from '../../layouts/Base.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { cdn } from '../../lib/img';
+import { kontaktMedEmne } from '../../lib/stier';
+import { SKABE, billede, designer, farverAf, hovedside, kr, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
+
+export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
+const { s } = Astro.props as { s: Skab };
+const base = import.meta.env.BASE_URL, site = Astro.site!;
+const url = new URL(base + sti(s), site).href;
+const foto = new URL(base + billede(s).slice(1), site).href;
+const spec: [string, string][] = [
+  ['Mål', `${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt med sokkel`],
+  ['Rum', `${s.rum} rum, hvert ${s.rumB} cm bredt og ${s.rumH} cm højt`],
+  ['Materiale', 'Fyrrekrydsfiner, 18 mm, med olie'],
+  ['Låger', s.farve === 'Natur' ? 'Klar olie, så træet ses' : `${s.farve} olie på træet`],
+  ['Greb', 'Fræset i lågen'],
+  ['Lås', 'Nøglelås på hvert rum'],
+];
+const beskrivelse = `${s.titel}. ${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt. ${kr(s.inkl)} kr. inkl. moms. Bygget i egen produktion.`;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'Product', name: s.titel, sku: `NI-${s.id}`, image: foto, url, description: `${s.brug} ${beskrivelse}`,
+  material: 'Fyrrekrydsfiner', color: s.farve, brand: { '@type': 'Brand', name: 'Nem Inventar' },
+  width: { '@type': 'QuantitativeValue', value: s.maal.b, unitCode: 'CMT' }, height: { '@type': 'QuantitativeValue', value: s.maal.h, unitCode: 'CMT' }, depth: { '@type': 'QuantitativeValue', value: s.maal.d, unitCode: 'CMT' },
+  offers: { '@type': 'Offer', url, price: s.inkl, priceCurrency: 'DKK', availability: 'https://schema.org/BackOrder', itemCondition: 'https://schema.org/NewCondition',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: s.inkl, priceCurrency: 'DKK', valueAddedTaxIncluded: true },
+    seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: new URL(base, site).href } },
+}, {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Nem Inventar', item: new URL(base, site).href },
+    { '@type': 'ListItem', position: 2, name: 'Standardskabe', item: new URL(`${base}standardskabe/`, site).href },
+    { '@type': 'ListItem', position: 3, name: s.titel, item: url }],
+}];
+---
+<Base title={`${s.titel} | Nem Inventar`} description={beskrivelse} image={foto} jsonLd={jsonLd} canonicalSti={sti(hovedside(s))}>
+  <section class="pd"><div class="wrap">
+    <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a></div>
+    <div class="pd-grid">
+      <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={s.titel} fetchpriority="high" /></figure>
+      <div class="detail-body">
+        <span class="kicker">Standardskab</span>
+        <h1>{s.titel}</h1>
+        <p class="lead">{s.brug}</p>
+        <p class="ss-pris" id="pris"><strong>{kr(s.inkl)} kr.</strong> inkl. moms <span>({kr(s.ex)} kr. plus moms)</span></p>
+        <p class="ss-lev">Hele skabet samlet, uden levering. Vi bygger det på bestilling, typisk <span class="ss-hel">8–12 uger</span> fra ordre.</p>
+        <div class="ss-valg" role="group" aria-label="Farve"><b>Farve</b><div class="ss-farver">
+          {farverAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-farve" aria-current={x.id === s.id ? 'true' : undefined}><img src={cdn(billede(x), 240)} alt="" width="120" height="120" loading="lazy" /><span>{x.farve}</span></a>)}
+        </div></div>
+        <div class="ss-valg" role="group" aria-label="Størrelse"><b>Størrelse</b><div>
+          {stoerrelserAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.rum} rum<small>{kr(x.inkl)} kr.</small></a>)}
+        </div></div>
+        <div class="detail-cta">
+          <a class="btn btn-primary" href={designer(s)} data-eks={s.id} data-produkt="locker" data-side="standardskabe">Åbn og bestil <span class="arr">→</span></a>
+          <a class="btn btn-ghost" href={`${base}${kontaktMedEmne('da', s.titel)}`}>Få et tilbud</a>
+        </div>
+        <dl class="ss-spec">{spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p class="ss-lev">Andre mål, birk eller kodelås? Åbn skabet i designeren, og ret det. Prisen følger med.</p>
+      </div>
+    </div>
+  </div></section>
+  <ContactCta subject={s.titel} lang="da" />
+  <style>
+    .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}.ss-hel{white-space:nowrap}
+    .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
+    .ss-foto img{display:block;width:100%;height:auto}
+    .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}.ss-pris span{color:var(--muted);white-space:nowrap}
+    .ss-lev{color:var(--muted);font-size:15px;margin:0 0 18px}
+    .ss-valg{margin:0 0 18px}.ss-valg b{display:block;font-size:14px;margin-bottom:8px}.ss-valg>div{display:flex;flex-wrap:wrap;gap:8px}
+    .ss-valg a{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:13.5px;text-align:center}
+    .ss-valg a:hover{border-color:var(--warm-soft)}.ss-valg a[aria-current]{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+    .ss-valg>.ss-farver{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:560px}@media (max-width:560px){.ss-valg>.ss-farver{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .ss-farve{padding:4px 2px 8px;font-size:12.5px}.ss-farve img{display:block;width:100%;height:auto;border-radius:8px}
+    .ss-str{padding:10px 14px;font-weight:600}.ss-str small{display:block;font-weight:400;color:var(--muted)}
+    .ss-spec{margin:24px 0 18px;border-top:1px solid var(--line)}.ss-spec div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+    .ss-spec dt{color:var(--muted)}.ss-spec dd{margin:0}
+  </style>
+</Base>
