@@ -3,7 +3,7 @@
     "fil": "/video/slidt-er-ikke-slut",
     "sekunder": 19,
     "dato": "2026-12-24",
-    "sider": ["lockers", "skabe-i-krydsfiner", "krydsfiner-inventar", "krydsfiner-mdf-eller-spaanplade", "inventar-til-skoler", "inventar-til-svanemaerket-byggeri"],
+    "sider": ["lockers", "skabe-i-krydsfiner", "krydsfiner-inventar", "krydsfiner-mdf-eller-spaanplade", "inventar-til-skoler", "inventar-til-svanemaerket-byggeri", "inventar-ved-renovering", "inventar-til-arkitekter"],
     "da": {
       "label": "Film · 19 sekunder",
       "titel": ["Slidt er", "ikke slut."],
@@ -23,7 +23,7 @@
     "fil": "/video/skabe-til-garderoben",
     "sekunder": 21,
     "dato": "2026-12-24",
-    "sider": ["omklaedning", "garderobeskab", "omklaedningsskabe", "garderober-til-hotel-og-spa", "inventar-til-idraetshaller", "lockers-til-hotel-spa-og-fitness"],
+    "sider": ["omklaedning", "garderobeskab", "omklaedningsskabe", "garderober-til-hotel-og-spa", "inventar-til-idraetshaller", "lockers-til-hotel-spa-og-fitness", "lockers-til-kontor"],
     "da": {
       "label": "Film · 21 sekunder",
       "titel": ["Fra skole til", "hotel."],
@@ -37,26 +37,6 @@
       "tekst": ["Lockers and wardrobes for schools, sports halls, hotels and offices, drawn for each room.", "In the designer you build your own in 3D and see the price right away."],
       "alt": "Film: lockers and wardrobes in a school, a sports hall, a hotel, a cloakroom and an office.",
       "seo": "Lockers and wardrobes for schools, sports halls, hotels and offices"
-    }
-  },
-  "naesten": {
-    "fil": "/video/naesten-er-ikke-nok",
-    "sekunder": 19,
-    "dato": "2026-12-24",
-    "sider": ["vaerkstedstegninger-og-3d-model", "inventar-til-hovedentreprenoerer", "inventar-til-arkitekter", "lockers-til-kontor", "inventar-ved-renovering"],
-    "da": {
-      "label": "Film · 19 sekunder",
-      "titel": ["Næsten er", "ikke nok."],
-      "tekst": ["Et standardskab passer næsten. Vores skabe bliver tegnet efter rummets mål, og I godkender tegningen, før vi bygger."],
-      "alt": "Film: et skab, der ikke passer i nichen, og bagefter skabe, der bliver tegnet, godkendt, bygget og sat på plads.",
-      "seo": "Næsten er ikke nok: skabe tegnet til jeres væg"
-    },
-    "en": {
-      "label": "Film · 19 seconds",
-      "titel": ["Almost isn’t", "enough."],
-      "tekst": ["A standard locker almost fits. Ours are drawn from the measurements of the room, and you approve the drawing before we build."],
-      "alt": "Film: a cabinet that does not fit its recess, then lockers that are drawn, approved, built and put in place.",
-      "seo": "Almost isn’t enough: lockers drawn for your wall"
     }
   }
 }
