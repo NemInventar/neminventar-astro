@@ -1,0 +1,26 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { FARBE_DE, KURS, TYP_DE, prisDe, slugDe, specDe, titelDe } from './standardspinde-de.ts';
+
+const D = JSON.parse(readFileSync(new URL('../data/standardskabe.json', import.meta.url), 'utf8'));
+
+test('hver type og farve har tysk tekst, og hvert skab sin egen adresse og titel', () => {
+  for (const t of D.typer) assert.equal(TYP_DE[t.id]?.length, 3, t.id);
+  for (const s of D.skabe) assert.ok(FARBE_DE[s.farve], s.farve);
+  assert.equal(new Set(D.skabe.map(slugDe)).size, D.skabe.length);
+  assert.equal(new Set(D.skabe.map(titelDe)).size, D.skabe.length);
+  for (const s of D.skabe) assert.match(slugDe(s), /^[a-z0-9]+(-[a-z0-9]+)*$/);
+});
+
+test('ingen danske ord i titel og mål, og prisen er den danske pris ekskl. moms i euro', () => {
+  for (const s of D.skabe) {
+    assert.doesNotMatch(titelDe(s) + JSON.stringify(specDe(s)), /[æøåÆØÅ]|undefined/, s.id);
+    assert.ok(Math.abs(prisDe(s) * KURS - s.ex) <= KURS / 2 + 1e-6, s.id);
+  }
+});
+
+test('udkastet udgives ikke: ingen workflow sætter NI_DE_UDKAST', () => {
+  const mappe = new URL('../../.github/workflows/', import.meta.url);
+  for (const f of readdirSync(mappe)) assert.doesNotMatch(readFileSync(new URL(f, mappe), 'utf8'), /NI_DE_UDKAST/, f);
+});
