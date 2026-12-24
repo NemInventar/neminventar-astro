@@ -44,7 +44,7 @@ const jsonLd = [{
   <section class="pd"><div class="wrap">
     <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a></div>
     <div class="pd-grid">
-      <div class="ss-fotos">
+      <div class="ss-fotos" tabindex="0" role="group" aria-label="Billeder af skabet">
       <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={s.titel} fetchpriority="high" /><figcaption>3D-visualisering i skabets rigtige mål. Årerne i træet varierer fra skab til skab.</figcaption></figure>
         {billederAf(s).slice(1).map((b, i) => <figure class="ss-foto"><img src={cdn(b, 1200)} srcset={`${cdn(b, 600)} 600w, ${cdn(b, 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="800" loading="lazy" alt={`${s.titel}, ${i ? 'med åbne låger' : 'i et lokale'}`} /></figure>)}
       </div>
@@ -79,7 +79,8 @@ const jsonLd = [{
   <style>
     .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
     .ss-lev a{color:inherit;text-decoration:underline}
-    .ss-fotos{display:grid;gap:14px;align-self:start}
+    .ss-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start;min-width:0}.ss-fotos .ss-foto:first-child,.ss-fotos .ss-foto:nth-child(2):last-child{grid-column:1/-1}
+    @media (max-width:1020px){.ss-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.ss-fotos .ss-foto{flex:0 0 88%;scroll-snap-align:start}}
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
     .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}
     .ss-foto img{display:block;width:100%;height:auto}
