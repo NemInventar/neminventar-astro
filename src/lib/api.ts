@@ -15,8 +15,8 @@ const UPLOAD = '/storage/v1/object/upload/sign/';
 
 export type Via = 'api' | 'direkte';
 
-/** De edge functions, proxyen sender videre (api/public/_worker.js). moede-booking: takkesidens møde (09-12-2026). */
-export type Funktion = 'contact-form' | 'moede-booking';
+/** De edge functions, proxyen sender videre (api/public/_worker.js). moede-booking: takkesidens møde (09-12-2026). fortrydelse: /fortryd/. */
+export type Funktion = 'contact-form' | 'moede-booking' | 'fortrydelse';
 export const direkte = (navn: Funktion) => `${SUPABASE}/functions/v1/${navn}`;
 
 /**

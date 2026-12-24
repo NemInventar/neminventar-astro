@@ -1,0 +1,22 @@
+---
+// Den digitale fortrydelsesfunktion (forbrugeraftalelovens § 20 a, i kraft 19-06-2026: https://www.retsinformation.dk/eli/lta/2025/723).
+// Linket "Fortryd køb" står i footeren på alle danske sider, i handelsbetingelserne og i ordrebekræftelsen.
+import Base from '../layouts/Base.astro';
+import FortrydForm from '../components/FortrydForm.tsx';
+import FortrydStil from '../components/FortrydStil.astro';
+import { PHONE, PHONE_TEL } from '../lib/contact';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Fortryd køb | Nem Inventar" description="Fortryd et køb hos Nem Inventar: skriv navn, ordrenummer og e-mail, og få kvitteringen på mail.">
+  <article class="legal wrap">
+    <h1>Fortryd køb</h1>
+    <p>Har du som privatperson købt et produkt i vores standardmål, kan du fortryde i 14 dage, fra du modtager det. Du behøver ikke at give en grund.</p>
+    <FortrydForm client:load sprog="da" />
+    <FortrydStil />
+    <noscript><p>Siden kræver JavaScript. Du kan også skrive til <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a>, at du fortryder. Skriv navn og ordrenummer.</p></noscript>
+    <h2>Sådan går det derefter</h2>
+    <p>Du får en kvittering på mail med det samme. Vi aftaler med dig, hvornår vi henter produktet, eller du sender det selv senest 14 dage efter din besked. Returneringen er for din regning. Vi betaler dit køb tilbage senest 14 dage efter din besked.</p>
+    <p>Produkter i dine egne mål har ingen fortrydelsesret. Alle reglerne står i <a href={`${base}handelsbetingelser/`}>handelsbetingelserne</a>, punkt 8.</p>
+    <p>Du kan også fortryde på <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a> eller ringe til os på <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>, hvis du er i tvivl.</p>
+  </article>
+</Base>
