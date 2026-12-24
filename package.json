@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/google-fil-tjek.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test:konto": "node --test konto/worker/test/*.test.mjs",

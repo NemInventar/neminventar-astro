@@ -11,6 +11,11 @@ export const maalTekst = (s: Skab) => `${s.maal.b} cm bredt, ${s.maal.h} cm høj
 export const hulTekst = (s: Skab) => (s.huller === 'top' ? 'Huller øverst i lågen' : s.huller ? 'Huller i hele lågen' : '');
 export const kr = (n: number) => n.toLocaleString('da-DK');
 export const billede = (s: Skab) => `/billeder/standardskabe/${s.id}.jpg`;
+/** Billede nr. 2: samme skab i et lokale, regnet af designerens 3D (scripts/standardskabe_rum.cjs). */
+export const rumBillede = (s: Skab) => `/billeder/standardskabe-rum/${s.id}.webp`;
+/** Billede nr. 3: lågerne åbne, så man ser rummene. Kun skabene i klar olie, for billedet skal vise netop den vare. */
+export const aabentBillede = (s: Skab) => (s.farve === 'Natur' ? `/billeder/standardskabe-rum/${s.id}-aaben.webp` : null);
+export const billederAf = (s: Skab) => [billede(s), rumBillede(s), aabentBillede(s)].filter((x) => x !== null);
 export const sti = (s: { id: string }) => `standardskabe/${s.id}/`;
 /** Købsknappen: designeren åbner med skabet, prisen inkl. moms og "Bestil og betal" (private må købe lockers, ni-apps P.bestil.privat). */
 export const koeb = (s: Skab) => `${eksempelLink({ produkt: 'locker', st: s.st })}&kunde=privat`;
@@ -30,3 +35,9 @@ export const hovedside = (s: Skab) => farverAf(s)[0];
 export const AFSENDES = new Date(Date.now() + 80 * 864e5);
 export const afsendesTekst = AFSENDES.toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
 export const afsendesIso = AFSENDES.toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
+/** Datoen, som Google vil have den, med dansk tid: +0100 om vinteren og +0200 om sommeren. */
+export const googleDato = (d: Date) => {
+  const dag = d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
+  const time = Number(new Date(`${dag}T12:00:00Z`).toLocaleTimeString('en-GB', { timeZone: 'Europe/Copenhagen', hour: '2-digit' }).slice(0, 2)) - 12;
+  return `${dag}T12:00+0${time}00`;
+};

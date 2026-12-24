@@ -12,6 +12,7 @@ test('hvert standardskab har sin egen adresse, titel og sit eget foto', () => {
     assert.match(s.id, /^[a-z0-9-]+$/);
     assert.ok(s.id.length <= 47, `${s.id}: Googles id må højst være 50 tegn med NI- foran`);
     assert.ok(existsSync(new URL(`../../public/billeder/standardskabe/${s.id}.jpg`, import.meta.url)), `${s.id}: mangler foto`);
+    for (const b of ['', ...(s.farve === 'Natur' ? ['-aaben'] : [])]) assert.ok(existsSync(new URL(`../../public/billeder/standardskabe-rum/${s.id}${b}.webp`, import.meta.url)), `${s.id}${b}: mangler billedet i lokalet (scripts/standardskabe_rum.cjs)`);
   }
 });
 
