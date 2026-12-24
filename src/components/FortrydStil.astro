@@ -1,0 +1,14 @@
+---
+// Stilen til FortrydForm, fælles for /fortryd/ og den tyske side
+---
+<style is:global>
+  .fo{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:26px 28px;margin:26px 0 34px}
+  .fo h2{font-size:24px;margin:0 0 12px;outline:none}
+  .fo-felt{margin-bottom:16px}.fo-felt label{display:block;font-weight:600;margin-bottom:6px}
+  .fo-felt input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;background:#fff;color:var(--ink)}
+  .fo-felt input:focus-visible{outline:2px solid var(--warm);outline-offset:1px}.fo-felt input[aria-invalid="true"]{border-color:#A3261B}
+  .fo .fo-hj{color:var(--muted);font-size:14px;margin:6px 0 0}.fo .fo-hj:empty{display:none}.fo .fo-fejl{color:#A3261B;font-size:15px;margin:6px 0 12px}
+  .fo blockquote{margin:0 0 16px;padding:14px 18px;border-left:3px solid var(--warm);background:var(--paper,#F7F4EE);overflow-wrap:anywhere}
+  .fo-knapper{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  @media (max-width:560px){.fo{padding:20px 18px}.fo-knapper .btn{width:100%;justify-content:center}}
+</style>
