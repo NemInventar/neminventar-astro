@@ -8,6 +8,7 @@
 // Ruter — alt andet (også forkert metode) er 404:
 //   GET|POST|OPTIONS /contact-form                     → Supabase edge function contact-form. CORS styres af funktionen.
 //   POST|OPTIONS     /moede-booking                    → Supabase edge function moede-booking (takkesidens møde, 09-12-2026).
+//   POST|OPTIONS     /fortrydelse                      → Supabase edge function fortrydelse (neminventar.dk/fortryd/).
 //   PUT|OPTIONS      /storage/v1/object/upload/sign/*  → Supabase Storage: filupload, token i query-strengen.
 //   GET              /js/script.js                     → Plausible-scriptet (cache 1 dag).
 //   POST             /api/event                        → Plausible (deres proxy-vejledning for Cloudflare).
@@ -126,6 +127,7 @@ export default {
     const m = req.method;
     try {
       if (p === '/contact-form' && (m === 'GET' || m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'contact-form');
+      if (p === '/fortrydelse' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'fortrydelse');
       if (p === '/moede-booking' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'moede-booking');
       if (p.startsWith(UPLOAD) && p.length > UPLOAD.length && (m === 'PUT' || m === 'OPTIONS')) return await upload(req, url);
       if (p === '/js/script.js' && m === 'GET') return await script(req, ctx);

@@ -194,3 +194,12 @@ test('upstream kan ikke nås → 502 uden CORS (browseren falder selv tilbage ti
   assert.equal(r.status, 502);
   assert.equal(r.headers.get('access-control-allow-origin'), null);
 });
+
+test('POST /fortrydelse → funktionen fortrydelse; GET findes ikke', async () => {
+  const r = await req('/fortrydelse', { method: 'POST', headers: { ...BESOEG, 'content-type': 'application/json' }, body: '{"navn":"Ida"}' });
+  assert.equal(r.status, 200);
+  assert.equal(kald[0].url, `${S}/functions/v1/fortrydelse`);
+  assert.equal(kald[0].body, '{"navn":"Ida"}');
+  assert.equal(kald[0].headers.get('cookie'), null);
+  assert.equal((await req('/fortrydelse')).status, 404);
+});
