@@ -148,16 +148,6 @@
    "ex": 46560,
    "gitter": "2026-12-17T22:29:53+00:00"
   },
-  "entre-baenk-mellem-garderober": {
-   "inkl": 54800,
-   "ex": 43840,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
-  "entre-med-baenk": {
-   "inkl": 37375,
-   "ex": 29900,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
   "entre-smal": {
    "inkl": 26725,
    "ex": 21380,
@@ -206,11 +196,6 @@
   "garderobe-boernevaerelse": {
    "inkl": 31950,
    "ex": 25560,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
-  "garderobe-med-baenk": {
-   "inkl": 38100,
-   "ex": 30480,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "garderobeskab-eg-120": {
@@ -436,11 +421,6 @@
   "skabsvaeg-groen": {
    "inkl": 69200,
    "ex": 55360,
-   "gitter": "2026-11-20T20:42:23+00:00"
-  },
-  "skabsvaeg-moerk-eg": {
-   "inkl": 60450,
-   "ex": 48360,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "skabsvaeg-overskabe": {

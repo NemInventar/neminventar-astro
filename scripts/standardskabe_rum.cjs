@@ -24,23 +24,27 @@ const TYPE = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css
   const p = await (await b.newContext({ viewport: { width: 900, height: 600 }, reducedMotion: 'reduce' })).newPage();
   p.setDefaultTimeout(170000);
   const ret = (f, g) => p.route(`**/core/${f}`, (x) => x.fulfill({ contentType: 'text/javascript', body: g(fs.readFileSync(path.join(CORE, f), 'utf8')) }));
-  await ret('stage.js', (t) => t.replace('o.omgivelser ? 144 : 72', '32'));
+  await ret('stage.js', (t) => t.replace('o.omgivelser ? 144 : 72', '32').replace('cur.door = 0; enkelt.cur.clear(); skuf', `cur.door = ${AABEN ? 1.75 : 0}; enkelt.cur.clear(); skuf`));
   await ret('stillebillede.js', (t) => t.replace('LANGSOM_MS = 130', 'LANGSOM_MS = 1e9').replace('if (n < PROEVER) {', 'if (n < 2) {'));
   await ret('ui.js', (t) => t.replace('frit: true });', 'frit: true }); window.__stage = stage;'));
   await p.route(/^https:/, (x) => x.abort());
   await p.goto(`http://127.0.0.1:${srv.address().port}/prisbog/designer/designer.html?p=locker&fremvis=0&kvalitet=1`);
   await p.waitForSelector('body.ready');
   for (const s of S) {
-    const t0 = Date.now(), afvist = await p.evaluate((st) => window.designer.saet(st), s.st);
-    if (afvist.length) { console.log(s.id, 'AFVIST', JSON.stringify(afvist)); continue; }
+    const t0 = Date.now(), afvist = await p.evaluate(async (st) => {
+      // saet() retter kun det, den får, så hvert skab begynder forfra fra standarden. Ellers arver det huller og bænk fra det forrige
+      const P = (await import('/prisbog/designer/produkter/locker/produkt.js')).default, { rens } = await import('/prisbog/designer/core/permalink.js'), { PALETTER } = await import('/prisbog/designer/core/katalog.js');
+      const vil = rens(P, st, { paletter: PALETTER }).st, afv = window.designer.saet(vil);
+      const er = window.designer.tilstand;
+      return [...afv, ...Object.keys(vil).filter((k) => typeof vil[k] !== 'object' && er[k] !== vil[k])];
+    }, s.st);
+    if (afvist.length) throw new Error(`${s.id}: designeren viser ikke skabet: ${JSON.stringify(afvist)}`);
     await p.waitForTimeout(1500);
-    if (AABEN) { await p.evaluate(() => window.__stage.doors(true)); await p.waitForTimeout(2500); }
     const u = await p.evaluate(() => window.__stage.snapshot(1200, null, 'helhed', { omgivelser: true, bred: true }));
     const png = path.join(require('os').tmpdir(), `rum-${process.pid}.png`), ud = path.join(UD, `${s.id}${AABEN ? '-aaben' : ''}.webp`);
     fs.writeFileSync(png, Buffer.from(u.split(',')[1], 'base64'));
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', png, '-vf', 'scale=1200:-1', '-c:v', 'libwebp', '-quality', '80', ud]);
     fs.unlinkSync(png);
-    if (AABEN) await p.evaluate(() => window.__stage.doors(false));
     console.log(s.id, Date.now() - t0, 'ms');
   }
   await b.close(); srv.close();
