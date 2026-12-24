@@ -1,0 +1,126 @@
+[
+ {
+  "fil": "lockers-med-baenk-og-skohylder",
+  "produkt": "locker",
+  "st": {
+   "soejler": 8,
+   "raekker": 2,
+   "b": 30,
+   "h": 60,
+   "d": 40,
+   "mat": "kryds",
+   "front": "farve",
+   "farve": {
+    "kryds": "natur",
+    "laage": "blaa"
+   },
+   "sokkel": "baenk",
+   "skohylder": "en",
+   "saede": 35,
+   "laas": "noegle",
+   "placering": "inde"
+  },
+  "da": {
+   "alt": "Lockers med bænk og skohylder i fyrrekrydsfiner med blå låger",
+   "tekst": "Lockers med bænk og skohylder. Lågerne er bejdset blå."
+  },
+  "en": {
+   "alt": "Lockers with a bench and shoe shelves in pine plywood with blue doors",
+   "tekst": "Lockers with a bench and shoe shelves. The doors are stained blue."
+  }
+ },
+ {
+  "fil": "lockers-i-skyline",
+  "produkt": "locker",
+  "st": {
+   "soejler": 13,
+   "raekker": 2,
+   "b": 35,
+   "h": 90,
+   "d": 45,
+   "mat": "birk",
+   "placering": "inde",
+   "side": "h",
+   "greb": "ingen",
+   "laas": "kode",
+   "laasPlads": "naa",
+   "top": "skyline",
+   "aaben": "nogle"
+  },
+  "da": {
+   "alt": "Lockers i birkekrydsfiner, hvor søjlerne har hver sin højde",
+   "tekst": "Lockers i skyline. Søjlerne har hver sin højde, og nogle af rummene er åbne."
+  },
+  "en": {
+   "alt": "Birch plywood lockers with columns of different heights",
+   "tekst": "Skyline lockers. Each column has its own height, and some compartments are open."
+  }
+ },
+ {
+  "fil": "hoejskabe-med-baenk-og-overskabe",
+  "produkt": "hoejskab",
+  "st": {
+   "n": 6,
+   "b": 100,
+   "h": 200,
+   "d": 62,
+   "top": 40,
+   "mat": "shinnoki",
+   "farve": {
+    "shinnoki": "natural-oak"
+   },
+   "inde": "hylder",
+   "hy": 4,
+   "m": [
+    {
+     "i": 2,
+     "inde": "garderobe"
+    },
+    {
+     "i": 3,
+     "b": 50,
+     "hy": 3
+    },
+    {
+     "i": 4,
+     "t": "baenk"
+    },
+    {
+     "i": 5,
+     "t": "baenk",
+     "b": 50,
+     "bsk": 1
+    }
+   ]
+  },
+  "da": {
+   "alt": "Højskabe i egefinér med overskabe og en bænk med skuffer",
+   "tekst": "Højskabe med overskabe og en bænk med skuffer."
+  },
+  "en": {
+   "alt": "Tall cabinets in oak veneer with top cabinets and a bench with drawers",
+   "tekst": "Tall cabinets with top cabinets and a bench with drawers."
+  }
+ },
+ {
+  "fil": "akustikpaneler-med-boelger",
+  "produkt": "akustik",
+  "st": {
+   "b": 365,
+   "h": 240,
+   "motiv": "boelger",
+   "skala": 60,
+   "mat": "birk",
+   "rum": "daginstitution",
+   "fuge": "10"
+  },
+  "da": {
+   "alt": "Akustikpaneler i birk med hulmønster i bølger bag et mødebord",
+   "tekst": "Akustikpaneler i birk med bølger. Lokalet kan være et mødelokale eller en daginstitution."
+  },
+  "en": {
+   "alt": "Birch acoustic panels with a wave pattern behind a meeting table",
+   "tekst": "Birch acoustic panels with waves. The room can be a meeting room or a daycare centre."
+  }
+ }
+]

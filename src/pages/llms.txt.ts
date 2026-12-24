@@ -3,6 +3,7 @@
 import type { APIRoute } from 'astro';
 import { getWebLandingPages, getWebCases, getWebProducts } from '../lib/supabase';
 import { guidesFor, guidePath } from '../lib/guides-i18n';
+import { SKABE, TYPER, kr } from '../lib/standardskabe';
 import { landingPaaEngelsk, landingEnSti, sagerPaaEngelsk, harSagEn, sagHref, produkterPaaEngelsk, harTypeEn, typeHref } from '../lib/engelsk';
 
 // Designerens egen llms.txt (ni-apps scripts/designer/llms.mjs, Joachim 27-10-2026): hvordan en AI-assistent skriver et
@@ -57,6 +58,14 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Lockers](${abs('lockers')}) · [Lockers til kontor](${abs('lockers-til-kontor')}) · [Omklædningsskabe](${abs('omklaedningsskabe')}) · [Mobilskab til skolen](${abs('mobilskab')})`,
     '- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. En væg med 12 rum i fyrrekrydsfiner med nøglelås koster fra 1.940 kr. pr. rum plus moms, regnet i designeren 23-12-2026 med standardhængsel.',
     '',
+    // Standardskabene (24-12-2026): én linje pr. type med rum og fra-pris, så en AI-assistent kan svare på "hvad koster et elevskab"
+    '## Standardskabe med fast pris',
+    `- [Alle standardskabe](${abs('standardskabe/')}): Skabe i fyrrekrydsfiner i faste mål med nøglelås, i seks farver. Hvert skab har sin egen side med mål, billede og pris. Private kan også købe dem.`,
+    ...TYPER.map((t) => {
+      const s = SKABE.filter((x) => x.type === t.id), rum = s.map((x) => x.rum), lav = Math.min(...rum), hoej = Math.max(...rum);
+      return `- [${t.flertal}](${abs(`standardskabe/#${t.id}`)}): ${lav === hoej ? lav : `${lav} til ${hoej}`} rum, fra ${kr(Math.min(...s.map((x) => x.inkl)))} kr. inkl. moms.`;
+    }),
+    '',
     '## Målgrupper',
     ...segmenter.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`),
     '',
@@ -66,7 +75,6 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Arketyper',
     `- [Alt inventar](${abs('inventar')}): Alle typer i kataloget, grupperet i familier. Hver type kan ses i de kulører, vi har visualiseret.`,
-    `- [Standardskabe](${abs('standardskabe')}): Sportslockers med huller i lågerne og med bænk, garderobe-, omklædnings-, personale- og elevskabe i fyrrekrydsfiner i faste mål, fra 1 til 16 rum og i seks farver, med pris på hvert skab.`,
     ...products.map((p) => `- [${p.name}](${abs('produkter/' + p.slug)}): ${p.intro ?? p.short_description ?? ''}`),
     '',
     // Hele sitet findes på engelsk (20-11-2026): samme sider som de danske, oversat i src/data/engelsk/.

@@ -53,7 +53,8 @@ const jsonLd = [{
         <p class="ss-lev">Hele skabet samlet. Levering til kantsten: {s.lev.toLocaleString('da-DK', { minimumFractionDigits: s.lev % 1 ? 2 : 0 })} kr. Vi kan også bære det ind.</p>
         <p class="ss-lev"><strong>Bygges på bestilling.</strong> Bestiller du i dag, forventer vi at sende det omkring <time datetime={afsendesIso}>{afsendesTekst}</time>.</p>
         <div class="ss-valg" role="group" aria-label="Farve"><b>Farve</b><div class="ss-farver">
-          {farverAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-farve" aria-current={x.id === s.id ? 'true' : undefined}><img src={cdn(billede(x), 240)} alt="" width="120" height="120" loading="lazy" /><span>{x.farve}</span></a>)}
+          {/* data-stor: farvernes egne sider står ikke i sitemappet, så billed-sitemappet får det store billede her (billed-sitemap.mjs) */}
+          {farverAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-farve" aria-current={x.id === s.id ? 'true' : undefined}><img src={cdn(billede(x), 240)} data-stor={cdn(billede(x), 1200)} alt={x.titel} width="120" height="120" loading="lazy" /><span>{x.farve}</span></a>)}
         </div></div>
         <div class="ss-valg" role="group" aria-label="Størrelse"><b>Størrelse</b><div>
           {stoerrelserAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.rum} rum<small>{kr(x.inkl)} kr.</small></a>)}

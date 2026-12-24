@@ -806,7 +806,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
-  {!en && ['lockers', 'omklaedningsskabe', 'omklaedningsskabe-til-fitnesscentre', 'inventar-til-idraetshaller', 'garderobeskab', 'hvad-koster-lockers'].includes(daPage.slug) && <Standardskabe />}
+  {!en && ['lockers', 'omklaedningsskabe', 'omklaedningsskabe-til-fitnesscentre', 'inventar-til-idraetshaller', 'garderobeskab', 'hvad-koster-lockers', 'omklaedning', 'inventar-til-skoler', 'inventar-til-klubhuse-og-foreningshuse', 'lockers-til-kontor'].includes(daPage.slug) && <Standardskabe />}
   <ContactCta subject={page.nav_label} lang={lang} variant={skabelon ? 'formular' : 'short'} />
 
   {skabelon && <MobilKnap href="#kontaktformular" tekst={S.knap} gem=".lp-ref, #kontaktformular, #kontakt, #contact, footer" />}
