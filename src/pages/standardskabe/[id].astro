@@ -6,7 +6,7 @@ import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
 import { UDKAST, stiDe } from '../../lib/standardspinde-de';
-import { SKABE, afsendesIso, afsendesTekst, billede, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
+import { SKABE, afsendesIso, afsendesTekst, billede, billederAf, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props as { s: Skab };
@@ -26,7 +26,7 @@ const spec: [string, string][] = [
 ];
 const beskrivelse = `${s.titel}. ${maalTekst(s)}. ${kr(s.inkl)} kr. inkl. moms. Bygget i egen produktion.`;
 const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'Product', name: s.titel, sku: `NI-${s.id}`, image: foto, url, description: `${s.brug} ${beskrivelse}`,
+  '@context': 'https://schema.org', '@type': 'Product', name: s.titel, sku: `NI-${s.id}`, image: billederAf(s).map((b) => new URL(base + b.slice(1), site).href), url, description: `${s.brug} ${beskrivelse}`,
   material: 'Fyrrekrydsfiner', color: s.farve, brand: { '@type': 'Brand', name: 'Nem Inventar' },
   width: { '@type': 'QuantitativeValue', value: s.maal.b, unitCode: 'CMT' }, height: { '@type': 'QuantitativeValue', value: s.maal.h, unitCode: 'CMT' }, depth: { '@type': 'QuantitativeValue', value: s.maal.d, unitCode: 'CMT' },
   offers: { '@type': 'Offer', url, price: s.inkl, priceCurrency: 'DKK', availability: 'https://schema.org/BackOrder', availabilityStarts: afsendesIso, itemCondition: 'https://schema.org/NewCondition',
@@ -46,7 +46,10 @@ const jsonLd = [{
   <section class="pd"><div class="wrap">
     <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a></div>
     <div class="pd-grid">
+      <div class="ss-fotos">
       <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={s.titel} fetchpriority="high" /><figcaption>3D-visualisering i skabets rigtige mål. Årerne i træet varierer fra skab til skab.</figcaption></figure>
+        {billederAf(s).slice(1).map((b, i) => <figure class="ss-foto"><img src={cdn(b, 1200)} srcset={`${cdn(b, 600)} 600w, ${cdn(b, 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="800" loading="lazy" alt={`${s.titel}, ${i ? 'med åbne låger' : 'i et lokale'}`} /></figure>)}
+      </div>
       <div class="detail-body">
         <span class="kicker">Standardskab</span>
         <h1>{s.titel}</h1>
@@ -78,6 +81,7 @@ const jsonLd = [{
   <style>
     .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
     .ss-lev a{color:inherit;text-decoration:underline}
+    .ss-fotos{display:grid;gap:14px;align-self:start}
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
     .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}
     .ss-foto img{display:block;width:100%;height:auto}

@@ -1,12 +1,19 @@
 // Standardskabene på tysk (/de/standardspinde/), Joachim 24-12-2026: en tysk udgave med PayPal og faktura fra start.
 // UDKAST: siderne bygges kun med NI_DE_UDKAST=1 (src/pages/de/standardspinde/[...id].astro). De åbnes først, når købet kan
-// gennemføres i Tyskland: PayPal slået til i Stripe, moms bekræftet af revisor, emballage registreret (LUCID) og vilkårene læst. Kun erhverv, som resten af /de/ (formularen afviser private).
+// gennemføres i Tyskland: PayPal slået til i Stripe, moms bekræftet af revisor, emballage registreret (LUCID) og vilkårene læst.
+// Private køber direkte på siden (ni-apps designer-ordre, handling checkout_de), virksomheder sender en forespørgsel.
 // Mål, farver og pris kommer fra samme datafil som de danske sider. Ordvalg: "Spind" er det, tyskerne søger på.
 import type { Skab } from './standardskabe';
 
 export const KURS = 7.46;        // DKK pr. EUR (kronen følger euroen; samme kurs som /investeringer)
 export const eur = (n: number) => n.toLocaleString('de-DE');
-/** Hele skabet uden levering, i hele euro og uden moms: siden er kun for virksomheder og institutioner. */
+/** Momsen i prisen til private. ANTAGELSE, som revisor skal bekræfte: tysk moms (19 %) via One Stop Shop. Under EU's grænse for
+ *  fjernsalg (10.000 € om året) kan det være dansk moms (25 %). Ændres den, så kør scripts/spinde-de-eksport.ts bagefter. */
+export const MWST = 0.19;
+/** Skabet og leveringen inkl. moms, i hele euro: tallet på siden, i Google-filen og i kassen. Runder først til hel euro her. */
+export const bruttoDe = (s: Pick<Skab, 'ex'>) => Math.round((s.ex / KURS) * (1 + MWST));
+export const lieferBruttoDe = (s: { lev: number }) => Math.round((s.lev / 1.25 / KURS) * (1 + MWST));
+/** Hele skabet uden levering, i hele euro og uden moms: til virksomheder og institutioner. */
 export const prisDe = (s: Skab) => Math.round(s.ex / KURS);
 /** Levering til kantsten for ét skab, ekskl. moms: samme pris som i Danmark (Joachim 24-12-2026). lev er inkl. dansk moms. */
 export const lieferDe = (s: Skab) => Math.round((s as Skab & { lev: number }).lev / 1.25 / KURS);
