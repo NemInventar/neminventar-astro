@@ -48,9 +48,11 @@ const T = en ? {
 };
 // "Få en pris på et design": visualiseringerne fra produktets landingssider (landing_web images), i sidernes rækkefølge og
 // uden dubletter. Et billede, der allerede er et eksempel (images[].eks eller eksemplets "kilde"), står ovenfor med pris.
-// Teksterne er danske, så afsnittet står kun på dansk. Højskabe, bænke og akustik kommer til, når deres billeder er gået igennem.
+// Teksterne er danske, så afsnittet står kun på dansk. Garderoberne fra hotelsiden kom til
+// 24-12-2026 (Joachim: "vi har langt bedre garderober på hjemmesiden") og afløste fire små garderober fra designeren.
 const INSP_SIDER: Record<string, string[]> = {
   locker: ['lockers', 'hvad-koster-lockers', 'lockers-til-kontor', 'lockers-til-hotel-spa-og-fitness', 'omklaedningsskabe', 'lockers-til-arkitekter', 'mobilskab'],
+  hoejskab: ['garderober-til-hotel-og-spa'],
 };
 // ikke lockers (prøveemnet med farveprøver) og billeder med en kundes navn i teksten
 const UDEN = ['_1796545353585.jpg', '_1782850810468.png', '_1782852625920.png'];
@@ -70,7 +72,7 @@ if (!en && DESIGNER_URL) {
     }
   }
 }
-const ogImage = new URL(`${base}billeder/designer-eksempler/garderobe-med-baenk.jpg`, site).href;
+const ogImage = new URL(`${base}billeder/designer-eksempler/garderobevaeg-shinnoki.jpg`, site).href;
 const alternates = [
   { hreflang: 'da', href: new URL(base + 'design-det-selv/', site).href },
   { hreflang: 'en', href: new URL(base + 'en/design-it-yourself/', site).href },
