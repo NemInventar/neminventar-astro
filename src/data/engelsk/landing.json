@@ -22,7 +22,7 @@
    },
    {
     "q": "Where can you buy staff lockers with locks for a workplace?",
-    "a": "We make staff lockers to measure in plywood or compact laminate with key locks, combination locks or hasps for padlocks. The price of eight lockers 40 cm wide and 90 cm high in birch plywood with combination locks and a hook in each is in the table on the page."
+    "a": "Nem Inventar makes staff lockers in plywood or compact laminate with key locks, combination locks or hasps for padlocks, and delivers throughout Denmark. We build them to measure, from a few compartments to a whole wall. The price of eight lockers in birch plywood with combination locks and a hook in each is in the table on the page."
    },
    {
     "q": "Who supplies lockers for a fitness centre?",
@@ -134,7 +134,7 @@
    "full-height work clothes lockers",
    "steel changing room lockers"
   ],
-  "kilde": "9c6f54672352"
+  "kilde": "7215433964d3"
  },
  {
   "da_slug": "garderobeskab",
@@ -1079,6 +1079,10 @@
    {
     "q": "How do the volunteers maintain the furniture?",
     "a": "Oiled wood can be refreshed with oil where it is worn, without sanding down the furniture, and benches in solid pine can be sanded if they get marked. Compact laminate only needs wiping."
+   },
+   {
+    "q": "Can you make saddle lockers for a riding club or lockers for golf equipment?",
+    "a": "Yes. We build the lockers around the equipment that goes in them, so a saddle or a golf bag gets a compartment of the right width and depth. The doors can have holes to let air in, and each compartment can have a key lock, a combination lock or a hasp for a padlock. Try sizes and numbers in the [designer](https://designer.neminventar.dk/designer?p=locker&lang=en), or send the measurements to tilbud@neminventar.dk."
    }
   ],
   "highlights": [
@@ -1154,7 +1158,7 @@
    "furniture for sports clubs",
    "clubhouse changing rooms"
   ],
-  "kilde": "6e208017a6b8"
+  "kilde": "2db83d380f26"
  },
  {
   "da_slug": "omklaedning",
@@ -3483,6 +3487,10 @@
    {
     "q": "How are the fronts maintained?",
     "a": "Fronts in oiled plywood can be refreshed with oil where they wear, without sanding down the whole front. Laminate fronts are wiped clean."
+   },
+   {
+    "q": "Who supplies tea kitchens for office buildings?",
+    "a": "Nem Inventar makes tea kitchens to measure for offices and delivers them as a trade contract to main contractors and developers throughout Denmark. Cabinets, worktop and island are drawn in the same 3D model, and you approve the drawings before we go into production. Send drawings and the bill of quantities to tilbud@neminventar.dk, and you get a price per item."
    }
   ],
   "highlights": [
@@ -3591,7 +3599,7 @@
    "plywood kitchen",
    "clubhouse kitchen"
   ],
-  "kilde": "af69152c7769"
+  "kilde": "017fea32b85d"
  },
  {
   "da_slug": "inventar-til-skoler",

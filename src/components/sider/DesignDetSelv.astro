@@ -13,7 +13,9 @@ import ContactCta from '../ContactCta.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lysboks from '../Lysboks.astro';
 import EKS from '../../data/designer-eksempler.json';
-import { DESIGNER_URL } from '../../lib/forside';
+import NY3D from '../../data/designer-3d.json';
+import { cdn } from '../../lib/img';
+import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import { designerSprog } from '../../lib/stier';
 import { EKSEMPEL_EN } from '../../lib/engelsk';
 import { getWebLandingPages } from '../../lib/supabase';
@@ -26,19 +28,21 @@ const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
 const antal = en ? EKS.filter((e) => EKSEMPEL_EN[e.id]).length : EKS.length;
 const T = en ? {
-  title: 'Design it yourself: examples from the designer | Nem Inventar',
+  title: 'Design lockers and cabinets in 3D with prices | Nem Inventar',
   description: `${antal} examples of cabinets, benches, lockers and acoustic panels from our designer. Open an example, change the size and material, and send it to us.`,
   label: 'Design it yourself', h1: ['Start from an example.', 'Change the rest yourself.'],
   lede: 'The examples below are built in our designer. Open an example, change the size, material and layout, and send it to us. You get a quote and a drawing to your measurements.',
   prisnote: 'Lockers show a from price: the same wall, wood and colour with standard fittings. You choose other handles, hinges and locks in the designer. The other examples show the price for exactly that version. Prices are plus VAT, for delivery in Denmark. You choose delivery and installation in the designer\'s basket.',
+  ny: { label: 'New in the designer', h2: ['See it in a room', 'with daylight'], lede: 'The designer now shows the furniture in a room with a wooden floor and sun through the window. Turn it, change the size or the colour, and save the picture for your colleagues. You can also write what you want in the field at the top, and the designer sets it up.', maerke: '3D visualisation', aabn: 'Open this one' },
   forfra: 'Would you rather start from scratch?',
   navn: { hoejskab: 'Tall cabinet', baenk: 'Bench', locker: 'Lockers', akustik: 'Acoustics' } as Record<string, string>,
 } : {
-  title: 'Design det selv: eksempler fra designeren — Nem Inventar',
+  title: 'Tegn skabe, lockers og bænke i 3D med pris | Nem Inventar',
   description: `${antal} eksempler på skabe, bænke, lockers og akustikpaneler fra vores designer. Åbn et eksempel, ret mål og materiale, og send det til os.`,
   label: 'Design det selv', h1: ['Start fra et eksempel.', 'Ret resten selv.'],
   lede: 'Eksemplerne herunder er bygget i vores designer. Åbn et eksempel, ret mål, materiale og indretning, og send det til os. Du får tilbud og tegning på dine mål.',
   prisnote: 'Lockers står med en fra-pris: samme væg, træ og farve med standardbeslag. Andre greb, hængsler og låse vælger du i designeren. De andre eksempler står med prisen på netop den udgave, plus moms. Levering og montage vælger du i designerens kurv.',
+  ny: { label: 'Nyt i designeren', h2: ['Se møblet i et lokale', 'med dagslys'], lede: 'Designeren viser nu møblet i et lokale med trægulv og sol gennem vinduet. Drej det, skift mål eller farve, og gem billedet til kollegerne. Du kan også skrive, hvad du vil have, i feltet øverst. Så sætter designeren det op.', maerke: '3D-visualisering', aabn: 'Åbn den her' },
   forfra: 'Vil du hellere starte forfra?',
   navn: { hoejskab: 'Højskab', baenk: 'Bænk', locker: 'Lockers', akustik: 'Akustik' } as Record<string, string>,
 };
@@ -88,12 +92,30 @@ const alternates = [
     )}
   </div></section>
 
+  {/* Den nye 3D (ni-apps #593 og #597, 24-12-2026): designerens egne gemte billeder. Klik åbner billedet stort, linket åbner designet */}
+  {DESIGNER_URL && <section class="sec"><div class="wrap">
+    <div class="sec-head"><div>
+      <span class="label">{T.ny.label}</span>
+      <h2>{T.ny.h2[0]} <em>{T.ny.h2[1]}</em></h2>
+      <p class="lede">{T.ny.lede}</p>
+    </div></div>
+    <div class="dds-ny">{NY3D.map((n) => { const src = `/billeder/designer-3d/${n.fil}.jpg`; const x = en ? n.en : n.da; return (
+      <figure data-lb={cdn(src, 1600)} data-lb-tag={T.ny.maerke} data-lb-cap={x.tekst}>
+        <img src={cdn(src, 800)} srcset={`${cdn(src, 480)} 480w, ${cdn(src, 800)} 800w, ${cdn(src, 1200)} 1200w`} sizes="(max-width:760px) 92vw, 46vw" alt={x.alt} width="1620" height="1080" loading="lazy" decoding="async" />
+        <figcaption>{x.tekst} <a href={designerSprog(eksempelLink(n), lang)}>{T.ny.aabn}</a></figcaption>
+      </figure>); })}</div>
+  </div></section>}
+
   <ContactCta lang={lang} />
   <Lysboks lang={lang} />
 
   <style>
     .dds-h1{font-size:clamp(34px,4.4vw,60px);margin-top:22px;max-width:20ch}
     .dds-prisnote{margin-top:14px;color:var(--muted);font-size:15px;max-width:62ch}
+    .dds-ny{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+    .dds-ny figure{margin:0}.dds-ny img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+    .dds-ny figcaption{margin-top:10px;font-size:15px;color:var(--muted)}.dds-ny a{color:var(--ink);font-weight:600}
+    @media (max-width:760px){.dds-ny{grid-template-columns:1fr}}
     .dds-forfra{margin-top:40px;color:var(--muted)}
     .dds-forfra a{color:var(--ink);font-weight:600;text-decoration-color:var(--warm-soft);text-underline-offset:3px}
   </style>

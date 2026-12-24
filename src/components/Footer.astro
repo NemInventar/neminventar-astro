@@ -3,7 +3,7 @@
 // Landingssiderne linkes fra hver side (intern linkstruktur) — grupperet efter type i stedet for én lang linje.
 import { getWebLandingPages } from '../lib/supabase';
 import { guidesFor, guidePath } from '../lib/guides-i18n';
-import { PHONE, PHONE_TEL, LINKEDIN, FACEBOOK, MIN_SIDE, MIN_SIDE_EN } from '../lib/contact';
+import { PHONE, PHONE_TEL, LINKEDIN, FACEBOOK, INSTAGRAM, MIN_SIDE, MIN_SIDE_EN } from '../lib/contact';
 import { sprogLink, type Alternate } from '../lib/sprog';
 import { UDKAST } from '../lib/standardspinde-de';
 import { landingEnSti, landingPaaEngelsk, HAANDSKREVET_NAVN } from '../lib/engelsk';
@@ -73,6 +73,7 @@ const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
         <li><a href={tilEn} hreflang="en" lang="en">English</a></li>
         <li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
   </div>
@@ -119,6 +120,7 @@ const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
         <li><a href={tilDa} hreflang="da" lang="da">På dansk</a></li>
         <li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
       </ul>
       <h4 style="margin-top:26px">Legal</h4>
       <ul>
@@ -172,6 +174,7 @@ const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
         <li><a href={tilEn} hreflang="en" lang="en">In English</a></li>
         <li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
       </ul>
       <h4 style="margin-top:26px">Det juridiske</h4>
       <ul>

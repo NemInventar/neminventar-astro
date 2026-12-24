@@ -11,9 +11,14 @@ const hoved = SKABE.filter((s) => hovedside(s).id === s.id);
 const vist = (t: number, n: number) => { const f = farverAf(hoved.filter((s) => s.type === TYPER[t].id)[n]); return f[n % 2 ? 1 + ((t + (n >> 1)) % (f.length - 1)) : 0]; };
 const flest = Math.max(...SKABE.map((s) => s.rum));
 const lavest = Math.min(...SKABE.map((s) => s.inkl));
+const site = Astro.site!;
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Standardskabe i træ med fast pris', url: new URL(`${base}standardskabe/`, site).href,
+  mainEntity: { '@type': 'ItemList', numberOfItems: hoved.length, itemListElement: hoved.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.titel, url: new URL(base + sti(s), site).href })) },
+}];
 ---
 <Base title="Standardskabe i træ med fast pris | Nem Inventar" description={`Sportslockers med huller, garderobe-, omklædnings- og elevskabe i olieret fyrrekrydsfiner i faste mål, fra ét til ${flest} rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`}
-  alternates={UDKAST ? [{ hreflang: 'da', href: new URL(`${base}standardskabe/`, Astro.site!).href }, { hreflang: 'de', href: new URL(base + stiDe(), Astro.site!).href }] : undefined}>
+  alternates={UDKAST ? [{ hreflang: 'da', href: new URL(`${base}standardskabe/`, Astro.site!).href }, { hreflang: 'de', href: new URL(base + stiDe(), Astro.site!).href }] : undefined} jsonLd={jsonLd}>
   <section class="sec"><div class="wrap">
     <div class="sec-head"><div>
       <span class="label">Standardskabe</span>
@@ -26,7 +31,7 @@ const lavest = Math.min(...SKABE.map((s) => s.inkl));
         <h2>{t.flertal}</h2><p>{t.brug}</p>
         <div class="ss-grid">{hoved.filter((s) => s.type === t.id).map((_, n) => vist(ti, n)).map((s) => (
           <a class="ss-kort" href={`${base}${sti(s)}`}>
-            <img src={cdn(billede(s), 600)} alt={s.titel} width="600" height="600" loading="lazy" decoding="async" />
+            <img src={cdn(billede(s), 600)} data-stor={cdn(billede(s), 1200)} alt={s.titel} width="600" height="600" loading="lazy" decoding="async" />
             <h3>{s.rum} rum</h3><p>{s.maal.b} × {s.maal.h} × {s.maal.d} cm · {farverAf(s).length} farver</p>
             <p class="ss-kr"><strong>Fra {kr(Math.min(...farverAf(s).map((x) => x.inkl)))} kr.</strong> inkl. moms</p>
           </a>))}</div>
