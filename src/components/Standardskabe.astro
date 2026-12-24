@@ -3,16 +3,17 @@
 import { cdn } from '../lib/img';
 import { SKABE, TYPER, billede, kr } from '../lib/standardskabe';
 const base = import.meta.env.BASE_URL;
-const kort = TYPER.map((t, i) => {
+const VIST: Record<string, string> = { sportslocker: 'Grøn', 'sportslocker-baenk': 'Blå', garderobeskab: 'Natur', elevskab: 'Rødbrun' };
+const kort = Object.keys(VIST).map((id) => TYPER.find((t) => t.id === id)!).map((t) => {
   const alle = SKABE.filter((s) => s.type === t.id);
-  return { ...t, fra: Math.min(...alle.map((s) => s.inkl)), s: alle.find((s) => s.soejler === 2 && s.farve === ['Natur', 'Grøn', 'Blå', 'Rødbrun'][i])! };
+  return { ...t, fra: Math.min(...alle.map((s) => s.inkl)), s: alle.find((s) => s.soejler === 2 && s.farve === VIST[t.id])! };
 });
 ---
 <section class="sec"><div class="wrap">
   <div class="sec-head"><div>
     <span class="label">Standardskabe</span>
     <h2>Skal du kun bruge <em>et enkelt skab?</em></h2>
-    <p class="lede">Skabe i faste mål, fra 1 til 16 rum, i seks farver og med prisen på.</p>
+    <p class="lede">Sportslockers med huller og bænk, garderobeskabe og elevskabe i faste mål, i seks farver og med prisen på.</p>
   </div><a href={`${base}standardskabe/`} class="ulink">Se alle standardskabe</a></div>
   <div class="ssk">{kort.map((k) => (
     <a href={`${base}standardskabe/#${k.id}`}><img src={cdn(billede(k.s), 600)} alt={k.s.titel} width="600" height="600" loading="lazy" decoding="async" /><b>{k.flertal}</b><span>Fra {kr(k.fra)} kr. inkl. moms</span></a>))}</div>
