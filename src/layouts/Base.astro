@@ -29,9 +29,11 @@ interface Props {
   foraeldet?: string;
   // Siden er en udgave af en anden side (fx samme standardskab i en anden farve): canonical peger på den. Uden skråstreg først.
   canonicalSti?: string;
+  /** Sider, der ikke skal findes i en søgning (takkesiden efter et køb). */
+  noindex?: boolean;
 }
 
-const { title, description, image, jsonLd = [], lang = 'da', alternates = [], foraeldet, canonicalSti } = Astro.props;
+const { title, description, image, jsonLd = [], lang = 'da', alternates = [], foraeldet, canonicalSti, noindex } = Astro.props;
 const canonical = new URL(canonicalSti ? import.meta.env.BASE_URL + canonicalSti : Astro.url.pathname, Astro.site).href;
 // Altid en fuld adresse: et lokalt billede (/billeder/…) kommer relativt fra cdn(), og og:image og JSON-LD kræver absolut
 const ogImage = new URL(image ?? import.meta.env.BASE_URL + 'og-default.png', Astro.site).href;
@@ -96,7 +98,8 @@ const ld = [organization, ...(webpage ? [webpage] : []), ...jsonLd];
   <slot name="tidlig" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
   {foraeldet && <meta name="ni-engelsk" content={`foraeldet ${foraeldet}`} />}
   <meta name="generator" content={Astro.generator} />

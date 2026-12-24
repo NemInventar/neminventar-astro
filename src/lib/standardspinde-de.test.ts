@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
-import { FARBE_DE, KURS, TYP_DE, lieferDe, prisDe, slugDe, specDe, titelDe } from './standardspinde-de.ts';
+import { FARBE_DE, KURS, MWST, TYP_DE, bruttoDe, lieferBruttoDe, lieferDe, prisDe, slugDe, specDe, titelDe } from './standardspinde-de.ts';
 
 const D = JSON.parse(readFileSync(new URL('../data/standardskabe.json', import.meta.url), 'utf8'));
 
@@ -27,4 +27,11 @@ test('leveringen er den danske pris uden moms, i euro', () => {
 test('udkastet udgives ikke: ingen workflow sætter NI_DE_UDKAST', () => {
   const mappe = new URL('../../.github/workflows/', import.meta.url);
   for (const f of readdirSync(mappe)) assert.doesNotMatch(readFileSync(new URL(f, mappe), 'utf8'), /NI_DE_UDKAST/, f);
+});
+
+test('prisen til private er hele euro inkl. moms, og summen er den samme, som ni-apps får (listen i designer-ordre/spinde-de.js)', () => {
+  for (const s of D.skabe) {
+    assert.ok(Number.isInteger(bruttoDe(s)) && Math.abs(bruttoDe(s) / (1 + MWST) - s.ex / KURS) <= 0.5, s.id);
+    assert.ok(Number.isInteger(lieferBruttoDe(s)) && lieferBruttoDe(s) > lieferDe(s), s.id);
+  }
 });

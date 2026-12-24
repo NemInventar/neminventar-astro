@@ -203,3 +203,12 @@ test('POST /fortrydelse → funktionen fortrydelse; GET findes ikke', async () =
   assert.equal(kald[0].headers.get('cookie'), null);
   assert.equal((await req('/fortrydelse')).status, 404);
 });
+
+test('/designer-ordre: POST går igennem, GET kun med ordre og nøgle, og intet andet i adressen følger med', async () => {
+  await req('/designer-ordre?hook=stripe', { method: 'POST', headers: BESOEG, body: '{}' });
+  assert.equal(kald[0].url, `${S}/functions/v1/designer-ordre`);
+  const o = '0a1b2c3d-1111-4222-8333-444455556666', n = 'a'.repeat(32);
+  await req(`/designer-ordre?ordre=${o}&n=${n}&hook=stripe`);
+  assert.equal(kald[1].url, `${S}/functions/v1/designer-ordre?ordre=${o}&n=${n}`);
+  assert.equal((await req('/designer-ordre')).status, 404);
+});

@@ -1,19 +1,20 @@
 ---
-// Salgsbetingelser for køb fra /de/standardspinde/ (kun erhverv). UDKAST som siderne selv: bygges kun med NI_DE_UDKAST=1.
-// Skrevet 24-12-2026 ud fra de danske handelsbetingelser, uden forbrugerreglerne. Skal læses af en jurist, før de udgives.
+// Salgsbetingelser for køb fra /de/standardspinde/: private, der køber på siden, og virksomheder, der sender en forespørgsel. UDKAST som siderne selv: bygges kun med NI_DE_UDKAST=1.
+// Skrevet 24-12-2026 ud fra de danske handelsbetingelser. Skal læses af en tysk jurist, før de udgives. Mangler med vilje:
+// § 36 VSBG (om vi deltager i mægling) er et valg, Joachim og juristen tager, og EU's meddelelse om reklamationsret på tysk.
 import Base from '../../layouts/Base.astro';
 import { PHONE, PHONE_TEL } from '../../lib/contact';
 import { UDKAST } from '../../lib/standardspinde-de';
 export const getStaticPaths = () => (UDKAST ? [{ params: { agb: 'agb' } }] : []);
 const base = import.meta.env.BASE_URL;
 ---
-<Base lang="de" title="Allgemeine Geschäftsbedingungen | Nem Inventar" description="AGB der Nem Inventar ApS für den Kauf von Spinden mit festem Preis durch Unternehmen und Einrichtungen.">
+<Base lang="de" title="Allgemeine Geschäftsbedingungen | Nem Inventar" description="AGB der Nem Inventar ApS für den Kauf von Spinden mit festem Preis.">
   <article class="legal wrap">
     <h1>Allgemeine Geschäftsbedingungen</h1>
     <p class="upd">Für Spinde mit festem Preis, Lieferung in Deutschland</p>
 
     <h2>1. Für wen diese Bedingungen gelten</h2>
-    <p>Wir verkaufen über diese Seiten nur an Unternehmen, Schulen, Vereine und öffentliche Einrichtungen, nicht an Verbraucher. Bei Möbeln nach Maß gelten die Bedingungen in Ihrem Angebot.</p>
+    <p>Diese Bedingungen gelten für Spinde mit festem Preis, für Privatkunden (Verbraucher) und für Unternehmen, Schulen, Vereine und öffentliche Einrichtungen. Wo etwas nur für eine der beiden Gruppen gilt, steht es dabei. Bei Möbeln nach Maß gelten die Bedingungen in Ihrem Angebot, und wir verkaufen sie nur an Unternehmen und Einrichtungen.</p>
     <p>
       Nem Inventar ApS<br />
       Mågevej 73, st.<br />
@@ -24,29 +25,33 @@ const base = import.meta.env.BASE_URL;
     </p>
 
     <h2>2. Bestellung und Vertrag</h2>
-    <p>Mit dem Formular senden Sie uns eine Anfrage. Das ist noch kein Kauf. Wir antworten mit einer Bestätigung, in der Preis, Lieferung, Umsatzsteuer und Termin stehen. Der Vertrag kommt zustande, wenn Sie dieser Bestätigung schriftlich zustimmen oder bezahlen.</p>
+    <p><strong>Direkt kaufen.</strong> Sie wählen einen Spind und geben Ihre Lieferadresse ein. Vor dem Absenden sehen Sie Ware, Lieferung und Gesamtpreis und können alles ändern. Mit dem Button „Zahlungspflichtig bestellen“ geben Sie eine verbindliche Bestellung ab und bezahlen. Der Vertrag kommt zustande, wenn wir Ihnen die Bestellbestätigung per E-Mail schicken. Wir speichern die Bestellung und schicken Ihnen diese Bedingungen als Link und die Widerrufsbelehrung im Text der E-Mail. Die Vertragssprache ist Deutsch.</p>
+    <p><strong>Anfrage.</strong> Mit dem Formular für Unternehmen senden Sie uns eine Anfrage. Das ist noch kein Kauf. Wir antworten mit einer Bestätigung, in der Preis, Lieferung, Umsatzsteuer und Termin stehen. Der Vertrag kommt zustande, wenn Sie dieser Bestätigung schriftlich zustimmen oder bezahlen.</p>
 
     <h2>3. Preise</h2>
-    <p>Alle Preise auf den deutschen Seiten sind in Euro und ohne Umsatzsteuer. Die Lieferung steht als eigener Betrag neben dem Preis. Die Umsatzsteuer weisen wir in der Bestätigung gesondert aus.</p>
+    <p>Alle Preise sind in Euro und enthalten die Umsatzsteuer, wenn nichts anderes dabeisteht. Die Lieferung steht als eigener Betrag neben dem Preis. In der Anfrage für Unternehmen stehen Nettopreise, und die Umsatzsteuer weisen wir in der Bestätigung gesondert aus.</p>
 
     <h2>4. Zahlung</h2>
-    <p><strong>PayPal.</strong> Sie erhalten mit der Bestätigung einen Zahlungslink und zahlen den vollen Betrag, bevor wir mit der Produktion beginnen.</p>
+    <p><strong>Direkt kaufen.</strong> Sie bezahlen den vollen Betrag bei der Bestellung mit PayPal oder Karte. Die Zahlung läuft über unseren Zahlungsdienstleister Stripe.</p>
+    <p><strong>PayPal nach Anfrage.</strong> Sie erhalten mit der Bestätigung einen Zahlungslink und zahlen den vollen Betrag, bevor wir mit der Produktion beginnen.</p>
     <p><strong>Rechnung.</strong> Ob wir auf Rechnung liefern oder Vorauszahlung verlangen, steht in der Bestätigung. Rechnungen sind 8 Tage nach Rechnungsdatum fällig.</p>
 
     <h2>5. Lieferung</h2>
     <p>Wir bauen jeden Spind auf Bestellung. Den voraussichtlichen Versandtermin sehen Sie auf der Produktseite, den endgültigen in der Bestätigung. Verzögert sich die Lieferung, sagen wir Ihnen sofort Bescheid und vereinbaren einen neuen Termin.</p>
-    <p>Wir liefern bis zur Bordsteinkante. Das Fahrzeug muss in der Nähe der Adresse halten können, höchstens etwa 25 Meter vom Eingang entfernt. Mit dem Abladen geht die Gefahr auf Sie über. Hineintragen, Aufstellen und Befestigen an der Wand übernehmen Sie.</p>
-    <p>Prüfen Sie den Spind bei der Lieferung auf sichtbare Transportschäden, und melden Sie uns Schäden gleich.</p>
+    <p>Wir liefern bis zur Bordsteinkante. Das Fahrzeug muss in der Nähe der Adresse halten können, höchstens etwa 25 Meter vom Eingang entfernt. Wir liefern auf das deutsche Festland. Für Inseln nennen wir den Preis auf Anfrage. Mit dem Abladen geht die Gefahr auf Sie über, bei Privatkunden mit der Übergabe an Sie. Hineintragen, Aufstellen und Befestigen an der Wand übernehmen Sie.</p>
+    <p>Prüfen Sie den Spind bei der Lieferung auf sichtbare Transportschäden, und melden Sie uns Schäden gleich. Als Privatkunde behalten Sie Ihre Rechte auch, wenn Sie sich später melden.</p>
 
     <h2>6. Mängel</h2>
-    <p>Melden Sie uns einen Mangel, sobald Sie ihn entdecken. Wir bessern nach oder liefern Ersatz. Ihre Rechte bei Mängeln richten sich nach dem dänischen Kaufgesetz (købeloven).</p>
+    <p><strong>Privatkunden.</strong> Es gilt das gesetzliche Mängelhaftungsrecht. Sie haben mindestens zwei Jahre ab Lieferung.</p>
+    <p><strong>Unternehmen.</strong> Melden Sie uns einen Mangel, sobald Sie ihn entdecken. Wir bessern nach oder liefern Ersatz. Ihre Rechte bei Mängeln richten sich nach dem dänischen Kaufgesetz (købeloven).</p>
     <p>Holz ist ein Naturmaterial. Farbe und Maserung sind bei jeder Platte anders, und das Holz verändert seine Farbe durch Licht. Das ist kein Mangel. Geölte Oberflächen brauchen Pflege. Die Anleitung dazu erhalten Sie mit dem Spind.</p>
 
-    <h2>7. Rückgabe</h2>
-    <p>Ein Widerrufsrecht wie für Verbraucher gibt es beim Kauf durch Unternehmen und Einrichtungen nicht.</p>
+    <h2>7. Widerruf</h2>
+    <p><strong>Privatkunden</strong> können den Vertrag bis 14 Tage nach der Lieferung widerrufen, online unter <a href={`${base}de/vertrag-widerrufen/`}>Vertrag widerrufen</a> oder mit einer Nachricht an uns. Wir holen den Spind ab. Die Abholung kostet so viel wie die Lieferung, und Sie tragen diese Kosten. Alles Weitere steht in der <a href={`${base}de/widerruf/`}>Widerrufsbelehrung</a>.</p>
+    <p><strong>Unternehmen und Einrichtungen</strong> haben kein Widerrufsrecht.</p>
 
     <h2>8. Daten und Recht</h2>
-    <p>Wie wir Ihre Daten verarbeiten, steht in der <a href={`${base}de/datenschutz/`}>Datenschutzerklärung</a>. Für den Vertrag gilt dänisches Recht.</p>
+    <p>Wie wir Ihre Daten verarbeiten, steht in der <a href={`${base}de/datenschutz/`}>Datenschutzerklärung</a>. Für den Vertrag gilt dänisches Recht. Wohnen Sie als Privatkunde in Deutschland, behalten Sie außerdem den Schutz der zwingenden deutschen Vorschriften.</p>
   </article>
 </Base>
 

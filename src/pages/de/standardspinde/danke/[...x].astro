@@ -1,0 +1,14 @@
+---
+// Takkesiden efter betalingen hos Stripe (ni-apps designer-ordre returDe). UDKAST: bygges kun med NI_DE_UDKAST=1.
+import Base from '../../../../layouts/Base.astro';
+import KaufDanke from '../../../../components/KaufDanke.tsx';
+import { UDKAST, stiDe } from '../../../../lib/standardspinde-de';
+export const getStaticPaths = () => (UDKAST ? [{ params: { x: undefined } }] : []);
+const base = import.meta.env.BASE_URL;
+---
+<Base lang="de" title="Ihre Bestellung | Nem Inventar" description="Status Ihrer Bestellung bei Nem Inventar." noindex>
+  <article class="legal wrap">
+    <KaufDanke client:load />
+    <p><a href={base + stiDe()}>Alle Spinde</a> · <a href={`${base}de/vertrag-widerrufen/`}>Vertrag widerrufen</a></p>
+  </article>
+</Base>

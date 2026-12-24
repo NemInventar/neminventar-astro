@@ -1,0 +1,26 @@
+---
+// Fortrydelsesvejledning og formular til tyske private. UDKAST: bygges kun med NI_DE_UDKAST=1. Teksten står i lib/widerruf-de.ts.
+import Base from '../../../layouts/Base.astro';
+import { UDKAST } from '../../../lib/standardspinde-de';
+import { WIDERRUFSFORMULAR, widerrufsbelehrung } from '../../../lib/widerruf-de';
+export const getStaticPaths = () => (UDKAST ? [{ params: { x: undefined } }] : []);
+const base = import.meta.env.BASE_URL;
+const [, ...tekst] = widerrufsbelehrung(null), [formular, ...felter] = WIDERRUFSFORMULAR;
+const URL_ = 'https://neminventar.dk/de/vertrag-widerrufen/';
+// en linje før et linjeskift er en overskrift (Widerrufsrecht, Folgen des Widerrufs)
+const dele = tekst.map((t) => (t.includes('\n') ? t.split('\n') : [null, t]));
+---
+<Base lang="de" title="Widerrufsbelehrung | Nem Inventar" description="Widerrufsrecht für Verbraucher beim Kauf von Spinden mit festem Preis bei Nem Inventar, mit Muster-Widerrufsformular.">
+  <article class="legal wrap">
+    <h1>Widerrufsbelehrung</h1>
+    <p>Für Verbraucher, die einen Spind mit festem Preis kaufen.</p>
+    <p><a class="btn btn-primary" href={`${base}de/vertrag-widerrufen/`}>Vertrag widerrufen</a></p>
+    {dele.map(([h, t]) => <>{h && <h2>{h}</h2>}<p>{t!.includes(URL_) ? <>{t!.split(URL_)[0]}<a href={`${base}de/vertrag-widerrufen/`}>{URL_}</a>{t!.split(URL_)[1]}</> : t}</p></>)}
+    <h2>{formular}</h2>
+    <div class="formular">{felter.flatMap((t) => t.split('\n')).map((t) => <p>{t}</p>)}</div>
+  </article>
+</Base>
+<style>
+  .formular{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:22px 26px}
+  .legal .btn{color:#fff;text-decoration:none}
+</style>

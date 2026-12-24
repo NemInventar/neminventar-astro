@@ -9,6 +9,7 @@
 //   GET|POST|OPTIONS /contact-form                     → Supabase edge function contact-form. CORS styres af funktionen.
 //   POST|OPTIONS     /moede-booking                    → Supabase edge function moede-booking (takkesidens møde, 09-12-2026).
 //   POST|OPTIONS     /fortrydelse                      → Supabase edge function fortrydelse (neminventar.dk/fortryd/).
+//   POST|GET|OPTIONS /designer-ordre                   → køb fra /de/standardspinde/ og takkesidens status.
 //   PUT|OPTIONS      /storage/v1/object/upload/sign/*  → Supabase Storage: filupload, token i query-strengen.
 //   GET              /js/script.js                     → Plausible-scriptet (cache 1 dag).
 //   POST             /api/event                        → Plausible (deres proxy-vejledning for Cloudflare).
@@ -53,14 +54,14 @@ function streamBody(req) {
   return req.body;
 }
 
-async function funktion(req, navn) {
+async function funktion(req, navn, soeg = '') {
   const preflight = req.method === 'OPTIONS';
   const init = {
     method: req.method,
     headers: headere(req, ['content-type', 'origin', ...(preflight ? PREFLIGHT : [])]),
   };
   if (req.method === 'POST') init.body = req.body;
-  return videre(await fetch(`${SUPABASE}/functions/v1/${navn}`, init));
+  return videre(await fetch(`${SUPABASE}/functions/v1/${navn}${soeg}`, init));
 }
 
 async function upload(req, url) {
@@ -127,6 +128,12 @@ export default {
     const m = req.method;
     try {
       if (p === '/contact-form' && (m === 'GET' || m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'contact-form');
+      // købet på /de/standardspinde/: bestillingen (POST) og takkesidens status (GET, kun ordre og n)
+      if (p === '/designer-ordre' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'designer-ordre');
+      if (p === '/designer-ordre' && m === 'GET') {
+        const o = url.searchParams.get('ordre') || '', n = url.searchParams.get('n') || '';
+        if (/^[0-9a-f-]{36}$/i.test(o) && /^[0-9a-f]{32}$/.test(n)) return await funktion(req, 'designer-ordre', `?ordre=${o}&n=${n}`);
+      }
       if (p === '/fortrydelse' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'fortrydelse');
       if (p === '/moede-booking' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'moede-booking');
       if (p.startsWith(UPLOAD) && p.length > UPLOAD.length && (m === 'PUT' || m === 'OPTIONS')) return await upload(req, url);

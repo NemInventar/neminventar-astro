@@ -1,0 +1,19 @@
+---
+// "Vertrag widerrufen" (§ 356a BGB). UDKAST som resten af det tyske salg: bygges kun med NI_DE_UDKAST=1. Samme funktion som /fortryd/.
+import Base from '../../../layouts/Base.astro';
+import FortrydForm from '../../../components/FortrydForm.tsx';
+import FortrydStil from '../../../components/FortrydStil.astro';
+import { UDKAST } from '../../../lib/standardspinde-de';
+export const getStaticPaths = () => (UDKAST ? [{ params: { x: undefined } }] : []);
+const base = import.meta.env.BASE_URL;
+---
+<Base lang="de" title="Vertrag widerrufen | Nem Inventar" description="Widerrufen Sie Ihren Kauf bei Nem Inventar online: Name, Bestellnummer und E-Mail genügen.">
+  <article class="legal wrap">
+    <h1>Vertrag widerrufen</h1>
+    <p>Haben Sie als Privatperson einen Spind mit festem Preis gekauft? Dann können Sie den Vertrag bis 14 Tage nach der Lieferung widerrufen. Einen Grund brauchen Sie nicht.</p>
+    <FortrydForm client:load sprog="de" />
+    <FortrydStil />
+    <noscript><p>Diese Seite braucht JavaScript. Sie können Ihren Widerruf auch an <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a> senden. Schreiben Sie Ihren Namen und die Bestellnummer dazu.</p></noscript>
+    <p>Alles Weitere steht in der <a href={`${base}de/widerruf/`}>Widerrufsbelehrung</a>.</p>
+  </article>
+</Base>

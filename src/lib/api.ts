@@ -15,8 +15,8 @@ const UPLOAD = '/storage/v1/object/upload/sign/';
 
 export type Via = 'api' | 'direkte';
 
-/** De edge functions, proxyen sender videre (api/public/_worker.js). moede-booking: takkesidens møde (09-12-2026). fortrydelse: /fortryd/. */
-export type Funktion = 'contact-form' | 'moede-booking' | 'fortrydelse';
+/** De edge functions, proxyen sender videre (api/public/_worker.js). moede-booking: takkesidens møde (09-12-2026). fortrydelse: /fortryd/. designer-ordre: købet på /de/standardspinde/. */
+export type Funktion = 'contact-form' | 'moede-booking' | 'fortrydelse' | 'designer-ordre';
 export const direkte = (navn: Funktion) => `${SUPABASE}/functions/v1/${navn}`;
 
 /**
@@ -28,13 +28,14 @@ export async function funktionFetch(
   init: RequestInit,
   aktiv: boolean = API_AKTIV,
   f: typeof fetch = (u, o) => fetch(u, o),
+  soeg = '',
 ): Promise<{ res: Response; via: Via }> {
-  if (!aktiv) return { res: await f(direkte(navn), init), via: 'direkte' };
+  if (!aktiv) return { res: await f(direkte(navn) + soeg, init), via: 'direkte' };
   try {
-    return { res: await f(`${API_BASE}/${navn}`, init), via: 'api' };
+    return { res: await f(`${API_BASE}/${navn}${soeg}`, init), via: 'api' };
   } catch (e) {
     if (!(e instanceof TypeError)) throw e;
-    return { res: await f(direkte(navn), init), via: 'direkte' };
+    return { res: await f(direkte(navn) + soeg, init), via: 'direkte' };
   }
 }
 
