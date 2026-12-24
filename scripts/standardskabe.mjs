@@ -18,11 +18,22 @@ const P = (await hent('produkter/locker/produkt.js')).default, { lavPris } = awa
 const gitter = JSON.parse(readFileSync(path.join(D, 'prisgitter-locker.json'), 'utf8')), salg = k.salg ?? k.web;
 const model = lavPris({ D: gitter, MOMS: k.MOMS, web: salg, salg });
 
+// navn = titlens ord i ental · med = det, der følger efter antal rum · slags = valg i designeren oven på standarden (samme liste som
+// STANDARDSKABE i ni-apps produkter/locker/produkt.js, testen dér holder dem ens). Rækkefølgen er oversigtens
+const HUL = 'Hullerne i lågerne giver luft til tøj og sko.', SKO = 'Foran står en bænk i birk med åbne rum til sko.';
 const TYPER = [
-  { id: 'garderobeskab', navn: 'Garderobeskab', flertal: 'Garderobeskabe', raekker: 1, h: 180, d: 50, soejler: [1, 2, 3, 4], brug: 'Ét højt rum pr. person.' },
-  { id: 'omklaedningsskab', navn: 'Omklædningsskab', flertal: 'Omklædningsskabe', raekker: 2, h: 90, d: 50, soejler: [1, 2, 3, 4], brug: 'To rum over hinanden, så to personer deler én søjle.' },
-  { id: 'personaleskab', navn: 'Personaleskab', flertal: 'Personaleskabe', raekker: 3, h: 60, d: 45, soejler: [1, 2, 3, 4], brug: 'Tre rum over hinanden til taske, trøje og madpakke.' },
-  { id: 'elevskab', navn: 'Elevskab', flertal: 'Elevskabe', raekker: 4, h: 45, d: 45, soejler: [1, 2, 3, 4], brug: 'Fire rum over hinanden til bøger, computer og taske.' },
+  { id: 'garderobeskab', navn: 'Garderobeskab', flertal: 'Garderobeskabe', slags: { raekker: 1, h: 180, d: 50 }, brug: 'Ét højt rum pr. person.' },
+  { id: 'omklaedningsskab', navn: 'Omklædningsskab', flertal: 'Omklædningsskabe', slags: { raekker: 2, h: 90, d: 50 }, brug: 'To rum over hinanden, så to personer deler én søjle.' },
+  { id: 'sportslocker', navn: 'Sportslocker', flertal: 'Sportslockers', slags: { raekker: 2, h: 90, d: 50, huller: 'overalt' }, brug: `To rum over hinanden. ${HUL}` },
+  { id: 'sportslocker-hoej', navn: 'Høj sportslocker', flertal: 'Høje sportslockers', slags: { raekker: 1, h: 180, d: 50, huller: 'overalt' }, brug: `Ét højt rum pr. person. ${HUL}` },
+  { id: 'sportslocker-lille', navn: 'Lille sportslocker', flertal: 'Små sportslockers', slags: { raekker: 3, h: 60, d: 45, huller: 'overalt' }, brug: `Tre rum over hinanden. ${HUL}` },
+  { id: 'sportslocker-baenk', navn: 'Sportslocker med bænk', flertal: 'Sportslockers med bænk', soejler: [2, 3, 4], slags: { raekker: 2, h: 80, d: 50, huller: 'overalt', sokkel: 'baenk' }, brug: `To rum over hinanden. ${HUL} ${SKO}` },
+  { id: 'sportslocker-baenk-hoej', navn: 'Høj sportslocker med bænk', flertal: 'Høje sportslockers med bænk', soejler: [2, 3, 4], slags: { raekker: 1, h: 160, d: 50, huller: 'overalt', sokkel: 'baenk' }, brug: `Ét højt rum pr. person. ${HUL} ${SKO}` },
+  { id: 'personaleskab', navn: 'Personaleskab', flertal: 'Personaleskabe', slags: { raekker: 3, h: 60, d: 45 }, brug: 'Tre rum over hinanden til taske, trøje og madpakke.' },
+  { id: 'elevskab', navn: 'Elevskab', flertal: 'Elevskabe', slags: { raekker: 4, h: 45, d: 45 }, brug: 'Fire rum over hinanden til bøger, computer og taske.' },
+  { id: 'skolelocker', navn: 'Skolelocker', flertal: 'Skolelockers med huller', slags: { raekker: 4, h: 45, d: 45, huller: 'top' }, brug: 'Fire rum over hinanden. Hullerne øverst i lågen giver luft i rummet.' },
+  { id: 'garderobeskab-bredt', navn: 'Bredt garderobeskab', flertal: 'Brede garderobeskabe', slags: { raekker: 1, h: 180, d: 50, b: 40 }, brug: 'Ét højt rum pr. person, 40 cm bredt, så der er plads til en stor jakke.' },
+  { id: 'omklaedningsskab-bredt', navn: 'Bredt omklædningsskab', flertal: 'Brede omklædningsskabe', slags: { raekker: 2, h: 90, d: 50, b: 40 }, brug: 'To rum over hinanden, 40 cm brede, så der er plads til en sportstaske.' },
 ];
 const FARVER = [
   { id: 'fyr', kulør: 'natur', navn: 'fyr', farve: 'Natur', olie: 'Klar olie, så træet ses' },
@@ -32,25 +43,28 @@ const FARVER = [
   { id: 'moerkebrun', kulør: 'dark-roast', navn: 'mørkebrune låger', farve: 'Mørkebrun', olie: 'Mørkebrun olie (Dark Roast)' },
   { id: 'hvid', kulør: 'cotton-white', navn: 'hvide låger', farve: 'Hvid', olie: 'Hvid olie (Cotton White)' },
 ];
-// udvendige mål: gavlen i enden, toppen og soklen lægges til, og lågen (18 mm) ligger foran skabet · indvendigt: rummet mellem pladerne
-const B = 30, T = 1.8, SOKKEL = 11;
+const T = 1.8;
 const ud = [];
-for (const t of TYPER) for (const n of t.soejler) for (const f of FARVER) {
-  const st = { soejler: n, raekker: t.raekker, b: B, h: t.h, d: t.d, mat: 'kryds', front: f.id === 'fyr' ? 'som' : 'farve',
+for (const t of TYPER) for (const n of t.soejler ?? [1, 2, 3, 4]) for (const f of FARVER) {
+  const st = { soejler: n, b: 30, ...t.slags, mat: 'kryds', front: f.id === 'fyr' ? 'som' : 'farve',
     farve: { kryds: 'natur', laage: f.kulør === 'natur' ? 'blaa' : f.kulør }, haengsel: 'standard', greb: 'fraeset', laas: 'noegle',
-    laasPlads: t.raekker === 1 ? 'midt' : 'naa' };   // låsen i øverste række sad ellers 185 cm over gulvet; samme pris
+    laasPlads: t.slags.raekker === 1 ? 'midt' : 'naa' };   // låsen i øverste række sad ellers 185 cm over gulvet; samme pris
   const hel = P.regler({ ...P.standard, ...st });
   for (const [x, v] of Object.entries(st)) if (JSON.stringify(hel[x]) !== JSON.stringify(v) && typeof v !== 'object') throw new Error(`${t.id} ${n}: designeren ændrer ${x}`);
   const v = model.vare(hel, { kunde: 'privat' });
   if (!v.ok) throw new Error(`${t.id} ${n} ${f.id}: ingen pris`);
-  const rum = n * t.raekker, ex = Math.round(v.ex);
+  const { raekker, h, b } = hel, rum = n * raekker, ex = Math.round(v.ex);
   // leveringen til kantstenen, som designerens kurv og Google-filen viser den (inkl. moms, i hele ører)
   const lev = Math.round(model.levering.pris([{ st: hel, antal: 1 }], { kunde: 'privat', form: 'samlet', trin: 'kantsten' }) * k.MOMS * 100) / 100;
   if (!(lev > 0)) throw new Error(`${t.id} ${n}: ingen leveringspris`);
+  // udvendige mål: fra delene selv, med sokkel, låge og bænk, uden låsens knap · indvendigt: rummet mellem pladerne
+  const dele = P.dele(hel).filter((x) => ['plade', 'laage', 'sokkel'].includes(x.type));
+  const mål = (i) => Math.round((Math.max(...dele.map((x) => x.pos[i] + x.str[i] / 2)) - Math.min(...dele.map((x) => x.pos[i] - x.str[i] / 2))) * 100);
   ud.push({
     id: `${t.id}-${rum}-rum-${f.id}`, type: t.id, gruppe: `${t.id}-${rum}-rum`, farve: f.farve, olie: f.olie,
-    titel: `${t.navn} i træ med ${rum} rum, ${f.navn}`, brug: t.brug,
-    rum, soejler: n, raekker: t.raekker, rumB: B, rumH: t.h, maal: { b: Math.round(n * B + T), h: Math.round(t.raekker * t.h + T + SOKKEL), d: Math.round(t.d + T) }, inde: { b: Math.round(B - T), h: Math.round(t.h - T) },
+    titel: (hel.sokkel === 'baenk' ? `${t.navn} i træ, ${rum} rum, ${f.navn}` : `${t.navn} i træ med ${rum} rum${hel.huller === 'ingen' ? '' : ' og huller'}, ${f.navn}`), brug: t.brug,
+    rum, soejler: n, raekker, maal: { b: mål(0), h: mål(1), d: mål(2) }, inde: { b: Math.round(b - T), h: Math.round(h - T) },
+    ...(hel.huller !== 'ingen' ? { huller: hel.huller } : {}), ...(hel.sokkel === 'baenk' ? { baenk: true } : {}),
     ex, inkl: Math.round(ex * k.MOMS), lev, st,
   });
 }
