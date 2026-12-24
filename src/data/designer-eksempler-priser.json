@@ -1,5 +1,5 @@
 {
- "regnet": "2026-12-23T16:16:18+00:00",
+ "regnet": "2026-12-24T01:28:52+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "privat, inkl. moms, ekskl. levering — designerens egen prismodel (scripts/designer_eksempler.py)",
  "priser": {
@@ -9,8 +9,8 @@
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "aaben-sektion": {
-   "inkl": 41600,
-   "ex": 33280,
+   "inkl": 42300,
+   "ex": 33840,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "aabne-garderoberum-boernehave": {
@@ -224,8 +224,8 @@
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "garderobevaeg-aabne-midte": {
-   "inkl": 60400,
-   "ex": 48320,
+   "inkl": 55000,
+   "ex": 44000,
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "garderobevaeg-shinnoki": {
