@@ -1,6 +1,6 @@
 // Standardskabene på tysk (/de/standardspinde/), Joachim 24-12-2026: en tysk udgave med PayPal og faktura fra start.
 // UDKAST: siderne bygges kun med NI_DE_UDKAST=1 (src/pages/de/standardspinde/[...id].astro). De åbnes først, når købet kan
-// gennemføres i Tyskland: fragtpris, vilkår, moms og PayPal i Stripe. Kun erhverv, som resten af /de/ (formularen afviser private).
+// gennemføres i Tyskland: PayPal slået til i Stripe, moms bekræftet af revisor, emballage registreret (LUCID) og vilkårene læst. Kun erhverv, som resten af /de/ (formularen afviser private).
 // Mål, farver og pris kommer fra samme datafil som de danske sider. Ordvalg: "Spind" er det, tyskerne søger på.
 import type { Skab } from './standardskabe';
 
@@ -8,6 +8,8 @@ export const KURS = 7.46;        // DKK pr. EUR (kronen følger euroen; samme ku
 export const eur = (n: number) => n.toLocaleString('de-DE');
 /** Hele skabet uden levering, i hele euro og uden moms: siden er kun for virksomheder og institutioner. */
 export const prisDe = (s: Skab) => Math.round(s.ex / KURS);
+/** Levering til kantsten for ét skab, ekskl. moms: samme pris som i Danmark (Joachim 24-12-2026). lev er inkl. dansk moms. */
+export const lieferDe = (s: Skab) => Math.round((s as Skab & { lev: number }).lev / 1.25 / KURS);
 export const datoDe = (d: Date) => d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
 /** Udkastet bygges kun, når det bliver bedt om det. Aldrig sat i workflows (standardspinde-de.test.ts). */
 export const UDKAST = process.env.NI_DE_UDKAST === '1';

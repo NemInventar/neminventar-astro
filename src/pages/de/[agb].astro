@@ -1,0 +1,60 @@
+---
+// Salgsbetingelser for køb fra /de/standardspinde/ (kun erhverv). UDKAST som siderne selv: bygges kun med NI_DE_UDKAST=1.
+// Skrevet 24-12-2026 ud fra de danske handelsbetingelser, uden forbrugerreglerne. Skal læses af en jurist, før de udgives.
+import Base from '../../layouts/Base.astro';
+import { PHONE, PHONE_TEL } from '../../lib/contact';
+import { UDKAST } from '../../lib/standardspinde-de';
+export const getStaticPaths = () => (UDKAST ? [{ params: { agb: 'agb' } }] : []);
+const base = import.meta.env.BASE_URL;
+---
+<Base lang="de" title="Allgemeine Geschäftsbedingungen | Nem Inventar" description="AGB der Nem Inventar ApS für den Kauf von Spinden mit festem Preis durch Unternehmen und Einrichtungen.">
+  <article class="legal wrap">
+    <h1>Allgemeine Geschäftsbedingungen</h1>
+    <p class="upd">Für Spinde mit festem Preis, Lieferung in Deutschland</p>
+
+    <h2>1. Für wen diese Bedingungen gelten</h2>
+    <p>Wir verkaufen über diese Seiten nur an Unternehmen, Schulen, Vereine und öffentliche Einrichtungen, nicht an Verbraucher. Bei Möbeln nach Maß gelten die Bedingungen in Ihrem Angebot.</p>
+    <p>
+      Nem Inventar ApS<br />
+      Mågevej 73, st.<br />
+      DK-2400 København NV, Dänemark<br />
+      CVR-Nr.: 45085473<br />
+      Telefon: <a href={`tel:${PHONE_TEL}`}>{PHONE}</a><br />
+      E-Mail: <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a>
+    </p>
+
+    <h2>2. Bestellung und Vertrag</h2>
+    <p>Mit dem Formular senden Sie uns eine Anfrage. Das ist noch kein Kauf. Wir antworten mit einer Bestätigung, in der Preis, Lieferung, Umsatzsteuer und Termin stehen. Der Vertrag kommt zustande, wenn Sie dieser Bestätigung schriftlich zustimmen oder bezahlen.</p>
+
+    <h2>3. Preise</h2>
+    <p>Alle Preise auf den deutschen Seiten sind in Euro und ohne Umsatzsteuer. Die Lieferung steht als eigener Betrag neben dem Preis. Die Umsatzsteuer weisen wir in der Bestätigung gesondert aus.</p>
+
+    <h2>4. Zahlung</h2>
+    <p><strong>PayPal.</strong> Sie erhalten mit der Bestätigung einen Zahlungslink und zahlen den vollen Betrag, bevor wir mit der Produktion beginnen.</p>
+    <p><strong>Rechnung.</strong> Ob wir auf Rechnung liefern oder Vorauszahlung verlangen, steht in der Bestätigung. Rechnungen sind 8 Tage nach Rechnungsdatum fällig.</p>
+
+    <h2>5. Lieferung</h2>
+    <p>Wir bauen jeden Spind auf Bestellung. Den voraussichtlichen Versandtermin sehen Sie auf der Produktseite, den endgültigen in der Bestätigung. Verzögert sich die Lieferung, sagen wir Ihnen sofort Bescheid und vereinbaren einen neuen Termin.</p>
+    <p>Wir liefern bis zur Bordsteinkante. Das Fahrzeug muss in der Nähe der Adresse halten können, höchstens etwa 25 Meter vom Eingang entfernt. Mit dem Abladen geht die Gefahr auf Sie über. Hineintragen, Aufstellen und Befestigen an der Wand übernehmen Sie.</p>
+    <p>Prüfen Sie den Spind bei der Lieferung auf sichtbare Transportschäden, und melden Sie uns Schäden gleich.</p>
+
+    <h2>6. Mängel</h2>
+    <p>Melden Sie uns einen Mangel, sobald Sie ihn entdecken. Wir bessern nach oder liefern Ersatz. Ihre Rechte bei Mängeln richten sich nach dem dänischen Kaufgesetz (købeloven).</p>
+    <p>Holz ist ein Naturmaterial. Farbe und Maserung sind bei jeder Platte anders, und das Holz verändert seine Farbe durch Licht. Das ist kein Mangel. Geölte Oberflächen brauchen Pflege. Die Anleitung dazu erhalten Sie mit dem Spind.</p>
+
+    <h2>7. Rückgabe</h2>
+    <p>Ein Widerrufsrecht wie für Verbraucher gibt es beim Kauf durch Unternehmen und Einrichtungen nicht.</p>
+
+    <h2>8. Daten und Recht</h2>
+    <p>Wie wir Ihre Daten verarbeiten, steht in der <a href={`${base}de/datenschutz/`}>Datenschutzerklärung</a>. Für den Vertrag gilt dänisches Recht.</p>
+  </article>
+</Base>
+
+<style>
+  .legal{max-width:760px;margin:0 auto;padding:64px 28px 96px}
+  .legal h1{font-size:clamp(26px,4vw,46px);margin-bottom:10px;overflow-wrap:break-word;hyphens:auto}
+  .legal .upd{color:var(--muted);font-size:14px;margin-bottom:36px}
+  .legal h2{font-size:22px;margin:38px 0 12px}
+  .legal p{color:var(--ink);line-height:1.75;margin-bottom:14px}
+  .legal a{color:var(--warm);text-decoration:underline}
+</style>

@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
+import { UDKAST, stiDe } from '../../lib/standardspinde-de';
 import { SKABE, afsendesIso, afsendesTekst, billede, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
@@ -40,7 +41,8 @@ const jsonLd = [{
     { '@type': 'ListItem', position: 3, name: s.titel, item: url }],
 }];
 ---
-<Base title={s.titel} description={beskrivelse} image={foto} jsonLd={jsonLd} canonicalSti={sti(hovedside(s))}>
+<Base title={s.titel} description={beskrivelse} image={foto} jsonLd={jsonLd} canonicalSti={sti(hovedside(s))}
+  alternates={UDKAST && hovedside(s).id === s.id ? [{ hreflang: 'da', href: url }, { hreflang: 'de', href: new URL(base + stiDe(s), site).href }] : undefined}>
   <section class="pd"><div class="wrap">
     <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a></div>
     <div class="pd-grid">

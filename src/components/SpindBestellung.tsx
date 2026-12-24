@@ -9,9 +9,9 @@ const ZAHLUNG = {
 } as const;
 type Zahlung = keyof typeof ZAHLUNG;
 
-export default function SpindBestellung({ id, titel, preis }: { id: string; titel: string; preis: string }) {
+export default function SpindBestellung({ id, titel, preis, lieferung }: { id: string; titel: string; preis: string; lieferung: string }) {
   const [zahlung, setZahlung] = useState<Zahlung>('paypal');
-  const besked = `Bestellanfrage: ${titel} (NI-${id})\nPreis pro Stück: ${preis} € netto, ohne Lieferung\nZahlung: ${ZAHLUNG[zahlung][0]}\nStückzahl: 1\nLieferadresse: \nUSt-IdNr. (falls vorhanden): `;
+  const besked = `Bestellanfrage: ${titel} (NI-${id})\nPreis pro Stück: ${preis} € netto\nLieferung bis Bordsteinkante: ${lieferung} € netto für einen Spind\nZahlung: ${ZAHLUNG[zahlung][0]}\nStückzahl: 1\nLieferadresse: \nUSt-IdNr. (falls vorhanden): `;
   return (
     <div>
       <fieldset className="sb-zahlung">

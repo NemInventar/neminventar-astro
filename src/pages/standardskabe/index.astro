@@ -4,6 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
+import { UDKAST, stiDe } from '../../lib/standardspinde-de';
 import { SKABE, TYPER, billede, farverAf, hovedside, kr, sti } from '../../lib/standardskabe';
 const base = import.meta.env.BASE_URL;
 const hoved = SKABE.filter((s) => hovedside(s).id === s.id);
@@ -11,7 +12,8 @@ const vist = (t: number, n: number) => { const f = farverAf(hoved.filter((s) => 
 const flest = Math.max(...SKABE.map((s) => s.rum));
 const lavest = Math.min(...SKABE.map((s) => s.inkl));
 ---
-<Base title="Standardskabe i træ med fast pris | Nem Inventar" description={`Sportslockers med huller, garderobe-, omklædnings- og elevskabe i olieret fyrrekrydsfiner i faste mål, fra ét til ${flest} rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`}>
+<Base title="Standardskabe i træ med fast pris | Nem Inventar" description={`Sportslockers med huller, garderobe-, omklædnings- og elevskabe i olieret fyrrekrydsfiner i faste mål, fra ét til ${flest} rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`}
+  alternates={UDKAST ? [{ hreflang: 'da', href: new URL(`${base}standardskabe/`, Astro.site!).href }, { hreflang: 'de', href: new URL(base + stiDe(), Astro.site!).href }] : undefined}>
   <section class="sec"><div class="wrap">
     <div class="sec-head"><div>
       <span class="label">Standardskabe</span>

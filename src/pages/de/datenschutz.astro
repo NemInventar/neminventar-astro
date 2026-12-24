@@ -3,6 +3,7 @@
 // Samme dataansvarlige og samme behandling. Ændres den danske politik, rettes denne med.
 // Tilpasset: kun det, der vedrører besøgende på /de/ og kontaktformularen; designeren og Meta-formularerne findes ikke
 // på tysk, men nævnes kort, fordi de hører til samme hjemmeside. Tilsynsmyndighed: Datatilsynet (dansk dataansvarlig).
+import { UDKAST } from '../../lib/standardspinde-de';
 import Base from '../../layouts/Base.astro';
 ---
 <Base lang="de" title="Datenschutzerklärung | Nem Inventar" description="Wie die Nem Inventar ApS personenbezogene Daten verarbeitet.">
@@ -34,6 +35,8 @@ import Base from '../../layouts/Base.astro';
     <p>Unser Online-Planer (auf Englisch und Dänisch) und die Formulare in unseren Anzeigen auf Facebook und Instagram sind in der dänischen Datenschutzerklärung beschrieben: <a href={`${import.meta.env.BASE_URL}privatlivspolitik/`} hreflang="da">Privatlivspolitik</a>. Es gelten dieselben Grundsätze: Wir verwenden die Daten nur, um Ihnen zu antworten oder ein Angebot zu senden, nicht für Newsletter oder Werbung.</p>
     <p>Wir verwenden keine Cookies für Analyse, Marketing oder Tracking. Beim Aufruf der Seite kann unser Webhoster Ihre IP-Adresse aus technischen Gründen verarbeiten, um die Seite auszuliefern; wir selbst speichern diese Daten nicht.</p>
     <p>Wir zählen Besuche mit Plausible Analytics, das in der EU gehostet wird und keine Cookies verwendet. Wir sehen nur Gesamtzahlen, zum Beispiel wie viele eine Seite besucht haben und von welcher Seite sie kamen. Ihre IP-Adresse wird nicht gespeichert, und die Zahlen lassen sich nicht auf Sie zurückführen.</p>
+
+    {UDKAST && <p>Bestellen Sie einen Spind, verwenden wir außerdem Ihre Liefer- und Rechnungsadresse und gegebenenfalls Ihre Umsatzsteuer-Identifikationsnummer. Zahlen Sie mit PayPal, läuft die Zahlung über unseren Zahlungsdienstleister Stripe und über PayPal. Ihre Kontodaten sehen wir dabei nicht.</p>}
 
     <h2>3. Zwecke der Verarbeitung</h2>
     <ul>

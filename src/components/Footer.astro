@@ -5,6 +5,7 @@ import { getWebLandingPages } from '../lib/supabase';
 import { guidesFor, guidePath } from '../lib/guides-i18n';
 import { PHONE, PHONE_TEL, LINKEDIN, FACEBOOK, MIN_SIDE, MIN_SIDE_EN } from '../lib/contact';
 import { sprogLink, type Alternate } from '../lib/sprog';
+import { UDKAST } from '../lib/standardspinde-de';
 import { landingEnSti, landingPaaEngelsk, HAANDSKREVET_NAVN } from '../lib/engelsk';
 // Min side (12-11-2026, Fable runde 3 afsnit b) — samme props som Nav:
 //   origin     = 'https://neminventar.dk' gør alle interne links til fulde adresser til sitet (standard '': som før).
@@ -22,6 +23,7 @@ const landing = await getWebLandingPages();
 const emner = landing.filter((l) => l.kind === 'emne');
 const segmenter = landing.filter((l) => l.kind === 'segment');
 const guides = landing.filter((l) => l.kind === 'guide');
+const deSpinde = lang === 'de' && UDKAST;   // /de/standardspinde/ og /de/agb/ findes kun, når udkastet bygges
 const year = new Date().getFullYear();
 const guidesEn = guidesFor('en', landing);
 const guidesDe = guidesFor('de', landing);
@@ -48,6 +50,7 @@ const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
       <h4>Auf Deutsch</h4>
       <ul>
         <li><a href={u('de/')}>Spind mit Sitzbank</a></li>
+        {deSpinde && <li><a href={u('de/standardspinde/')}>Spinde mit festem Preis</a></li>}
         <li><a href={u('de/#kontakt')}>Anfrage senden</a></li>
       </ul>
       <h4 style="margin-top:26px">Ratgeber</h4>
@@ -60,6 +63,7 @@ const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
       <ul>
         <li><a href={u('de/impressum/')}>Impressum</a></li>
         <li><a href={u('de/datenschutz/')}>Datenschutz</a></li>
+        {deSpinde && <li><a href={u('de/agb/')}>AGB</a></li>}
       </ul>
     </div>
     <div>

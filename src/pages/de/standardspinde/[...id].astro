@@ -6,7 +6,7 @@ import SpindBestellung from '../../../components/SpindBestellung.tsx';
 import { cdn } from '../../../lib/img';
 import { PHONE, PHONE_TEL } from '../../../lib/contact';
 import { AFSENDES, SKABE, TYPER, afsendesIso, billede, farverAf, hovedside, laagerAf, sti, stoerrelserAf, type Skab } from '../../../lib/standardskabe';
-import { FARBE_DE, TYP_DE, UDKAST, datoDe, eur, faecher, masseDe, prisDe, slugDe, specDe, stiDe, titelDe } from '../../../lib/standardspinde-de';
+import { FARBE_DE, TYP_DE, UDKAST, datoDe, eur, faecher, lieferDe, masseDe, prisDe, slugDe, specDe, stiDe, titelDe } from '../../../lib/standardspinde-de';
 
 export const getStaticPaths = () => !UDKAST ? [] : [
   { params: { id: undefined }, props: { s: null } },
@@ -21,7 +21,7 @@ const vist = (t: number, n: number) => { const f = farverAf(hoved.filter((x) => 
 const lavest = Math.min(...SKABE.map(prisDe)), flest = Math.max(...SKABE.map((x) => x.rum));
 const titel = s ? titelDe(s) : 'Spinde aus Holz mit festem Preis | Nem Inventar';
 const beskrivelse = s
-  ? `${titelDe(s)}. ${masseDe(s)}. ${eur(prisDe(s))} € zzgl. MwSt. und Lieferung. In eigener Fertigung gebaut.`
+  ? `${titelDe(s)}. ${masseDe(s)}. ${eur(prisDe(s))} € zzgl. MwSt., Lieferung ${eur(lieferDe(s))} €. In eigener Fertigung gebaut.`
   : `Sportspinde, Garderobenspinde, Umkleidespinde und Schulspinde aus geöltem Kiefernsperrholz in festen Maßen, mit 1 bis ${flest} Fächern und in sechs Farben. Ab ${eur(lavest)} € zzgl. MwSt.`;
 const foto = s ? new URL(cdn(billede(s), 1200), site).href : undefined;
 const versand = datoDe(AFSENDES);
@@ -31,6 +31,7 @@ const jsonLd = s ? [{
   material: 'Kiefernsperrholz', color: FARBE_DE[s.farve][0], brand: { '@type': 'Brand', name: 'Nem Inventar' },
   offers: { '@type': 'Offer', url: abs(de), price: prisDe(s), priceCurrency: 'EUR', availability: 'https://schema.org/BackOrder', availabilityStarts: afsendesIso, itemCondition: 'https://schema.org/NewCondition',
     priceSpecification: { '@type': 'UnitPriceSpecification', price: prisDe(s), priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+    shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: lieferDe(s), currency: 'EUR' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'DE' } },
     eligibleCustomerType: 'http://purl.org/goodrelations/v1#Business', seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: abs('') } },
 }] : [];
 ---
@@ -45,8 +46,8 @@ const jsonLd = s ? [{
         <span class="kicker">Spind mit festem Preis</span>
         <h1>{titelDe(s)}</h1>
         <p class="lead">{TYP_DE[s.type][2]}</p>
-        <p class="ss-pris"><strong>{eur(prisDe(s))} €</strong> zzgl. MwSt. und Lieferung</p>
-        <p class="ss-lev">Fertig montierter Spind. Die Lieferung nach Deutschland nennen wir Ihnen mit der Bestätigung, bevor Sie bezahlen. Aufstellen und Befestigen übernehmen Sie vor Ort.</p>
+        <p class="ss-pris"><strong>{eur(prisDe(s))} €</strong> zzgl. MwSt.</p>
+        <p class="ss-lev">Fertig montierter Spind. Lieferung in Deutschland bis Bordsteinkante: <strong>{eur(lieferDe(s))} €</strong> zzgl. MwSt. für einen Spind. Bestellen Sie mehrere, nennen wir den Lieferpreis mit der Bestätigung. Aufstellen und Befestigen übernehmen Sie vor Ort.</p>
         <p class="ss-lev"><strong>Wird auf Bestellung gebaut.</strong> Wenn Sie heute bestellen, versenden wir voraussichtlich um den <time datetime={afsendesIso}>{versand}</time>.</p>
         <div class="ss-valg" role="group" aria-label="Farbe"><b>Farbe</b><div class="ss-farver">
           {farverAf(s).map((x) => <a href={base + stiDe(x)} class="ss-farve" aria-current={x.id === s.id ? 'true' : undefined}><img src={cdn(billede(x), 240)} alt="" width="120" height="120" loading="lazy" /><span>{FARBE_DE[x.farve][0].replace('Dunkelbraun', 'Dunkel\u00adbraun')}</span></a>)}
@@ -58,7 +59,7 @@ const jsonLd = s ? [{
           {laagerAf(s).map((x) => <a href={base + stiDe(x)} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.indeliggende ? 'Innenliegend' : 'Aufliegend'}<small>{x.indeliggende ? 'Im Rahmen' : 'Vor dem Schrank'}</small></a>)}
         </div></div>}
         <div class="detail-cta"><a class="btn btn-primary" href="#bestellen">Bestellung anfragen <span class="arr">→</span></a></div>
-        <p class="ss-lev ss-betal">Zahlung mit <strong>PayPal</strong> oder auf <strong>Rechnung</strong>. Für Unternehmen, Schulen, Vereine und öffentliche Einrichtungen.</p>
+        <p class="ss-lev ss-betal">Zahlung mit <strong>PayPal</strong> oder auf <strong>Rechnung</strong>. Für Unternehmen, Schulen, Vereine und öffentliche Einrichtungen. Es gelten unsere <a href={`${base}de/agb/`}>AGB</a>.</p>
         <dl class="ss-spec">{specDe(s).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
     </div>
@@ -75,7 +76,7 @@ const jsonLd = s ? [{
       <a href={`tel:${PHONE_TEL}`} class="contact-tel">{PHONE}</a>
       <div class="lines"><span class="k">E-Mail</span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></div>
     </div>
-    <SpindBestellung client:load id={s.id} titel={titelDe(s)} preis={eur(prisDe(s))} />
+    <SpindBestellung client:load id={s.id} titel={titelDe(s)} preis={eur(prisDe(s))} lieferung={eur(lieferDe(s))} />
   </div></section>
 </>) : (
   <section class="sec"><div class="wrap">
@@ -104,7 +105,7 @@ const jsonLd = s ? [{
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
     .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}.ss-foto img{display:block;width:100%;height:auto}
     .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}
-    .ss-lev{color:var(--muted);font-size:15px;margin:0 0 18px}p.ss-betal{margin-top:16px}.ss-betal strong{color:var(--ink)}
+    .ss-lev{color:var(--muted);font-size:15px;margin:0 0 18px}p.ss-betal{margin-top:16px}.ss-betal a{color:inherit;text-decoration:underline}.ss-betal strong{color:var(--ink)}
     .ss-valg{margin:0 0 18px}.ss-valg b{display:block;font-size:14px;margin-bottom:8px}.ss-valg>div{display:flex;flex-wrap:wrap;gap:8px}
     .ss-valg a{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:13.5px;text-align:center}
     .ss-valg a:hover{border-color:var(--warm-soft)}.ss-valg a[aria-current]{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
