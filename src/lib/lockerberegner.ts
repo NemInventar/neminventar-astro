@@ -6,7 +6,7 @@ import { kod } from './forside.ts';
 
 export type Rum = 'elev' | 'standard' | 'hoej' | 'personale';
 export type Mat = 'kryds' | 'birk' | 'kompakt';
-export type Laas = 'haengelaas' | 'noegle' | 'kode' | 'elektronisk';
+export type Laas = 'haengelaas' | 'noegle' | 'kode';
 
 export interface Valg { brugere: number; rum: Rum; mat: Mat; laas: Laas }
 export interface Data {

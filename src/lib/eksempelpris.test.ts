@@ -31,7 +31,7 @@ test('fra-prisen skifter kun beslagene: samme væg, mål, træ, farve og indretn
 
 // Med beslagpriserne fra 23-12-2026 (ni-apps: beslagene som tillæg) koster de dyreste beslag 1.400 kr. pr. søjle oven i
 // fra-prisen på dette eksempel; før var det 4.600 kr. (11.120 mod 6.520).
-test('eksemplet med ramme, bronzefarvet greb og elektronisk lås: fra 6.520 kr. pr. søjle, og beslagene lægger højst 1.400 kr. til', () => {
+test('eksemplet med ramme, bronzefarvet greb og kodelås: fra 6.520 kr. pr. søjle, og beslagene lægger højst 1.400 kr. til', () => {
   const f = FRA.eksempler['ramme-dark-roast-elektronisk'];
   assert.equal(f.ex / 10, 6520);
   assert.ok(f.vist / 10 - f.ex / 10 <= 1400, `beslagene lægger ${f.vist / 10 - f.ex / 10} kr. til pr. søjle`);

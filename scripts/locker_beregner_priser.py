@@ -31,11 +31,11 @@ RUM = {
     "personale": {"b": 40, "h": 90, "d": 50, "raekker": 2, "soejler": 4},
 }
 MAT = ["kryds", "birk", "kompakt"]
-LAAS = ["haengelaas", "noegle", "kode", "elektronisk"]
+LAAS = ["haengelaas", "noegle", "kode"]
 # inkl. moms pr. rum med standardhængsel og beslagpriserne fra 23-12-2026 (ni-apps: beslagene som tillæg). Samme tal
 # uden browser: node scripts/designer_priser.mjs <ni-apps-mappe>
 KONTROL = {"standard/kryds/noegle": 2425, "standard/birk/noegle": 2800, "standard/kompakt/noegle": 3125,
-           "standard/kryds/kode": 2875, "standard/kryds/elektronisk": 2875, "elev/kryds/noegle": 2050,
+           "standard/kryds/kode": 2875, "elev/kryds/noegle": 2050,
            "hoej/kryds/noegle": 3550, "personale/kryds/noegle": 4275}
 
 PRIS_JS = """async (p) => {

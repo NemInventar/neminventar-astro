@@ -46,7 +46,6 @@ const P = {
   birch: { dkk: 2240, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
   compact: { dkk: 2500, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrb21wYWt0IiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
   code: { dkk: 2300, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoia29kZSJ9' },
-  electronic: { dkk: 2300, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoiZWxla3Ryb25pc2sifQ' },
   pupil: { dkk: 1700, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjozLCJiIjozMCwiaCI6NDAsImQiOjQwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
   tall30: { dkk: 2840, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
   tall40: { dkk: 3420, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjoyLCJiIjo0MCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
@@ -63,7 +62,6 @@ const tableMaterial = [
   { t: 'Birch plywood, key lock', p: P.birch },
   { t: 'Compact laminate, key lock', p: P.compact },
   { t: 'Pine plywood, code lock', p: P.code },
-  { t: 'Pine plywood, electronic lock', p: P.electronic },
 ];
 const tableSize = [
   { t: '12 pupil lockers in three tiers, key lock', size: '30 × 40 cm', p: P.pupil },
@@ -86,7 +84,7 @@ const VIS: { id: string; alt: string; cap: string }[] = [
   { id: 'lockers-kompakt', alt: 'Lockers in light grey compact laminate with 15 compartments and hasps for the user’s own padlock', cap: 'Compact laminate for changing rooms' },
   { id: 'sportshal-huller-baenk', alt: 'Plywood lockers with ventilated doors and a bench with backrest and cushion between two units', cap: 'Ventilated doors and a bench' },
   { id: 'personaleskabe', alt: 'Eight tall staff lockers in birch plywood with code locks', cap: 'Staff lockers in birch plywood, code locks' },
-  { id: 'lockers-kontor', alt: 'Eight tall office lockers in birch plywood with dark grey doors and electronic locks', cap: 'Office lockers with electronic locks' },
+  { id: 'lockers-kontor', alt: 'Eight tall office lockers in birch plywood with dark grey doors and code locks', cap: 'Office lockers with code locks' },
 ];
 const visuals = VIS.flatMap((v) => {
   const e = EKS.find((x) => x.id === v.id);
@@ -113,7 +111,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: 'How much does a locker cost per compartment?',
-    a: `In our designer, a wall of 12 compartments, each 30 cm wide and 50 cm high, in pine plywood with key locks costs from [${dkk(P.pine.dkk)} per compartment](${P.pine.link}) excl. VAT (about ${eur(P.pine.dkk)} at ${EUR_RATE} DKK to the euro), without delivery and installation. Birch plywood costs ${dkk(P.birch.dkk)}, compact laminate ${dkk(P.compact.dkk)}, a code lock ${dkk(P.code.dkk)} and an electronic lock ${dkk(P.electronic.dkk)} per compartment. The prices were calculated on 23 December 2026 with standard hinges.`,
+    a: `In our designer, a wall of 12 compartments, each 30 cm wide and 50 cm high, in pine plywood with key locks costs from [${dkk(P.pine.dkk)} per compartment](${P.pine.link}) excl. VAT (about ${eur(P.pine.dkk)} at ${EUR_RATE} DKK to the euro), without delivery and installation. Birch plywood costs ${dkk(P.birch.dkk)}, compact laminate ${dkk(P.compact.dkk)} and a code lock ${dkk(P.code.dkk)} per compartment. The prices were calculated on 23 December 2026 with standard hinges.`,
   },
   {
     q: 'Are wooden lockers or steel lockers better for a school?',
@@ -121,15 +119,15 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: 'Do you make staff lockers in birch plywood with code locks?',
-    a: `Yes. Staff lockers can be built in birch plywood with code locks, key locks or electronic locks. A tall compartment 40 cm wide and 90 cm high holds a jacket and a bag. Sixteen compartments 35 cm wide and 45 cm high in birch plywood with code locks cost [${dkk(P.office.dkk)} per compartment](${P.office.link}) excl. VAT.`,
+    a: `Yes. Staff lockers can be built in birch plywood with code locks, key locks or hasps for padlocks. A tall compartment 40 cm wide and 90 cm high holds a jacket and a bag. Sixteen compartments 35 cm wide and 45 cm high in birch plywood with code locks cost [${dkk(P.office.dkk)} per compartment](${P.office.link}) excl. VAT.`,
   },
   {
     q: 'Do you make phone lockers for classrooms?',
     a: `Yes. A phone locker in plywood has ${PHONE_COMPARTMENTS} small compartments, one for each pupil’s phone, and hangs on the wall by the classroom door. With hasps for padlocks it costs [${dkk(P.phone.dkk)} per compartment](${P.phone.link}) excl. VAT, ${dkk(P.phone.dkk * PHONE_COMPARTMENTS)} for the cabinet. Code locks or key locks are an option.`,
   },
   {
-    q: 'Can office lockers have electronic locks?',
-    a: `Yes. The electronic lock opens with a tag or a card. On a wall of 12 compartments in pine plywood, it brings the price to [${dkk(P.electronic.dkk)} per compartment](${P.electronic.link}) excl. VAT, against ${dkk(P.pine.dkk)} with a key lock.`,
+    q: 'Can office lockers have code locks?',
+    a: `Yes. With code locks there are no keys to hand out or lose. On a wall of 12 compartments in pine plywood, they bring the price to [${dkk(P.code.dkk)} per compartment](${P.code.link}) excl. VAT, against ${dkk(P.pine.dkk)} with a key lock.`,
   },
   {
     q: 'Can architects get an IFC model of the lockers for a tender?',
@@ -220,7 +218,7 @@ const jsonLd = [
     <div class="facts2" aria-label="What you can choose">
       <span class="fact2">Pine or birch plywood</span>
       <span class="fact2">Compact laminate near showers</span>
-      <span class="fact2">Padlock, key, code or electronic lock</span>
+      <span class="fact2">Padlock, key or code lock</span>
       <span class="fact2">3D drawing for approval</span>
       <span class="fact2">IFC for Revit and ArchiCAD</span>
       <span class="fact2">Prototype for series</span>
@@ -246,8 +244,8 @@ const jsonLd = [
         <p>Staff rooms need a taller compartment with room for a jacket and a bag. A compartment 40 cm wide and 90 cm high holds both, and two tiers give two lockers per column. In pine plywood with key locks it costs from <a href={P.tall40.link}>{dkk(P.tall40.dkk)} per compartment</a> excl. VAT (about {eur(P.tall40.dkk)}).</p>
         <p>Birch plywood is lighter than pine and has a finer surface. When the same person uses the locker every day, a code lock or a key lock fits. On a wall of 12 compartments, birch adds {dkk(P.birch.dkk - P.pine.dkk)} per compartment to the price in pine, and a code lock adds {dkk(P.code.dkk - P.pine.dkk)} to the price with a key lock.</p>
 
-        <h2 class="lp-h2">Office lockers with electronic locks</h2>
-        <p>In an office with flexible desks, the locker is where the laptop, the bag and the papers stay overnight. A compartment 35 cm wide and 45 cm high takes a bag and a laptop. Sixteen such compartments in birch plywood with code locks cost <a href={P.office.link}>{dkk(P.office.dkk)} per compartment</a> excl. VAT (about {eur(P.office.dkk)}). The lockers can also have an electronic lock that opens with a tag or a card; on a wall of 12 compartments in pine plywood it costs <a href={P.electronic.link}>{dkk(P.electronic.dkk)} per compartment</a> (about {eur(P.electronic.dkk)}).</p>
+        <h2 class="lp-h2">Office lockers with code locks</h2>
+        <p>In an office with flexible desks, the locker is where the laptop, the bag and the papers stay overnight. A compartment 35 cm wide and 45 cm high takes a bag and a laptop. Sixteen such compartments in birch plywood with code locks cost <a href={P.office.link}>{dkk(P.office.dkk)} per compartment</a> excl. VAT (about {eur(P.office.dkk)}). With a code lock there are no keys to hand out or lose.</p>
 
         <h2 class="lp-h2" id="price">Price per compartment</h2>
         <p>Lockers are priced per compartment, meaning one door with one lock. The prices below were calculated in our designer on 23 December 2026 with standard hinges and a milled finger grip, excluding VAT, delivery and installation. Other hinges and handles can be chosen in the designer and add a little to the price. Each price links to that exact configuration in the designer, where you can change it. Euro amounts are approximate, at {EUR_RATE} DKK to the euro.</p>
@@ -265,7 +263,7 @@ const jsonLd = [
         <p>Steel lockers are usually sold as finished modules in fixed sizes, and the price per compartment is then often lower than for lockers built to measure. Steel takes knocks well. Plywood is quieter when a door is closed hard, and a scratch in oiled plywood can be sanded and re-oiled on site instead of replacing the door. Lockers built to measure can fill the wall, also around columns and in niches, and the doors can be oiled in the school’s or the company’s colours. Near showers we use compact laminate.</p>
 
         <h2 class="lp-h2">Locks, hinges and doors</h2>
-        <p>The lock decides who holds the key. The lockers can have a hasp for the user’s own padlock, a key lock, a code lock, or an electronic lock that opens with a tag or a card. The lockers can have institutional hinges, made for doors that are opened many times a day for years. Doors can be plain or ventilated, and the carcass can stand in clear oil with stained doors.</p>
+        <p>The lock decides who holds the key. The lockers can have a hasp for the user’s own padlock, a key lock or a code lock. The lockers can have institutional hinges, made for doors that are opened many times a day for years. Doors can be plain or ventilated, and the carcass can stand in clear oil with stained doors.</p>
 
         <h2 class="lp-h2">3D drawings and IFC models for architects</h2>
         <p>We model the lockers in 3D from the room and the number of users. You approve the drawing before production, and the parts list for production comes from the same model, so a change follows all the way through. Architects can download the model as IFC for Revit and ArchiCAD from the <a href={designer}>designer</a> and use it in the tender documents.</p>

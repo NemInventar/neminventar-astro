@@ -72,7 +72,7 @@ const forskel = (a, b) => Object.keys({ ...a, ...b }).filter((x) => a[x]?.ex !==
 // 3) lockerberegneren: pris pr. rum i en væg på 6 søjler (personale 4) med standardhængsel
 {
   const gammel = laes('locker-beregner.json'), priser = {};
-  for (const [rum, m] of Object.entries(gammel.rum)) for (const mat of ['kryds', 'birk', 'kompakt']) for (const laas of ['haengelaas', 'noegle', 'kode', 'elektronisk']) {
+  for (const [rum, m] of Object.entries(gammel.rum)) for (const mat of ['kryds', 'birk', 'kompakt']) for (const laas of ['haengelaas', 'noegle', 'kode']) {
     const v = await pris('locker', { soejler: m.soejler, raekker: m.raekker, b: m.b, h: m.h, d: m.d, mat, laas, haengsel: 'standard' }, `beregner ${rum}/${mat}/${laas}`);
     const n = m.soejler * m.raekker;
     priser[`${rum}/${mat}/${laas}`] = { inkl: v.inkl / n, ex: v.ex / n };

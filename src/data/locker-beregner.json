@@ -108,10 +108,6 @@
    "inkl": 2500,
    "ex": 2000
   },
-  "elev/kryds/elektronisk": {
-   "inkl": 2500,
-   "ex": 2000
-  },
   "elev/birk/haengelaas": {
    "inkl": 2300,
    "ex": 1840
@@ -121,10 +117,6 @@
    "ex": 1840
   },
   "elev/birk/kode": {
-   "inkl": 2750,
-   "ex": 2200
-  },
-  "elev/birk/elektronisk": {
    "inkl": 2750,
    "ex": 2200
   },
@@ -140,10 +132,6 @@
    "inkl": 2925,
    "ex": 2340
   },
-  "elev/kompakt/elektronisk": {
-   "inkl": 2925,
-   "ex": 2340
-  },
   "standard/kryds/haengelaas": {
    "inkl": 2425,
    "ex": 1940
@@ -153,10 +141,6 @@
    "ex": 1940
   },
   "standard/kryds/kode": {
-   "inkl": 2875,
-   "ex": 2300
-  },
-  "standard/kryds/elektronisk": {
    "inkl": 2875,
    "ex": 2300
   },
@@ -172,10 +156,6 @@
    "inkl": 3175,
    "ex": 2540
   },
-  "standard/birk/elektronisk": {
-   "inkl": 3175,
-   "ex": 2540
-  },
   "standard/kompakt/haengelaas": {
    "inkl": 3125,
    "ex": 2500
@@ -185,10 +165,6 @@
    "ex": 2500
   },
   "standard/kompakt/kode": {
-   "inkl": 3500,
-   "ex": 2800
-  },
-  "standard/kompakt/elektronisk": {
    "inkl": 3500,
    "ex": 2800
   },
@@ -204,10 +180,6 @@
    "inkl": 3975,
    "ex": 3180
   },
-  "hoej/kryds/elektronisk": {
-   "inkl": 3975,
-   "ex": 3180
-  },
   "hoej/birk/haengelaas": {
    "inkl": 4100,
    "ex": 3280
@@ -217,10 +189,6 @@
    "ex": 3280
   },
   "hoej/birk/kode": {
-   "inkl": 4550,
-   "ex": 3640
-  },
-  "hoej/birk/elektronisk": {
    "inkl": 4550,
    "ex": 3640
   },
@@ -236,10 +204,6 @@
    "inkl": 5175,
    "ex": 4140
   },
-  "hoej/kompakt/elektronisk": {
-   "inkl": 5175,
-   "ex": 4140
-  },
   "personale/kryds/haengelaas": {
    "inkl": 4275,
    "ex": 3420
@@ -249,10 +213,6 @@
    "ex": 3420
   },
   "personale/kryds/kode": {
-   "inkl": 4650,
-   "ex": 3720
-  },
-  "personale/kryds/elektronisk": {
    "inkl": 4650,
    "ex": 3720
   },
@@ -268,10 +228,6 @@
    "inkl": 5350,
    "ex": 4280
   },
-  "personale/birk/elektronisk": {
-   "inkl": 5350,
-   "ex": 4280
-  },
   "personale/kompakt/haengelaas": {
    "inkl": 5850,
    "ex": 4680
@@ -281,10 +237,6 @@
    "ex": 4680
   },
   "personale/kompakt/kode": {
-   "inkl": 6225,
-   "ex": 4980
-  },
-  "personale/kompakt/elektronisk": {
    "inkl": 6225,
    "ex": 4980
   }

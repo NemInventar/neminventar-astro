@@ -192,8 +192,8 @@
   "tekst": "30 small compartments in pine plywood, three columns and ten tiers, without a plinth and with padlocks. They hang on the wall, for example by the classroom entrance."
  },
  "lockers-kontor": {
-  "titel": "Office lockers with electronic locks",
-  "tekst": "Eight tall compartments in birch plywood with doors stained in Charcoal, designer handles in bronze, a coat hook in each compartment and electronic locks that open with a tag or a card."
+  "titel": "Office lockers with combination locks",
+  "tekst": "Eight tall compartments in birch plywood with doors stained in Charcoal, designer handles in bronze, a coat hook in each compartment and combination locks."
  },
  "skolegang-siddepladser": {
   "titel": "School corridor with seating",
@@ -229,11 +229,11 @@
  },
  "spa-hoeje-terra": {
   "titel": "Tall dark stone lockers for spa and wellness",
-  "tekst": "Six full-height lockers in compact laminate in Terra, a dark stone colour. Electronic lock, hook and a shelf in each. Compact laminate stands up to water and steam."
+  "tekst": "Six full-height lockers in compact laminate in Terra, a dark stone colour. Combination lock, hook and a shelf in each. Compact laminate stands up to water and steam."
  },
  "ramme-dark-roast-elektronisk": {
   "titel": "Lockers with frame and doors in Dark Roast",
-  "tekst": "20 compartments in pine plywood with doors stained in Dark Roast, a plywood frame around each unit, designer handles, hinges that close softly and electronic locks."
+  "tekst": "20 compartments in pine plywood with doors stained in Dark Roast, a plywood frame around each unit, designer handles, hinges that close softly and combination locks."
  },
  "omklaedning-ventileret-skorum": {
   "titel": "Changing room with ventilated doors and shoe compartments",
@@ -284,8 +284,8 @@
   "tekst": "Four tall compartments of 50 × 160 cm and 60 cm deep in pine plywood with holes over the whole door, so wet clothes and kit can dry. A shelf and a hook in each, end panels and hasps for padlocks."
  },
  "charcoal-birk-elektronisk": {
-  "titel": "Birch office lockers with Charcoal doors and electronic locks",
-  "tekst": "24 compartments of 35 × 40 cm in birch plywood with doors stained in Charcoal, without handles, hung alternately left and right, and with electronic locks that open with a tag or a card."
+  "titel": "Birch office lockers with Charcoal doors and combination locks",
+  "tekst": "24 compartments of 35 × 40 cm in birch plywood with doors stained in Charcoal, without handles, hung alternately left and right, and with combination locks."
  },
  "boernehave-fern-aabne": {
   "titel": "Kindergarten cloakroom in Fern on a bench",
@@ -337,7 +337,7 @@
  },
  "smalle-hoeje-birk-charcoal": {
   "titel": "Narrow tall birch lockers with Charcoal doors",
-  "tekst": "Eight lockers of 30 × 180 cm in birch plywood with doors stained in Charcoal, designer handles, hinges that close softly, electronic locks and a hook in each."
+  "tekst": "Eight lockers of 30 × 180 cm in birch plywood with doors stained in Charcoal, designer handles, hinges that close softly, combination locks and a hook in each."
  },
  "akustikvaeg": {
   "titel": "Acoustic wall in birch plywood",

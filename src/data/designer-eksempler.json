@@ -1190,8 +1190,8 @@
     "id": "kontor-dark-roast-elektronisk",
     "produkt": "locker",
     "gruppe": "Lockers",
-    "titel": "Kontorlockers i Dark Roast med elektronisk lås",
-    "tekst": "27 rum på 45 × 50 cm i birkekrydsfiner, ni søjler og tre rækker. Lågerne er bejdset i Dark Roast, uden greb, og åbnes med elektronisk lås. Bænken på billedet er ikke med i prisen.",
+    "titel": "Kontorlockers i Dark Roast med kodelås",
+    "tekst": "27 rum på 45 × 50 cm i birkekrydsfiner, ni søjler og tre rækker. Lågerne er bejdset i Dark Roast, uden greb, og åbnes med kodelås. Bænken på billedet er ikke med i prisen.",
     "rum": "kontor",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796505221876.jpg",
@@ -1216,7 +1216,7 @@
       "haengsel": "standard",
       "side": "v",
       "greb": "ingen",
-      "laas": "elektronisk",
+      "laas": "kode",
       "laasPlads": "top",
       "huller": "ingen",
       "krog": "ingen",
@@ -1466,7 +1466,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Sort kompaktlaminat til fitness",
-    "tekst": "36 rum på 40 × 90 cm i sort kompaktlaminat, 18 søjler og to rækker, uden greb og med elektronisk lås. Kompaktlaminat tåler vand og slid. Bænken på billedet er ikke med i prisen.",
+    "tekst": "36 rum på 40 × 90 cm i sort kompaktlaminat, 18 søjler og to rækker, uden greb og med kodelås. Kompaktlaminat tåler vand og slid. Bænken på billedet er ikke med i prisen.",
     "rum": "omklaedning",
     "fremhaevet": true,
     "kilde": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796505177170.jpg",
@@ -1491,7 +1491,7 @@
       "haengsel": "standard",
       "side": "v",
       "greb": "ingen",
-      "laas": "elektronisk",
+      "laas": "kode",
       "laasPlads": "top",
       "huller": "ingen",
       "krog": "ingen",
@@ -1597,7 +1597,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Høje skabe i Dark Roast til lobbyen",
-    "tekst": "Otte rum på 50 × 80 cm i birkekrydsfiner bejdset i Dark Roast, fire søjler og to rækker, med designgreb, hængsler med blød lukning og elektronisk lås.",
+    "tekst": "Otte rum på 50 × 80 cm i birkekrydsfiner bejdset i Dark Roast, fire søjler og to rækker, med designgreb, hængsler med blød lukning og kodelås.",
     "rum": "kontor",
     "fremhaevet": true,
     "st": {
@@ -1620,7 +1620,7 @@
       "haengsel": "luksus",
       "side": "v",
       "greb": "luksus",
-      "laas": "elektronisk",
+      "laas": "kode",
       "laasPlads": "top",
       "huller": "ingen",
       "krog": "ingen",
@@ -1824,8 +1824,8 @@
     "id": "lockers-kontor",
     "produkt": "locker",
     "gruppe": "Lockers",
-    "titel": "Kontorlockers med elektronisk lås",
-    "tekst": "Otte høje rum i birkekrydsfiner med låger bejdset i Charcoal, designgreb i bronze, frakkekrog i hvert rum og elektronisk lås, der åbnes med brik eller kort.",
+    "titel": "Kontorlockers med kodelås",
+    "tekst": "Otte høje rum i birkekrydsfiner med låger bejdset i Charcoal, designgreb i bronze, frakkekrog i hvert rum og kodelås.",
     "rum": "kontor",
     "st": {
       "soejler": 4,
@@ -1840,7 +1840,7 @@
       },
       "greb": "luksus",
       "haengsel": "luksus",
-      "laas": "elektronisk",
+      "laas": "kode",
       "krog": "krog"
     }
   },
@@ -2038,7 +2038,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Høje skabe i mørk sten til spa og wellness",
-    "tekst": "Seks skabe i fuld højde i kompaktlaminat i Terra, en mørk stenfarve. Elektronisk lås, krog og en hylde i hvert. Kompaktlaminat tåler vand og damp.",
+    "tekst": "Seks skabe i fuld højde i kompaktlaminat i Terra, en mørk stenfarve. Kodelås, krog og en hylde i hvert. Kompaktlaminat tåler vand og damp.",
     "rum": "omklaedning",
     "st": {
       "soejler": 6,
@@ -2050,7 +2050,7 @@
       "farve": {
         "kompakt": "terra"
       },
-      "laas": "elektronisk",
+      "laas": "kode",
       "krog": "krog",
       "hylder": "en",
       "haengsel": "institution"
@@ -2061,7 +2061,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Lockers med ramme og låger i Dark Roast",
-    "tekst": "20 rum i fyrrekrydsfiner med låger bejdset i Dark Roast, en ramme i krydsfiner om hvert element, designgreb, hængsler med blød lukning og elektronisk lås.",
+    "tekst": "20 rum i fyrrekrydsfiner med låger bejdset i Dark Roast, en ramme i krydsfiner om hvert element, designgreb, hængsler med blød lukning og kodelås.",
     "rum": "omklaedning",
     "st": {
       "soejler": 10,
@@ -2076,7 +2076,7 @@
       },
       "greb": "luksus",
       "haengsel": "luksus",
-      "laas": "elektronisk",
+      "laas": "kode",
       "blok": 5,
       "ramme": "ramme"
     }
@@ -2369,8 +2369,8 @@
     "id": "charcoal-birk-elektronisk",
     "produkt": "locker",
     "gruppe": "Lockers",
-    "titel": "Kontorlockers i birk med Charcoal-låger og elektronisk lås",
-    "tekst": "24 rum på 35 × 40 cm i birkekrydsfiner med låger bejdset i Charcoal, uden greb, hængt skiftevis til venstre og højre og med elektronisk lås, der åbnes med brik eller kort.",
+    "titel": "Kontorlockers i birk med Charcoal-låger og kodelås",
+    "tekst": "24 rum på 35 × 40 cm i birkekrydsfiner med låger bejdset i Charcoal, uden greb, hængt skiftevis til venstre og højre og med kodelås.",
     "rum": "kontor",
     "st": {
       "soejler": 8,
@@ -2384,7 +2384,7 @@
         "laage": "charcoal"
       },
       "greb": "ingen",
-      "laas": "elektronisk",
+      "laas": "kode",
       "side": "skift",
       "haengsel": "luksus"
     }
@@ -2675,7 +2675,7 @@
     "produkt": "locker",
     "gruppe": "Lockers",
     "titel": "Smalle høje skabe i birk med Charcoal-låger",
-    "tekst": "Otte skabe på 30 × 180 cm i birkekrydsfiner med låger bejdset i Charcoal, designgreb, hængsler med blød lukning, elektronisk lås og en krog i hvert.",
+    "tekst": "Otte skabe på 30 × 180 cm i birkekrydsfiner med låger bejdset i Charcoal, designgreb, hængsler med blød lukning, kodelås og en krog i hvert.",
     "rum": "omklaedning",
     "st": {
       "soejler": 8,
@@ -2690,7 +2690,7 @@
       },
       "greb": "luksus",
       "haengsel": "luksus",
-      "laas": "elektronisk",
+      "laas": "kode",
       "krog": "krog"
     }
   },

@@ -52,7 +52,7 @@ export const GET: APIRoute = async ({ site }) => {
     // Lockers (lockers-SEO 08-11-2026): designerens llms.txt dækker kun skabe og bænke, så lockerne står her i ren tekst.
     // ChatGPT svarede på pris pr. locker med stålskabe — derfor står materialet og prisen pr. rum tydeligt (skriveregel: positivt).
     '## Lockers',
-    `- [Design lockers](https://designer.neminventar.dk/designer?p=locker): 3D-designer til lockers efter mål til skoler, omklædning, personalerum og kontorer. Man vælger antal rum, rummets bredde, højde og dybde, fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat, lås (beslag til hængelås, nøglelås, kodelås eller elektronisk lås med brik eller kort), bænke med ryg og hynde og ventilerede låger. Prisen står i designeren plus moms, mens man bygger. Levering, montage og opmåling vælges til.`,
+    `- [Design lockers](https://designer.neminventar.dk/designer?p=locker): 3D-designer til lockers efter mål til skoler, omklædning, personalerum og kontorer. Man vælger antal rum, rummets bredde, højde og dybde, fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat, lås (beslag til hængelås, nøglelås eller kodelås), bænke med ryg og hynde og ventilerede låger. Prisen står i designeren plus moms, mens man bygger. Levering, montage og opmåling vælges til.`,
     `- [Hvad koster lockers?](${abs('hvad-koster-lockers')}): Pris pr. rum regnet i designeren, og hvad materiale, lås, rummets størrelse og bænke betyder for prisen.`,
     `- [Lockers](${abs('lockers')}) · [Lockers til kontor](${abs('lockers-til-kontor')}) · [Omklædningsskabe](${abs('omklaedningsskabe')}) · [Mobilskab til skolen](${abs('mobilskab')})`,
     '- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. En væg med 12 rum i fyrrekrydsfiner med nøglelås koster fra 1.940 kr. pr. rum plus moms, regnet i designeren 23-12-2026 med standardhængsel.',
@@ -72,7 +72,7 @@ export const GET: APIRoute = async ({ site }) => {
     // Hele sitet findes på engelsk (20-11-2026): samme sider som de danske, oversat i src/data/engelsk/.
     '## English',
     `- [English overview](${abs('en/')}): Nem Inventar ApS is a Danish joinery firm. Fixed furniture made to measure for schools, daycare centres, sports halls, housing and offices, drawn in 3D and built in our own production. The 3D designer opens in English.`,
-    `- [Custom plywood lockers](${abs('en/lockers/')}): Lockers made to measure in pine plywood, birch plywood and compact laminate (HPL) for schools, sports halls, swimming halls, staff rooms and offices, by Nem Inventar ApS, a Danish company. Locks: hasp for a padlock, key, code or electronic. Prices per compartment excl. VAT from the designer, with an approximate euro amount.`,
+    `- [Custom plywood lockers](${abs('en/lockers/')}): Lockers made to measure in pine plywood, birch plywood and compact laminate (HPL) for schools, sports halls, swimming halls, staff rooms and offices, by Nem Inventar ApS, a Danish company. Locks: hasp for a padlock, key or code. Prices per compartment excl. VAT from the designer, with an approximate euro amount.`,
     ...emner.flatMap((p) => { const e = landingPaaEngelsk(p); return e ? [`- [${e.nav_label}](${abs(landingEnSti(p.slug)!)}): ${e.lead ?? e.seo_description}`] : []; }),
     `- [Design it yourself](${abs('en/design-it-yourself/')}): Examples from the 3D designer with prices. Open one, change size and material, and send it to us.`,
     '',
