@@ -1,7 +1,7 @@
-"""Bevis for forsidens 3D med designerens indlejring (indlejr.v1.js).
+"""Bevis for forsidens 3D med designerens indlejring (indlejr.v2.js).
   python scripts/test_forside_designer.py                 (lokal dist)
   python scripts/test_forside_designer.py https://neminventar.dk/
-  … --indlejr=<sti til indlejr.v1.js>    en lokal bundle i stedet for den udgivne (ni-apps dist/offentlig/public/)
+  … --indlejr=<sti til indlejr.v2.js>    en lokal bundle i stedet for den udgivne (ni-apps dist/offentlig/public/)
   … --uden-fremvisning                   den udgivne indlejring kan ikke fremvise endnu: de tjek springes over
 Tjekker: indlejringen indlæses (lærred i #hpCanvas), læsefeltet får designerens spec, kulør og antal ændrer permalinket,
 produktskift giver en ny indlejring, "Hent IFC" har &hent=ifc — og uden WebGL bliver stillbilledet stående.
@@ -45,7 +45,7 @@ def ny_side(ctx):
     """En side, der henter den lokale indlejring (--indlejr), når den er givet. Formularen sendes aldrig."""
     s = ctx.new_page()
     if INDLEJR_FIL:
-        s.route("**/indlejr.v1.js*", lambda r: r.fulfill(path=INDLEJR_FIL, content_type="text/javascript", headers={"access-control-allow-origin": "*"}))
+        s.route("**/indlejr.v2.js*", lambda r: r.fulfill(path=INDLEJR_FIL, content_type="text/javascript", headers={"access-control-allow-origin": "*"}))
     s.route("**/contact-form", lambda r: r.abort())
     return s
 
