@@ -11,6 +11,7 @@
 import Base from '../layouts/Base.astro';
 import HeroPaths from './HeroPaths.astro';
 import ProofRow from './ProofRow.astro';
+import FilmFelt from './FilmFelt.astro';
 import InspirationMosaic from './InspirationMosaic.astro';
 import KulorBand from './KulorBand.astro';
 import ProcessSteps from './ProcessSteps.astro';
@@ -104,6 +105,9 @@ const itemList = {
 
   <!-- 2 · BEVIS: fire tal fra fire sager -->
   <ProofRow cases={cases} lang={lang} />
+
+  <!-- 2b · FILM: Slidt er ikke slut -->
+  <FilmFelt film="slidt" lang={lang} mork />
 
   <!-- 5 · PROJEKTER (her nævnes sagerne ved navn) -->
   <section class="sec projekter-udvalg" id="projekter-udvalg"><div class="wrap">

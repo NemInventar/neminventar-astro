@@ -1,0 +1,62 @@
+{
+  "slidt": {
+    "fil": "/video/slidt-er-ikke-slut",
+    "sekunder": 19,
+    "dato": "2026-12-24",
+    "sider": ["lockers", "skabe-i-krydsfiner", "krydsfiner-inventar", "krydsfiner-mdf-eller-spaanplade", "inventar-til-skoler", "inventar-til-svanemaerket-byggeri"],
+    "da": {
+      "label": "Film · 19 sekunder",
+      "titel": ["Slidt er", "ikke slut."],
+      "tekst": ["Et skab på en skole får ridser. Vores skabe i olieret krydsfiner kan slibes og olieres igen på stedet, så I beholder skabet.", "Vælg skabe, der kan friskes op, næste gang I bygger."],
+      "alt": "Film: et skab i krydsfiner får en ridse, bliver slebet og olieret og er i brug igen.",
+      "seo": "Slidt er ikke slut: skabe i krydsfiner, der kan slibes og olieres igen"
+    },
+    "en": {
+      "label": "Film · 19 seconds",
+      "titel": ["Worn isn’t", "worn out."],
+      "tekst": ["Lockers in a school get scratched. Ours are made in oiled plywood that can be sanded and oiled again on site, so you keep the locker.", "Choose lockers you can refresh the next time you build."],
+      "alt": "Film: a plywood locker gets a scratch, is sanded and oiled, and is back in use.",
+      "seo": "Worn isn’t worn out: plywood lockers you can sand and oil again"
+    }
+  },
+  "garderobe": {
+    "fil": "/video/skabe-til-garderoben",
+    "sekunder": 21,
+    "dato": "2026-12-24",
+    "sider": ["omklaedning", "garderobeskab", "omklaedningsskabe", "garderober-til-hotel-og-spa", "inventar-til-idraetshaller", "lockers-til-hotel-spa-og-fitness"],
+    "da": {
+      "label": "Film · 21 sekunder",
+      "titel": ["Fra skole til", "hotel."],
+      "tekst": ["Skabe til skolen, hallen, hotellet og kontoret, tegnet til hvert rum.", "I designeren bygger I jeres eget skab i 3D og ser prisen med det samme."],
+      "alt": "Film: skabe på en skole, i en idrætshal, på et hotel, i en garderobe og på et kontor.",
+      "seo": "Skabe til skole, hal, hotel og kontor"
+    },
+    "en": {
+      "label": "Film · 21 seconds",
+      "titel": ["From school to", "hotel."],
+      "tekst": ["Lockers and wardrobes for schools, sports halls, hotels and offices, drawn for each room.", "In the designer you build your own in 3D and see the price right away."],
+      "alt": "Film: lockers and wardrobes in a school, a sports hall, a hotel, a cloakroom and an office.",
+      "seo": "Lockers and wardrobes for schools, sports halls, hotels and offices"
+    }
+  },
+  "naesten": {
+    "fil": "/video/naesten-er-ikke-nok",
+    "sekunder": 19,
+    "dato": "2026-12-24",
+    "sider": ["vaerkstedstegninger-og-3d-model", "inventar-til-hovedentreprenoerer", "inventar-til-arkitekter", "lockers-til-kontor", "inventar-ved-renovering"],
+    "da": {
+      "label": "Film · 19 sekunder",
+      "titel": ["Næsten er", "ikke nok."],
+      "tekst": ["Et standardskab passer næsten. Vores skabe bliver tegnet efter rummets mål, og I godkender tegningen, før vi bygger."],
+      "alt": "Film: et skab, der ikke passer i nichen, og bagefter skabe, der bliver tegnet, godkendt, bygget og sat på plads.",
+      "seo": "Næsten er ikke nok: skabe tegnet til jeres væg"
+    },
+    "en": {
+      "label": "Film · 19 seconds",
+      "titel": ["Almost isn’t", "enough."],
+      "tekst": ["A standard locker almost fits. Ours are drawn from the measurements of the room, and you approve the drawing before we build."],
+      "alt": "Film: a cabinet that does not fit its recess, then lockers that are drawn, approved, built and put in place.",
+      "seo": "Almost isn’t enough: lockers drawn for your wall"
+    }
+  }
+}

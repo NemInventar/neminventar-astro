@@ -4,6 +4,8 @@
 // Indhold: v_web_landing_pages (landing_web_2026_09_24); den engelske tekst: src/data/engelsk/landing.json (lib/engelsk.ts).
 // Guides læses som artikler (ét spor, stort billede, kort fortalt, tekst); emner og målgrupper har galleri + tekst side om
 // side. De engelske guides har deres egen side (GuideI18nPage, /en/guides/).
+import FilmFelt from '../FilmFelt.astro';
+import FILM from '../../data/film.json';
 import Base from '../../layouts/Base.astro';
 import CallbackForm from '../CallbackForm.tsx';
 import ContactForm from '../ContactForm.tsx';
@@ -49,6 +51,8 @@ const cases = en ? sagerPaaEngelsk(Astro.props.cases).filter((c) => harSagEn(c.s
 const products = en ? produkterPaaEngelsk(Astro.props.products).filter((p) => harTypeEn(p.slug)) : Astro.props.products;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
+// Filmen til siden (src/data/film.json): en side står højst under én film.
+const film = (Object.keys(FILM) as (keyof typeof FILM)[]).find((k) => FILM[k].sider.includes(Astro.props.page.slug));
 // Lockerberegneren med "Få overslaget på mail" står på alle sider, hvor beregnerens rumtyper (elev, standard, høj,
 // personale) passer (12-12-2026, lead magnet-planen nr. 3). Kun dansk, indtil beregneren og overslaget er oversat.
 const LOCKERBEREGNER_SIDER = new Set([
@@ -708,6 +712,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       <DesignerEksempler ids={eks} side={sideNavn} overskrift="h3" lang={lang} sted={!!steder} />
     </div></section>
   )}
+
+  {film && <FilmFelt film={film} lang={lang} />}
 
   {(() => {
   // Skabelonen viser projekterne før teksten ("Har de gjort det før?" før "Hvad skal vi tage stilling til?").
