@@ -3,7 +3,7 @@
 import DATA from '../data/standardskabe.json';
 import { eksempelLink } from './forside';
 
-export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean };
+export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean; indeliggende?: boolean };
 export const SKABE = DATA.skabe as Skab[];
 export const TYPER = DATA.typer;
 /** Mål i ord, ens på siden og i Google-filen. */

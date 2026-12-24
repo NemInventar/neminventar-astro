@@ -16,7 +16,7 @@ const spec: [string, string][] = [
   ['Mål', `${maalTekst(s)} med ${s.baenk ? 'bænk' : 'sokkel og låge'}`],
   ['Rum', `${s.rum} rum, ${s.rum > 1 ? 'hvert ' : ''}ca. ${s.inde.b} cm bredt og ${s.inde.h} cm højt indvendigt`],
   ['Materiale', 'Fyrrekrydsfiner, 18 mm, med olie'],
-  ['Låger', s.olie],
+  ['Låger', s.indeliggende ? `Indeliggende, plan med skabets forkant. ${s.olie}` : s.olie],
   ...(s.huller ? [['Huller', `${hulTekst(s)}, 8 mm`] as [string, string]] : []),
   ...(s.baenk ? [['Bænk', 'Sæde i birk, 41 cm over gulvet, med to åbne rum til sko under hver søjle'] as [string, string]] : []),
   ['Greb', 'Fræset i lågen'],

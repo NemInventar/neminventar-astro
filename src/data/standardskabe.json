@@ -8,9 +8,19 @@
    "brug": "Ét højt rum pr. person."
   },
   {
+   "id": "garderobeskab-inde",
+   "flertal": "Garderobeskabe med indeliggende låger",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant."
+  },
+  {
    "id": "omklaedningsskab",
    "flertal": "Omklædningsskabe",
    "brug": "To rum over hinanden, så to personer deler én søjle."
+  },
+  {
+   "id": "omklaedningsskab-inde",
+   "flertal": "Omklædningsskabe med indeliggende låger",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant."
   },
   {
    "id": "sportslocker",
@@ -18,9 +28,19 @@
    "brug": "To rum over hinanden. Hullerne i lågerne giver luft til tøj og sko."
   },
   {
+   "id": "sportslocker-inde",
+   "flertal": "Sportslockers med indeliggende låger",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko."
+  },
+  {
    "id": "sportslocker-hoej",
    "flertal": "Høje sportslockers",
    "brug": "Ét højt rum pr. person. Hullerne i lågerne giver luft til tøj og sko."
+  },
+  {
+   "id": "sportslocker-hoej-inde",
+   "flertal": "Høje sportslockers med indeliggende låger",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko."
   },
   {
    "id": "sportslocker-lille",
@@ -1049,6 +1069,1038 @@
    }
   },
   {
+   "id": "garderobeskab-inde-1-rum-fyr",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-1-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Garderobeskab i træ, indeliggende låge, 1 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 7040,
+   "inkl": 8800,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-1-rum-groen",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-1-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Garderobeskab i træ, indeliggende låge, 1 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 8040,
+   "inkl": 10050,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-1-rum-blaa",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-1-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Garderobeskab i træ, indeliggende låge, 1 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 8040,
+   "inkl": 10050,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-1-rum-roedbrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-1-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Garderobeskab i træ, indeliggende låge, 1 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 8040,
+   "inkl": 10050,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-1-rum-moerkebrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-1-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Garderobeskab i træ, indeliggende låge, 1 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 8040,
+   "inkl": 10050,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-1-rum-hvid",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-1-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Garderobeskab i træ, indeliggende låge, 1 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 8040,
+   "inkl": 10050,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-2-rum-fyr",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-2-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Garderobeskab i træ, indeliggende låger, 2 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 12760,
+   "inkl": 15950,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-2-rum-groen",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-2-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 2 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 14360,
+   "inkl": 17950,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-2-rum-blaa",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-2-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Garderobeskab i træ, indeliggende låger, 2 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 14360,
+   "inkl": 17950,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-2-rum-roedbrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-2-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Garderobeskab i træ, indeliggende låger, 2 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 14360,
+   "inkl": 17950,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-2-rum-moerkebrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-2-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 2 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 14360,
+   "inkl": 17950,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-2-rum-hvid",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-2-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 2 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 14360,
+   "inkl": 17950,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-3-rum-fyr",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-3-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Garderobeskab i træ, indeliggende låger, 3 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 18420,
+   "inkl": 23025,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-3-rum-groen",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-3-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 3 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 20640,
+   "inkl": 25800,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-3-rum-blaa",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-3-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Garderobeskab i træ, indeliggende låger, 3 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 20640,
+   "inkl": 25800,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-3-rum-roedbrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-3-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Garderobeskab i træ, indeliggende låger, 3 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 20640,
+   "inkl": 25800,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-3-rum-moerkebrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-3-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 3 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 20640,
+   "inkl": 25800,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-3-rum-hvid",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-3-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 3 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 20640,
+   "inkl": 25800,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-4-rum-fyr",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-4-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Garderobeskab i træ, indeliggende låger, 4 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 24160,
+   "inkl": 30200,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-4-rum-groen",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-4-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 4 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 26960,
+   "inkl": 33700,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-4-rum-blaa",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-4-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Garderobeskab i træ, indeliggende låger, 4 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 26960,
+   "inkl": 33700,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-4-rum-roedbrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-4-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Garderobeskab i træ, indeliggende låger, 4 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 26960,
+   "inkl": 33700,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-4-rum-moerkebrun",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-4-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 4 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 26960,
+   "inkl": 33700,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "garderobeskab-inde-4-rum-hvid",
+   "type": "garderobeskab-inde",
+   "gruppe": "garderobeskab-inde-4-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Garderobeskab i træ, indeliggende låger, 4 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "indeliggende": true,
+   "ex": 26960,
+   "inkl": 33700,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
    "id": "omklaedningsskab-2-rum-fyr",
    "type": "omklaedningsskab",
    "gruppe": "omklaedningsskab-2-rum",
@@ -2020,6 +3072,1038 @@
     "raekker": 2,
     "h": 90,
     "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-2-rum-fyr",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-2-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 2 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 7280,
+   "inkl": 9100,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-2-rum-groen",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-2-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 2 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 8280,
+   "inkl": 10350,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-2-rum-blaa",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-2-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 2 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 8280,
+   "inkl": 10350,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-2-rum-roedbrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-2-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 2 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 8280,
+   "inkl": 10350,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-2-rum-moerkebrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-2-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 2 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 8280,
+   "inkl": 10350,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-2-rum-hvid",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-2-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 2 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 8280,
+   "inkl": 10350,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-4-rum-fyr",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-4-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 4 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 13360,
+   "inkl": 16700,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-4-rum-groen",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-4-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 4 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 15120,
+   "inkl": 18900,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-4-rum-blaa",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-4-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 4 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 15120,
+   "inkl": 18900,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-4-rum-roedbrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-4-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 4 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 15120,
+   "inkl": 18900,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-4-rum-moerkebrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-4-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 4 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 15120,
+   "inkl": 18900,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-4-rum-hvid",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-4-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 4 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 15120,
+   "inkl": 18900,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-6-rum-fyr",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-6-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 6 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 19440,
+   "inkl": 24300,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-6-rum-groen",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-6-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 6 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 21840,
+   "inkl": 27300,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-6-rum-blaa",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-6-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 6 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 21840,
+   "inkl": 27300,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-6-rum-roedbrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-6-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 6 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 21840,
+   "inkl": 27300,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-6-rum-moerkebrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-6-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 6 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 21840,
+   "inkl": 27300,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-6-rum-hvid",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-6-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 6 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 21840,
+   "inkl": 27300,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-8-rum-fyr",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-8-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 8 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 25440,
+   "inkl": 31800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-8-rum-groen",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-8-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 8 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 28640,
+   "inkl": 35800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-8-rum-blaa",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-8-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 8 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 28640,
+   "inkl": 35800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-8-rum-roedbrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-8-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 8 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 28640,
+   "inkl": 35800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-8-rum-moerkebrun",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-8-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 8 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 28640,
+   "inkl": 35800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "omklaedningsskab-inde-8-rum-hvid",
+   "type": "omklaedningsskab-inde",
+   "gruppe": "omklaedningsskab-inde-8-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Omklædningsskab i træ, indeliggende låger, 8 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "indeliggende": true,
+   "ex": 28640,
+   "inkl": 35800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "placering": "inde",
     "mat": "kryds",
     "front": "farve",
     "farve": {
@@ -3065,6 +5149,1086 @@
    }
   },
   {
+   "id": "sportslocker-inde-2-rum-fyr",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-2-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Sportslocker i træ, indeliggende låger, 2 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 7480,
+   "inkl": 9350,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-2-rum-groen",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-2-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Sportslocker i træ, indeliggende låger, 2 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8480,
+   "inkl": 10600,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-2-rum-blaa",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-2-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 2 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8480,
+   "inkl": 10600,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-2-rum-roedbrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-2-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 2 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8480,
+   "inkl": 10600,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-2-rum-moerkebrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-2-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Sportslocker i træ, indeliggende låger, 2 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8480,
+   "inkl": 10600,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-2-rum-hvid",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-2-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Sportslocker i træ, indeliggende låger, 2 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 1,
+   "raekker": 2,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8480,
+   "inkl": 10600,
+   "lev": 331.25,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-4-rum-fyr",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-4-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Sportslocker i træ, indeliggende låger, 4 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 13760,
+   "inkl": 17200,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-4-rum-groen",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-4-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Sportslocker i træ, indeliggende låger, 4 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 15520,
+   "inkl": 19400,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-4-rum-blaa",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-4-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 4 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 15520,
+   "inkl": 19400,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-4-rum-roedbrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-4-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 4 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 15520,
+   "inkl": 19400,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-4-rum-moerkebrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-4-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Sportslocker i træ, indeliggende låger, 4 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 15520,
+   "inkl": 19400,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-4-rum-hvid",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-4-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Sportslocker i træ, indeliggende låger, 4 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 2,
+   "raekker": 2,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 15520,
+   "inkl": 19400,
+   "lev": 427.5,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-6-rum-fyr",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-6-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Sportslocker i træ, indeliggende låger, 6 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 20040,
+   "inkl": 25050,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-6-rum-groen",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-6-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Sportslocker i træ, indeliggende låger, 6 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 22440,
+   "inkl": 28050,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-6-rum-blaa",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-6-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 6 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 22440,
+   "inkl": 28050,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-6-rum-roedbrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-6-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 6 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 22440,
+   "inkl": 28050,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-6-rum-moerkebrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-6-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Sportslocker i træ, indeliggende låger, 6 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 22440,
+   "inkl": 28050,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-6-rum-hvid",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-6-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Sportslocker i træ, indeliggende låger, 6 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 6,
+   "soejler": 3,
+   "raekker": 2,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 22440,
+   "inkl": 28050,
+   "lev": 481.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-8-rum-fyr",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-8-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Sportslocker i træ, indeliggende låger, 8 rum, fyr",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 26240,
+   "inkl": 32800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-8-rum-groen",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-8-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Sportslocker i træ, indeliggende låger, 8 rum, grøn",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 29440,
+   "inkl": 36800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-8-rum-blaa",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-8-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 8 rum, blå",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 29440,
+   "inkl": 36800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-8-rum-roedbrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-8-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Sportslocker i træ, indeliggende låger, 8 rum, rødbrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 29440,
+   "inkl": 36800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-8-rum-moerkebrun",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-8-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Sportslocker i træ, indeliggende låger, 8 rum, mørkebrun",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 29440,
+   "inkl": 36800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
+   "id": "sportslocker-inde-8-rum-hvid",
+   "type": "sportslocker-inde",
+   "gruppe": "sportslocker-inde-8-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Sportslocker i træ, indeliggende låger, 8 rum, hvid",
+   "brug": "To rum over hinanden. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 8,
+   "soejler": 4,
+   "raekker": 2,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 88
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 29440,
+   "inkl": 36800,
+   "lev": 528.75,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 2,
+    "h": 90,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "naa"
+   }
+  },
+  {
    "id": "sportslocker-hoej-1-rum-fyr",
    "type": "sportslocker-hoej",
    "gruppe": "sportslocker-hoej-1-rum",
@@ -4084,6 +7248,1086 @@
     "h": 180,
     "d": 50,
     "huller": "overalt",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-1-rum-fyr",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-1-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Høj sportslocker i træ, indeliggende låge, 1 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 7140,
+   "inkl": 8925,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-1-rum-groen",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-1-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Høj sportslocker i træ, indeliggende låge, 1 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8080,
+   "inkl": 10100,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-1-rum-blaa",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-1-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Høj sportslocker i træ, indeliggende låge, 1 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8080,
+   "inkl": 10100,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-1-rum-roedbrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-1-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Høj sportslocker i træ, indeliggende låge, 1 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8080,
+   "inkl": 10100,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-1-rum-moerkebrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-1-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Høj sportslocker i træ, indeliggende låge, 1 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8080,
+   "inkl": 10100,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-1-rum-hvid",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-1-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Høj sportslocker i træ, indeliggende låge, 1 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 1,
+   "soejler": 1,
+   "raekker": 1,
+   "maal": {
+    "b": 32,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 8080,
+   "inkl": 10100,
+   "lev": 325,
+   "st": {
+    "soejler": 1,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-2-rum-fyr",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-2-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 2 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 12880,
+   "inkl": 16100,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-2-rum-groen",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-2-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 2 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 14560,
+   "inkl": 18200,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-2-rum-blaa",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-2-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 2 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 14560,
+   "inkl": 18200,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-2-rum-roedbrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-2-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 2 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 14560,
+   "inkl": 18200,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-2-rum-moerkebrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-2-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 2 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 14560,
+   "inkl": 18200,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-2-rum-hvid",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-2-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 2 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 2,
+   "soejler": 2,
+   "raekker": 1,
+   "maal": {
+    "b": 62,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 14560,
+   "inkl": 18200,
+   "lev": 415,
+   "st": {
+    "soejler": 2,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-3-rum-fyr",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-3-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 3 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 18720,
+   "inkl": 23400,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-3-rum-groen",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-3-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 3 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 20940,
+   "inkl": 26175,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-3-rum-blaa",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-3-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 3 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 20940,
+   "inkl": 26175,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-3-rum-roedbrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-3-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 3 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 20940,
+   "inkl": 26175,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-3-rum-moerkebrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-3-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 3 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 20940,
+   "inkl": 26175,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-3-rum-hvid",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-3-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 3 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 3,
+   "soejler": 3,
+   "raekker": 1,
+   "maal": {
+    "b": 92,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 20940,
+   "inkl": 26175,
+   "lev": 471.25,
+   "st": {
+    "soejler": 3,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "cotton-white"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-4-rum-fyr",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-4-rum",
+   "farve": "Natur",
+   "olie": "Klar olie, så træet ses",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 4 rum, fyr",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 24320,
+   "inkl": 30400,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-4-rum-groen",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-4-rum",
+   "farve": "Grøn",
+   "olie": "Grøn olie (Fern)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 4 rum, grøn",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 27360,
+   "inkl": 34200,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-4-rum-blaa",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-4-rum",
+   "farve": "Blå",
+   "olie": "Blå olie",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 4 rum, blå",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 27360,
+   "inkl": 34200,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-4-rum-roedbrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-4-rum",
+   "farve": "Rødbrun",
+   "olie": "Rødbrun olie",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 4 rum, rødbrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 27360,
+   "inkl": 34200,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-4-rum-moerkebrun",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-4-rum",
+   "farve": "Mørkebrun",
+   "olie": "Mørkebrun olie (Dark Roast)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 4 rum, mørkebrun",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 27360,
+   "inkl": 34200,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "noegle",
+    "laasPlads": "midt"
+   }
+  },
+  {
+   "id": "sportslocker-hoej-inde-4-rum-hvid",
+   "type": "sportslocker-hoej-inde",
+   "gruppe": "sportslocker-hoej-inde-4-rum",
+   "farve": "Hvid",
+   "olie": "Hvid olie (Cotton White)",
+   "titel": "Høj sportslocker i træ, indeliggende låger, 4 rum, hvid",
+   "brug": "Ét højt rum pr. person. Lågen sidder inde i rammen, plan med skabets forkant. Hullerne i lågerne giver luft til tøj og sko.",
+   "rum": 4,
+   "soejler": 4,
+   "raekker": 1,
+   "maal": {
+    "b": 122,
+    "h": 193,
+    "d": 50
+   },
+   "inde": {
+    "b": 28,
+    "h": 178
+   },
+   "huller": "overalt",
+   "indeliggende": true,
+   "ex": 27360,
+   "inkl": 34200,
+   "lev": 516.25,
+   "st": {
+    "soejler": 4,
+    "b": 30,
+    "raekker": 1,
+    "h": 180,
+    "d": 50,
+    "huller": "overalt",
+    "placering": "inde",
     "mat": "kryds",
     "front": "farve",
     "farve": {
