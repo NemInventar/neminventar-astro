@@ -6,14 +6,15 @@ URL er valgfri: standard er funktionen direkte på supabase.co. Proxyen testes m
   python scripts/test_contact_form.py https://neminventar-api.pages.dev/contact-form
 
 Kalder den deployede funktion med origin https://neminventar.dk og tjekker:
-  - GET svarer version 10 (v10 ændrer kun mailen til os, som dry_run ikke sender; mail.test.ts tester den)
+  - GET svarer den version, der står i index.ts (mailen til os sendes ikke i dry_run; mail.test.ts tester den)
   - de seks svar på "Hvor fandt I os?" + tomt svar med referrer → lead_kanal efter CHECK-reglen
   - for hurtig udfyldning → mistanke, intet lead
   - honeypot (website og hp) → success uden noget
   - tre links til udbudsmateriale → ingen mistanke (v9: grænsen er 6)
   - et v5-kald uden de nye felter → kanal Ukendt, ingen mistanke (bagudkompatibelt)
 """
-import json, sys, urllib.request
+import json, re, sys, urllib.request
+from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 URL = sys.argv[1] if len(sys.argv) > 1 else "https://guhbrpektblabndqttgp.supabase.co/functions/v1/contact-form"
@@ -38,7 +39,8 @@ def tjek(navn, cond, info=""):
 
 with urllib.request.urlopen(urllib.request.Request(URL, headers={"Origin": "https://neminventar.dk", **UA}), timeout=30) as r:
     g = json.loads(r.read().decode())
-tjek("GET version 10", g.get("version") == 10, g)
+V = int(re.search(r"const VERSION = (\d+);", (Path(__file__).parents[1] / "supabase/functions/contact-form/index.ts").read_text(encoding="utf-8"))[1])
+tjek(f"GET version {V}", g.get("version") == V, g)
 
 CASES = [
     ({"kilde_svar": "Google", "referrer_host": "chatgpt.com"}, "Google"),
@@ -57,7 +59,7 @@ for extra, want in CASES:
 
 d = post({**BASE, "ms": 9000, "spor": "udbud"})
 lead = d.get("lead") or {}
-tjek("lead-række: stage/created_by/assigned_to/source", (lead.get("pipeline_stage"), lead.get("created_by"), lead.get("assigned_to"), lead.get("source_channel")) == ("lead", "claude_auto", "milot", "Hjemmeside: formular"), lead)
+tjek("lead-række: stage/created_by/assigned_to/source", (lead.get("pipeline_stage"), lead.get("created_by"), lead.get("assigned_to"), lead.get("source_channel")) == ("lead", "claude_auto", "michael", "Hjemmeside: formular"), lead)
 tjek("spor udbud følger med", d.get("spor") == "udbud" and "udbud" in lead.get("tags", []), d.get("spor"))
 
 d = post({**BASE, "ms": 800})

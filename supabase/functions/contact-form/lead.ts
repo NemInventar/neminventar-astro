@@ -101,7 +101,7 @@ export function byggLead(i: LeadInput) {
   return {
     title: `Web: ${who}`.slice(0, 120),
     pipeline_stage: 'lead',
-    assigned_to: 'milot',
+    assigned_to: 'michael',
     created_by: 'claude_auto',
     source_channel: 'Hjemmeside: formular',
     lead_kanal: i.kanal,
