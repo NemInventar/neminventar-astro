@@ -26,7 +26,8 @@ export const MAT_VALG: { v: Mat; t: string }[] = [
 ];
 export const LAAS_VALG: { v: Laas; t: string }[] = [
   { v: 'haengelaas', t: 'Hængelås (egen lås)' }, { v: 'noegle', t: 'Nøglelås' },
-  { v: 'kode', t: 'Kodelås' }, { v: 'elektronisk', t: 'Elektronisk lås' },
+  { v: 'kode', t: 'Kodelås' },
+  // Elektronisk lås er skjult (Joachim 24-12-2026), også i designeren: prisen regner med 200 kr. i indkøb, billigste fundne koster 844
 ];
 
 export const STANDARD: Valg = { brugere: 24, rum: 'standard', mat: 'kryds', laas: 'noegle' };
