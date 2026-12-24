@@ -1,0 +1,44 @@
+{
+  "da": {
+    "da_slug": "forespoergsel-paa-fast-inventar",
+    "guide": "neminventar.dk/forespoergsel-paa-fast-inventar/",
+    "fil": "tjekliste-pris-paa-fast-inventar.pdf",
+    "titel": "6 ting, der skal med, når I beder om pris på fast inventar",
+    "maerke": "Tjekliste",
+    "intro": "Det, der mangler, må vi antage, og hver antagelse står som et forbehold i tilbuddet. Jo færre forbehold, jo lettere er tilbuddet at sammenligne med de andre, I får.",
+    "projekt": "Projekt", "dato": "Dato",
+    "brugT": "Det bruger vi det til", "manglerT": "Hvis det mangler",
+    "punkter": [
+      { "t": "Tegninger med plan, opstalter og snit", "husk": "Gerne med positionsnumre, der passer til tilbudslisten.", "brug": "Mål og antal", "mangler": "Vi kan give et overslag, men ikke en pris pr. position" },
+      { "t": "Hele snedkerbeskrivelsen", "husk": "Også de generelle afsnit og byggesagsbeskrivelsen.", "brug": "Materialer og overflader, produkt for produkt", "mangler": "Vi regner med olieret krydsfiner og skriver det i tilbuddet" },
+      { "t": "Tilbudslisten", "husk": "Er der en spørgefrist i udbuddet, så få uklarheder afklaret dér.", "brug": "Pris pr. position, som listen står", "mangler": "Vi tæller op fra tegningerne og skriver mængderne i tilbuddet" },
+      { "t": "Krav om Svanemærket, FSC eller PEFC", "husk": "Skriv kravet i forespørgslen, så det er kendt, før pladerne bliver bestilt.", "brug": "Valg af plader og dokumentation", "mangler": "Pladerne kan være købt, før kravet bliver kendt" },
+      { "t": "Tidsplan med montagedato", "husk": "Også selv om datoen kan flytte sig. Skriv eventuelle etaper med.", "brug": "Planlægning af produktion og etaper", "mangler": "Produktionen kan ikke planlægges endnu" },
+      { "t": "Adgangsforhold på pladsen", "husk": "Er der elevator? Hvor tæt kan en lastbil komme på? Er der rum i brug, mens vi monterer?", "brug": "Levering og montage", "mangler": "Montagen kan tage længere tid end regnet" }
+    ],
+    "sendH": "Send det, I har, til",
+    "sendP": "PDF er nok som filformat. Vi svarer inden for én arbejdsdag.",
+    "laes": "Læs hele guiden på"
+  },
+  "en": {
+    "da_slug": "forespoergsel-paa-fast-inventar",
+    "guide": "neminventar.dk/en/guides/joinery-quote/",
+    "fil": "checklist-price-on-built-in-joinery.pdf",
+    "titel": "6 things to send when you ask for a price on built-in joinery",
+    "maerke": "Checklist",
+    "intro": "Whatever is missing, we have to assume, and each assumption appears as a reservation in our offer. The fewer reservations, the easier the offer is to compare with the others you receive.",
+    "projekt": "Project", "dato": "Date",
+    "brugT": "What we use it for", "manglerT": "If it is missing",
+    "punkter": [
+      { "t": "Drawings with plans, elevations and sections", "husk": "Ideally with item numbers that match the bill of quantities.", "brug": "Dimensions and quantities", "mangler": "We can give an estimate, but not a price per item" },
+      { "t": "The full joinery specification", "husk": "Including the general sections and the general building specification.", "brug": "Materials and finishes, product by product", "mangler": "We assume oiled plywood and state it in the offer" },
+      { "t": "The bill of quantities", "husk": "If the tender has a deadline for questions, clarify uncertainties there.", "brug": "Price per item, as the list stands", "mangler": "We count from the drawings and state the quantities in the offer" },
+      { "t": "Requirements for Nordic Swan Ecolabel, FSC or PEFC", "husk": "Say so in the enquiry, so the requirement is known before the boards are ordered.", "brug": "Choice of boards and documentation", "mangler": "The boards may be bought before the requirement is known" },
+      { "t": "Schedule with installation date", "husk": "Even if the date may move. Include any stages.", "brug": "Planning of production and stages", "mangler": "Production cannot be planned yet" },
+      { "t": "Site access conditions", "husk": "Is there a lift? How close can a lorry get? Are there rooms in use while we install?", "brug": "Delivery and installation", "mangler": "Installation can take longer than calculated" }
+    ],
+    "sendH": "Send what you have to",
+    "sendP": "PDF is enough as the file format. We reply within one working day.",
+    "laes": "Read the full guide at"
+  }
+}

@@ -114,3 +114,9 @@ test('v16 levetid: kun kendte værdier, og den står efter budgettet', () => {
   const r = byggLead({ ...base, kval: { rolle: 'bygherre', budget: 'under_100', levetid: 'over_20' } });
   assert.match(r.description, /Kvalificering: Bygherre · budget under 100\.000 kr\. · skal holde over 20 år/);
 });
+
+test('v19 tjekliste: leadet beder ingen om at svare, alle andre spor er uændrede', () => {
+  const base = { name: 'Asmus', company: '', email: 'a@jvst.dk', phone: '', message: 'Tjekliste på mail (dansk)', side: '/', kanal: 'Google', landingsside: '/', referrer_host: '', filer: 0 };
+  assert.equal(byggLead({ ...base, spor: 'tjekliste' }).next_step, 'Tjeklisten sendes automatisk. Vent på svar fra dem');
+  assert.equal(byggLead({ ...base, spor: 'beregner' }).next_step, 'Svar inden for én arbejdsdag');
+});

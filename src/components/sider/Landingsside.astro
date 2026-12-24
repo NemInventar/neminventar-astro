@@ -17,6 +17,7 @@ import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
 import Standardskabe from '../Standardskabe.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
+import Tjekliste from '../Tjekliste.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
 import { annonceFra, eksempelPrisTekst, fraEksempel as fraUdgave } from '../../lib/eksempelpris';
@@ -454,6 +455,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   <tbody>{t.rk.map((r) => <tr>{r.map((c, j) => <td class={t.tal[j] ? 'n' : undefined}>{segs(c).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
                 </table></div>
               ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>}
+              {t && daPage.slug === 'forespoergsel-paa-fast-inventar' && <Tjekliste lang={lang} />}
               {figs && figGrupper(figs).map((g) => (
                 // Billederne i teksten ved det afsnit, de viser (lib/guide-billeder.ts), med billedteksten under billedet.
                 <div class={g.cls}>
@@ -694,6 +696,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       </div>
     </div></section>
   )}
+
+  {daPage.slug === 'inventar-til-hovedentreprenoerer' && <section class="tj-sek"><div class="wrap"><Tjekliste lang={lang} /></div></section>}
 
   {eks.length > 0 && !skabelon && (
     <section class="sec" id="designer"><div class="wrap">

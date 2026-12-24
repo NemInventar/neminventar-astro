@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   bygMail, designerSpec, emnelinje, historikAf, normPhone, resumeAf, specFraKonfiguration, specLinjer, tilstandAf,
-  variantInfo, vedrAf, type MailInput,
+  tjeklisteMail, variantInfo, vedrAf, TJEKLISTE, type MailInput,
 } from './mail.ts';
 
 const BAENK = '(ingen besked)\n\nBygget i designeren (Bænk):\n1. Bænk 70 × 42 × 50 cm — Mål (b × h × d): 70 × 42 × 50 cm · Sædehøjde: 42 cm, 48 cm med hynde · Materiale: Massiv eg, klar olie · Opbygning: Top og bund går hen over siderne, så sædet hviler direkte på dem · skufferne fingertappede i massivt træ, plant i rammen · Under sædet: 1 skuffe side om side under sædet · Greb: Uden greb — skufferne åbner, når du trykker · Plade: Massiv eg, stavlimet 20 mm\n\nLevering: Flatpack · Til kantsten\nPris i designeren: pris følger';
@@ -234,4 +234,22 @@ test('designerens tilstand fra et link og telefonnumre', () => {
 
 test('egne tekster i resuméet har ingen tankestreger', () => {
   for (const m of [BAENK, BAENK_PRIS, SKABE]) assert.doesNotMatch(resumeAf(basis({ spor: 'designer', message: m })), / — /);
+});
+
+test('v19: tjeklisten til afsenderen har linket på sproget, og navnet kan ikke bære HTML', () => {
+  const da = tjeklisteMail('Mette Hansen', 'da');
+  assert.equal(da.subject, 'Tjeklisten fra Nem Inventar');
+  assert.match(da.html, /<p>Hej Mette,<\/p>/);
+  assert.ok(da.html.includes(`<a href="${TJEKLISTE.da.url}">${TJEKLISTE.da.titel} (PDF)</a>`));
+  const en = tjeklisteMail('<b>Eve</b>', 'en');
+  assert.match(en.html, /<p>Hi &lt;b&gt;Eve&lt;\/b&gt;,<\/p>/);
+  assert.ok(en.html.includes(TJEKLISTE.en.url) && !en.html.includes(TJEKLISTE.da.url));
+});
+
+test('v19: mailen til os siger, at tjeklisten sendes automatisk, og nævner ingen opgave på huskelisten', () => {
+  const m = bygMail(basis({ spor: 'tjekliste', message: 'Tjekliste på mail (dansk)', leadId: '12345678-aaaa' }));
+  assert.match(m.html, /bad om tjeklisten på mail\. Den sendes automatisk\./);
+  assert.doesNotMatch(m.html, /huskeliste/);
+  assert.match(bygMail(basis({ leadId: '12345678-aaaa' })).html, /på Michaels huskeliste/);
+  assert.doesNotMatch(bygMail(basis({ spor: 'tjekliste', leadId: null })).html, /sendes automatisk/);
 });

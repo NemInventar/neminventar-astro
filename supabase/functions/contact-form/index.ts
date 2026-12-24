@@ -64,17 +64,22 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //     overslaget og linket i stedet for "Vi har fået din henvendelse", og svaret har `moede` som altid. Ellers uændret.
 //   v18: Michael har henvendelserne (CALLBACK_OWNER). De ligger fælles: mailen går til TO, og /henvendelser/ viser alle sager
 //     med den ansvarlige. Tager en anden sagen der, flytter fn_henvendelse_tag både leadet og opgaven.
+//   v19 (24-12-2026): spor 'tjekliste' = "Få tjeklisten på mail" (src/components/TjeklistePaaMail.tsx). Bliver det et lead, får
+//     afsenderen linket til tjeklisten på dansk eller engelsk (body.sprog; tjeklisteMail i mail.ts) i stedet for kvitteringen, og
+//     svaret har `tjekliste_sendt: true`, når mailen er afsendt, så siden ikke skriver "sendt" uden grund. Leadet får ingen
+//     opgave på huskelisten: der er intet at svare på, og formularen lover, at adressen kun bruges til tjeklisten og til at
+//     svare. Alle andre spor er uændrede.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
 // Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + vedhaeft.ts).
 // Denne fil er kilden.
 import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, rensKvalifikation, vindueTiming } from "./lead.ts";
-import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
+import { bygMail, historikAf, normPhone, tjeklisteMail, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
 
-const VERSION = 18;
-const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
+const VERSION = 19;
+const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner", "tjekliste"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
 // v13: i gruppechatten med begge (kanal_noegle i teams_conversations); NOTIFY er kun reserven, hvis chatten fejler.
@@ -82,7 +87,7 @@ const TEAMS_CHAT = "henvendelser";
 const NOTIFY = ["js@neminventar.dk", "michael@neminventar.dk", "kontakt@neminventar.dk"];
 const HENVENDELSE_URL = "https://ni-apps.pages.dev/henvendelser/";
 const TEAMS_TABLE = "henvendelse_teams_2026_11_24";
-const SPOR_NAVN: Record<string, string> = { besked: "Formularen", skitse: "Skitse", udbud: "Udbud", designer: "Designeren", variant: "Variant", beregner: "Beregneren" };
+const SPOR_NAVN: Record<string, string> = { besked: "Formularen", skitse: "Skitse", udbud: "Udbud", designer: "Designeren", variant: "Variant", beregner: "Beregneren", tjekliste: "Tjeklisten" };
 const NAVN: Record<string, string> = { "js@neminventar.dk": "Joachim", "kontakt@neminventar.dk": "Milot", "michael@neminventar.dk": "Michael" };
 
 const TENANT_ID = Deno.env.get("MS_GRAPH_TENANT_ID") || "";
@@ -591,7 +596,8 @@ Deno.serve(async (req: Request) => {
           const { data: d, error: lerr } = await sb.from("crm_deals_2026_04_12").insert(leadRow).select("id").single();
           if (lerr || !d) throw lerr ?? new Error("intet id");
           leadId = d.id;
-          const { error: terr } = await sb.from("team_memory_2026_05_28").insert({
+          // v19: tjeklisten er sendt automatisk, så der er ingen opgave
+          const { error: terr } = spor === "tjekliste" ? { error: null } : await sb.from("team_memory_2026_05_28").insert({
             author: "hjemmeside",
             audience: CALLBACK_OWNER,
             topic: `Svar web-henvendelse: ${company && company !== "Privatkunde" ? company : name}`,
@@ -672,7 +678,7 @@ Deno.serve(async (req: Request) => {
     (spor !== "besked" ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Spor</td><td>${esc(spor)}</td></tr>` : "") +
     (permalink ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Konfiguration</td><td><a href="${esc(permalink)}">Åbn i designeren</a></td></tr>` : "") +
     (kvalLinje ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Kvalificering</td><td><strong>${esc(kvalLinje)}</strong></td></tr>` : "") +
-    `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Lead i CRM</td><td>${leadId ? esc(String(leadId).slice(0, 8)) + (leadNote ? ` (${esc(leadNote)})` : "") + " · på Michaels huskeliste" : esc(leadNote || "—")}</td></tr>` +
+    `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Lead i CRM</td><td>${leadId ? esc(String(leadId).slice(0, 8)) + (leadNote ? ` (${esc(leadNote)})` : "") + (spor === "tjekliste" ? "" : " · på Michaels huskeliste") : esc(leadNote || "—")}</td></tr>` +
     `</table>` +
     `<p style="margin:16px 0 6px;color:#6b6253">Besked</p>` +
     `<div style="white-space:pre-wrap;border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${esc(message)}</div>` +
@@ -685,6 +691,7 @@ Deno.serve(async (req: Request) => {
   // v10: mailen, der forklarer henvendelsen (mail.ts). Data hentes samtidig med en frist hver; det, der fejler, udelades.
   // Fejler selve opbygningen, sendes v9-mailen. Leadet og rækken i web_henvendelser er gemt før dette.
   let subject = subjectV9, html = htmlV9;
+  let tjeklisteSendt = false; // v19
   try {
     const erVariant = spor === "variant" && konfiguration?.type === "variant";
     const [vj, ud, hist] = await Promise.allSettled([
@@ -723,7 +730,15 @@ Deno.serve(async (req: Request) => {
     if (rowId) await admin().from(TABLE).update({ mail_sent: true }).eq("id", rowId);
     // v11: kopi til afsenderen — kun når henvendelsen er blevet et lead (ikke mistænkelig, under loftet på 20 i timen), så
     // formularen ikke kan bruges til at sende mail til fremmede. Best effort: fejler kopien, er vores mail og leadet sendt.
-    if (leadId) {
+    if (leadId && spor === "tjekliste") {
+      try {
+        const t = tjeklisteMail(name, body?.sprog === "en" ? "en" : "da");
+        await sendMail([email], t.subject, t.html, FROM);
+        tjeklisteSendt = true;
+      } catch (e) {
+        console.error("contact-form: tjeklisten til afsender fejlede", e);
+      }
+    } else if (leadId) {
       try {
         // v17: et overslag fra en beregner er det, de bad om. Det er selve leverancen, ikke en kvittering.
         const erOverslag = spor === "beregner";
@@ -752,7 +767,7 @@ Deno.serve(async (req: Request) => {
         console.error("contact-form: kopi til afsender fejlede", e);
       }
     }
-    return new Response(JSON.stringify({ success: true, files: files.length, ...(rowId && moedeToken ? { moede: moedeToken } : {}) }), { headers: json });
+    return new Response(JSON.stringify({ success: true, files: files.length, ...(rowId && moedeToken ? { moede: moedeToken } : {}), ...(tjeklisteSendt ? { tjekliste_sendt: true } : {}) }), { headers: json });
   } catch (e) {
     console.error("contact-form error:", e);
     return new Response(JSON.stringify({ error: "Kunne ikke sende beskeden." }), { status: 500, headers: json });
