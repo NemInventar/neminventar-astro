@@ -206,7 +206,9 @@ const egne: Billede[] = egneAlle.filter((im) => !forrestSrc.has(im.src));
 // Skabelonen: sidens egne billeder først, så de simple skabe i naturtræ står øverst (Joachim 16-12-2026: "så folk ikke tror
 // vi kun laver de der unikke farverige"); rækkefølgen i landing_web.images går fra det enkle til det farverige. Annoncens
 // billeder kommer bagefter, og kommer man fra en annonce, skifter scriptet nederst hovedbilledet til annoncens.
-const images: Billede[] = skabelon ? [...egne, ...forrestRen] : [...forrestRen, ...egne];
+// Siden om garderobeskabe uden skabelonen (24-12-2026): omklædninger og personalerum først, ikke annoncens skabe i private hjem.
+const egneFoerst = skabelon || daPage.slug === 'garderobeskab';
+const images: Billede[] = egneFoerst ? [...egne, ...forrestRen] : [...forrestRen, ...egne];
 // Brødteksten deles ved mellemoverskrifterne: indledningen står åben, hvert afsnit foldes ud ved klik (teksten står stadig i HTML'en).
 const blokke: { h: string | null; afsnit: string[] }[] = [{ h: null, afsnit: [] }];
 for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
@@ -235,7 +237,7 @@ const medPris = (im: (typeof images)[number]) => {
 // Skabelonen: de første egne billeder (også fotos fra leverancerne) og til sidst op til to af annoncens billeder.
 const nForrest = Math.min(2, forrestRen.length);
 const raekke = !hero || rolig ? []
-  : skabelon ? [...egne.slice(0, 6 - nForrest), ...forrestRen.slice(0, nForrest)]
+  : egneFoerst ? [...egne.slice(0, 6 - nForrest), ...forrestRen.slice(0, nForrest)]
   : [hero, ...andre.filter(medPris), ...andre.filter((im) => !medPris(im))].slice(0, 6);
 const isSegment = page.kind === 'segment';
 // Bevar rækkefølgen fra tabellen — den er redaktionel.
@@ -335,7 +337,7 @@ const fraEksempel = (e: (typeof EKS)[number]): Kort => {
 const ikkeFoto = images.filter((im) => im.kind !== 'foto' && !(eksAf(im) && eks.includes(eksAf(im)!.id)));
 const annonce = (im: Billede) => !!(im.pris && im.href);
 // Skabelonen: "Fra det enkle til det farverige" i sidens egen rækkefølge, så designer-eksemplerne og annoncens billeder.
-const baand: Kort[] = isGuide || rolig ? [] : skabelon ? [
+const baand: Kort[] = isGuide || rolig ? [] : egneFoerst ? [
   ...ikkeFoto.filter((im) => !annonce(im)).map(fraBillede),
   ...eksIBaand.map(fraEksempel),
   ...ikkeFoto.filter(annonce).map(fraBillede),
@@ -512,7 +514,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
                   data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined}
                   data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
-                  data-soejle={im.pris && im.href ? soejleAf(im.pris, im.href, false) : soejleAf(ex?.pris, ex?.href, false)} data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={skabelon && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
+                  data-soejle={im.pris && im.href ? soejleAf(im.pris, im.href, false) : soejleAf(ex?.pris, ex?.href, false)} data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={egneFoerst && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
                   <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
