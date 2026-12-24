@@ -1,7 +1,8 @@
 // node --test src/lib/kilde.test.ts  (Node 24: TypeScript køres direkte)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { foersteBesoeg, mailtoMedEmne, medKilde, medKildeTilSide, sideMedKilde, KILDE_SVAR } from './kilde.ts';
+import { readFileSync } from 'node:fs';
+import { foersteBesoeg, mailtoMedEmne, medKilde, medKildeTilSide, sideMedKilde, valgMedKilde, KILDE_SVAR } from './kilde.ts';
 
 function lager() {
   const m = new Map<string, string>();
@@ -21,6 +22,18 @@ test('intern referrer giver tom kilde', () => {
   const a = foersteBesoeg({ referrer: 'https://neminventar.dk/lockers/', href: 'https://neminventar.dk/kontakt/', host: 'neminventar.dk' }, lager());
   assert.equal(a.referrer_host, '');
   assert.equal(a.landingsside, '/kontakt/');
+});
+
+test('lockerberegneren beholder annoncens parametre, når den skriver valgene i adressen', () => {
+  const foer = '?utm_source=google&utm_medium=cpc&utm_campaign=lockers%20%C3%A6&gclid=EAIaIQ&brugere=12&ref=x';
+  const efter = valgMedKilde('brugere=24&rum=elev', foer);
+  assert.equal(efter, 'brugere=24&rum=elev&utm_source=google&utm_medium=cpc&utm_campaign=lockers+%C3%A6&gclid=EAIaIQ');
+  assert.equal(valgMedKilde('brugere=30&rum=elev', `?${efter}`), efter.replace('24', '30'), 'uændret, også når valget skiftes flere gange');
+  assert.equal(valgMedKilde('brugere=24', ''), 'brugere=24');
+  const kilde = readFileSync(new URL('../components/Lockerberegner.astro', import.meta.url), 'utf8');
+  assert.match(kilde, /knap\.href = medKilde\(link, location\.search\)/);
+  assert.match(kilde, /valgMedKilde\(skrivValg\(valg\), location\.search\)/);
+  assert.match(kilde, /meld\(\{ tekst: overslagTekst\(valg as Valg, r\), link \}\)/, 'linket i mailen er uden klik-id');
 });
 
 test('virker uden storage (privat vindue)', () => {

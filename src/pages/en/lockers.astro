@@ -10,6 +10,7 @@
 // Sagsnavne højst 3 gange i den synlige tekst (scripts/lint-web-copy.py --dist): billedtekster bærer ikke sagsnavnet.
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import MobilKnap from '../../components/MobilKnap.astro';
 import AiMaerke from '../../components/AiMaerke.astro';
 import { cdn } from '../../lib/img';
 import { morkhoj } from '../../lib/catalog';
@@ -200,6 +201,7 @@ const jsonLd = [
     <div class="hero2-cta">
       <a href={contact} class="btn btn-primary">Send drawings or quantities <span class="arr">→</span></a>
       <a href={designer} class="btn btn-ghost" title="The designer shows the price for delivery in Denmark.">Build your lockers in 3D</a>
+      <p class="lk-svar">We reply within one working day. Delivery is typically 8–12 weeks from order.</p>
     </div>
     <div class="duo" aria-label="Photos from our deliveries">
       <div class="slot a">
@@ -347,8 +349,11 @@ const jsonLd = [
   </div></section>
 
   <ContactCta lang="en" subject="Lockers" />
+  <MobilKnap href={contact} tekst="Send drawings or quantities" gem=".hero2-cta, .guide-cta, #contact, footer" />
 
   <style>
+    .lk-svar{flex-basis:100%;margin:0;font-size:14.5px;color:var(--muted);text-align:right}
+    @media(max-width:1020px){.lk-svar{text-align:left}}
     .lk-photos{grid-template-columns:repeat(4,1fr)}
     @media(max-width:1020px){.lk-photos{grid-template-columns:1fr 1fr}}
     .lp-tabel a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
