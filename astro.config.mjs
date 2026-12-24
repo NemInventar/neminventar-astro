@@ -5,18 +5,24 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import lokaleBilleder from './src/integrations/lokale-billeder.mjs';
+import standardskabe from './src/data/standardskabe.json' with { type: 'json' };
 import skraastreg from './src/integrations/skraastreg.mjs';
+
+// Standardskabenes farvesider har canonical på skabet i klar olie (src/pages/standardskabe/[id].astro), så de står ikke i sitemappet.
+const SITE = process.env.SITE_URL || 'https://neminventar.dk';
+const FARVESIDER = new Set(standardskabe.skabe.filter((s) => s.farve !== 'Natur')
+  .map((s) => new URL(`${process.env.BASE_PATH || '/'}standardskabe/${s.id}/`, SITE).href));
 
 // site + base sættes via env i CI (GitHub Pages projekt-side vs. custom domain).
 // Lokalt: base '/', site neminventar.dk.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://neminventar.dk',
+  site: SITE,
   base: process.env.BASE_PATH || '/',
 
   // lokaleBilleder: Supabase-billederne hentes ned i dist/_b efter build, så alt kundevendt kommer fra neminventar.dk
   // (firmafiltre vurderer hvert domæne for sig). Se src/integrations/lokale-billeder.mjs.
   // skraastreg: interne links får afsluttende skråstreg, så GitHub Pages ikke skal omdirigere (Search Console 08-10-2026).
-  integrations: [react(), sitemap(), lokaleBilleder(), skraastreg()],
+  integrations: [react(), sitemap({ filter: (side) => !FARVESIDER.has(side) }), lokaleBilleder(), skraastreg()],
 
   // Typer, der er taget af sitet (Joachim 06-10-2026: ikke noget vi laver), peger videre til det nærmeste.
   redirects: {

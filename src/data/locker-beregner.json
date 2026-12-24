@@ -1,8 +1,8 @@
 {
- "regnet": "2026-12-18T07:20:34+00:00",
+ "regnet": "2026-12-23T16:16:18+00:00",
  "gitter": "2026-12-17T22:29:53+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
- "note": "pris pr. rum i en væg på 6 søjler (personale 4), hængsel institution · privat, inkl./ekskl. moms, ekskl. levering (scripts/locker_beregner_priser.py)",
+ "note": "pris pr. rum i en væg på 6 søjler (personale 4), standardhængsel og fræset greb · privat, inkl./ekskl. moms, ekskl. levering (scripts/designer_priser.mjs)",
  "rum": {
   "elev": {
    "b": 30,
@@ -97,244 +97,196 @@
  },
  "priser": {
   "elev/kryds/haengelaas": {
-   "inkl": 2500,
-   "ex": 2000,
-   "rum": 18
+   "inkl": 2050,
+   "ex": 1640
   },
   "elev/kryds/noegle": {
-   "inkl": 2500,
-   "ex": 2000,
-   "rum": 18
+   "inkl": 2050,
+   "ex": 1640
   },
   "elev/kryds/kode": {
-   "inkl": 2925,
-   "ex": 2340,
-   "rum": 18
+   "inkl": 2500,
+   "ex": 2000
   },
   "elev/kryds/elektronisk": {
-   "inkl": 3625,
-   "ex": 2900,
-   "rum": 18
+   "inkl": 2500,
+   "ex": 2000
   },
   "elev/birk/haengelaas": {
-   "inkl": 2750,
-   "ex": 2200,
-   "rum": 18
+   "inkl": 2300,
+   "ex": 1840
   },
   "elev/birk/noegle": {
-   "inkl": 2750,
-   "ex": 2200,
-   "rum": 18
+   "inkl": 2300,
+   "ex": 1840
   },
   "elev/birk/kode": {
-   "inkl": 3175,
-   "ex": 2540,
-   "rum": 18
+   "inkl": 2750,
+   "ex": 2200
   },
   "elev/birk/elektronisk": {
-   "inkl": 3875,
-   "ex": 3100,
-   "rum": 18
+   "inkl": 2750,
+   "ex": 2200
   },
   "elev/kompakt/haengelaas": {
-   "inkl": 2750,
-   "ex": 2200,
-   "rum": 18
+   "inkl": 2550,
+   "ex": 2040
   },
   "elev/kompakt/noegle": {
-   "inkl": 2750,
-   "ex": 2200,
-   "rum": 18
+   "inkl": 2550,
+   "ex": 2040
   },
   "elev/kompakt/kode": {
-   "inkl": 3250,
-   "ex": 2600,
-   "rum": 18
+   "inkl": 2925,
+   "ex": 2340
   },
   "elev/kompakt/elektronisk": {
-   "inkl": 3875,
-   "ex": 3100,
-   "rum": 18
+   "inkl": 2925,
+   "ex": 2340
   },
   "standard/kryds/haengelaas": {
-   "inkl": 2875,
-   "ex": 2300,
-   "rum": 12
+   "inkl": 2425,
+   "ex": 1940
   },
   "standard/kryds/noegle": {
-   "inkl": 2875,
-   "ex": 2300,
-   "rum": 12
+   "inkl": 2425,
+   "ex": 1940
   },
   "standard/kryds/kode": {
-   "inkl": 3300,
-   "ex": 2640,
-   "rum": 12
+   "inkl": 2875,
+   "ex": 2300
   },
   "standard/kryds/elektronisk": {
-   "inkl": 4000,
-   "ex": 3200,
-   "rum": 12
+   "inkl": 2875,
+   "ex": 2300
   },
   "standard/birk/haengelaas": {
-   "inkl": 3250,
-   "ex": 2600,
-   "rum": 12
+   "inkl": 2800,
+   "ex": 2240
   },
   "standard/birk/noegle": {
-   "inkl": 3175,
-   "ex": 2540,
-   "rum": 12
+   "inkl": 2800,
+   "ex": 2240
   },
   "standard/birk/kode": {
-   "inkl": 3625,
-   "ex": 2900,
-   "rum": 12
+   "inkl": 3175,
+   "ex": 2540
   },
   "standard/birk/elektronisk": {
-   "inkl": 4375,
-   "ex": 3500,
-   "rum": 12
+   "inkl": 3175,
+   "ex": 2540
   },
   "standard/kompakt/haengelaas": {
-   "inkl": 3300,
-   "ex": 2640,
-   "rum": 12
+   "inkl": 3125,
+   "ex": 2500
   },
   "standard/kompakt/noegle": {
-   "inkl": 3300,
-   "ex": 2640,
-   "rum": 12
+   "inkl": 3125,
+   "ex": 2500
   },
   "standard/kompakt/kode": {
-   "inkl": 3800,
-   "ex": 3040,
-   "rum": 12
+   "inkl": 3500,
+   "ex": 2800
   },
   "standard/kompakt/elektronisk": {
-   "inkl": 4425,
-   "ex": 3540,
-   "rum": 12
+   "inkl": 3500,
+   "ex": 2800
   },
   "hoej/kryds/haengelaas": {
-   "inkl": 4050,
-   "ex": 3240,
-   "rum": 12
+   "inkl": 3600,
+   "ex": 2880
   },
   "hoej/kryds/noegle": {
-   "inkl": 3975,
-   "ex": 3180,
-   "rum": 12
+   "inkl": 3550,
+   "ex": 2840
   },
   "hoej/kryds/kode": {
-   "inkl": 4425,
-   "ex": 3540,
-   "rum": 12
+   "inkl": 3975,
+   "ex": 3180
   },
   "hoej/kryds/elektronisk": {
-   "inkl": 5100,
-   "ex": 4080,
-   "rum": 12
+   "inkl": 3975,
+   "ex": 3180
   },
   "hoej/birk/haengelaas": {
-   "inkl": 4550,
-   "ex": 3640,
-   "rum": 12
+   "inkl": 4100,
+   "ex": 3280
   },
   "hoej/birk/noegle": {
-   "inkl": 4550,
-   "ex": 3640,
-   "rum": 12
+   "inkl": 4100,
+   "ex": 3280
   },
   "hoej/birk/kode": {
-   "inkl": 4975,
-   "ex": 3980,
-   "rum": 12
+   "inkl": 4550,
+   "ex": 3640
   },
   "hoej/birk/elektronisk": {
-   "inkl": 5675,
-   "ex": 4540,
-   "rum": 12
+   "inkl": 4550,
+   "ex": 3640
   },
   "hoej/kompakt/haengelaas": {
-   "inkl": 4975,
-   "ex": 3980,
-   "rum": 12
+   "inkl": 4800,
+   "ex": 3840
   },
   "hoej/kompakt/noegle": {
-   "inkl": 4975,
-   "ex": 3980,
-   "rum": 12
+   "inkl": 4800,
+   "ex": 3840
   },
   "hoej/kompakt/kode": {
-   "inkl": 5475,
-   "ex": 4380,
-   "rum": 12
+   "inkl": 5175,
+   "ex": 4140
   },
   "hoej/kompakt/elektronisk": {
-   "inkl": 6100,
-   "ex": 4880,
-   "rum": 12
+   "inkl": 5175,
+   "ex": 4140
   },
   "personale/kryds/haengelaas": {
-   "inkl": 4725,
-   "ex": 3780,
-   "rum": 8
+   "inkl": 4275,
+   "ex": 3420
   },
   "personale/kryds/noegle": {
-   "inkl": 4725,
-   "ex": 3780,
-   "rum": 8
+   "inkl": 4275,
+   "ex": 3420
   },
   "personale/kryds/kode": {
-   "inkl": 5150,
-   "ex": 4120,
-   "rum": 8
+   "inkl": 4650,
+   "ex": 3720
   },
   "personale/kryds/elektronisk": {
-   "inkl": 5850,
-   "ex": 4680,
-   "rum": 8
+   "inkl": 4650,
+   "ex": 3720
   },
   "personale/birk/haengelaas": {
-   "inkl": 5400,
-   "ex": 4320,
-   "rum": 8
+   "inkl": 4975,
+   "ex": 3980
   },
   "personale/birk/noegle": {
-   "inkl": 5350,
-   "ex": 4280,
-   "rum": 8
+   "inkl": 4900,
+   "ex": 3920
   },
   "personale/birk/kode": {
-   "inkl": 5775,
-   "ex": 4620,
-   "rum": 8
+   "inkl": 5350,
+   "ex": 4280
   },
   "personale/birk/elektronisk": {
-   "inkl": 6475,
-   "ex": 5180,
-   "rum": 8
+   "inkl": 5350,
+   "ex": 4280
   },
   "personale/kompakt/haengelaas": {
-   "inkl": 6025,
-   "ex": 4820,
-   "rum": 8
+   "inkl": 5850,
+   "ex": 4680
   },
   "personale/kompakt/noegle": {
-   "inkl": 6025,
-   "ex": 4820,
-   "rum": 8
+   "inkl": 5850,
+   "ex": 4680
   },
   "personale/kompakt/kode": {
-   "inkl": 6525,
-   "ex": 5220,
-   "rum": 8
+   "inkl": 6225,
+   "ex": 4980
   },
   "personale/kompakt/elektronisk": {
-   "inkl": 7150,
-   "ex": 5720,
-   "rum": 8
+   "inkl": 6225,
+   "ex": 4980
   }
  }
 }

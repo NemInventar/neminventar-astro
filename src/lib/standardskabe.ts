@@ -1,0 +1,27 @@
+// Standardskabene (src/data/standardskabe.json, skrives af scripts/standardskabe.mjs): små skabe med faste mål, hver med sin
+// egen side, pris og foto. Joachim 23-12-2026: produkter til Googles produktbjælke.
+import DATA from '../data/standardskabe.json';
+import { eksempelLink } from './forside';
+
+export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean };
+export const SKABE = DATA.skabe as Skab[];
+export const TYPER = DATA.typer;
+/** Mål i ord, ens på siden og i Google-filen. */
+export const maalTekst = (s: Skab) => `${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt`;
+export const hulTekst = (s: Skab) => (s.huller === 'top' ? 'Huller øverst i lågen' : s.huller ? 'Huller i hele lågen' : '');
+export const kr = (n: number) => n.toLocaleString('da-DK');
+export const billede = (s: Skab) => `/billeder/standardskabe/${s.id}.jpg`;
+export const sti = (s: { id: string }) => `standardskabe/${s.id}/`;
+/** Købsknappen: designeren åbner med skabet, prisen inkl. moms og "Bestil og betal" (private må købe lockers, ni-apps P.bestil.privat). */
+export const koeb = (s: Skab) => `${eksempelLink({ produkt: 'locker', st: s.st })}&kunde=privat`;
+/** Samme skab i de andre farver (også skabet selv), og samme type og farve i de andre størrelser. */
+export const farverAf = (s: Skab) => SKABE.filter((x) => x.gruppe === s.gruppe);
+export const stoerrelserAf = (s: Skab) => SKABE.filter((x) => x.type === s.type && x.farve === s.farve);
+/** Farven i klar olie er gruppens hovedside: farvesiderne ligner hinanden, så søgemaskinerne får én adresse pr. størrelse. */
+export const hovedside = (s: Skab) => farverAf(s)[0];
+
+/** Google viser kun bestillingsvarer, når den forventede afsendelsesdato står både i filen og på siden, og de skal være ens. Begge
+ *  regnes ved build (hver nat): i dag + 80 dage, den lange ende af vores 60-80 dage fra ordre (som ContactCta). */
+export const AFSENDES = new Date(Date.now() + 80 * 864e5);
+export const afsendesTekst = AFSENDES.toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
+export const afsendesIso = AFSENDES.toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });

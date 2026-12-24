@@ -1,5 +1,5 @@
 {
- "regnet": "2026-12-18T07:15:35+00:00",
+ "regnet": "2026-12-23T16:16:18+00:00",
  "note": "standardudgaven i designeren · privat, inkl. moms, ekskl. levering (scripts/produkt_priser.py)",
  "priser": {
   "garderobeskab-perforerede-lager": {
@@ -33,10 +33,10 @@
    "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwicmFla2tlciI6Mn0"
   },
   "lockers-med-baenke": {
-   "inkl": 69900,
-   "ex": 55920,
+   "inkl": 62250,
+   "ex": 49800,
    "gitter": "2026-12-17T22:29:53+00:00",
-   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwic29lamxlciI6OSwicmFla2tlciI6MiwiYiI6MzAsImgiOjQwLCJkIjo0NSwiaGFlbmdzZWwiOiJpbnN0aXR1dGlvbiIsImxhYXMiOiJub2VnbGUiLCJiYWVua2UiOiJlZnRlciIsImJsb2siOjMsImJsIjoxMDAsImh5bmRlIjoibWVkIn0"
+   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwic29lamxlciI6OSwicmFla2tlciI6MiwiYiI6MzAsImgiOjQwLCJkIjo0NSwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUiLCJiYWVua2UiOiJlZnRlciIsImJsb2siOjMsImJsIjoxMDAsImh5bmRlIjoibWVkIn0"
   },
   "lockerskab-omklaedning": {
    "inkl": 36300,

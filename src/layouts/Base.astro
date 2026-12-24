@@ -27,10 +27,12 @@ interface Props {
   // En engelsk side, hvis danske kilde er rettet efter oversættelsen (lib/engelsk.ts): "<slags>/<dansk slug>".
   // Bliver til <meta name="ni-engelsk">, som tekst-tjekket melder som ADVAR.
   foraeldet?: string;
+  // Siden er en udgave af en anden side (fx samme standardskab i en anden farve): canonical peger på den. Uden skråstreg først.
+  canonicalSti?: string;
 }
 
-const { title, description, image, jsonLd = [], lang = 'da', alternates = [], foraeldet } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const { title, description, image, jsonLd = [], lang = 'da', alternates = [], foraeldet, canonicalSti } = Astro.props;
+const canonical = new URL(canonicalSti ? import.meta.env.BASE_URL + canonicalSti : Astro.url.pathname, Astro.site).href;
 // Altid en fuld adresse: et lokalt billede (/billeder/…) kommer relativt fra cdn(), og og:image og JSON-LD kræver absolut
 const ogImage = new URL(image ?? import.meta.env.BASE_URL + 'og-default.png', Astro.site).href;
 const base = import.meta.env.BASE_URL;

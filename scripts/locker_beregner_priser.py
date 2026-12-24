@@ -1,6 +1,6 @@
 """Priserne bag lockerberegneren (Joachim 08-11-2026: skoler og kommuner skal kunne skrive antal brugere og se rum,
 opstilling og et prisoverslag): hver kombination af rumtype × materiale × lås åbnes i den offentlige designer som en væg
-på 6 søjler (4 for personale) med hængsel "institution", og prisen pr. rum regnes af designerens EGEN prismodel (samme
+på 6 søjler (4 for personale) med standardhængsel (fra-prisen, Joachim 23-12-2026), og prisen pr. rum regnes af designerens EGEN prismodel (samme
 PRIS_JS som scripts/produkt_priser.py og scripts/designer_eksempler.py): privat, inkl. og ekskl. moms, ekskl. levering.
 Tjekker, at designeren tog imod konfigurationen (et ugyldigt valg falder ellers stille tilbage til standarden).
 Statistikken blokeres, så kørslen ikke tæller som besøg.
@@ -32,9 +32,11 @@ RUM = {
 }
 MAT = ["kryds", "birk", "kompakt"]
 LAAS = ["haengelaas", "noegle", "kode", "elektronisk"]
-KONTROL = {"standard/kryds/noegle": 2875, "standard/birk/noegle": 3175, "standard/kompakt/noegle": 3300,
-           "standard/kryds/kode": 3300, "standard/kryds/elektronisk": 4000, "elev/kryds/noegle": 2500,
-           "hoej/kryds/noegle": 4050, "personale/kryds/noegle": 4725}
+# inkl. moms pr. rum med standardhængsel og beslagpriserne fra 23-12-2026 (ni-apps: beslagene som tillæg). Samme tal
+# uden browser: node scripts/designer_priser.mjs <ni-apps-mappe>
+KONTROL = {"standard/kryds/noegle": 2425, "standard/birk/noegle": 2800, "standard/kompakt/noegle": 3125,
+           "standard/kryds/kode": 2875, "standard/kryds/elektronisk": 2875, "elev/kryds/noegle": 2050,
+           "hoej/kryds/noegle": 3550, "personale/kryds/noegle": 4275}
 
 PRIS_JS = """async (p) => {
   const P = (await import(new URL(`produkter/${p}/produkt.js`, location.href).href)).default;
@@ -86,7 +88,7 @@ with sync_playwright() as p:
         for mat in MAT:
             for laas in LAAS:
                 st = {"soejler": m["soejler"], "raekker": m["raekker"], "b": m["b"], "h": m["h"], "d": m["d"],
-                      "mat": mat, "laas": laas, "haengsel": "institution"}
+                      "mat": mat, "laas": laas, "haengsel": "standard"}
                 pg = ctx.new_page()
                 pg.goto(f"{DESIGNER}?p=locker&t={kod(st)}", wait_until="networkidle")
                 pg.wait_for_selector("body.ready", timeout=90000); pg.wait_for_timeout(2000)
@@ -119,7 +121,7 @@ for k, v in KONTROL.items():
 
 UD.write_text(json.dumps({
     "regnet": datetime.now(timezone.utc).isoformat(timespec="seconds"), "gitter": gitter, "kilde": DESIGNER,
-    "note": "pris pr. rum i en væg på 6 søjler (personale 4), hængsel institution · privat, inkl./ekskl. moms, ekskl. levering "
+    "note": "pris pr. rum i en væg på 6 søjler (personale 4), standardhængsel og fræset greb · privat, inkl./ekskl. moms, ekskl. levering "
             "(scripts/locker_beregner_priser.py)",
     "rum": {k: {kk: vv for kk, vv in v.items() if kk != "soejler"} | {"soejler": v["soejler"]} for k, v in RUM.items()},
     "vaeg": vaeg, "priser": priser}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

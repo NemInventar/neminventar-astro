@@ -75,7 +75,7 @@ export function beregn(valg: Valg, data: Data): Resultat | null {
     inkl: Math.round(pris.inkl * antalRum), ex: Math.round(pris.ex * antalRum),
     vaegCm: v ? vaegBreddeCm(soejler, m.b, v) : null,
     // samme nøgler som i prisberegningen (scripts/locker_beregner_priser.py): det, designeren får at se
-    tilstand: { soejler, raekker: m.raekker, b: m.b, h: m.h, d: m.d, mat: valg.mat, laas: valg.laas, haengsel: 'institution' },
+    tilstand: { soejler, raekker: m.raekker, b: m.b, h: m.h, d: m.d, mat: valg.mat, laas: valg.laas, haengsel: 'standard' },
   };
 }
 
@@ -104,6 +104,6 @@ export function overslagTekst(valg: Valg, r: Resultat): string {
     `Antal rum: ${kr(r.antalRum)}, ${opstilling(r.soejler, r.raekker)}${ekstra > 0 ? ` (${kr(ekstra)} ekstra, så søjlerne er fyldt)` : ''}`,
     ...(r.vaegCm != null ? [`Væg: ca. ${kr(Math.round(r.vaegCm / 10) * 10)} cm${r.elementer > 1 ? `, ${r.elementer} elementer` : ''}`] : []),
     `Prisoverslag: ${kr(r.ex)} kr. plus moms`,
-    'Efter designerens priser, ekskl. levering og montage.',
+    'Efter designerens priser med standardhængsel og fræset greb, ekskl. levering og montage.',
   ].join('\n');
 }

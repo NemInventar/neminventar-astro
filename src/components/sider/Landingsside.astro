@@ -14,10 +14,11 @@ import ContactCta from '../ContactCta.astro';
 import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
+import Standardskabe from '../Standardskabe.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
-import { eksempelPrisTekst } from '../../lib/eksempelpris';
+import { annonceFra, eksempelPrisTekst, fraEksempel as fraUdgave } from '../../lib/eksempelpris';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import FORREST from '../../data/landing-forrest.json';
 import STEDER from '../../data/landing-steder.json';
@@ -178,7 +179,8 @@ const overskrift = (s: string) => (s.startsWith('## ') ? plain(s.slice(3).trim()
 // Billeder med tekst brændt ind vises som deres rene kopi (renKopi), så alle visualiseringer kun har sitets eget mærke.
 type Billede = WebImage & { pris?: string; href?: string };
 const forrest: Billede[] = en ? [] : (((FORREST as unknown as Record<string, Omit<Billede, 'kind'>[]>)[daPage.slug]) ?? [])
-  .map((f) => ({ ...f, kind: 'visualisering' }) as Billede);
+  // lockers: fra-prisen og den udgave, den gælder (Joachim 23-12-2026), i stedet for prisen på det viste
+  .map((f) => { const fra = f.pris && f.href ? annonceFra(f.src) : null; return { ...f, ...(fra && { pris: fra.pris, href: `${eksempelLink({ produkt: 'locker', st: fra.st })}&kunde=erhverv` }), kind: 'visualisering' } as Billede; });
 // Et inspirationsbillede, der er bygget som eksempel (eksemplets "kilde" = billedets adresse), vises med eksemplets rene
 // kopi (/billeder/designer-eksempler/<id>.jpg), så billedet får eksemplets pris og link. Andre billeder med tekst brændt ind
 // vises som deres rene kopi (renKopi). Siden sætter selv visualiseringsmærket på.
@@ -255,7 +257,7 @@ const kontaktHref = `${base}${kontaktMedEmne(lang, page.nav_label)}`;
 // På engelsk kun eksempler med engelsk tekst.
 const eks = DESIGNER_URL ? (page.designer_eksempler ?? []).filter((id) => EKS.some((e) => e.id === id) && (!en || EKSEMPEL_EN[id])) : [];
 const eks0 = EKS.find((e) => e.id === eks[0]);
-const eLink = (e: Parameters<typeof eksempelLink>[0]) => designerSprog(eksempelLink(e), lang);
+const eLink = (e: (typeof EKS)[number]) => designerSprog(eksempelLink(fraUdgave(e)), lang);
 // Skabelonens blok 2 (landing_web.materiale_tekst): "## " = overskriften (sidste ord i kursiv), "### " = mellemoverskrift,
 // et afsnit med kun et [link](/sti) = linket under teksten, resten er afsnit (links i dem som i brødteksten).
 type MatDel = { h2?: [string, string]; h3?: string; link?: { t: string; href: string }; p?: string };
@@ -273,7 +275,7 @@ const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
 // Knappen og eksemplets pris under hovedbilledet følger med, når man skifter billede.
-// lockers pr. søjle som annoncebillederne, andre produkter hele prisen (lib/eksempelpris.ts)
+// lockers med fra-pris pr. søjle, andre produkter hele prisen (lib/eksempelpris.ts)
 const prisTekst = (id: string) => eksempelPrisTekst(id, lang);
 const eksAf = (im?: { src: string; eks?: string | null }) => {
   const id = im ? im.eks ?? im.src.match(/\/billeder\/designer-eksempler\/([a-z0-9-]+)\.jpg$/)?.[1] : undefined;
@@ -281,12 +283,7 @@ const eksAf = (im?: { src: string; eks?: string | null }) => {
   return e ? { id: e.id, produkt: e.produkt, href: eLink(e), pris: prisTekst(e.id) } : null;
 };
 const heroEks = eksAf(hero);
-// Under indledningen: annoncens pris (det første annoncebillede, så siden åbner med det tal, annoncen lovede) og én diskret
-// linje med en aktuel sag (src/data/landing-top.json). Knappen viser annoncens billede i galleriet med pris og link.
-// Lockers står pr. søjle ("5 søjler som disse: …"), akustik pr. m² ("7,2 m² som denne: …", Annoncer/lav_forrest.py).
-const fraMatch = skabelon ? forrestRen[0]?.pris?.match(/^(?:\d+ søjler som disse|[\d,]+ m² som denne): (.+)$/) : undefined;
-const fraPris = fraMatch?.[1];
-const fraKnap = fraMatch?.[0].includes(' m² ') ? 'Se væggen og prisen' : 'Se skabet og prisen';
+// Under indledningen: én diskret linje med en aktuel sag (src/data/landing-top.json) og sidens pris (fraLinje, regnes længere nede).
 // På engelsk kun med en engelsk linje (tekst_en) og en sag, der findes på engelsk.
 const topCaseDa = skabelon ? (TOP as Record<string, { case?: { tekst: string; tekst_en?: string; sag: string } }>)[daPage.slug]?.case : undefined;
 const topCaseRaa = !topCaseDa ? undefined : !en ? topCaseDa : topCaseDa.tekst_en && harSagEn(topCaseDa.sag) ? { ...topCaseDa, tekst: topCaseDa.tekst_en } : undefined;
@@ -330,6 +327,18 @@ const baand: Kort[] = isGuide || rolig ? [] : skabelon ? [
   ...eksIBaand.map(fraEksempel),
   ...ikkeFoto.filter((im) => !annonce(im) && !eksAf(im)?.pris).map(fraBillede),
 ];
+// Prisen under indledningen. Lockers: den LAVESTE fra-pris pr. søjle blandt de vægge, siden selv viser (galleriet og båndet),
+// så tallet øverst aldrig er højere end et kort længere nede (Joachim 23-12-2026: fra-priser, ikke prisen på annoncens skab).
+// Knappen viser den væg i galleriet, eller åbner den i designeren, hvis den kun står i båndet. Akustik: annoncens pris pr. m²
+// ("7,2 m² som denne: …", Annoncer/lav_forrest.py), som i forvejen er den billigste udgave.
+const prSoejle = (p?: string) => { const m = p?.match(/^(?:Fra|From) (?:DKK )?([\d.,]+)(?: kr\.)? (?:pr\. søjle|per column) /); return m ? Number(m[1].replace(/[.,]/g, '')) : null; };
+const vaegge = !skabelon ? [] : [
+  ...raekke.map((im) => ({ pris: im.pris && im.href ? im.pris : eksAf(im)?.pris, href: im.pris && im.href ? im.href : eksAf(im)?.href, thumb: im })),
+  ...baand.map((k) => ({ pris: k.pris, href: k.href, thumb: undefined })),
+].flatMap((v) => { const kr = prSoejle(v.pris); return kr != null && v.href ? [{ ...v, pris: v.pris!, kr }] : []; }).sort((a, b) => a.kr - b.kr || Number(!a.thumb) - Number(!b.thumb));
+const m2Pris = skabelon ? forrestRen[0]?.pris?.match(/^[\d,]+ m² som denne: (.+)$/)?.[1] : undefined;
+const fraLinje = vaegge[0] ? { tekst: vaegge[0].pris.replace(/^(?:Fra|From) /, ''), thumb: vaegge[0].thumb, href: vaegge[0].thumb ? undefined : vaegge[0].href, knap: en ? 'See the lockers and the price' : 'Se skabet og prisen' }
+  : m2Pris ? { tekst: m2Pris, thumb: forrestRen[0], href: undefined, knap: 'Se væggen og prisen' } : null;
 // Linket fra båndet til Pris og 3D: kun hvor siden viser alt for produktet (lockers fra 15-12-2026).
 const alleHref = eks0?.produkt === 'locker' ? `${base}${en ? 'en/design-it-yourself/' : 'design-det-selv/'}#lockers` : null;
 // 3 kort pr. række, undtagen ved præcis 4 (så 2 × 2, ellers står ét kort alene nederst)
@@ -475,7 +484,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
                   data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined}
                   data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
-                  data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={skabelon && forrestRen.includes(im) ? '1' : undefined}>
+                  data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={skabelon && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
                   <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
@@ -487,7 +496,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.kicker && <span class="kicker">{page.kicker}</span>}
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
-          {fraPris && <p class="lp-fra"><b>{S.fra} {fraPris}</b> <button type="button" id="lp-fra-vis">{fraKnap}</button></p>}
+          {fraLinje && <p class="lp-fra"><b>{S.fra} {fraLinje.tekst}</b> {fraLinje.href ? <a href={fraLinje.href} data-geks="fra-pris" data-side={sideNavn}>{fraLinje.knap}</a> : <button type="button" id="lp-fra-vis">{fraLinje.knap}</button>}</p>}
           {topCase && <p class="lp-case"><span>{S.aktuel}</span> {topCase.tekst} <a href={topCase.href}>{S.laes}</a></p>}
           {skabelon ? (
             // Skabelonens boks i stedet for knaprækken og faktaboksen: tre veje til en snak, overslaget og mere viden.
@@ -769,6 +778,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
+  {!en && ['lockers', 'omklaedningsskabe', 'omklaedningsskabe-til-fitnesscentre', 'inventar-til-idraetshaller', 'garderobeskab', 'hvad-koster-lockers'].includes(daPage.slug) && <Standardskabe />}
   <ContactCta subject={page.nav_label} lang={lang} variant={skabelon ? 'formular' : 'short'} />
 
   <Lysboks lang={lang} />
@@ -823,7 +833,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     }
     // "Fra … pr. søjle" under indledningen viser det skab, prisen gælder
     document.getElementById('lp-fra-vis')?.addEventListener('click', () => {
-      document.querySelector<HTMLButtonElement>('.lp-thumbs .thumb[data-forrest]')?.click();
+      document.querySelector<HTMLButtonElement>('.lp-thumbs .thumb[data-fra]')?.click();
       fig?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
 
@@ -958,7 +968,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     @media(max-width:1020px){.pd .detail-body > .lp-ref{order:2;align-self:stretch;margin-top:20px}}
     .lp-fra{margin:14px 0 0;font-size:17px;color:var(--ink)}
     .lp-fra b{font-weight:600}
-    .lp-fra button{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;cursor:pointer}
+    .lp-fra button,.lp-fra a{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;cursor:pointer}
     .lp-case{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
     .lp-case span{font-weight:600}
     .lp-case a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
