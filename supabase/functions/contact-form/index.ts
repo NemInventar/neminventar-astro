@@ -64,16 +64,19 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //     overslaget og linket i stedet for "Vi har fået din henvendelse", og svaret har `moede` som altid. Ellers uændret.
 //   v18: Michael har henvendelserne (CALLBACK_OWNER). De ligger fælles: mailen går til TO, og /henvendelser/ viser alle sager
 //     med den ansvarlige. Tager en anden sagen der, flytter fn_henvendelse_tag både leadet og opgaven.
+//   v19 (24-12-2026): lockerberegneren findes på engelsk. Kommer et overslag (spor 'beregner') fra en side under /en/, er
+//     kopien til kunden på engelsk ("Your estimate from Nem Inventar"), og vores egen mail siger, at vi skal svare på engelsk.
+//     Danske overslag og alle andre henvendelser er uændrede.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
 // Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + vedhaeft.ts).
 // Denne fil er kilden.
 import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, rensKvalifikation, vindueTiming } from "./lead.ts";
-import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
+import { bygMail, historikAf, normPhone, overslagTilKunde, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
 
-const VERSION = 18;
+const VERSION = 19;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
@@ -727,16 +730,9 @@ Deno.serve(async (req: Request) => {
       try {
         // v17: et overslag fra en beregner er det, de bad om. Det er selve leverancen, ikke en kvittering.
         const erOverslag = spor === "beregner";
-        const overslagMail = `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` +
-          `<p>Hej ${esc(name.split(" ")[0])},</p>` +
-          `<p>Her er overslaget fra beregneren på neminventar.dk.</p>` +
-          `<div style="border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${esc(message).replace(/\r?\n/g, "<br>")}</div>` +
-          (permalink ? `<p><a href="${esc(permalink)}">Åbn det i designeren</a>, hvis du vil ændre noget.</p>` : "") +
-          `<p>Vil I have et tilbud, så svar på denne mail med mål eller tegninger. Vi kontakter dig inden for én arbejdsdag, og du er altid velkommen til at ringe på <a href="tel:+4542422684">+45 42 42 26 84</a>.</p>` +
-          `<p>Mvh<br>Nem Inventar</p>` +
-          `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
-          `</div>`;
-        const kopi = erOverslag ? overslagMail : `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` +
+        // v19: fra en engelsk side (/en/…) er den på engelsk. Teksten står i mail.ts (overslagTilKunde).
+        const overslag = overslagTilKunde({ name, message, permalink, side });
+        const kopi = erOverslag ? overslag.html : `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` +
           `<p>Hej ${esc(name.split(" ")[0])},</p>` +
           `<p>Tak for din henvendelse. Vi har fået den og svarer inden for én arbejdsdag.</p>` +
           (permalink ? `<p><a href="${esc(permalink)}">Se dit design i designeren</a></p>` : "") +
@@ -747,7 +743,7 @@ Deno.serve(async (req: Request) => {
           `<p>Mvh<br>Nem Inventar</p>` +
           `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
           `</div>`;
-        await sendMail([email], erOverslag ? "Dit overslag fra Nem Inventar" : "Vi har fået din henvendelse", kopi, FROM);
+        await sendMail([email], erOverslag ? overslag.subject : "Vi har fået din henvendelse", kopi, FROM);
       } catch (e) {
         console.error("contact-form: kopi til afsender fejlede", e);
       }

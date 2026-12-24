@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import MoedeBooking from './MoedeBooking';
 import { funktionFetch } from '../lib/api';
 import { hentKilde } from '../lib/kilde';
+import { side, type Lang } from '../lib/stier';
 
 // "Få overslaget på mail" under en beregner (11-12-2026). Lead magnet: Joachim 10-12-2026 efter videoen om lead magnets,
 // "Vi skal have mere af det på vores hjemmeside". Beregneren giver stadig sit resultat frit på siden; her kan man få det
@@ -13,13 +14,32 @@ import { hentKilde } from '../lib/kilde';
 export type Overslag = { tekst: string; link: string };
 type Vindue = Window & { __niOverslag?: Overslag | null; plausible?: (e: string, o?: { props?: Record<string, string> }) => void };
 
-const ROLLER: [string, string][] = [
-  ['entreprenoer', 'Entreprenør'], ['bygherre', 'Bygherre'], ['arkitekt', 'Arkitekt / rådgiver'], ['andet', 'Andet'],
-];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const FEJL = 'Overslaget kunne ikke sendes. Prøv igen, eller ring på +45 42 42 26 84.';
+// Engelsk (24-12-2026, Lockerberegner lang="en"): rollerne har samme ord som ContactForm. `side` (/en/…) følger med, så
+// contact-form (v19) sender kopien til kunden på engelsk. Funktionens fejltekster er danske og vises ikke på engelsk.
+const TXT = {
+  da: {
+    roller: [['entreprenoer', 'Entreprenør'], ['bygherre', 'Bygherre'], ['arkitekt', 'Arkitekt / rådgiver'], ['andet', 'Andet']],
+    fejl: 'Overslaget kunne ikke sendes. Prøv igen, eller ring på +45 42 42 26 84.',
+    manglerNavn: 'Skriv dit navn.', manglerEmail: 'Skriv en gyldig e-mail.',
+    sendt: (email: string) => `Overslaget er sendt til ${email}.`, sendtP: 'Vi kontakter dig inden for én arbejdsdag.',
+    h: 'Få overslaget på mail', p: 'Med valgene, prisen og linket til væggen i designeren, så I kan bruge det i budgettet.',
+    navn: 'Navn', email: 'E-mail', tlf: 'Telefon', firma: 'Virksomhed', valgfrit: '(valgfrit)', rolle: 'Hvad er din rolle?',
+    sender: 'Sender…', send: 'Send overslaget', privat: ['Oplysningerne bruges kun til at svare dig. Se vores ', 'privatlivspolitik'],
+  },
+  en: {
+    roller: [['entreprenoer', 'Contractor'], ['bygherre', 'Client'], ['arkitekt', 'Architect / consultant'], ['andet', 'Other']],
+    fejl: 'The estimate could not be sent. Please try again, or call +45 42 42 26 84.',
+    manglerNavn: 'Please enter your name.', manglerEmail: 'Please enter a valid email address.',
+    sendt: (email: string) => `The estimate has been sent to ${email}.`, sendtP: 'We will contact you within one working day.',
+    h: 'Get the estimate by email', p: 'With your choices, the price and the link to the wall in the designer, so you can use it in your budget.',
+    navn: 'Name', email: 'Email', tlf: 'Phone', firma: 'Company', valgfrit: '(optional)', rolle: 'What is your role?',
+    sender: 'Sending…', send: 'Send the estimate', privat: ['We only use your details to reply to you. See our ', 'privacy policy'],
+  },
+};
 
-export default function OverslagPaaMail() {
+export default function OverslagPaaMail({ lang = 'da' }: { lang?: Lang }) {
+  const T = TXT[lang];
   const [overslag, setOverslag] = useState<Overslag | null>(null);
   const [aaben, setAaben] = useState(false);
   const [f, setF] = useState({ name: '', company: '', email: '', phone: '', hp: '' });
@@ -44,8 +64,8 @@ export default function OverslagPaaMail() {
   async function send(e: React.FormEvent) {
     e.preventDefault();
     if (!overslag || status === 'sending') return;
-    if (!f.name.trim()) { setStatus('error'); setFejl('Skriv dit navn.'); return; }
-    if (!EMAIL_RE.test(f.email.trim())) { setStatus('error'); setFejl('Skriv en gyldig e-mail.'); return; }
+    if (!f.name.trim()) { setStatus('error'); setFejl(T.manglerNavn); return; }
+    if (!EMAIL_RE.test(f.email.trim())) { setStatus('error'); setFejl(T.manglerEmail); return; }
     setStatus('sending');
     setFejl('');
     try {
@@ -59,22 +79,22 @@ export default function OverslagPaaMail() {
         }),
       });
       const d = await res.json().catch(() => ({}));
-      if (!res.ok || !d?.success) throw new Error(d?.error || FEJL);
+      if (!res.ok || !d?.success) throw new Error((lang === 'da' && d?.error) || T.fejl);
       if (typeof d.moede === 'string' && /^[a-f0-9]{32}$/.test(d.moede)) setMoede(d.moede);
       setStatus('ok');
-      try { (window as Vindue).plausible?.('Henvendelse sendt', { props: { spor: 'beregner', kilde: 'ikke oplyst' } }); } catch { /* statistik er valgfri */ }
+      try { (window as Vindue).plausible?.('Henvendelse sendt', { props: { spor: 'beregner', kilde: 'ikke oplyst', ...(lang === 'en' ? { sprog: lang } : {}) } }); } catch { /* statistik er valgfri */ }
     } catch (err) {
       setStatus('error');
-      setFejl((err instanceof Error && err.message) || FEJL);
+      setFejl((lang === 'da' && err instanceof Error && err.message) || T.fejl);
     }
   }
 
   if (status === 'ok') {
     return (
       <div className="om om-ok" role="status">
-        <p className="om-h">Overslaget er sendt til {f.email.trim()}.</p>
-        <p className="om-p">Vi kontakter dig inden for én arbejdsdag.</p>
-        {moede && <MoedeBooking token={moede} email={f.email.trim()} lang="da" />}
+        <p className="om-h">{T.sendt(f.email.trim())}</p>
+        <p className="om-p">{T.sendtP}</p>
+        {moede && <MoedeBooking token={moede} email={f.email.trim()} lang={lang} />}
       </div>
     );
   }
@@ -83,7 +103,7 @@ export default function OverslagPaaMail() {
     return (
       <div className="om">
         <button type="button" className="btn btn-ghost om-aabn" disabled={!overslag} onClick={() => setAaben(true)}>
-          Få overslaget på mail
+          {T.h}
         </button>
       </div>
     );
@@ -91,30 +111,30 @@ export default function OverslagPaaMail() {
 
   return (
     <form className="om om-form" onSubmit={send} noValidate>
-      <p className="om-h">Få overslaget på mail</p>
-      <p className="om-p">Med valgene, prisen og linket til væggen i designeren, så I kan bruge det i budgettet.</p>
+      <p className="om-h">{T.h}</p>
+      <p className="om-p">{T.p}</p>
       <div className="om-felter">
         <div className="field">
-          <label htmlFor="om-navn">Navn</label>
+          <label htmlFor="om-navn">{T.navn}</label>
           <input id="om-navn" ref={navnRef} type="text" autoComplete="name" value={f.name} onChange={saet('name')} required />
         </div>
         <div className="field">
-          <label htmlFor="om-email">E-mail</label>
+          <label htmlFor="om-email">{T.email}</label>
           <input id="om-email" type="email" inputMode="email" autoComplete="email" value={f.email} onChange={saet('email')} required />
         </div>
         <div className="field">
-          <label htmlFor="om-tlf">Telefon <span className="valgfrit">(valgfrit)</span></label>
+          <label htmlFor="om-tlf">{T.tlf} <span className="valgfrit">{T.valgfrit}</span></label>
           <input id="om-tlf" type="tel" autoComplete="tel" value={f.phone} onChange={saet('phone')} />
         </div>
         <div className="field">
-          <label htmlFor="om-firma">Virksomhed <span className="valgfrit">(valgfrit)</span></label>
+          <label htmlFor="om-firma">{T.firma} <span className="valgfrit">{T.valgfrit}</span></label>
           <input id="om-firma" type="text" autoComplete="organization" value={f.company} onChange={saet('company')} />
         </div>
       </div>
       <fieldset className="om-rolle">
-        <legend>Hvad er din rolle? <span className="valgfrit">(valgfrit)</span></legend>
+        <legend>{T.rolle} <span className="valgfrit">{T.valgfrit}</span></legend>
         <div className="valg-grid">
-          {ROLLER.map(([v, t]) => (
+          {T.roller.map(([v, t]) => (
             <button type="button" key={v} className={`valg${rolle === v ? ' on' : ''}`} aria-pressed={rolle === v}
               onClick={() => setRolle(rolle === v ? '' : v)}>{t}</button>
           ))}
@@ -124,11 +144,11 @@ export default function OverslagPaaMail() {
       <input type="text" name="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" value={f.hp} onChange={saet('hp')}
         style={{ position: 'absolute', left: '-9999px', width: '1px', height: '1px', opacity: 0 }} />
       <button type="submit" className="btn btn-primary" disabled={status === 'sending' || !overslag}>
-        {status === 'sending' ? 'Sender…' : 'Send overslaget'}
+        {status === 'sending' ? T.sender : T.send}
       </button>
       {status === 'error' && <p className="form-msg err" role="alert">{fejl}</p>}
       <p className="om-fod">
-        Oplysningerne bruges kun til at svare dig. Se vores <a href={`${import.meta.env.BASE_URL}privatlivspolitik`}>privatlivspolitik</a>.
+        {T.privat[0]}<a href={`${import.meta.env.BASE_URL}${side(lang, 'privatliv')}`}>{T.privat[1]}</a>.
       </p>
     </form>
   );

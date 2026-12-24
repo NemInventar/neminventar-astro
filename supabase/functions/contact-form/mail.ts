@@ -297,10 +297,13 @@ export function resumeAf(i: MailInput): string {
     s.push(`${hvem} har bygget noget i designeren.`);
   } else if (i.spor === 'beregner') {
     // v17: "Få overslaget på mail" (OverslagPaaMail). Første linje navngiver beregneren, prislinjen er det vigtigste tal.
-    const fra = foersteLinje(i.message, 80).replace(/^Overslag fra /, '');
-    const pris = String(i.message).split('\n').map((l) => l.trim()).find((l) => /^Prisoverslag:/.test(l));
-    s.push(`${hvem} bad om overslaget fra ${fra || 'beregneren'} på mail.`);
+    // v19: den engelske beregner skriver "Estimate from the locker calculator" og "Price estimate: DKK …".
+    const engelsk = erEngelskSide(i.side);
+    const fra = foersteLinje(i.message, 80).replace(/^Overslag fra |^Estimate from the /, '');
+    const pris = String(i.message).split('\n').map((l) => l.trim()).find((l) => /^(Prisoverslag|Price estimate):/.test(l));
+    s.push(`${hvem} bad om overslaget fra ${engelsk ? 'den engelske beregner' : fra || 'beregneren'} på mail.`);
     if (pris) s.push(`${pris.replace(/[.]$/, '')}.`);
+    if (engelsk) s.push('Skrev fra den engelske side, så svar på engelsk.');
   } else {
     s.push(`${hvem} skriver: ${citat(i.message)}.`);
   }
@@ -328,6 +331,38 @@ export function emnelinje(i: MailInput): string {
   const n = i.files.filter((f) => !erRender(f, i.spor)).length;
   const s = `Web-henvendelse: ${i.name}${firma}${hvad ? ` · ${hvad}` : ''}${n ? ` · ${n} ${n === 1 ? 'fil' : 'filer'}` : ''}${i.leadId ? ` [CRM ${String(i.leadId).slice(0, 8)}]` : ''}`;
   return s.replace(/[\r\n]+/g, ' ').slice(0, 250);
+}
+
+// ---------- overslaget til kunden (v17, engelsk v19) ----------
+// Siden, henvendelsen er sendt fra (location.pathname), viser sproget: /en/… er den engelske udgave.
+export const erEngelskSide = (side: unknown) => /^\/en(\/|$)/.test(String(side ?? ''));
+
+// "Få overslaget på mail" under en beregner: selve leverancen til den, der bad om den. Den danske udgave er ordret v17.
+export function overslagTilKunde(i: { name: string; message: string; permalink: string; side: string }): { subject: string; html: string } {
+  const en = erEngelskSide(i.side);
+  const fornavn = esc(i.name.split(' ')[0]);
+  const tlf = '<a href="tel:+4542422684">+45 42 42 26 84</a>';
+  const boks = `<div style="border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${esc(i.message).replace(/\r?\n/g, '<br>')}</div>`;
+  const T = en ? {
+    subject: 'Your estimate from Nem Inventar', hej: `Hi ${fornavn},`, her: 'Here is the estimate from the calculator on neminventar.dk.',
+    link: `<a href="${esc(i.permalink)}">Open it in the designer</a> if you want to change anything.`,
+    slut: `If you would like a quote, reply to this email with measurements or drawings. We will contact you within one working day, and you are always welcome to call us on ${tlf}.`,
+    mvh: 'Kind regards', by: '2400 Copenhagen NV, Denmark',
+  } : {
+    subject: 'Dit overslag fra Nem Inventar', hej: `Hej ${fornavn},`, her: 'Her er overslaget fra beregneren på neminventar.dk.',
+    link: `<a href="${esc(i.permalink)}">Åbn det i designeren</a>, hvis du vil ændre noget.`,
+    slut: `Vil I have et tilbud, så svar på denne mail med mål eller tegninger. Vi kontakter dig inden for én arbejdsdag, og du er altid velkommen til at ringe på ${tlf}.`,
+    mvh: 'Mvh', by: '2400 København NV',
+  };
+  return {
+    subject: T.subject,
+    html: `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` +
+      `<p>${T.hej}</p><p>${T.her}</p>${boks}` +
+      (i.permalink ? `<p>${T.link}</p>` : '') +
+      `<p>${T.slut}</p><p>${T.mvh}<br>Nem Inventar</p>` +
+      `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., ${T.by} · tilbud@neminventar.dk</p>` +
+      `</div>`,
+  };
 }
 
 // ---------- HTML ----------

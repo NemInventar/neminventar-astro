@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  bygMail, designerSpec, emnelinje, historikAf, normPhone, resumeAf, specFraKonfiguration, specLinjer, tilstandAf,
+  bygMail, designerSpec, emnelinje, historikAf, normPhone, overslagTilKunde, resumeAf, specFraKonfiguration, specLinjer, tilstandAf,
   variantInfo, vedrAf, type MailInput,
 } from './mail.ts';
 
@@ -234,4 +234,22 @@ test('designerens tilstand fra et link og telefonnumre', () => {
 
 test('egne tekster i resuméet har ingen tankestreger', () => {
   for (const m of [BAENK, BAENK_PRIS, SKABE]) assert.doesNotMatch(resumeAf(basis({ spor: 'designer', message: m })), / — /);
+});
+
+test('v19: det danske overslag til kunden er ordret v17', () => {
+  const m = overslagTilKunde({ name: 'Mette <Hansen>', message: 'Overslag fra lockerberegneren\nAntal brugere: 23 & 1', permalink: `${D}?p=locker&t=abc`, side: '/hvad-koster-lockers/' });
+  assert.equal(m.subject, 'Dit overslag fra Nem Inventar');
+  assert.equal(m.html, `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px"><p>Hej Mette,</p><p>Her er overslaget fra beregneren på neminventar.dk.</p><div style="border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">Overslag fra lockerberegneren<br>Antal brugere: 23 &amp; 1</div><p><a href="https://designer.neminventar.dk/designer.html?p=locker&amp;t=abc">Åbn det i designeren</a>, hvis du vil ændre noget.</p><p>Vil I have et tilbud, så svar på denne mail med mål eller tegninger. Vi kontakter dig inden for én arbejdsdag, og du er altid velkommen til at ringe på <a href="tel:+4542422684">+45 42 42 26 84</a>.</p><p>Mvh<br>Nem Inventar</p><p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p></div>`);
+});
+
+test('v19: fra en engelsk side er overslaget til kunden på engelsk, og vi får besked på at svare på engelsk', () => {
+  const message = 'Estimate from the locker calculator\nNumber of users: 23\nPrice estimate: DKK 46,560 excl. VAT';
+  const side = '/en/guides/locker-prices/';
+  const m = overslagTilKunde({ name: 'Anna Smith', message, permalink: `${D}?p=locker&t=abc&lang=en`, side });
+  assert.equal(m.subject, 'Your estimate from Nem Inventar');
+  assert.match(m.html, /Hi Anna,.*Here is the estimate.*Number of users: 23<br>Price estimate: DKK 46,560 excl\. VAT.*t=abc&amp;lang=en">Open it in the designer<\/a>.*Kind regards/);
+  assert.doesNotMatch(m.html, /Hej|Mvh|overslag|Vil I|København|—/);
+  const r = resumeAf(basis({ spor: 'beregner', message, side }));
+  assert.match(r, /bad om overslaget fra den engelske beregner på mail\. Price estimate: DKK 46,560 excl\. VAT\. Skrev fra den engelske side, så svar på engelsk\./);
+  assert.doesNotMatch(overslagTilKunde({ name: 'A', message, permalink: '', side: '/energi/' }).html, /Kind regards|designeren<\/a>/);
 });

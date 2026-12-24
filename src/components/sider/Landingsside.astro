@@ -15,6 +15,7 @@ import MobilKnap from '../MobilKnap.astro';
 import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
+import { LOCKERBEREGNER_SIDER } from '../../lib/lockerberegner';
 import Standardskabe from '../Standardskabe.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
@@ -49,12 +50,6 @@ const cases = en ? sagerPaaEngelsk(Astro.props.cases).filter((c) => harSagEn(c.s
 const products = en ? produkterPaaEngelsk(Astro.props.products).filter((p) => harTypeEn(p.slug)) : Astro.props.products;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
-// Lockerberegneren med "Få overslaget på mail" står på alle sider, hvor beregnerens rumtyper (elev, standard, høj,
-// personale) passer (12-12-2026, lead magnet-planen nr. 3). Kun dansk, indtil beregneren og overslaget er oversat.
-const LOCKERBEREGNER_SIDER = new Set([
-  'lockers', 'hvad-koster-lockers', 'omklaedningsskabe', 'omklaedning', 'lockers-til-kontor',
-  'lockers-til-hotel-spa-og-fitness', 'lockers-til-arkitekter',
-]);
 // Landingssideskabelonen (16-12-2026, Joachim om /lockers): 1 top med boksen Klar til at snakke? · Hurtigt overslag? ·
 // Mere viden, 2 materialet (landing_web.materiale_tekst), 3 eksempler fra det enkle til det farverige, 4 kontaktformularen,
 // 5 projekter, 6 det, I skal vide (teksten), 7 spørgsmål, 8 se også + kontakt. Lockerberegneren, faktaboksen, knaprækken
@@ -666,7 +661,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     </div></section>
   )}
 
-  {!en && !skabelon && LOCKERBEREGNER_SIDER.has(daPage.slug) && <Lockerberegner />}
+  {!skabelon && LOCKERBEREGNER_SIDER.has(daPage.slug) && <Lockerberegner lang={lang} />}
 
   {skabelon && (
     // Skabelonens blok 4: kontaktformularen på siden (samme formular og trin som /kontakt), emnet står i beskeden.
