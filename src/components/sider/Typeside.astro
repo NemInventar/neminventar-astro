@@ -24,6 +24,8 @@ import { typePaaEngelsk, produkterPaaEngelsk, sagerPaaEngelsk, landingPaaEngelsk
 import produktPriser from '../../data/produkt-priser.json';
 
 interface Props { product: WebProduct; products: WebProduct[]; cases: WebCase[]; landing: WebLanding[]; colors: WebColor[]; lang?: 'da' | 'en' }
+// Prisen, der står først, og den anden ved siden af (se synligPris).
+type Pris2 = [{ kr: string; moms: string }, { kr: string; moms: string }];
 const { lang = 'da' } = Astro.props;
 const en = lang === 'en';
 const daProduct = Astro.props.product;
@@ -46,7 +48,7 @@ const T = en ? {
   fotoAlt: (navn: string) => `${navn}, photo from a delivery`, fotoTaet: 'From a delivery, close up.', fotoRum: 'From a delivery: what the type looks like in a real room.',
   materialer: 'Materials', overflade: 'Finish', velegnet: 'Suitable for',
   farveFaq: { q: 'Can I get other colours?', a: 'Yes, of course. Here we show the colours we keep in stock. The oil, the laminate and the fabric come in many more colours, and from a sample or a RAL or NCS code we find the closest match. Write the colour in your enquiry.' },
-  prisLinje: (link: string, inkl: string, ex: string) => `<b>The standard version in the designer: <a href="${link}">DKK ${inkl}</a> incl. VAT</b> <span class="pd-ex">(DKK ${ex} plus VAT)</span> · excl. delivery · change the size and number, and the price follows · drawn in 3D for approval before we build · prices for delivery in Denmark`,
+  prisLinje: (link: string, [a, b]: Pris2) => `<b>The standard version in the designer: <a href="${link}">DKK ${a.kr}</a> ${a.moms}</b> <span class="pd-ex">(DKK ${b.kr} ${b.moms})</span> · excl. delivery · change the size and number, and the price follows · drawn in 3D for approval before we build · prices for delivery in Denmark`,
   tilMaal: '<b>Made to measure</b> · priced from a site survey · drawn in 3D for approval before we build',
   prisKnap: 'Get a quote for this', ring: 'Call us',
   designerKnap: 'Edit it or build your own in our 3D designer', eksKnap: 'See more examples',
@@ -61,7 +63,7 @@ const T = en ? {
   materialer: 'Materialer', overflade: 'Overflade', velegnet: 'Velegnet til',
   // Andre farver (Joachim 06-10-2026: "Kan man få andre farver??? Og så sige ja selvfølgelig."). Gælder alle typer.
   farveFaq: { q: 'Kan man få andre farver?', a: 'Ja, selvfølgelig. Her viser vi de farver, vi har på lager. Olien, laminatet og stoffet findes i mange flere farver, og ud fra en prøve eller en RAL- eller NCS-kode finder vi den, der ligger tættest på. Skriv farven i forespørgslen.' },
-  prisLinje: null as null | ((link: string, inkl: string, ex: string) => string),
+  prisLinje: null as null | ((link: string, pris: Pris2) => string),
   tilMaal: null as null | string,
   prisKnap: 'Få pris på denne', ring: 'Ring',
   // Designerknappen ved "Få pris på denne" (Milot 13-12-2026: der skal være en knap, hvor der står, at man kan redigere
@@ -114,6 +116,11 @@ const FANER = en
   : [{ id: 'beskrivelse', t: 'Beskrivelse' }, { id: 'spec', t: 'Specifikationer' }, { id: 'ressourcer', t: 'Ressourcer' }];
 const pris = (produktPriser.priser as Record<string, { inkl: number; ex: number; link: string }>)[product.slug] ?? null;
 const kr = (n: number) => (en ? n.toLocaleString('en-GB') : n.toLocaleString('da-DK'));
+// Begge priser står på siden; den store er den, køberen regner med. Lockers kan private også købe, så dér står inkl. moms
+// først (Google kræver den til private). Højskabe og opbevaringsskabe sælges kun til erhverv: plus moms først.
+const tilPrivate = designerProdukt === 'locker';
+const inklEx: Pris2 | null = pris && [{ kr: kr(pris.inkl), moms: en ? 'incl. VAT' : 'inkl. moms' }, { kr: kr(pris.ex), moms: en ? 'plus VAT' : 'plus moms' }];
+const synligPris = inklEx && (tilPrivate ? inklEx : [inklEx[1], inklEx[0]] satisfies Pris2);
 const egenSti = typeHref(lang, product.slug);
 const produktUrl = new URL(`${base}${en ? egenSti : `produkter/${product.slug}/`}`, site).href;
 const alternates = harTypeEn(product.slug) ? [
@@ -214,9 +221,9 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
           </div>
         </div>
         {en
-          ? (pris ? <p class="pd-made" id="pris" set:html={T.prisLinje!(designerSprog(pris.link, lang), kr(pris.inkl), kr(pris.ex))} /> : <p class="pd-made" set:html={T.tilMaal!} />)
+          ? (pris ? <p class="pd-made" id="pris" set:html={T.prisLinje!(designerSprog(pris.link, lang), synligPris!)} /> : <p class="pd-made" set:html={T.tilMaal!} />)
           : pris
-          ? <p class="pd-made" id="pris"><b>Standardudgaven i designeren: <a href={pris.link}>{kr(pris.inkl)} kr.</a> inkl. moms</b> <span class="pd-ex">({kr(pris.ex)} kr. plus moms)</span> · ekskl. levering · ændr mål og antal, så følger prisen med · tegnet i 3D til godkendelse, før vi bygger</p>
+          ? <p class="pd-made" id="pris"><b>Standardudgaven i designeren: <a href={pris.link}>{synligPris![0].kr} kr.</a> {synligPris![0].moms}</b> <span class="pd-ex">({synligPris![1].kr} kr. {synligPris![1].moms})</span> · ekskl. levering · ændr mål og antal, så følger prisen med · tegnet i 3D til godkendelse, før vi bygger</p>
           : <p class="pd-made"><b>Til mål</b> · pris efter opmåling · tegnet i 3D til godkendelse, før vi bygger</p>}
         <div class="detail-cta">
           <a id="pris-knap" href={pHref(v0 ?? { slug: product.slug, navn: product.name })} class="btn btn-primary">{T.prisKnap}<span id="pris-label">{v0 && varianter.length > 1 ? ` · ${v0.label}` : ''}</span> <span class="arr">→</span></a>

@@ -11,6 +11,7 @@ import ProductCard from '../ProductCard.astro';
 import ProjectCard from '../ProjectCard.astro';
 import ProcessSteps from '../ProcessSteps.astro';
 import ContactCta from '../ContactCta.astro';
+import MobilKnap from '../MobilKnap.astro';
 import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
@@ -19,7 +20,9 @@ import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
 import { annonceFra, eksempelPrisTekst, fraEksempel as fraUdgave } from '../../lib/eksempelpris';
-import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
+import { DESIGNER_AF, DESIGNER_URL, eksempelLink, tilstandAf } from '../../lib/forside';
+import { soejleTekst } from '../../lib/soejle';
+import { direkteSti } from '../../lib/omdirigeringer.mjs';
 import FORREST from '../../data/landing-forrest.json';
 import STEDER from '../../data/landing-steder.json';
 import TOP from '../../data/landing-top.json';
@@ -92,7 +95,7 @@ const T = en ? {
   alt: '← Everything we make', konkret: 'Working on a specific room?', konkretP: 'Send drawings or measurements, and we will choose the material with you and come back with a price.',
   send: 'Send drawings or measurements', bygTilsvarende: 'Build a similar one in the designer →', bygVidere: 'Build on this one in the designer', bygSelv: 'Build it yourself in the designer',
   aabn: 'Open in the designer →', tilsvarende: 'Build a similar one →', faaPris: 'Get a price for this →',
-  note: (href: string) => `The pictures show what we can build. The price depends on size, material and lock. Where a picture has no price, press "Get a price for this", or <a href="${href}">send us your measurements</a>.`,
+  note: (href: string, laas: boolean) => `The pictures show what we can build. The price depends on ${laas ? 'size, material and lock' : 'size and material'}. Where a picture has no price, press "Get a price for this", or <a href="${href}">send us your measurements</a>.`,
   dds: 'Design it yourself', ddsH: ['Build it yourself in the', 'designer.'], ddsLede: 'Start from an example and change the size, material and layout. Send it to us, and you get a quote and a drawing to your measurements.',
   alleEks: 'All examples →', projLabel: 'From our projects', projH: ['What we have', 'built.'], projLede: 'Projects where the furniture was drawn for the room, built in our own production and delivered to the site schedule.',
   alleProj: 'All projects →', invLabel: 'Products', invH: ['Types from the', 'catalogue.'], invLede: 'The construction is worked out. The measurements are yours: you choose size, material and colour, and we draw it in 3D before we build.',
@@ -105,7 +108,7 @@ const T = en ? {
   alt: '← Alt vi laver', konkret: 'Står I med et konkret rum?', konkretP: 'Send tegninger eller mål, så vælger vi materialet sammen med jer og vender tilbage med pris.',
   send: 'Send tegninger eller mål', bygTilsvarende: 'Byg en tilsvarende i designeren →', bygVidere: 'Byg videre på denne i designeren', bygSelv: 'Byg den selv i designeren',
   aabn: 'Åbn i designeren →', tilsvarende: 'Byg en tilsvarende →', faaPris: 'Få pris på denne →',
-  note: null as null | ((href: string) => string),
+  note: (href: string, laas: boolean) => `Billederne viser, hvad vi kan bygge. Prisen afhænger af ${laas ? 'mål, materiale og lås' : 'mål og materiale'}. Står der ingen pris ved et billede, så tryk på "Få pris på denne", eller <a href="${href}">send os jeres mål</a>.`,
   dds: 'Design det selv', ddsH: ['Byg den selv i', 'designeren.'], ddsLede: 'Start fra et eksempel, og ret mål, materiale og indretning. Send det til os, så får du tilbud og tegning på dine mål.',
   alleEks: 'Alle eksempler →', projLabel: 'Fra vores projekter', projH: ['Det har vi', 'bygget.'], projLede: 'Sager, hvor inventaret er tegnet til rummet, bygget i vores egenproduktion og leveret efter byggepladsens tidsplan.',
   alleProj: 'Alle projekter →', invLabel: 'Inventar', invH: ['Typer fra', 'kataloget.'], invLede: 'Konstruktionen er løst. Målene er jeres: I vælger mål, materiale og farve, og vi tegner det i 3D, før vi bygger.',
@@ -119,7 +122,10 @@ const T = en ? {
 const S = en ? {
   fra: 'From', aktuel: 'Current project:', laes: 'Read about the project',
   klar: 'Ready to talk?', opkald: { titel: 'Book a call', tekst: 'We call you →' }, ring: 'Call',
-  formular: 'Contact form', overslag: 'A quick budget price?', aabn3d: 'Open our 3D designer', aabn3dS: 'Build it and see the price straight away →',
+  formular: 'Get a quote', formularS: 'Send measurements, drawings or a tender. We reply within one working day ↓', knap: 'Get a quote',
+  levering: 'Delivery', leveringS: 'Typically 8–12 weeks from order',
+  overslag: 'A quick budget price?', aabn3d: 'Open our 3D designer', aabn3dS: 'Build it and see the price straight away →', ret3dS: 'Change the size and see the price straight away →', send3dS: 'Change the size and send it to us →',
+  eksempler: 'Examples with price and 3D', eksemplerS: 'Pick one and build on it →',
   viden: 'More to read', ressourcer: 'Resources', ressourcerS: 'Specification text, IFC, material guide and maintenance →',
   materialet: 'The material', baandH: ['From the plain to the', 'colourful.'], godt: 'Good to know',
   kontakt: 'Contact', kfH: ['Let us talk about your', 'project.'], kfSub: 'You are welcome to send drawings or the whole tender.', vedr: 'Re:',
@@ -132,7 +138,10 @@ const S = en ? {
 } : {
   fra: 'Fra', aktuel: 'Aktuel case:', laes: 'Læs om projektet her',
   klar: 'Klar til at snakke?', opkald: { titel: 'Bestil et opkald', tekst: 'Vi ringer jer op →' }, ring: 'Ring',
-  formular: 'Kontaktformular', overslag: 'Hurtigt overslag?', aabn3d: 'Åbn vores 3D-designer', aabn3dS: 'Byg væggen og se prisen med det samme →',
+  formular: 'Få et tilbud', formularS: 'Send mål, tegninger eller udbud. Vi svarer inden for en arbejdsdag ↓', knap: 'Få et tilbud',
+  levering: 'Levering', leveringS: 'Typisk 8–12 uger fra ordre',
+  overslag: 'Hurtigt overslag?', aabn3d: 'Åbn vores 3D-designer', aabn3dS: 'Byg væggen og se prisen med det samme →', ret3dS: 'Ret målene og se prisen med det samme →', send3dS: 'Ret målene, og send den til os →',
+  eksempler: 'Eksempler med pris og 3D', eksemplerS: 'Vælg et, og byg videre på det →',
   viden: 'Mere viden', ressourcer: 'Ressourcer', ressourcerS: 'Beskrivelsestekst, IFC, materialeguide og vedligehold →',
   materialet: 'Materialet', baandH: ['Fra det enkle til det', 'farverige.'], godt: 'Godt at vide',
   kontakt: 'Kontakt', kfH: ['Lad os tale om jeres', 'projekt.'], kfSub: 'Send os gerne tegninger eller hele udbuddet.', vedr: 'Vedr.',
@@ -154,8 +163,8 @@ const segs = (s: string) => {
   let last = 0;
   for (const m of s.matchAll(LINK)) {
     if (m.index! > last) out.push({ t: s.slice(last, m.index) });
-    const intern = m[2].startsWith('/');
-    out.push({ t: m[1], href: intern ? base + (en ? enHref(m[2]) : m[2].slice(1)) : en ? enHref(m[2]) : m[2], ...(en && intern && enHrefErDansk(m[2]) ? { da: true } : {}) });
+    const intern = m[2].startsWith('/'), til = direkteSti(m[2]); // en omdirigeret side: linket går direkte til den nye
+    out.push({ t: m[1], href: intern ? base + (en ? enHref(til) : til.slice(1)) : en ? enHref(til) : til, ...(en && intern && enHrefErDansk(til) ? { da: true } : {}) });
     last = m.index! + m[0].length;
   }
   if (last < s.length) out.push({ t: s.slice(last) });
@@ -265,12 +274,21 @@ const materiale: MatDel[] = !skabelon ? [] : (page.materiale_tekst ?? '').split(
   if (s.startsWith('## ')) { const t = s.slice(3).trim(); const i = t.lastIndexOf(' '); return { h2: i > 0 ? [t.slice(0, i), t.slice(i + 1)] : ['', t] }; }
   if (s.startsWith('### ')) return { h3: s.slice(4).trim() };
   const m = s.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)$/);
-  if (m) return { link: { t: m[1], href: m[2].startsWith('/') ? base + (en ? enHref(m[2]) : m[2].slice(1)) : m[2] } };
+  if (m) { const til = direkteSti(m[2]); return { link: { t: m[1], href: til.startsWith('/') ? base + (en ? enHref(til) : til.slice(1)) : til } }; }
   return { p: s };
 });
 const matH2 = materiale.find((d) => d.h2)?.h2;
-// Boksen i toppen: overslaget i designeren (sidens første eksempel) og ressourcerne på sidens første produkttype.
-const overslagHref = eks0 ? eLink(eks0) : DESIGNER_URL || null;
+// Boksen i toppen: overslaget i designeren og ressourcerne på sidens første produkttype.
+// "Hurtigt overslag?" åbner noget, siden handler om: sidens første eksempel, ellers "overslag" i src/data/landing-top.json
+// (id på et eksempel, en adresse i designeren eller "ingen", når designeren ikke kan bygge det). Har siden ingen af delene,
+// går rækken til alle eksemplerne med pris, aldrig til designerens startvisning (den viser lockers, uanset hvad siden handler om).
+// Et eksempel uden pris i designeren (bænkene) lover heller ingen pris i rækken.
+const topValg = (TOP as Record<string, { overslag?: string }>)[daPage.slug]?.overslag;
+const overslagEks = eks0 ?? EKS.find((e) => e.id === topValg);
+const overslag: { href: string; b: string; s: string; id?: string; produkt?: string } | null = !DESIGNER_URL || (!overslagEks && topValg === 'ingen') ? null
+  : overslagEks ? { href: eLink(overslagEks), b: S.aabn3d, s: !eksempelPrisTekst(overslagEks.id, lang) ? S.send3dS : ['locker', 'akustik'].includes(overslagEks.produkt) ? S.aabn3dS : S.ret3dS, id: overslagEks.id, produkt: overslagEks.produkt }
+  : topValg?.startsWith('https://') ? { href: designerSprog(topValg, lang), b: S.aabn3d, s: S.ret3dS }
+  : { href: `${base}${side(lang, 'designDetSelv')}`, b: S.eksempler, s: S.eksemplerS };
 const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].slug)}#ressourcer` : null;
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
@@ -327,18 +345,25 @@ const baand: Kort[] = isGuide || rolig ? [] : skabelon ? [
   ...eksIBaand.map(fraEksempel),
   ...ikkeFoto.filter((im) => !annonce(im) && !eksAf(im)?.pris).map(fraBillede),
 ];
+// Låsen nævnes kun som en del af prisen, hvor siden viser lockers; borde, akustik og reoler har ingen lås.
+const harLaas = baand.some((k) => k.produkt === 'locker' || /[?&]p=locker\b/.test(k.href)) || relProducts.some((p) => DESIGNER_AF[p.slug] === 'locker');
 // Prisen under indledningen. Lockers: den LAVESTE fra-pris pr. søjle blandt de vægge, siden selv viser (galleriet og båndet),
 // så tallet øverst aldrig er højere end et kort længere nede (Joachim 23-12-2026: fra-priser, ikke prisen på annoncens skab).
 // Knappen viser den væg i galleriet, eller åbner den i designeren, hvis den kun står i båndet. Akustik: annoncens pris pr. m²
 // ("7,2 m² som denne: …", Annoncer/lav_forrest.py), som i forvejen er den billigste udgave.
 const prSoejle = (p?: string) => { const m = p?.match(/^(?:Fra|From) (?:DKK )?([\d.,]+)(?: kr\.)? (?:pr\. søjle|per column) /); return m ? Number(m[1].replace(/[.,]/g, '')) : null; };
+// Står prisen pr. søjle, forklares den samme sted (lib/soejle.ts) for netop den væg, linket åbner. Under prisen i teksten med
+// antal rum og mål; på telefon nævnes den første gang under hovedbilledet, så dér står den også (uden tal, for billedet er
+// en visualisering).
+const soejleAf = (pris?: string, href?: string, antal = true) => (prSoejle(pris) != null && href ? soejleTekst(tilstandAf(href), lang, antal) ?? undefined : undefined);
 const vaegge = !skabelon ? [] : [
   ...raekke.map((im) => ({ pris: im.pris && im.href ? im.pris : eksAf(im)?.pris, href: im.pris && im.href ? im.href : eksAf(im)?.href, thumb: im })),
   ...baand.map((k) => ({ pris: k.pris, href: k.href, thumb: undefined })),
 ].flatMap((v) => { const kr = prSoejle(v.pris); return kr != null && v.href ? [{ ...v, pris: v.pris!, kr }] : []; }).sort((a, b) => a.kr - b.kr || Number(!a.thumb) - Number(!b.thumb));
 const m2Pris = skabelon ? forrestRen[0]?.pris?.match(/^[\d,]+ m² som denne: (.+)$/)?.[1] : undefined;
-const fraLinje = vaegge[0] ? { tekst: vaegge[0].pris.replace(/^(?:Fra|From) /, ''), thumb: vaegge[0].thumb, href: vaegge[0].thumb ? undefined : vaegge[0].href, knap: en ? 'See the lockers and the price' : 'Se skabet og prisen' }
-  : m2Pris ? { tekst: m2Pris, thumb: forrestRen[0], href: undefined, knap: 'Se væggen og prisen' } : null;
+const fraLinje = vaegge[0] ? { tekst: vaegge[0].pris.replace(/^(?:Fra|From) /, ''), soejle: soejleAf(vaegge[0].pris, vaegge[0].href), thumb: vaegge[0].thumb, href: vaegge[0].thumb ? undefined : vaegge[0].href, knap: en ? 'See the lockers and the price' : 'Se skabet og prisen' }
+  : m2Pris ? { tekst: m2Pris, soejle: undefined, thumb: forrestRen[0], href: undefined, knap: 'Se væggen og prisen' } : null;
+const heroSoejle = hero?.pris && hero.href ? soejleAf(hero.pris, hero.href, false) : soejleAf(heroEks?.pris, heroEks?.href, false);
 // Linket fra båndet til Pris og 3D: kun hvor siden viser alt for produktet (lockers fra 15-12-2026).
 const alleHref = eks0?.produkt === 'locker' ? `${base}${en ? 'en/design-it-yourself/' : 'design-det-selv/'}#lockers` : null;
 // 3 kort pr. række, undtagen ved præcis 4 (så 2 × 2, ellers står ét kort alene nederst)
@@ -475,6 +500,9 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             <p class="lp-pris" id="main-pris" hidden={!((hero.pris && hero.href) || heroEks?.pris)}><span>{hero.pris && hero.href ? hero.pris : heroEks?.pris}</span><a href={hero.href ?? '#'} hidden={!(hero.pris && hero.href)} data-geks="annoncebillede" data-side={sideNavn}>{T.bygTilsvarende}</a></p>
           )}
           {hero && (
+            <p class={`lp-soejle${fraLinje?.soejle ? ' kun-mobil' : ''}`} id="main-soejle" hidden={!heroSoejle}>{heroSoejle}</p>
+          )}
+          {hero && (
             <a class="btn btn-ghost lp-eks" id="main-eks" hidden={!heroEks} href={heroEks?.href ?? '#'} data-geks={heroEks?.id ?? ''} data-produkt={heroEks?.produkt} data-side={sideNavn}>{T.bygVidere} <span class="arr">→</span></a>
           )}
           {raekke.length > 1 && (
@@ -484,7 +512,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
                   data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined}
                   data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
-                  data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={skabelon && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
+                  data-soejle={im.pris && im.href ? soejleAf(im.pris, im.href, false) : soejleAf(ex?.pris, ex?.href, false)} data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={skabelon && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
                   <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
@@ -497,16 +525,19 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
           {fraLinje && <p class="lp-fra"><b>{S.fra} {fraLinje.tekst}</b> {fraLinje.href ? <a href={fraLinje.href} data-geks="fra-pris" data-side={sideNavn}>{fraLinje.knap}</a> : <button type="button" id="lp-fra-vis">{fraLinje.knap}</button>}</p>}
+          {fraLinje?.soejle && <p class="lp-soejle">{fraLinje.soejle}</p>}
           {topCase && <p class="lp-case"><span>{S.aktuel}</span> {topCase.tekst} <a href={topCase.href}>{S.laes}</a></p>}
           {skabelon ? (
-            // Skabelonens boks i stedet for knaprækken og faktaboksen: tre veje til en snak, overslaget og mere viden.
+            // Skabelonens boks i stedet for knaprækken og faktaboksen. Først det, de fleste kommer for: send materialet
+            // (formularen længere nede på siden) og leveringstiden; så en snak, overslaget og mere viden.
             <div class="lp-ref">
+              <a class="lp-ref-send" href="#kontaktformular"><b>{S.formular}</b><span>{S.formularS}</span></a>
+              <p class="lp-ref-lev"><b>{S.levering}</b><span>{S.leveringS}</span></p>
               <div class="lp-ref-h">{S.klar}</div>
               {en ? <CallbackForm client:load lang="en" raekke={S.opkald} /> : <CallbackForm client:load raekke={S.opkald} />}
               <a href="tel:+4542422684"><b>{S.ring}</b><span>+45 42 42 26 84 →</span></a>
-              <a href="#kontaktformular"><b>{S.formular}</b><span>{T.svar.replace(/\.$/, '')} ↓</span></a>
-              {overslagHref && <div class="lp-ref-h">{S.overslag}</div>}
-              {overslagHref && <a href={overslagHref} data-eks={eks0?.id} data-produkt={eks0?.produkt} data-side={sideNavn}><b>{S.aabn3d}</b><span>{S.aabn3dS}</span></a>}
+              {overslag && <div class="lp-ref-h">{S.overslag}</div>}
+              {overslag && <a href={overslag.href} data-eks={overslag.id} data-produkt={overslag.produkt} data-side={sideNavn}><b>{overslag.b}</b><span>{overslag.s}</span></a>}
               {ressourcerHref && <div class="lp-ref-h">{S.viden}</div>}
               {ressourcerHref && <a href={ressourcerHref}><b>{S.ressourcer}</b><span>{S.ressourcerS}</span></a>}
             </div>
@@ -572,10 +603,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               </figure>
             ))}
           </div>
-          {baand.some((k) => k.ai) && (en
-        ? <p class="lp-note" set:html={T.note!(kontaktHref)} />
-        : <p class="lp-note">Billederne viser, hvad vi kan bygge. Prisen afhænger af mål, materiale og lås. Står der ingen pris ved et billede, så tryk på "Få pris på denne", eller <a href={kontaktHref}>send os jeres mål</a>.</p>
-      )}
+          {baand.some((k) => k.ai) && <p class="lp-note" set:html={T.note(kontaktHref, harLaas)} />}
         </div>
       )}
 
@@ -640,7 +668,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
 
   {skabelon && (
     // Skabelonens blok 4: kontaktformularen på siden (samme formular og trin som /kontakt), emnet står i beskeden.
-    // Boksen i toppen ("Kontaktformular") og den mørke blok nederst ("Til formularen") fører hertil.
+    // Første række i boksen i toppen, knappen i bunden på telefon og den mørke blok nederst ("Til formularen") fører hertil.
     <section class="sec lp-kontakt" id="kontaktformular"><div class="wrap">
       <div class="lp-kontakt-grid">
         <div class="lp-kf">
@@ -781,6 +809,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   {!en && ['lockers', 'omklaedningsskabe', 'omklaedningsskabe-til-fitnesscentre', 'inventar-til-idraetshaller', 'garderobeskab', 'hvad-koster-lockers'].includes(daPage.slug) && <Standardskabe />}
   <ContactCta subject={page.nav_label} lang={lang} variant={skabelon ? 'formular' : 'short'} />
 
+  {skabelon && <MobilKnap href="#kontaktformular" tekst={S.knap} gem=".lp-ref, #kontaktformular, #kontakt, #contact, footer" />}
+
   <Lysboks lang={lang} />
 
   <script>
@@ -796,6 +826,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     const cap = document.getElementById('main-cap');
     const tag = document.getElementById('main-tag');
     const pris = document.getElementById('main-pris');
+    const soejle = document.getElementById('main-soejle');
     const eksKnap = document.getElementById('main-eks') as HTMLAnchorElement | null;
     const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.lp-thumbs .thumb'));
     thumbs.forEach((t) => t.addEventListener('click', () => {
@@ -820,6 +851,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         if (s) s.textContent = d.pris ?? '';
         if (a) { a.hidden = !d.href; if (d.href) a.href = d.href; }
       }
+      if (soejle) { soejle.hidden = !d.soejle; soejle.textContent = d.soejle ?? ''; }
       if (eksKnap) {
         eksKnap.hidden = !d.eks;
         if (d.eks) { eksKnap.href = d.eks; eksKnap.dataset.geks = d.eksId ?? ''; eksKnap.dataset.produkt = d.eksProdukt ?? ''; }
@@ -896,6 +928,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-bk figcaption strong{font-size:17px;line-height:1.3}
     .lp-bk-pris{font-size:14.5px;color:var(--muted)}
     .lp-bk figcaption a{font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;margin-top:2px}
+    /* telefon: linket på sin egen linje, ellers skubber det siden bredere end skærmen (engelsk er længst) */
+    @media(max-width:680px){.lp-baand-top{flex-wrap:wrap;gap:10px 20px}.lp-baand-alle{margin-left:0;white-space:normal}}
     @media(max-width:680px){.lp-baand{margin-top:40px}.lp-baand-pil{display:none}.lp-bk{flex-basis:78vw}.lp-baand-spor{gap:14px}}
     .lp-pris{margin-top:12px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between;font-size:15px;color:var(--muted)}
     .lp-pris span{color:var(--ink);font-weight:600}
@@ -964,15 +998,27 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-ref > a span, .lp-ref :global(.lp-ref-raekke span){color:var(--muted);text-align:right}
     .lp-ref > a:hover, .lp-ref :global(.lp-ref-raekke:hover){background:var(--soft)}
     .lp-ref > a + .lp-ref-h{border-top:1px solid var(--line);padding-top:12px}
+    /* første række er vejen til formularen: mørk som sidens knapper, så den ses først */
+    .lp-ref > a.lp-ref-send{grid-template-columns:1fr;gap:2px;background:var(--ink);color:var(--paper);border-top:0;padding:14px 16px;font-size:16.5px}
+    .lp-ref > a.lp-ref-send span{color:var(--paper);opacity:.82;font-size:15px;text-align:left}
+    .lp-ref > a.lp-ref-send:hover{background:var(--ink);opacity:.92}
+    .lp-ref > a.lp-ref-send:focus-visible{outline:2px solid var(--warm);outline-offset:-4px}
+    .lp-ref-lev{display:flex;justify-content:space-between;gap:16px;margin:0;padding:11px 16px;font-size:15px;color:var(--ink)}
+    .lp-ref-lev span{color:var(--muted);text-align:right}
+    .lp-ref-lev + .lp-ref-h{border-top:1px solid var(--line);padding-top:12px}
     .lp-ref :global(.callback-form){border-top:1px solid var(--line);border-radius:0;box-shadow:none}
     @media(max-width:1020px){.pd .detail-body > .lp-ref{order:2;align-self:stretch;margin-top:20px}}
     .lp-fra{margin:14px 0 0;font-size:17px;color:var(--ink)}
     .lp-fra b{font-weight:600}
+    .lp-soejle{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+    @media(min-width:1021px){.lp-soejle.kun-mobil{display:none}}
+    @media(max-width:1020px){.pd .detail-body > .lp-soejle{order:1}}
     .lp-fra button,.lp-fra a{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;cursor:pointer}
     .lp-case{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
     .lp-case span{font-weight:600}
     .lp-case a{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
-    @media(max-width:1020px){.pd .detail-body > .lp-fra,.pd .detail-body > .lp-case{order:1}}
+    /* på telefon og tablet står boksen lige under prisen, og den aktuelle sag efter indledningen */
+    @media(max-width:1020px){.pd .detail-body > .lp-fra{order:1}.pd .detail-body > .lp-case{order:3;margin-top:16px}}
     @media(max-width:520px){.lp-ref > a, .lp-ref :global(.lp-ref-raekke){grid-template-columns:1fr;gap:2px}.lp-ref > a span, .lp-ref :global(.lp-ref-raekke span){text-align:left;font-size:14px}}
     /* Blok 2: materialet */
     .lp-mat{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}

@@ -1,0 +1,35 @@
+---
+// Knappen "Få et tilbud" på telefon: under 680 px er der kun plads til telefonnummeret og menuen i toppen
+// (Nav.astro, site.css), så på lockersiderne og de andre landingssider står knappen fast i bunden af skærmen.
+// Den er væk, når besøgeren allerede har en vej til formularen foran sig: gem = de elementer (CSS-vælger), der skjuler den,
+// mens de er på skærmen, fx boksen i toppen og formularen. Uden JavaScript vises den ikke; vejene på siden virker stadig.
+interface Props { href: string; tekst: string; gem: string }
+const { href, tekst, gem } = Astro.props;
+---
+<div class="mobknap" data-gem={gem} hidden>
+  <a href={href} class="btn btn-primary">{tekst} <span class="arr">→</span></a>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('.mobknap');
+  if (bar && 'IntersectionObserver' in window) {
+    const synlige = new Set<Element>();
+    const maal = document.querySelectorAll(bar.dataset.gem || 'footer');
+    const io = new IntersectionObserver((rk) => {
+      for (const e of rk) if (e.isIntersecting) synlige.add(e.target); else synlige.delete(e.target);
+      bar.hidden = synlige.size > 0;
+    }, { rootMargin: '0px 0px -72px 0px' }); // elementet skal være fri af knappen selv, før den skjules
+    maal.forEach((m) => io.observe(m));
+  }
+</script>
+
+<style>
+  .mobknap{display:none}
+  @media(max-width:680px){
+    /* under menuen (z-index 60), over siden */
+    .mobknap:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line)}
+    .mobknap .btn{width:100%;justify-content:center}
+    /* den åbne menu har samme knap øverst */
+    :global(body:has(.nav-menu[open])) .mobknap{display:none}
+  }
+</style>
