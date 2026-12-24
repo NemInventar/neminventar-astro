@@ -35,7 +35,7 @@ test('lead-rækken overholder CHECK-reglerne og bærer kilden', () => {
   const r = byggLead({ name: 'Asmus', company: 'JVST', email: 'a@jvst.dk', phone: '', message: 'Toiletbåse til en pub', side: '/kontakt/', spor: 'besked', kanal: 'ChatGPT/AI', landingsside: '/toiletbaase/', referrer_host: 'chatgpt.com', filer: 2 });
   assert.equal(r.pipeline_stage, 'lead');
   assert.equal(r.created_by, 'claude_auto');
-  assert.equal(r.assigned_to, 'milot');
+  assert.equal(r.assigned_to, 'michael');
   assert.equal(r.source_channel, 'Hjemmeside: formular');
   assert.equal(r.lead_kanal, 'ChatGPT/AI');
   assert.equal(r.title, 'Web: JVST');

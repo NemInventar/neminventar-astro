@@ -2,23 +2,23 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 // Offentlig kontaktformular-handler for neminventar.dk. Tre slags kald:
-//   kind="besked" (default): mail via Microsoft Graph til tilbud@ + kontakt@. Fra 04-10-2026 kan beskeden have
+//   kind="besked" (default): mail via Microsoft Graph til tilbud@, michael@ og kontakt@. Fra 04-10-2026 kan beskeden have
 //     vedhæftede filer (tegninger, udbudsmateriale, fotos): filerne ligger i Storage-bucketen web-henvendelser
 //     (privat), mailen får links (gyldige 30 dage), og henvendelsen gemmes i web_henvendelser_2026_10_04,
 //     så filerne kan findes igen, når linkene er udløbet.
 //   action="upload-urls": trin 1 for en besked med filer. Browseren beder om signerede upload-adresser og
 //     lægger filerne direkte i Storage uden nøgle (createSignedUploadUrl, gyldig 2 timer). Derefter sendes
 //     beskeden med upload_id + fil-stierne. Filtype og størrelse tjekkes her; mappen hedder <åååå-mm>/<upload_id>/.
-//   kind="opkald": "Bestil et opkald". Milot (kontakt@) ringer tilbage. Opretter:
-//     1) lead i crm_deals_2026_04_12 (source_channel 'Hjemmeside: bestil opkald', assigned_to 'milot')
-//     2) huskeliste-række til kontakt@ med frist i dag — kun en pointer til leadet
-//     3) mail til kontakt@ via Graph  4) Teams-besked i gruppechatten med Joachim og Milot via botten Claude (v13)
+//   kind="opkald": "Bestil et opkald". Michael (michael@) ringer tilbage. Opretter:
+//     1) lead i crm_deals_2026_04_12 (source_channel 'Hjemmeside: bestil opkald', assigned_to 'michael')
+//     2) huskeliste-række til michael@ med frist i dag — kun en pointer til leadet
+//     3) mail til TO via Graph  4) Teams-besked i gruppechatten Henvendelser via botten Claude (v13)
 //   Leadet er artefaktet. Mail/Teams er best-effort: fejler de, er leadet stadig gemt.
 //   v6 (05-10-2026, D1 konverteringslag): en besked bærer også kilden — spor, kilde_svar ("Hvor fandt I os?"),
 //     referrer_host + landingsside + utm for den side, formularen står på (intet gemmes på besøgerens enhed),
 //     og opretter best effort et lead i
-//     crm_deals_2026_04_12 (source_channel 'Hjemmeside: formular', assigned_to 'milot') med en huskeliste-pointer
-//     til kontakt@. Samme e-mail inden for 30 dage føjes til det eksisterende lead. Mailens emne får [CRM <id8>].
+//     crm_deals_2026_04_12 (source_channel 'Hjemmeside: formular', assigned_to 'michael') med en huskeliste-pointer
+//     til michael@. Samme e-mail inden for 30 dage føjes til det eksisterende lead. Mailens emne får [CRM <id8>].
 //     dry_run=true returnerer det, der ville være skrevet, uden at skrive eller sende noget (til test).
 //     Mapningen til lead_kanal (CHECK-reglen) og lead-rækken ligger i lead.ts (testet med node --test).
 //   v7 (05-10-2026, D3b): designeren må sende — den offentlige på ni-designer.pages.dev (rigtige leads, spor
@@ -62,6 +62,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //     "Få overslaget på mail" under en beregner (src/components/OverslagPaaMail.tsx, først lockerberegneren). Beskeden er
 //     overslaget, permalink er linket til designeren. Bliver det et lead, får afsenderen "Dit overslag fra Nem Inventar" med
 //     overslaget og linket i stedet for "Vi har fået din henvendelse", og svaret har `moede` som altid. Ellers uændret.
+//   v18: Michael har henvendelserne (CALLBACK_OWNER). De ligger fælles: mailen går til TO, og /henvendelser/ viser alle sager
+//     med den ansvarlige. Tager en anden sagen der, flytter fn_henvendelse_tag både leadet og opgaven.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
@@ -71,25 +73,25 @@ import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, re
 import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
 
-const VERSION = 17;
+const VERSION = 18;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
 // v13: i gruppechatten med begge (kanal_noegle i teams_conversations); NOTIFY er kun reserven, hvis chatten fejler.
 const TEAMS_CHAT = "henvendelser";
-const NOTIFY = ["js@neminventar.dk", "kontakt@neminventar.dk"];
+const NOTIFY = ["js@neminventar.dk", "michael@neminventar.dk", "kontakt@neminventar.dk"];
 const HENVENDELSE_URL = "https://ni-apps.pages.dev/henvendelser/";
 const TEAMS_TABLE = "henvendelse_teams_2026_11_24";
 const SPOR_NAVN: Record<string, string> = { besked: "Formularen", skitse: "Skitse", udbud: "Udbud", designer: "Designeren", variant: "Variant", beregner: "Beregneren" };
-const NAVN: Record<string, string> = { "js@neminventar.dk": "Joachim", "kontakt@neminventar.dk": "Milot" };
+const NAVN: Record<string, string> = { "js@neminventar.dk": "Joachim", "kontakt@neminventar.dk": "Milot", "michael@neminventar.dk": "Michael" };
 
 const TENANT_ID = Deno.env.get("MS_GRAPH_TENANT_ID") || "";
 const CLIENT_ID = Deno.env.get("MS_GRAPH_CLIENT_ID") || "";
 const CLIENT_SECRET = Deno.env.get("MS_GRAPH_CLIENT_SECRET") || "";
 
 const FROM = "tilbud@neminventar.dk";
-const TO = ["tilbud@neminventar.dk", "kontakt@neminventar.dk"];
-const CALLBACK_OWNER = "kontakt@neminventar.dk"; // Milot — Joachim 30-09-2026
+const TO = ["tilbud@neminventar.dk", "michael@neminventar.dk", "kontakt@neminventar.dk"];
+const CALLBACK_OWNER = "michael@neminventar.dk"; // den ansvarlige for nye henvendelser
 
 const BUCKET = "web-henvendelser";
 const TABLE = "web_henvendelser_2026_10_04";
@@ -400,12 +402,12 @@ async function handleCallback(body: any, json: Record<string, string>): Promise<
   }
 
   const who = company ? `${name} · ${company}` : name;
-  // Kan kilden ikke ses, bliver den 'Ukendt' — Milot spørger i opkaldet og retter leadet.
+  // Kan kilden ikke ses, bliver den 'Ukendt' — Michael spørger i opkaldet og retter leadet.
   const kanal = kanalFraHost(ref);
   const { data: deal, error: derr } = await sb.from("crm_deals_2026_04_12").insert({
     title: `Opkald: ${company || name}`,
     pipeline_stage: "lead",
-    assigned_to: "milot",
+    assigned_to: "michael",
     created_by: "import",
     source_channel: "Hjemmeside: bestil opkald",
     lead_kanal: kanal,
@@ -422,7 +424,7 @@ async function handleCallback(body: any, json: Record<string, string>): Promise<
   }
   const id8 = String(deal.id).slice(0, 8);
 
-  // Huskeliste-pointer til Milot. Artefaktet er leadet — rækken peger kun derhen.
+  // Huskeliste-pointer til Michael. Artefaktet er leadet — rækken peger kun derhen.
   const { error: terr } = await sb.from("team_memory_2026_05_28").insert({
     author: "hjemmeside",
     audience: CALLBACK_OWNER,
@@ -445,15 +447,15 @@ async function handleCallback(body: any, json: Record<string, string>): Promise<
       `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Bestilt fra</td><td>neminventar.dk${esc(side)}</td></tr>` +
       `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Kom fra</td><td>${esc(ref) || "ukendt — spørg i opkaldet"}</td></tr>` +
       `</table>` +
-      `<p style="margin-top:20px;color:#9a917f;font-size:13px">Lead i CRM: ${esc(id8)} · Opgave på din huskeliste med frist i dag.</p>` +
+      `<p style="margin-top:20px;color:#9a917f;font-size:13px">Lead i CRM: ${esc(id8)} · På Michaels huskeliste med frist i dag. Kan du ringe før, så <a href="${HENVENDELSE_URL}?id=${esc(String(deal.id))}">tag sagen</a>.</p>` +
       `</div>`;
-    await sendMail([CALLBACK_OWNER], `Ring tilbage: ${who} · ${phone}`, html);
+    await sendMail(TO, `Ring tilbage: ${who} · ${phone}`, html);
   } catch (e) {
     console.error("contact-form opkald: mail fejlede", e);
     notes.push("mail");
   }
 
-  // v13: Teams i gruppechatten med Joachim og Milot med linket til siden (afløste Slack-DM'en til Milot).
+  // v13: Teams i gruppechatten Henvendelser med linket til siden.
   try {
     const fejl = await teamsTilOs(String(deal.id), `Ring tilbage: ${teamsTekst(who, 120)} · ${teamsTekst(phone, 40)}`, [
       `Bestil et opkald på neminventar.dk${teamsTekst(side, 80) || "/"}${topic ? ` · emne: ${teamsTekst(topic, 160)}` : ""}`,
@@ -670,7 +672,7 @@ Deno.serve(async (req: Request) => {
     (spor !== "besked" ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Spor</td><td>${esc(spor)}</td></tr>` : "") +
     (permalink ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Konfiguration</td><td><a href="${esc(permalink)}">Åbn i designeren</a></td></tr>` : "") +
     (kvalLinje ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Kvalificering</td><td><strong>${esc(kvalLinje)}</strong></td></tr>` : "") +
-    `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Lead i CRM</td><td>${leadId ? esc(String(leadId).slice(0, 8)) + (leadNote ? ` (${esc(leadNote)})` : "") + " · på Milots huskeliste" : esc(leadNote || "—")}</td></tr>` +
+    `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Lead i CRM</td><td>${leadId ? esc(String(leadId).slice(0, 8)) + (leadNote ? ` (${esc(leadNote)})` : "") + " · på Michaels huskeliste" : esc(leadNote || "—")}</td></tr>` +
     `</table>` +
     `<p style="margin:16px 0 6px;color:#6b6253">Besked</p>` +
     `<div style="white-space:pre-wrap;border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${esc(message)}</div>` +

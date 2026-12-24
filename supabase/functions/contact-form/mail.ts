@@ -1,4 +1,4 @@
-// Den interne mail til tilbud@ og kontakt@, når nogen skriver via neminventar.dk eller designeren (v10, 23-11-2026).
+// Den interne mail til tilbud@, michael@ og kontakt@, når nogen skriver via neminventar.dk eller designeren (v10, 23-11-2026).
 // Joachim 23-11-2026 om Lones henvendelse: "nærmest værdiløst". Målet: Milot forstår henvendelsen på 10 sekunder uden
 // at klikke. Øverst én sætning (hvem, hvad, hvorfra), så historikken, så det, kunden så eller byggede, beskeden,
 // filerne (billeder inline, tekst fra docx/odt/txt/csv) og til sidst detaljerne.
@@ -444,7 +444,7 @@ export function bygMail(i: MailInput): { subject: string; html: string } {
     ...(i.side ? [['Sendt fra', `neminventar.dk${esc(i.side)}`] as [string, string]] : []),
     ...(i.landingsside && i.landingsside !== i.side ? [['Landingsside', `neminventar.dk${esc(i.landingsside)}`] as [string, string]] : []),
     ['Spor', esc(i.spor)],
-    ['Lead i CRM', i.leadId ? `${esc(String(i.leadId).slice(0, 8))}${i.leadNote ? ` (${esc(i.leadNote)})` : ''} · på Milots huskeliste` : esc(i.leadNote || '—')],
+    ['Lead i CRM', i.leadId ? `${esc(String(i.leadId).slice(0, 8))}${i.leadNote ? ` (${esc(i.leadNote)})` : ''} · på Michaels huskeliste` : esc(i.leadNote || '—')],
     ...(i.rowId ? [['Henvendelse', esc(String(i.rowId).slice(0, 8))] as [string, string]] : []),
   ];
 
