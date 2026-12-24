@@ -205,6 +205,10 @@
    }
   ],
   "image_alts": {
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796471245170.jpg": {
+    "alt": "Wall-to-wall, floor-to-ceiling wardrobes in a hotel lobby in grey stained birch plywood with an open niche for coats, drawers and a seating niche",
+    "caption": "Wall to wall with room for coats"
+   },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796540640569.jpg": {
     "alt": "Floor-to-ceiling wardrobes in oak veneer on both sides of a changing room with a long solid oak bench in the middle",
     "caption": "Floor to ceiling with a bench in the middle"
@@ -315,7 +319,7 @@
    "plywood wardrobe",
    "compact laminate lockers"
   ],
-  "kilde": "1c305c9f1a6f"
+  "kilde": "f391f40e8b9a"
  },
  {
   "da_slug": "skohylde-og-skoreol",
