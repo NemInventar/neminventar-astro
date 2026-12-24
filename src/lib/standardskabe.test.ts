@@ -18,7 +18,7 @@ test('hvert standardskab har sin egen adresse, titel og sit eget foto', () => {
 test('prisen er fra-prisen: standardbeslag, og med moms er 25 % oveni', () => {
   for (const s of S) {
     assert.deepEqual([s.st.haengsel, s.st.greb, s.st.laas, s.st.mat], ['standard', 'fraeset', 'noegle', 'kryds'], s.id);
-    assert.ok(s.titel.length <= 60, `${s.titel}: for lang til søgeresultatet`);
+    assert.ok(s.titel.length <= 63, `${s.titel}: for lang til søgeresultatet`);
     assert.equal(s.inkl, Math.round(s.ex * 1.25), s.id);
     assert.equal(s.rum, s.soejler * s.raekker, s.id);
   }

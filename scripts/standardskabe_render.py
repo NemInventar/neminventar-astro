@@ -22,11 +22,12 @@ ids = [x for x in a[1:] if not x.startswith("--")]
 NI = Path(a[0]); FOTO = NI / "public/prisbog/designer/fotos/rubio"; TMP = Path(tempfile.mkdtemp())
 SKABE = json.loads(subprocess.check_output(["node", str(ROD / "scripts/standardskabe_dele.mjs"), str(NI)]))
 SKABE = [s for s in SKABE if (s["id"] in ids if ids else "--alle" in a or not (UD / f"{s['id']}.jpg").exists())]
-PX, PRØVER = 1200, 48
+PX, PRØVER = 1200, 28
 
 # ---- træet: (foto med årerne, farven det skal have, hvor meget af fotoets kontrast der beholdes) ----
 TRAE = {"natur": ("natur", "#E3BE8C", 0.9), "cotton-white": ("cotton-white", "#EEDCC4", 0.9), "fern": ("fern", "#445348", 0.75),
-        "dark-roast": ("dark-roast", "#6B4E3E", 0.75), "blaa": ("fern", "#3B5F74", 0.5), "roedbrun": ("dark-roast", "#7C3627", 0.5)}
+        "dark-roast": ("dark-roast", "#6B4E3E", 0.75), "blaa": ("fern", "#3B5F74", 0.5), "roedbrun": ("dark-roast", "#7C3627", 0.5),
+        "birk": ("cotton-white", "#E7D3B4", 0.35)}   # birk: bænkens sæde, lysere og roligere årer end fyr
 lin = lambda v: np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4)
 srgb = lambda v: np.where(v <= .0031308, v * 12.92, 1.055 * np.clip(v, 0, None) ** (1 / 2.4) - .055)
 hexlin = lambda h: lin(np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255)
@@ -96,12 +97,17 @@ def plade(d, flade, kant, rng):
     return o
 def brudt(o, bred=.0009):
     b = o.modifiers.new("kant", "BEVEL"); b.width = bred; b.segments = 2; b.limit_method = "ANGLE"; b.angle_limit = math.radians(50); b.harden_normals = False
-def fraesning(laage, d, mat):
-    """Grebet: en aflang fræsning gennem lågen med runde ender, 18 x 120 mm."""
+def fraesning(laage, d, mat, huller=None):
+    """Grebet: en aflang fræsning gennem lågen med runde ender, 18 x 120 mm — og de borede huller, hvis lågen har dem."""
     b, h = d["str"][0], d["str"][1]; r = b / 2; n = 20
     pr = [(r * math.cos(t), h / 2 - r + r * math.sin(t)) for t in [math.pi * i / n for i in range(n + 1)]]
     pr += [(-x, -y) for x, y in pr]; N = len(pr); v = [(x, y0, z) for y0 in (-.03, .03) for x, z in pr]
     f = [tuple(range(N)), tuple(range(2 * N - 1, N - 1, -1))] + [(i, i + N, (i + 1) % N + N, (i + 1) % N) for i in range(N)]
+    dx, dz = laage.location.x - d["pos"][0], laage.location.z - d["pos"][1]; K = 20
+    for hx, hz in (huller or {}).get("centre", []):
+        n0, rr = len(v), huller["d"] / 2; ring = [(dx + hx + rr * math.cos(2 * math.pi * i / K), dz + hz + rr * math.sin(2 * math.pi * i / K)) for i in range(K)]
+        v += [(x, y0, z) for y0 in (-.03, .03) for x, z in ring]
+        f += [tuple(range(n0, n0 + K)), tuple(range(n0 + 2 * K - 1, n0 + K - 1, -1))] + [(n0 + i, n0 + i + K, n0 + (i + 1) % K + K, n0 + (i + 1) % K) for i in range(K)]
     me = bpy.data.meshes.new("skaer"); me.from_pydata(v, [], f); me.materials.append(mat); me.uv_layers.new(name="UV")
     o = bpy.data.objects.new("skaer", me); o.location = (d["pos"][0], laage.location.y, d["pos"][1]); bpy.context.collection.objects.link(o)
     bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
@@ -124,15 +130,15 @@ FOTOS = {k: (traefoto(k), kantfoto(k)) for k in TRAE}
 def stoerrelse(liste):
     """Alle farver af én størrelse: samme scene, årer, lys og skygge — kun lågernes træ skiftes."""
     nulstil(); s0 = liste[0]; rng = random.Random(s0["id"].rsplit("-", 1)[0]); sc = bpy.context.scene
-    fl = {k: (traemat(f"flade-{k}", FOTOS[k][0], .5, .25), traemat(f"kant-{k}", FOTOS[k][1], .62, .15), enkelt(f"greb-{k}", hexlin(TRAE[k][1]) * .8, 0, .6)) for k in {"natur"} | {s["kuloer"] for s in liste}}
+    fl = {k: (traemat(f"flade-{k}", FOTOS[k][0], .5, .25), traemat(f"kant-{k}", FOTOS[k][1], .62, .15), enkelt(f"greb-{k}", hexlin(TRAE[k][1]) * .8, 0, .6)) for k in {"natur", "birk"} | {s["kuloer"] for s in liste}}
     metal, sort = enkelt("metal", (.62, .61, .59), 1, .24), enkelt("sort", (.01, .01, .01), 0, .6)
-    laager = {}; alle = []; skaer = []
+    laager = {}; alle = []; skaer = []; hul = {d["id"]: d.get("huller") for d in s0["dele"]}
     for d in s0["dele"]:
         if d["type"] in ("plade", "sokkel", "laage"):
-            o = plade(d, *fl["natur"][:2], rng); alle.append(o)
+            o = plade(d, *fl["birk" if d["materiale"] == "lys" else "natur"][:2], rng); alle.append(o)
             if d["type"] == "laage": laager[d["id"]] = o
     for d in s0["dele"]:
-        if d["type"] == "hul": skaer.append(fraesning(laager[d["id"].replace("greb-", "laage-")], d, fl["natur"][2]))
+        if d["type"] == "hul": lid = d["id"].replace("greb-", "laage-"); skaer.append(fraesning(laager[lid], d, fl["natur"][2], hul.get(lid)))
         if d["type"] == "laas": laas(d, metal, sort)
     for o in alle: brudt(o)
     ting = [o for o in bpy.context.collection.objects if o.type == "MESH" and o not in skaer]
@@ -155,15 +161,26 @@ def stoerrelse(liste):
     def tag(prøver): c.samples = prøver; bpy.ops.render.render(write_still=True); return np.asarray(Image.open(fil), float)
     # skyggen alene (skabet kaster den, men ses ikke): det yderste slør fjernes, og den toner blødt ud mod kanten, så baggrunden er helt hvid
     for o in ting: o.visible_camera = False
-    al = np.clip((tag(32)[..., 3] / 255 - .09) / .91, 0, 1); q = np.arange(PX)
+    al = np.clip((tag(20)[..., 3] / 255 - .09) / .91, 0, 1); q = np.arange(PX)
     t = np.clip(np.minimum(q, PX - 1 - q) / (PX * .24), 0, 1); kt = t * t * (3 - 2 * t); lod = np.clip((PX - 1 - q) / (PX * .04), 0, 1)
     bund = np.repeat(255 * (1 - al * kt[None, :] * lod[:, None])[..., None], 3, 2)
     for o in ting: o.visible_camera = True
     gulv.visible_camera = False
+    # første farve er hele skabet; i de andre skiftes kun lågerne, så kun feltet om dem regnes igen
+    lp = [world_to_camera_view(sc, ko, o.matrix_world @ Vector(c)) for o in laager.values() for c in o.bound_box]; hel = None
     for s in liste:
         for o in laager.values(): o.data.materials[0], o.data.materials[1] = fl[s["kuloer"]][:2]
         for o in skaer: o.data.materials[0] = fl[s["kuloer"]][2]
+        if hel is not None:
+            sc.render.use_border = True; m = 6 / PX
+            sc.render.border_min_x, sc.render.border_max_x = max(0, min(p.x for p in lp) - m), min(1, max(p.x for p in lp) + m)
+            sc.render.border_min_y, sc.render.border_max_y = max(0, min(p.y for p in lp) - m), min(1, max(p.y for p in lp) + m)
         r = tag(PRØVER); a_ = r[..., 3:] / 255
+        if hel is None: hel = r
+        else:   # uden for lågernes felt: den første farves billede (kanten ligger på skabets egen fyr, og overgangen udjævnes over 4 px)
+            x0b, x1b = round(sc.render.border_min_x * PX), round(sc.render.border_max_x * PX); y0b, y1b = PX - round(sc.render.border_max_y * PX), PX - round(sc.render.border_min_y * PX)
+            q = np.arange(PX); vx = np.clip(np.minimum(q - x0b - 1, x1b - 2 - q) / 4, 0, 1); vy = np.clip(np.minimum(q - y0b - 1, y1b - 2 - q) / 4, 0, 1)
+            w_ = np.minimum.outer(vy, vx)[..., None]; r = r * w_ + hel * (1 - w_); a_ = r[..., 3:] / 255
         Image.fromarray(np.clip(r[..., :3] * a_ + bund * (1 - a_) + .5, 0, 255).astype(np.uint8)).save(UD / f"{s['id']}.jpg", "JPEG", quality=90, optimize=True, progressive=True)
         print("render", s["id"], flush=True)
 

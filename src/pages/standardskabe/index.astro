@@ -1,24 +1,28 @@
 ---
-// Oversigten over standardskabene: ét kort pr. størrelse (i klar olie), farverne vælges på skabets egen side.
+// Oversigten over standardskabene: ét kort pr. størrelse. Hvert andet kort vises i en farve, så man ser udvalget; farverne vælges
+// på skabets egen side, og prisen er den billigste farves.
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import { SKABE, TYPER, billede, farverAf, hovedside, kr, sti } from '../../lib/standardskabe';
 const base = import.meta.env.BASE_URL;
 const hoved = SKABE.filter((s) => hovedside(s).id === s.id);
+const vist = (t: number, n: number) => { const f = farverAf(hoved.filter((s) => s.type === TYPER[t].id)[n]); return f[n % 2 ? 1 + ((t + (n >> 1)) % (f.length - 1)) : 0]; };
+const flest = Math.max(...SKABE.map((s) => s.rum));
 const lavest = Math.min(...SKABE.map((s) => s.inkl));
 ---
-<Base title="Standardskabe i træ med fast pris | Nem Inventar" description={`Garderobe-, omklædnings- og elevskabe i olieret fyrrekrydsfiner i faste mål, fra ét til 16 rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`}>
+<Base title="Standardskabe i træ med fast pris | Nem Inventar" description={`Sportslockers med huller, garderobe-, omklædnings- og elevskabe i olieret fyrrekrydsfiner i faste mål, fra ét til ${flest} rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`}>
   <section class="sec"><div class="wrap">
     <div class="sec-head"><div>
       <span class="label">Standardskabe</span>
       <h1>Standardskabe i træ <em>med fast pris.</em></h1>
       <p class="lede">Fyrrekrydsfiner med olie, nøglelås og fræset greb. Vælg antal rum og farve, og se prisen med det samme.</p>
+      <nav class="ss-hop" aria-label="Typer">{TYPER.map((t) => <a href={`#${t.id}`}>{t.flertal}</a>)}</nav>
     </div></div>
-    {TYPER.map((t) => (
+    {TYPER.map((t, ti) => (
       <section class="ss-type" id={t.id}>
         <h2>{t.flertal}</h2><p>{t.brug}</p>
-        <div class="ss-grid">{hoved.filter((s) => s.type === t.id).map((s) => (
+        <div class="ss-grid">{hoved.filter((s) => s.type === t.id).map((_, n) => vist(ti, n)).map((s) => (
           <a class="ss-kort" href={`${base}${sti(s)}`}>
             <img src={cdn(billede(s), 600)} alt={s.titel} width="600" height="600" loading="lazy" decoding="async" />
             <h3>{s.rum} rum</h3><p>{s.maal.b} × {s.maal.h} × {s.maal.d} cm · {farverAf(s).length} farver</p>
@@ -30,7 +34,8 @@ const lavest = Math.min(...SKABE.map((s) => s.inkl));
   <ContactCta subject="Standardskabe" lang="da" />
   <style>
     .sec-head h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:8px 0 12px}
-    .ss-type{margin-top:44px}.ss-type h2{font-size:28px;margin:0 0 4px}.ss-type>p{color:var(--muted);margin:0 0 18px}
+    .ss-hop{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.ss-hop a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink);background:#fff}.ss-hop a:hover{border-color:var(--warm-soft)}
+    .ss-type{margin-top:44px;scroll-margin-top:90px}.ss-type h2{font-size:28px;margin:0 0 4px}.ss-type>p{color:var(--muted);margin:0 0 18px}
     .ss-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
     .ss-kort{display:block;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding-bottom:14px}
     .ss-kort:hover{border-color:var(--warm-soft)}.ss-kort img{display:block;width:100%;height:auto}

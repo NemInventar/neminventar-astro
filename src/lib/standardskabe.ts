@@ -3,9 +3,12 @@
 import DATA from '../data/standardskabe.json';
 import { eksempelLink } from './forside';
 
-export type Skab = (typeof DATA.skabe)[number];
+export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean };
 export const SKABE = DATA.skabe as Skab[];
 export const TYPER = DATA.typer;
+/** Mål i ord, ens på siden og i Google-filen. */
+export const maalTekst = (s: Skab) => `${s.maal.b} cm bredt, ${s.maal.h} cm højt og ${s.maal.d} cm dybt`;
+export const hulTekst = (s: Skab) => (s.huller === 'top' ? 'Huller øverst i lågen' : s.huller ? 'Huller i hele lågen' : '');
 export const kr = (n: number) => n.toLocaleString('da-DK');
 export const billede = (s: Skab) => `/billeder/standardskabe/${s.id}.jpg`;
 export const sti = (s: { id: string }) => `standardskabe/${s.id}/`;

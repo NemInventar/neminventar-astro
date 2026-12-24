@@ -66,7 +66,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Arketyper',
     `- [Alt inventar](${abs('inventar')}): Alle typer i kataloget, grupperet i familier. Hver type kan ses i de kulører, vi har visualiseret.`,
-    `- [Standardskabe](${abs('standardskabe')}): Garderobe-, omklædnings-, personale- og elevskabe i fyrrekrydsfiner i faste mål, fra 1 til 16 rum og i seks farver, med pris på hvert skab.`,
+    `- [Standardskabe](${abs('standardskabe')}): Sportslockers med huller i lågerne og med bænk, garderobe-, omklædnings-, personale- og elevskabe i fyrrekrydsfiner i faste mål, fra 1 til 16 rum og i seks farver, med pris på hvert skab.`,
     ...products.map((p) => `- [${p.name}](${abs('produkter/' + p.slug)}): ${p.intro ?? p.short_description ?? ''}`),
     '',
     // Hele sitet findes på engelsk (20-11-2026): samme sider som de danske, oversat i src/data/engelsk/.
