@@ -33,7 +33,7 @@ test('lockerberegneren beholder annoncens parametre, når den skriver valgene i 
   const kilde = readFileSync(new URL('../components/Lockerberegner.astro', import.meta.url), 'utf8');
   assert.match(kilde, /knap\.href = medKilde\(link, location\.search\)/);
   assert.match(kilde, /valgMedKilde\(skrivValg\(valg\), location\.search\)/);
-  assert.match(kilde, /meld\(\{ tekst: overslagTekst\(valg as Valg, r\), link \}\)/, 'linket i mailen er uden klik-id');
+  assert.match(kilde, /meld\(\{ tekst: overslagTekst\(valg as Valg, r, lang\), link \}\)/, 'linket i mailen er uden klik-id');
 });
 
 test('virker uden storage (privat vindue)', () => {

@@ -1,7 +1,8 @@
 // node --test src/lib/lockerberegner.test.ts
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { beregn, laesValg, skrivValg, designerUrl, vaegBreddeCm, opstilling, overslagTekst, type Data } from './lockerberegner.ts';
+import { beregn, laesValg, skrivValg, designerUrl, vaegBreddeCm, opstilling, overslagTekst, beloeb, vaegTekst, RUM_VALG, MAT_VALG, LAAS_VALG, type Data } from './lockerberegner.ts';
+import DATA from '../data/locker-beregner.json' with { type: 'json' };
 
 const data: Data = {
   rum: {
@@ -73,4 +74,41 @@ test('overslaget som tekst til mailen: valgene, rummene, væggen og prisen som p
   const te = overslagTekst(e, beregn(e, { ...data, vaeg: {} })!);
   assert.doesNotMatch(te, /Væg:|ekstra/);
   assert.match(te, /Antal rum: 24, 8 søjler i 3 rækker\n/);
+});
+
+test('engelsk: samme tal som på dansk, skrevet på engelsk', () => {
+  const v = { brugere: 23, rum: 'standard', mat: 'kryds', laas: 'noegle' } as const;
+  const r = beregn(v, data)!;
+  assert.deepEqual(overslagTekst(v, r, 'en').split('\n'), [
+    'Estimate from the locker calculator',
+    'Number of users: 23',
+    'Locker type: Standard, 30 × 50 × 45 cm',
+    'Material: Pine plywood',
+    'Lock: Key lock',
+    'Number of lockers: 24, 12 columns and 2 tiers (1 extra, so the columns are full)',
+    'Wall: approx. 360 cm, 2 units',
+    'Price estimate: DKK 55,200 excl. VAT',
+    'Based on the prices in our designer with standard hinges and a milled finger grip, excluding delivery and installation.',
+  ]);
+  assert.equal(opstilling(1, 3, 'en'), '1 column and 3 tiers');
+  assert.equal(beloeb(1234567, 'en'), 'DKK 1,234,567');
+  assert.equal(beloeb(1234567), '1.234.567 kr.');
+  assert.equal(vaegTekst({ vaegCm: 242, elementer: 1 }, 'en'), 'approx. 240 cm');
+  assert.equal(vaegTekst({ vaegCm: 242, elementer: 1 }), 'ca. 240 cm');
+});
+
+test('engelsk: hver kombination har samme beløb som på dansk, og intet dansk i teksten', () => {
+  for (const rum of RUM_VALG) for (const mat of MAT_VALG) for (const laas of LAAS_VALG) {
+    const v = { brugere: 41, rum: rum.v, mat: mat.v, laas: laas.v };
+    const r = beregn(v, DATA as unknown as Data)!;
+    const cifre = (t: string, linje: RegExp) => t.split('\n').find((l) => linje.test(l))!.replace(/\D/g, '');
+    const en = overslagTekst(v, r, 'en');
+    assert.equal(cifre(en, /^Price estimate:/), cifre(overslagTekst(v, r), /^Prisoverslag:/));
+    assert.doesNotMatch(en, /[æøåÆØÅ—]|moms|\bkr\b/);
+  }
+});
+
+test('engelsk: linket åbner samme væg i designeren på engelsk', () => {
+  const r = beregn({ brugere: 24, rum: 'elev', mat: 'kryds', laas: 'kode' }, data)!;
+  assert.equal(designerUrl(r.tilstand, 'en'), `${designerUrl(r.tilstand)}&lang=en`);
 });

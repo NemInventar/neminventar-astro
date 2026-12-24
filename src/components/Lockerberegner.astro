@@ -1,68 +1,88 @@
 ---
-// Lockerberegner (landingssiderne om lockers og omklædning, se LOCKERBEREGNER_SIDER i sider/Landingsside.astro): antal brugere → antal rum, opstilling, prisoverslag og en
+// Lockerberegner på dansk og engelsk (siderne i LOCKERBEREGNER_SIDER, src/lib/lockerberegner.ts): antal brugere → antal rum, opstilling, prisoverslag og en
 // knap, der åbner væggen i designeren. Logikken står i src/lib/lockerberegner.ts, priserne i src/data/locker-beregner.json
 // (scripts/locker_beregner_priser.py). Valgene står i adressen (?brugere=24&rum=elev&mat=kryds&laas=kode#beregner), så et
 // resultat kan deles. Uden JavaScript står standardvalget og en tekst om, at beregneren kræver JavaScript.
 // Under resultatet: "Få overslaget på mail" (OverslagPaaMail, 11-12-2026). Scriptet melder overslaget med 'ni:overslag'.
 import DATA from '../data/locker-beregner.json';
-import { RUM_VALG, MAT_VALG, LAAS_VALG, STANDARD } from '../lib/lockerberegner';
+import { RUM_VALG, MAT_VALG, LAAS_VALG, STANDARD, navnPaa, maalAf } from '../lib/lockerberegner';
+import type { Lang } from '../lib/stier';
 import OverslagPaaMail from './OverslagPaaMail';
 
-const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
+interface Props { lang?: Lang }
+const { lang = 'da' } = Astro.props;
+const en = lang === 'en';
+const dato = new Date(DATA.regnet).toLocaleDateString(en ? 'en-GB' : 'da-DK', { day: 'numeric', month: 'long', year: 'numeric' });
+// Teksterne, som scriptet skriver, står i scriptet nederst (TXT). Det læser sproget fra <html lang>.
+const T = en ? {
+  label: 'Locker calculator', h: ['How many lockers do you', 'need?'],
+  lede: 'Enter how many users need a locker, and you get the number of lockers, the layout and a price estimate.',
+  brugere: 'Number of users', rum: 'Locker type', mat: 'Material', laas: 'Lock',
+  noscript: 'The calculator needs JavaScript. Write to us, and we will work it out.',
+  antal: 'Number of lockers', opst: 'Layout', vaeg: 'Wall', pris: 'Price estimate excl. VAT', knap: 'Open the wall in the designer',
+  fod: `Estimate based on the prices in our designer as of ${dato}, with standard hinges and a milled finger grip, excluding delivery and installation. Other hinges and handles can be chosen in the designer. The size of the wall can change the price per locker a little. Send measurements or drawings, and you get a quote.`,
+} : {
+  label: 'Lockerberegner', h: ['Hvor mange lockers skal I', 'bruge?'],
+  lede: 'Skriv, hvor mange brugere der skal have en locker. Så får I antal rum, opstilling og et prisoverslag.',
+  brugere: 'Antal brugere', rum: 'Rumtype', mat: 'Materiale', laas: 'Lås',
+  noscript: 'Beregneren kræver JavaScript. Skriv til os, så regner vi på det.',
+  antal: 'Antal rum', opst: 'Opstilling', vaeg: 'Væg', pris: 'Prisoverslag plus moms', knap: 'Åbn væggen i designeren',
+  fod: `Overslag efter designerens priser pr. ${dato} med standardhængsel og fræset greb, ekskl. levering og montage. Andre hængsler og greb vælger I i designeren. Størrelsen af væggen kan ændre prisen pr. rum lidt. Send mål eller tegninger, så får I et tilbud.`,
+};
 ---
 <section class="sec lb" id="beregner" aria-labelledby="lb-h"><div class="wrap">
   <div class="sec-head rv">
     <div>
-      <span class="label">Lockerberegner</span>
-      <h2 id="lb-h">Hvor mange lockers skal I <em>bruge?</em></h2>
-      <p class="lede">Skriv, hvor mange brugere der skal have en locker. Så får I antal rum, opstilling og et prisoverslag.</p>
+      <span class="label">{T.label}</span>
+      <h2 id="lb-h">{T.h[0]} <em>{T.h[1]}</em></h2>
+      <p class="lede">{T.lede}</p>
     </div>
   </div>
   <div class="lb-grid">
     <form class="lb-form" id="lb-form" novalidate>
       <div class="field">
-        <label for="lb-brugere">Antal brugere</label>
+        <label for="lb-brugere">{T.brugere}</label>
         <input id="lb-brugere" name="brugere" type="number" inputmode="numeric" min="1" max="5000" step="1" value={STANDARD.brugere} required />
       </div>
       <div class="field">
-        <label for="lb-rum">Rumtype</label>
+        <label for="lb-rum">{T.rum}</label>
         <select id="lb-rum" name="rum">
-          {RUM_VALG.map((r) => <option value={r.v} selected={r.v === STANDARD.rum}>{r.t} ({r.maal.replace(/, [0-9] rækker/, '')})</option>)}
+          {RUM_VALG.map((r) => <option value={r.v} selected={r.v === STANDARD.rum}>{navnPaa(r, lang)} ({maalAf(r)})</option>)}
         </select>
       </div>
       <div class="field">
-        <label for="lb-mat">Materiale</label>
+        <label for="lb-mat">{T.mat}</label>
         <select id="lb-mat" name="mat">
-          {MAT_VALG.map((m) => <option value={m.v} selected={m.v === STANDARD.mat}>{m.t}</option>)}
+          {MAT_VALG.map((m) => <option value={m.v} selected={m.v === STANDARD.mat}>{navnPaa(m, lang)}</option>)}
         </select>
       </div>
       <div class="field">
-        <label for="lb-laas">Lås</label>
+        <label for="lb-laas">{T.laas}</label>
         <select id="lb-laas" name="laas">
-          {LAAS_VALG.map((l) => <option value={l.v} selected={l.v === STANDARD.laas}>{l.t}</option>)}
+          {LAAS_VALG.map((l) => <option value={l.v} selected={l.v === STANDARD.laas}>{navnPaa(l, lang)}</option>)}
         </select>
       </div>
     </form>
 
     <div class="lb-res" aria-live="polite" id="lb-res">
-      <noscript><p>Beregneren kræver JavaScript. Skriv til os, så regner vi på det.</p></noscript>
+      <noscript><p>{T.noscript}</p></noscript>
       <dl class="lb-tal">
-        <div><dt>Antal rum</dt><dd id="lb-rum-n">–</dd></div>
-        <div><dt>Opstilling</dt><dd id="lb-opst">–</dd></div>
-        <div id="lb-vaeg-r" hidden><dt>Væg</dt><dd id="lb-vaeg">–</dd></div>
-        <div class="lb-pris"><dt>Prisoverslag plus moms</dt><dd id="lb-ex">–</dd></div>
+        <div><dt>{T.antal}</dt><dd id="lb-rum-n">–</dd></div>
+        <div><dt>{T.opst}</dt><dd id="lb-opst">–</dd></div>
+        <div id="lb-vaeg-r" hidden><dt>{T.vaeg}</dt><dd id="lb-vaeg">–</dd></div>
+        <div class="lb-pris"><dt>{T.pris}</dt><dd id="lb-ex">–</dd></div>
       </dl>
       <p class="lb-note" id="lb-note"></p>
-      <a id="lb-knap" class="btn btn-primary" href="#beregner" target="_blank" rel="noopener" data-side="lockerberegner">Åbn væggen i designeren <span class="arr">→</span></a>
-      <OverslagPaaMail client:visible />
-      <p class="lb-fod">Overslag efter designerens priser pr. {dato} med standardhængsel og fræset greb, ekskl. levering og montage. Andre hængsler og greb vælger I i designeren. Størrelsen af væggen kan ændre prisen pr. rum lidt. Send mål eller tegninger, så får I et tilbud.</p>
+      <a id="lb-knap" class="btn btn-primary" href="#beregner" target="_blank" rel="noopener" data-side="lockerberegner">{T.knap} <span class="arr">→</span></a>
+      {en ? <OverslagPaaMail client:visible lang="en" /> : <OverslagPaaMail client:visible />}
+      <p class="lb-fod">{T.fod}</p>
     </div>
   </div>
 </div></section>
 
 <script>
   import DATA from '../data/locker-beregner.json';
-  import { laesValg, skrivValg, beregn, designerUrl, opstilling, overslagTekst, type Data, type Valg } from '../lib/lockerberegner';
+  import { laesValg, skrivValg, beregn, designerUrl, opstilling, overslagTekst, tal, beloeb, vaegTekst, type Data, type Valg } from '../lib/lockerberegner';
   import { medKilde, valgMedKilde } from '../lib/kilde';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -73,7 +93,14 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
   };
   const form = $<HTMLFormElement>('lb-form');
   const felt = { brugere: $<HTMLInputElement>('lb-brugere'), rum: $<HTMLSelectElement>('lb-rum'), mat: $<HTMLSelectElement>('lb-mat'), laas: $<HTMLSelectElement>('lb-laas') };
-  const kr = new Intl.NumberFormat('da-DK', { maximumFractionDigits: 0 });
+  const lang = document.documentElement.lang === 'en' ? 'en' : 'da';
+  const TXT = {
+    da: { rum: (n: number) => `${tal(n)} rum`, mindst: 'Skriv et antal brugere på mindst 1.', ekstra: (n: number) => `${tal(n)} ekstra rum, så søjlerne er fyldt.` },
+    en: {
+      rum: (n: number) => `${tal(n, 'en')} ${n === 1 ? 'locker' : 'lockers'}`, mindst: 'Enter at least 1 user.',
+      ekstra: (n: number) => `${tal(n, 'en')} extra ${n === 1 ? 'locker' : 'lockers'}, so the columns are full.`,
+    },
+  }[lang];
 
   function vis(skrivAdresse: boolean) {
     const valg = {
@@ -87,23 +114,22 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
     if (!r) {
       for (const id of ['lb-rum-n', 'lb-opst', 'lb-ex']) $(id).textContent = '–';
       $('lb-vaeg-r').hidden = true;
-      $('lb-note').textContent = 'Skriv et antal brugere på mindst 1.';
+      $('lb-note').textContent = TXT.mindst;
       knap.setAttribute('aria-disabled', 'true'); knap.removeAttribute('href');
       meld(null);
       return;
     }
-    $('lb-rum-n').textContent = `${kr.format(r.antalRum)} rum`;
-    $('lb-opst').textContent = opstilling(r.soejler, r.raekker);
-    $('lb-ex').textContent = `${kr.format(r.ex)} kr.`;
+    $('lb-rum-n').textContent = TXT.rum(r.antalRum);
+    $('lb-opst').textContent = opstilling(r.soejler, r.raekker, lang);
+    $('lb-ex').textContent = beloeb(r.ex, lang);
     $('lb-vaeg-r').hidden = r.vaegCm == null;
-    if (r.vaegCm != null) $('lb-vaeg').textContent = `ca. ${kr.format(Math.round(r.vaegCm / 10) * 10)} cm${r.elementer > 1 ? `, ${r.elementer} elementer` : ''}`;
+    if (r.vaegCm != null) $('lb-vaeg').textContent = vaegTekst({ vaegCm: r.vaegCm, elementer: r.elementer }, lang);
     const overskud = r.antalRum - valg.brugere;
-    $('lb-note').textContent = overskud > 0
-      ? `${kr.format(overskud)} ekstra rum, så søjlerne er fyldt.` : '';
+    $('lb-note').textContent = overskud > 0 ? TXT.ekstra(overskud) : '';
     // Annoncens utm_* og klik-id'er følger med i knappen og bliver stående i adressen. Linket i mailen er uden.
-    const link = designerUrl(r.tilstand);
+    const link = designerUrl(r.tilstand, lang);
     knap.href = medKilde(link, location.search); knap.removeAttribute('aria-disabled');
-    meld({ tekst: overslagTekst(valg as Valg, r), link });
+    meld({ tekst: overslagTekst(valg as Valg, r, lang), link });
     if (skrivAdresse) {
       const url = `${location.pathname}?${valgMedKilde(skrivValg(valg), location.search)}#beregner`;
       try { history.replaceState(null, '', url); } catch { /* ingen adresse at opdatere */ }

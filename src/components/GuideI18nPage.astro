@@ -4,6 +4,8 @@
 // spørgsmål og svar på sproget. Teksten: src/lib/guides-i18n.ts.
 import Base from '../layouts/Base.astro';
 import ContactCta from './ContactCta.astro';
+import Lockerberegner from './Lockerberegner.astro';
+import { LOCKERBEREGNER_SIDER } from '../lib/lockerberegner';
 import { cdn } from '../lib/img';
 import { imgLabel, erAi, renKopi } from '../lib/catalog';
 import { figGrupper, placerBilleder, talKolonner } from '../lib/guide-billeder';
@@ -171,6 +173,9 @@ const jsonLd = [
       </aside>
     </div>
   </div></section>
+
+  {/* Samme plads som på den danske side (sider/Landingsside.astro). Beregneren findes ikke på tysk. */}
+  {lang === 'en' && LOCKERBEREGNER_SIDER.has(page.da_slug) && <Lockerberegner lang="en" />}
 
   {page.faq.length > 0 && (
     <section class="sec lp-faq"><div class="wrap">
