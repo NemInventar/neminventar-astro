@@ -43,7 +43,10 @@ const jsonLd = s ? [{
   <section class="pd"><div class="wrap">
     <div class="crumbrow"><a href={base + stiDe()} class="crumb">← Alle Spinde</a></div>
     <div class="pd-grid">
+      <div class="ss-fotos" tabindex="0" role="group" aria-label="Bilder des Spinds">
       <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={titelDe(s)} fetchpriority="high" /><figcaption>3D-Visualisierung in den echten Maßen. Die Maserung ist bei jedem Spind anders.</figcaption></figure>
+        {billederAf(s).slice(1).map((b, i) => <figure class="ss-foto"><img src={cdn(b, 1200)} srcset={`${cdn(b, 600)} 600w, ${cdn(b, 1200)} 1200w`} sizes="(max-width: 1020px) 88vw, 29vw" width="1200" height="800" loading="lazy" alt={`${titelDe(s)}, ${i ? 'mit offenen Türen' : 'im Raum'}`} /></figure>)}
+      </div>
       <div class="detail-body">
         <span class="kicker">Spind mit festem Preis</span>
         <h1>{titelDe(s)}</h1>
@@ -109,6 +112,8 @@ const jsonLd = s ? [{
   <style>
     .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
     .sec-head h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:8px 0 12px}
+    .ss-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start;min-width:0}.ss-fotos .ss-foto:first-child,.ss-fotos .ss-foto:nth-child(2):last-child{grid-column:1/-1}
+    @media (max-width:1020px){.ss-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.ss-fotos .ss-foto{flex:0 0 88%;scroll-snap-align:start}}
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
     .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}.ss-foto img{display:block;width:100%;height:auto}
     .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}.ss-pris a{color:inherit;text-decoration:underline}.ss-pris span{color:var(--muted);white-space:nowrap}.ss-lev a{color:inherit;text-decoration:underline}.sk-wrap h2{font-size:32px;margin:0 0 8px}
