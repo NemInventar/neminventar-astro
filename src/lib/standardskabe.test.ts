@@ -32,3 +32,12 @@ test('et større skab koster aldrig mindre, og klar olie er den billigste farve 
     assert.ok(g[0].ex <= s.ex, s.id);
   }
 });
+
+test('indeliggende låger koster det samme som udenpåliggende, også i levering', () => {
+  const inde = S.filter((s) => s.st.placering === 'inde');
+  assert.equal(inde.length, 96);
+  for (const s of inde) {
+    const ude = S.find((x) => x.id === s.id.replace('-inde-', '-')) as typeof s & { lev: number };
+    assert.deepEqual([s.inkl, (s as typeof ude).lev], [ude?.inkl, ude?.lev], s.id);
+  }
+});

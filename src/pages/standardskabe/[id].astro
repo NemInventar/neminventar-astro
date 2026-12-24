@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
-import { SKABE, afsendesIso, afsendesTekst, billede, farverAf, hovedside, hulTekst, koeb, kr, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
+import { SKABE, afsendesIso, afsendesTekst, billede, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props as { s: Skab };
@@ -58,6 +58,9 @@ const jsonLd = [{
         <div class="ss-valg" role="group" aria-label="Størrelse"><b>Størrelse</b><div>
           {stoerrelserAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.rum} rum<small>{kr(x.inkl)} kr.</small></a>)}
         </div></div>
+        {laagerAf(s).length > 0 && <div class="ss-valg" role="group" aria-label="Låger"><b>Låger, samme pris</b><div>
+          {laagerAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.indeliggende ? 'Indeliggende' : 'Udenpåliggende'}<small>{x.indeliggende ? 'Inde i rammen' : 'Foran skabet'}</small></a>)}
+        </div></div>}
         <div class="detail-cta">
           <a class="btn btn-primary" href={koeb(s)} data-eks={s.id} data-produkt="locker" data-side="standardskabe">Køb <span class="arr">→</span></a>
           <a class="btn btn-ghost" href={`${base}${kontaktMedEmne('da', s.titel)}`}>Få et tilbud</a>
