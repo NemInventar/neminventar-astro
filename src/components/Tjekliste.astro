@@ -1,0 +1,12 @@
+---
+// Tjeklisten "6 ting, der skal med, når I beder om pris på fast inventar" (24-12-2026): formularen "Få tjeklisten på mail" og
+// PDF'en. Står i guiden (lige efter tabellen, den er lavet af) og på siden til hovedentreprenører. Teksten: src/data/tjekliste.json.
+import TjeklistePaaMail from './TjeklistePaaMail.tsx';
+import DATA from '../data/tjekliste.json';
+import { side } from '../lib/stier';
+interface Props { lang: 'da' | 'en' }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const d = DATA[lang];
+---
+<TjeklistePaaMail client:visible lang={lang} titel={d.titel} pdf={`${base}${d.fil}`} privatliv={`${base}${side(lang, 'privatliv')}`} />

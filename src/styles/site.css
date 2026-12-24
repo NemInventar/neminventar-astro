@@ -544,6 +544,19 @@ footer a:hover{color:var(--ink)}
 .om-fod a{color:var(--warm);text-decoration:underline}
 .om .moede{padding-left:0;padding-right:0}
 @media(max-width:560px){.om-felter{grid-template-columns:minmax(0,1fr)}}
+/* Få tjeklisten på mail (TjeklistePaaMail, 24-12-2026): et kort i guiden og på siden til hovedentreprenører */
+.om.tj{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin:28px 0 32px}
+.tj .om-h{font-size:19px;line-height:1.35;color:var(--ink);margin:0 0 4px}
+.tj .form-msg{font-size:14.5px;line-height:1.5;margin:14px 0 0}
+.tj .om-p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px}
+.tj .om-p.tj-ok{margin:0}
+.tj .om-fod{color:var(--muted);font-size:12.5px;line-height:1.5;margin:14px 0 0}
+.tj-knapper{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.tj .tj-knapper .btn-primary{width:auto;font-family:inherit}
+.tj-pdf{display:inline-block;padding:10px 0;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+.tj-sek{padding:0 0 64px}
+.tj-sek .om.tj{max-width:760px;margin:0}
+@media(max-width:560px){.om.tj{padding:22px 20px}.tj .tj-knapper .btn-primary{width:100%}}
 /* Bestil et opkald (CallbackForm): åbnes i CTA-rækken og fylder hele bredden under knapperne */
 .callback-form{flex-basis:100%;width:100%;padding:26px;position:relative}
 .callback-title{font-size:20px;margin:0 0 6px}

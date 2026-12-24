@@ -304,6 +304,9 @@ export function resumeAf(i: MailInput): string {
     s.push(`${hvem} bad om overslaget fra ${engelsk ? 'den engelske beregner' : fra || 'beregneren'} på mail.`);
     if (pris) s.push(`${pris.replace(/[.]$/, '')}.`);
     if (engelsk) s.push('Skrev fra den engelske side, så svar på engelsk.');
+  } else if (i.spor === 'tjekliste') {
+    // v19: "Få tjeklisten på mail" (TjeklistePaaMail)
+    s.push(`${hvem} bad om tjeklisten på mail.${i.leadId ? ' Den sendes automatisk.' : ''}`);
   } else {
     s.push(`${hvem} skriver: ${citat(i.message)}.`);
   }
@@ -479,7 +482,7 @@ export function bygMail(i: MailInput): { subject: string; html: string } {
     ...(i.side ? [['Sendt fra', `neminventar.dk${esc(i.side)}`] as [string, string]] : []),
     ...(i.landingsside && i.landingsside !== i.side ? [['Landingsside', `neminventar.dk${esc(i.landingsside)}`] as [string, string]] : []),
     ['Spor', esc(i.spor)],
-    ['Lead i CRM', i.leadId ? `${esc(String(i.leadId).slice(0, 8))}${i.leadNote ? ` (${esc(i.leadNote)})` : ''} · på Michaels huskeliste` : esc(i.leadNote || '—')],
+    ['Lead i CRM', i.leadId ? `${esc(String(i.leadId).slice(0, 8))}${i.leadNote ? ` (${esc(i.leadNote)})` : ''}${i.spor === 'tjekliste' ? '' : ' · på Michaels huskeliste'}` : esc(i.leadNote || '—')],
     ...(i.rowId ? [['Henvendelse', esc(String(i.rowId).slice(0, 8))] as [string, string]] : []),
   ];
 
@@ -501,4 +504,29 @@ export function bygMail(i: MailInput): { subject: string; html: string } {
     `<p style="margin-top:20px;color:${C.lys};font-size:13px">Svar (Reply) går direkte til ${esc(i.email)}.</p>` +
     `</div>`;
   return { subject: emnelinje(i), html };
+}
+
+// ---------- v19: tjeklisten til den, der bad om den ----------
+// Links og titler står her og ikke i kaldet, så formularen ikke kan bruges til at sende andres links ud. Filerne ligger i
+// public/ og laves af scripts/tjekliste.mjs; src/lib/tjekliste.test.ts tjekker, at titel og filnavn er de samme her og på siden.
+export const TJEKLISTE = {
+  da: { titel: '6 ting, der skal med, når I beder om pris på fast inventar', url: 'https://neminventar.dk/tjekliste-pris-paa-fast-inventar.pdf' },
+  en: { titel: '6 things to send when you ask for a price on built-in joinery', url: 'https://neminventar.dk/checklist-price-on-built-in-joinery.pdf' },
+} as const;
+
+export function tjeklisteMail(name: string, sprog: 'da' | 'en'): { subject: string; html: string } {
+  const t = TJEKLISTE[sprog];
+  const hej = esc(name.trim().split(/\s+/)[0]);
+  const tlf = '<a href="tel:+4542422684">+45 42 42 26 84</a>';
+  const p = sprog === 'en'
+    ? [`Hi ${hej},`, 'Here is the checklist from neminventar.dk:', link(t.url, `${t.titel} (PDF)`),
+      `If you have questions or want a price, just reply to this email with what you have. We reply within one working day. You can also call us on ${tlf}.`, 'Best regards<br>Nem Inventar']
+    : [`Hej ${hej},`, 'Her er tjeklisten fra neminventar.dk:', link(t.url, `${t.titel} (PDF)`),
+      `Har I spørgsmål, eller vil I have en pris, så svar på denne mail med det, I har. Vi svarer inden for én arbejdsdag. I kan også ringe på ${tlf}.`, 'Mvh<br>Nem Inventar'];
+  return {
+    subject: sprog === 'en' ? 'Your checklist from Nem Inventar' : 'Tjeklisten fra Nem Inventar',
+    html: `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:${C.tekst};max-width:620px">` +
+      p.map((x) => `<p>${x}</p>`).join('') +
+      `<p style="margin-top:20px;color:${C.lys};font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p></div>`,
+  };
 }

@@ -120,7 +120,8 @@ export function byggLead(i: LeadInput) {
     ].filter((x, n) => x !== '' || n === 1).join('\n'),
     timing: vindueTiming(i.kval?.byggevindue),
     budget_raw: i.kval?.budget ? BUDGET[i.kval.budget] : null,
-    next_step: 'Svar inden for én arbejdsdag',
+    // v19: tjeklisten er sendt automatisk, og formularen lover, at adressen kun bruges til den og til at svare
+    next_step: i.spor === 'tjekliste' ? 'Tjeklisten sendes automatisk. Vent på svar fra dem' : 'Svar inden for én arbejdsdag',
     tags: ['hjemmeside', 'formular', i.spor].filter(Boolean),
   };
 }
