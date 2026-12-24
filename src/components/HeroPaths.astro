@@ -1,7 +1,7 @@
 ---
 // Forsidens top (forside v3, 05-10-2026): tre veje ind — Design det selv · Vælg fra kataloget · Send os materialet.
 // Mockup: mockups/forside-v3.html · spec §5-6. Fanerne er almindelige links (#design, #katalog, #send); uden JS
-// vises alle tre paneler under hinanden. 3D'en er designerens indlejring (designer.neminventar.dk/indlejr.v1.js, API v1;
+// vises alle tre paneler under hinanden. 3D'en er designerens indlejring (designer.neminventar.dk/indlejr.v2.js, API v1;
 // Joachim 07-10-2026: ja til at skifte den midlertidige hero3d.ts ud). Stillbilledet er LCP; 3D hentes af sig selv efter 'load'
 // med designerens fremvisning — på computer og telefon (Milot 23-10-2026), med datasparetilstand først ved tryk.
 // "Byg selv i designeren" og "Hent IFC" følger det, man har sat sammen.
@@ -33,7 +33,7 @@ const T = en ? {
   assure: ['Installed by us', 'Delivered to the site schedule', 'Supplies certified buildings'],
   produkt: 'Product', locker: 'Lockers', hoejskab: 'Cabinet', baenk: 'Bench', badmoebel: 'Vanity', akustik: 'Acoustics', materiale: 'Material', eg: 'Oak', fyr: 'Pine plywood', kompakt: 'Compact',
   note: 'To measure · drawing and price within one working day',
-  hint: '3D · drag to rotate · tap a door', toggle: 'See in 3D', ret: 'Edit', retNavn: 'the lockers', ret2: 'yourself in the designer', alle: 'See all examples',
+  hint: '3D · drag to rotate · tap a door', toggle: 'See in 3D', ret: 'Edit', retNavn: 'the lockers', ret2: 'yourself in the designer', alle: 'See all examples', alleKort: 'Examples',
   kuloer: 'Colour', dim: 'Number of compartments',
   faerreSoejler: 'Fewer columns', flereSoejler: 'More columns', faerreRum: 'Fewer compartments in height', flereRum: 'More compartments in height',
   faerreSkabe: 'Fewer cabinets', flereSkabe: 'More cabinets', hoejde: 'Height in cm', bredde: 'Width in cm', faerreSkuffer: 'Fewer drawers', flereSkuffer: 'More drawers',
@@ -51,7 +51,7 @@ const T = en ? {
   assure: ['Monteret af os', 'Leveret efter byggepladsens tidsplan', 'Leverer til certificeret byggeri'],
   produkt: 'Produkt', locker: 'Lockers', hoejskab: 'Højskab', baenk: 'Bænk', badmoebel: 'Bademøbel', akustik: 'Akustik', materiale: 'Materiale', eg: 'Eg', fyr: 'Fyrrekrydsfiner', kompakt: 'Kompakt',
   note: 'Til mål · tegning og pris inden for én arbejdsdag',
-  hint: '3D · træk for at dreje · tryk på en låge', toggle: 'Se i 3D', ret: 'Du kan selv ændre', retNavn: 'lockerne', ret2: 'i designeren', alle: 'Se alle eksempler',
+  hint: '3D · træk for at dreje · tryk på en låge', toggle: 'Se i 3D', ret: 'Du kan selv ændre', retNavn: 'lockerne', ret2: 'i designeren', alle: 'Se alle eksempler', alleKort: 'Eksempler',
   kuloer: 'Kulør', dim: 'Antal rum',
   faerreSoejler: 'Færre søjler', flereSoejler: 'Flere søjler', faerreRum: 'Færre rum i højden', flereRum: 'Flere rum i højden',
   faerreSkabe: 'Færre skabe', flereSkabe: 'Flere skabe', hoejde: 'Højde i cm', bredde: 'Bredde i cm', faerreSkuffer: 'Færre skuffer', flereSkuffer: 'Flere skuffer',
@@ -69,17 +69,28 @@ const KUL = ['roedbrun', 'blaa', 'fern', 'natur', 'charcoal', 'dark-roast'];
 const kul = KUL.map((s) => colors.find((c) => c.slug === s)).filter((c): c is WebColor => !!c);
 
 const hoejskabRender = products.find((p) => p.slug === 'hoejskab-krydsfiner');
+// Stillbilledet er designerens egen 3D, præcis som indlejringen starter produktet (24-12-2026): det står med det samme, og
+// skiftet til 3D'en ses næsten ikke. src = computer, srcM = telefon (feltet er højt dér). Lavet med lyset og træet fra
+// indlejr.v2.js — ændres et startdesign (S i scriptet, lib/forside-lockers.ts), skal billedet laves om.
+// foto = det, knappen på 3D'en viser: fotoet fra en leverance eller produktet i et rum. Uden foto er der ingen knap.
+const start3d = (p: string, alt: string) => ({ src: `${base}forside/3d-${p}.jpg`, srcM: `${base}forside/3d-${p}-tlf.jpg`, tag: AI_TAG, alt, pos: '50% 50%' });
 const STILL = {
-  locker: { src: cdn(morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), 1400), tag: en ? 'Photo from a delivery' : 'Foto fra en leverance', alt: en ? 'Red lockers with perforated doors and code locks over a bench with shoe shelves' : 'Røde lockers med perforerede låger og kodelås over en bænk med skohylder', pos: '50% 58%' },
-  hoejskab: { src: cdn(hoejskabRender ? billedeAf(hoejskabRender, 'blaa') : '', 1400), tag: AI_TAG, alt: en ? 'Plywood tall cabinets with blue doors, one cabinet open with shelves' : 'Højskabe i krydsfiner med blå låger, ét skab åbent med hylder', pos: '50% 50%' },
-  // bænken (Milot 27-10-2026: "Sørg også for, at bænke er vist i den øverste bjælke af designeren på forsiden"): designerens egen
-  // 3D af bænken, som indlejringen starter den (100 cm egefinér, to skuffer og hynde) — så skiftet til 3D'en ikke springer
-  baenk: { src: `${base}forside/baenk-eg.jpg`, tag: AI_TAG, alt: en ? 'Bench in oak veneer with two drawers and a cushion' : 'Bænk i egefinér med to skuffer og hynde', pos: '50% 50%' },
-  // bademøblet (Milot 23-12-2026: badeværelsesmøblerne skal også kunne vælges i feltet på selve forsiden): designerens egen 3D,
-  // som indlejringen starter den (100 cm massiv eg, to skuffer over hinanden). Vasken viser bare skabet og sælges ikke med
-  badmoebel: { src: `${base}forside/bademoebel-eg.jpg`, tag: AI_TAG, alt: en ? 'Wall-hung bathroom vanity in solid oak with two drawers, shown with a washbasin' : 'Væghængt vaskeskab i massiv eg med to skuffer, vist med en vask', pos: '50% 50%' },
-  // samme visualisering som landingssiden /akustikvaegge-perforeret-krydsfiner (landing_web_2026_09_24)
-  akustik: { src: cdn('https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790250138590.png', 1400), tag: AI_TAG, alt: en ? 'Acoustic wall in perforated birch plywood in a music room' : 'Akustikvæg i perforeret birkekrydsfiner i et musiklokale', pos: '50% 40%' },
+  locker: {
+    ...start3d('locker', en ? 'Lockers with doors in five colours above an open bench' : 'Lockers med låger i fem farver over en åben bænk'),
+    foto: { src: cdn(morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), 1400), tag: en ? 'Photo from a delivery' : 'Foto fra en leverance', alt: en ? 'Red lockers with perforated doors and code locks over a bench with shoe shelves' : 'Røde lockers med perforerede låger og kodelås over en bænk med skohylder', pos: '50% 58%' },
+  },
+  hoejskab: {
+    ...start3d('hoejskab', en ? 'Four tall plywood cabinets stained blue' : 'Fire højskabe i krydsfiner med blå olie'),
+    foto: { src: cdn(hoejskabRender ? billedeAf(hoejskabRender, 'blaa') : '', 1400), tag: AI_TAG, alt: en ? 'Plywood tall cabinets with blue doors, one cabinet open with shelves' : 'Højskabe i krydsfiner med blå låger, ét skab åbent med hylder', pos: '50% 50%' },
+  },
+  baenk: start3d('baenk', en ? 'Bench in oak veneer with two drawers and a cushion' : 'Bænk i egefinér med to skuffer og hynde'),
+  // vasken viser bare skabet og sælges ikke med
+  badmoebel: start3d('badmoebel', en ? 'Wall-hung bathroom vanity in solid oak with two drawers, shown with a washbasin' : 'Væghængt vaskeskab i massiv eg med to skuffer, vist med en vask'),
+  akustik: {
+    ...start3d('akustik', en ? 'Acoustic wall in perforated birch plywood behind a table' : 'Akustikvæg i perforeret birkekrydsfiner bag et bord'),
+    // samme visualisering som landingssiden /akustikvaegge-perforeret-krydsfiner (landing_web_2026_09_24)
+    foto: { src: cdn('https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790250138590.png', 1400), tag: AI_TAG, alt: en ? 'Acoustic wall in perforated birch plywood in a music room' : 'Akustikvæg i perforeret birkekrydsfiner i et musiklokale', pos: '50% 40%' },
+  },
 };
 // Telefon (Joachim 18-10-2026: "man skal wowes"): start på højskabet med et rumbillede, der står med det samme. Fra 23-10-2026
 // står det kun, til 3D'en med fremvisningen er klar (den bygger netop denne væg); uden 3D af sig selv (intet grafikkort eller
@@ -157,7 +168,7 @@ const katalog = KATALOG_TOP.map((k) => {
       <div class="hp-stage" id="hpStage" data-produkt="locker">
         <figure class="hp-still" id="hpStill">
           <picture>
-            <source id="hpStillSrc" media="(max-width: 980px)" srcset={STILL.locker.src} />
+            <source id="hpStillSrc" media="(max-width: 980px)" srcset={STILL.locker.srcM} />
             <img id="hpStillImg" src={STILL.locker.src} alt={STILL.locker.alt} style={`object-position:${STILL.locker.pos}`} fetchpriority="high" decoding="async" />
           </picture>
           {STILL.locker.tag === AI_TAG
@@ -179,7 +190,7 @@ const katalog = KATALOG_TOP.map((k) => {
           </a>}
           <a class="hp-alle" id="hpAlle" href={`${base}${en ? 'en/design-it-yourself/' : 'design-det-selv/'}`}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>
-            <span>{T.alle}</span><span class="arr" aria-hidden="true">→</span>
+            <span class="hp-lang">{T.alle}</span><span class="hp-kort">{T.alleKort}</span><span class="arr" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
@@ -301,12 +312,13 @@ const katalog = KATALOG_TOP.map((k) => {
   @media (max-width:520px){#hpProd{display:flex;flex-wrap:wrap;width:100%;border-radius:22px}#hpProd button{flex:1 1 auto;padding:8px 9px}}
 
   .hp-stage{position:relative;aspect-ratio:16/11;max-width:100%;background:linear-gradient(180deg,#EFE8DA 0%,#EAE2D2 72%,#DCD3C3 72.2%,#D6CDBC 100%)}
-  .hp-still{position:absolute;inset:0;margin:0;transition:opacity .35s}
+  /* stillbilledet står helt, til 3D'en er tonet ind oven på det — tonede begge, blegnede feltet midt i skiftet */
+  .hp-still{position:absolute;inset:0;margin:0}
   .hp-still img{width:100%;height:100%;object-fit:cover}
   .hp-canvas{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none}
   .hp-canvas :global(canvas){width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
   .hp-stage.is-3d .hp-canvas{opacity:1;pointer-events:auto}
-  .hp-stage.is-3d .hp-still{opacity:0}
+  .hp-stage.is-3d .hp-still{opacity:0;transition:opacity 0s .35s}
   .hp-tag{position:absolute;left:12px;bottom:12px;font-size:11px;font-weight:600;letter-spacing:.06em;background:rgba(250,248,243,.92);color:var(--ink);border-radius:999px;padding:4px 10px}
   .hp-hint{position:absolute;left:14px;top:14px;display:flex;gap:8px;align-items:center;background:rgba(250,248,243,.9);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;font-size:12px;color:var(--muted)}
   .hp-hint[hidden]{display:none}
@@ -320,6 +332,7 @@ const katalog = KATALOG_TOP.map((k) => {
   .hp-alle:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
   .hp-alle svg{flex:none;color:var(--warm)}
   .hp-alle .arr{transition:transform .2s}
+  .hp-kort{display:none}
   .hp-alle:hover .arr{transform:translateX(3px)}
   .hp-ret:hover{background:var(--ink)}
   .hp-ret:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
@@ -396,6 +409,8 @@ const katalog = KATALOG_TOP.map((k) => {
     .hp-read{justify-self:stretch;text-align:left;border-top:1px solid var(--line);padding-top:12px}
     .hp-cgrid{grid-template-columns:1fr 1fr}
   }
+  /* smal telefon: de to knapper forneden står ved siden af hinanden */
+  @media (max-width:430px){.hp-alle .hp-lang{display:none}.hp-alle .hp-kort{display:inline}}
   @media (prefers-reduced-motion:reduce){.hp-path,.hp-still,.hp-canvas,.hp-cc .im img,.hp-ret .arr,.hp-alle .arr{transition:none}.hp-stage.is-3d .hp-band,.hp-ret,.hp-alle{animation:none}}
 </style>
 
@@ -452,7 +467,7 @@ const katalog = KATALOG_TOP.map((k) => {
   const stage = $('hpStage'), canvasEl = $('hpCanvas'), toggle = $<HTMLButtonElement>('hpToggle');
   const stillImg = $<HTMLImageElement>('hpStillImg'), stillTag = $('hpStillTag'), spec = $('hpSpec'), hint = $('hpHint');
   const sw = Array.from(document.querySelectorAll<HTMLButtonElement>('#hpSw button'));
-  type Still = { src: string; tag: string; alt: string; pos: string; t?: Record<string, unknown> };
+  type Still = { src: string; srcM?: string; tag: string; alt: string; pos: string; t?: Record<string, unknown>; foto?: Still };
   // l = lockerens startdesign og fremvisning (lib/forside-lockers.ts), bygget med siden
   const { d: STILL = {}, m: STILL_M = {}, l: LOCKER }: { d?: Record<string, Still>; m?: Record<string, Still>; l: { start: Record<string, any>; plan: object; maal: string } } = JSON.parse(document.getElementById('hp-still')?.textContent || '{}');
   const stillSrc = document.getElementById('hpStillSrc') as HTMLSourceElement | null;
@@ -550,6 +565,7 @@ const katalog = KATALOG_TOP.map((k) => {
   let cur: Prod = 'locker';
   let d3: Indlejring | null = null;
   let d3spec = '', loading = false;
+  let visFoto = false; // knappen på 3D'en har skiftet til fotoet (STILL.foto)
 
   // Læsefeltet: designerens egen spec, når 3D'en kører; ellers et skøn ud fra knapperne
   function specTekst(): string {
@@ -619,10 +635,12 @@ const katalog = KATALOG_TOP.map((k) => {
     spec!.textContent = specTekst();
     const retNavn = $('hpRetNavn');
     if (retNavn) retNavn.textContent = RET_NAVN(cur, s);
-    const st = STILL[cur], sm = (mobil && STILL_M[cur]) || st;
+    // stillbilledet: designerens startbillede, til 3D'en er fremme · fotoet, når knappen på 3D'en har skiftet til det ·
+    // telefon uden 3D af sig selv (wow): rumbilledet
+    const st = STILL[cur], sm = visFoto && st?.foto ? st.foto : (wow && STILL_M[cur]) || st;
     // <source> vinder over img.src på telefon, så den følger produktet
-    if (stillSrc && stillSrc.srcset !== (STILL_M[cur] ?? st)?.src) stillSrc.srcset = (STILL_M[cur] ?? st).src;
-    if (stillImg && st && stillImg.getAttribute('src') !== st.src) { stillImg.src = st.src; stillImg.style.objectPosition = st.pos; }
+    if (stillSrc && sm && stillSrc.srcset !== (sm.srcM ?? sm.src)) stillSrc.srcset = sm.srcM ?? sm.src;
+    if (stillImg && sm && stillImg.getAttribute('src') !== sm.src) { stillImg.src = sm.src; stillImg.style.objectPosition = sm.pos; }
     if (stillImg && sm) {
       stillImg.alt = sm.alt; stillTag!.textContent = sm.tag;
       const ai = sm.tag === stillTag!.dataset.aiMaerke, titel = stillTag!.dataset.aiTitel ?? '';   // AI-mærket: lille pille med aria-label og title
@@ -643,7 +661,9 @@ const katalog = KATALOG_TOP.map((k) => {
     new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000)),
   ]).catch((e) => { modP = null; throw e; });
   const KNAP_3D = EN ? 'Try it yourself in 3D →' : 'Prøv det selv i 3D →';
-  const I_RUM = EN ? 'See it in a room' : 'Se den i et rum';
+  // knappen, når 3D'en kører: fotoet fra en leverance eller produktet i et rum — uden foto er der ingen knap
+  const FOTO_KNAP = () => STILL[cur]?.foto?.tag === stillTag?.dataset.aiMaerke ? (EN ? 'See it in a room' : 'Se den i et rum') : EN ? 'See a photo' : 'Se et foto';
+  const fotoKnap = () => { if (toggle) { toggle.hidden = !STILL[cur]?.foto; toggle.textContent = FOTO_KNAP(); } };
   // fremvis (Milot 23-10-2026): designeren viser selv, hvad den kan — kameraet svinger, låger åbner, og indretningen skifter —
   // til man rører 3D'en eller en knap (designerens indlejring stopper selv). Når 3D'en kommer af sig selv, og fra 25-10-2026
   // (Joachim: "man skal i hvert fald kunne se hvad man kan i designerne … alle steder") også første gang, man skifter til
@@ -668,7 +688,7 @@ const katalog = KATALOG_TOP.map((k) => {
         d3 = ny;
         d3.on('aendret', ({ spec: sp, titel, linjer, tilstand }) => { d3spec = kortSpec(sp, titel, linjer); fraDesigner(tilstand); sync(); });
         if (vis3d) { stage.classList.add('is-3d'); if (hint) hint.hidden = false; }
-        toggle && (toggle.textContent = vis3d ? I_RUM : KNAP_3D);
+        if (vis3d) fotoKnap(); else if (toggle) toggle.textContent = KNAP_3D;
       }
     } catch {
       d3 = null; brudt = true; fremvist.delete(p);
@@ -681,13 +701,15 @@ const katalog = KATALOG_TOP.map((k) => {
     vis3d = true;
     const on3d = stage!.classList.toggle('is-3d');
     if (hint) hint.hidden = !on3d;
-    toggle.textContent = on3d ? I_RUM : EN ? 'Back to 3D' : 'Tilbage til 3D';
+    if (on3d) fotoKnap();
+    else { visFoto = true; sync(); toggle.textContent = EN ? 'Back to 3D' : 'Tilbage til 3D'; }
   });
   document.querySelectorAll<HTMLButtonElement>('#hpProd button').forEach((b) => b.addEventListener('click', () => {
     const fra = cur;
     cur = b.dataset.k as Prod;
     document.querySelectorAll('#hpProd button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     stage!.dataset.produkt = cur;
+    if (fra !== cur) visFoto = false;
     // et andet produkt = en ny indlejring (API'et skifter ikke produkt)
     if (fra !== cur && (d3 || brudt)) {
       d3?.ryd(); d3 = null; d3spec = ''; stage!.classList.remove('is-3d');
