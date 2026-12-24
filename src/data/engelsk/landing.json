@@ -205,6 +205,26 @@
    }
   ],
   "image_alts": {
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796540640569.jpg": {
+    "alt": "Floor-to-ceiling wardrobes in oak veneer on both sides of a changing room with a long solid oak bench in the middle",
+    "caption": "Floor to ceiling with a bench in the middle"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/_model-ab/2026-12-17/e1f2bc48-064d-42e3-a9ce-bc8f8ffde531_gemini-nano-banana-3_26075-rum-0-03_1797512840716.jpg": {
+    "alt": "Full-height wardrobes in oiled pine plywood with holes at the top of the doors and a bench in the same wood in a crew room",
+    "caption": "Full-height crew lockers"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794167530614.jpg": {
+    "alt": "Staff wardrobes in two rows with a dark brown frame, clear oiled doors and combination locks, one door open with a jacket on a hanger",
+    "caption": "Staff lockers with a dark frame and light doors"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503168781.jpg": {
+    "alt": "Lockable wardrobes in walnut veneer in two rows in a members' club, with a bench with drawers and a grey cushion in front",
+    "caption": "Member lockers in walnut veneer with a bench"
+   },
+   "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796503160260.jpg": {
+    "alt": "Guest wardrobe in dark oiled oak at a restaurant, doors open, with coats on the hanging rail and hats on the shelf",
+    "caption": "Guest cloakroom at the restaurant"
+   },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794410756864.jpg": {
     "alt": "Wall of cabinets in dark oiled oak veneer without handles in a bedroom with cornicing and herringbone parquet",
     "caption": "Wall of cabinets in dark oak from floor to ceiling"
@@ -295,7 +315,7 @@
    "plywood wardrobe",
    "compact laminate lockers"
   ],
-  "kilde": "4756c03bad3f"
+  "kilde": "1c305c9f1a6f"
  },
  {
   "da_slug": "skohylde-og-skoreol",
