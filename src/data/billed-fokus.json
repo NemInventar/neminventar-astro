@@ -1,0 +1,10 @@
+{
+ "_note": "Fokuspunkt pr. billede (CSS object-position, 'vandret lodret'), når standardudsnittet skærer produktet væk. Nøglen er filnavnet, så punktet følger billedet på projektkort, projektsider og landingssider. Et billede uden en linje her får stedets eget standardudsnit. Læses af fokus() i lib/catalog.ts.",
+ "fokus": {
+  "9bbf66ed-64d6-475c-836b-27881626198f_1781212868866.png": "50% 86%",
+  "9bbf66ed-64d6-475c-836b-27881626198f_1790240313887.png": "50% 45%",
+  "9bbf66ed-64d6-475c-836b-27881626198f_1782852625920.png": "22% 50%",
+  "9bbf66ed-64d6-475c-836b-27881626198f_1790240636717.png": "50% 78%",
+  "26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg": "50% 58%"
+ }
+}

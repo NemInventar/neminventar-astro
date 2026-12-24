@@ -3,6 +3,7 @@
 import type { WebCase, WebColor, WebProduct } from './supabase';
 import { varianterAf } from './varianter';
 import RENE from '../data/rene-billeder.json';
+import FOKUS from '../data/billed-fokus.json';
 
 // ---------- Familier (kataloget grupperes i seks) ----------
 export const FAM: Record<string, string> = {
@@ -112,6 +113,12 @@ export const erAi = (kind: string | null | undefined) => !['foto', 'eksempelfoto
 // står ét mærke på billedet, og det er sitets eget med den fælles tekst.
 const RENE_KORT = RENE.rene as Record<string, string>;
 export const renKopi = <T extends { src: string }>(im: T): T => (RENE_KORT[im.src] ? { ...im, src: RENE_KORT[im.src] } : im);
+
+// Fokuspunktet for et billede, der ellers beskæres, så produktet forsvinder (src/data/billed-fokus.json). Bruges som
+// style={fokusStil(src)}; uden en linje i filen kommer der ingen style, og stedets eget udsnit i site.css gælder.
+const FOKUS_KORT = FOKUS.fokus as Record<string, string>;
+export const fokus = (src: string | null | undefined): string | undefined => FOKUS_KORT[(src ?? '').split('?')[0].split('/').pop() ?? ''];
+export const fokusStil = (src: string | null | undefined) => { const pos = fokus(src); return pos ? `--pos:${pos}` : undefined; };
 
 // ---------- Partnere på tværs af sager: arkitekter og entreprenører ----------
 // Navn og link kommer kun med, når sagen tillader det (show_customer_name / show_architect_name i case_web);

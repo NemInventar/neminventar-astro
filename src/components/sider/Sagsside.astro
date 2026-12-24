@@ -7,7 +7,7 @@ import ProjectCard from '../ProjectCard.astro';
 import ContactCta from '../ContactCta.astro';
 import type { WebCase } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
-import { caseMeta, isPhoto, leverance, tal, imgLabel, erAi } from '../../lib/catalog';
+import { caseMeta, isPhoto, leverance, tal, imgLabel, erAi, fokusStil } from '../../lib/catalog';
 import AiMaerke from '../AiMaerke.astro';
 import { side, kontaktMedEmne } from '../../lib/stier';
 import { sagPaaEngelsk, sagerPaaEngelsk, sagHref, harSagEn } from '../../lib/engelsk';
@@ -100,7 +100,7 @@ let lbIndex = 0;
     {project.hero_image_url && (
       <figure class="cd-hero">
         <button class="hero-btn lbtn" data-i={lbIndex++} aria-label={T.fuld}>
-          <img src={cdn(project.hero_image_url, 1600)} alt={heroItem?.alt ?? T.heroAlt(heroIsPhoto)} fetchpriority="high" />
+          <img src={cdn(project.hero_image_url, 1600)} alt={heroItem?.alt ?? T.heroAlt(heroIsPhoto)} style={fokusStil(project.hero_image_url)} fetchpriority="high" />
         </button>
         {heroIsPhoto ? <span class="ptag">{T.heroTag}</span> : <AiMaerke lang={lang} />}
         {heroItem?.caption && <figcaption class="img-tag"><b>{project.name}</b>{heroItem.caption}</figcaption>}
@@ -152,7 +152,7 @@ let lbIndex = 0;
         <div class="cd-gallery rv">
           {fotos.map((g, i) => (
             <button class={`gfig lbtn${i % 5 === 0 ? ' big' : ''}`} data-i={lbIndex++} aria-label={T.fuldAf(g.alt)}>
-              <img src={cdn(g.src, i % 5 === 0 ? 1200 : 800)} alt={g.alt} loading="lazy" decoding="async" />
+              <img src={cdn(g.src, i % 5 === 0 ? 1200 : 800)} alt={g.alt} style={fokusStil(g.src)} loading="lazy" decoding="async" />
               {g.caption && <span class="img-tag"><b>{T.foto}</b>{g.caption}</span>}
             </button>
           ))}
@@ -169,7 +169,7 @@ let lbIndex = 0;
         <div class="cd-gallery rv">
           {andre.map((g) => (
             <button class={`gfig lbtn${g.kind === 'tegning' ? ' contain' : ''}`} data-i={lbIndex++} aria-label={T.fuldAf(g.alt)}>
-              <img src={cdn(g.src, 800)} alt={g.alt} loading="lazy" decoding="async" />
+              <img src={cdn(g.src, 800)} alt={g.alt} style={fokusStil(g.src)} loading="lazy" decoding="async" />
               {erAi(g.kind) ? <AiMaerke lang={lang} /> : <span class="ptag">{imgLabel(g.kind, lang)}</span>}
             </button>
           ))}

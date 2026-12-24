@@ -28,7 +28,7 @@ import STEDER from '../../data/landing-steder.json';
 import TOP from '../../data/landing-top.json';
 import type { WebLanding, WebCase, WebProduct, WebColor, WebImage } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
-import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi, renKopi } from '../../lib/catalog';
+import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi, renKopi, fokus, fokusStil } from '../../lib/catalog';
 import AiMaerke from '../AiMaerke.astro';
 import { translationsOf } from '../../lib/guides-i18n';
 import { figGrupper, placerBilleder, talKolonner } from '../../lib/guide-billeder';
@@ -490,7 +490,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         <div class="gallery lp-gal">
           {hero && (
             <figure class="pd-main lp-fig" id="main-fig" data-ai={erAi(hero.kind) ? '1' : undefined} data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
-              <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} srcset={`${cdn(hero.src, 1200)} 1200w, ${cdn(hero.src, 1600)} 1600w`} sizes="(max-width: 1020px) 100vw, 58vw" alt={hero.alt} fetchpriority="high" />
+              <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} srcset={`${cdn(hero.src, 1200)} 1200w, ${cdn(hero.src, 1600)} 1600w`} sizes="(max-width: 1020px) 100vw, 58vw" alt={hero.alt} style={fokusStil(hero.src)} fetchpriority="high" />
               {/* Begge mærker står i HTML'en; det valgte billede bestemmer, hvilket der vises (AI-mærket eller Foto/Tegning). */}
               <AiMaerke lang={lang} id="main-ai" />
               <span class="ptag" id="main-tag">{label(hero.kind)}</span>
@@ -512,10 +512,10 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               {raekke.map((im, i) => { const ex = eksAf(im); return (
                 <button type="button" class={`thumb${i === 0 ? ' active' : ''}`} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={im.alt}
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
-                  data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined}
+                  data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined} data-pos={fokus(im.src)}
                   data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
                   data-soejle={im.pris && im.href ? soejleAf(im.pris, im.href, false) : soejleAf(ex?.pris, ex?.href, false)} data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={egneFoerst && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
-                  <img src={cdn(im.src, 240)} alt="" width="120" height="90" loading="lazy" decoding="async" />
+                  <img src={cdn(im.src, 240)} alt="" style={fokusStil(im.src)} width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
               ); })}
@@ -594,7 +594,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               <figure class="lp-bk">
                 <div class="lp-bk-ph" data-lb={k.stor} data-lb-tag={k.tag} data-lb-cap={k.titel}>
                   {/* srcset med den store udgave: skarpt på store skærme, og Google Billeder får 1600 px at se (18-12-2026) */}
-                  <img src={k.src} srcset={`${k.src} 600w, ${k.mid} 1000w, ${k.stor} 1600w`} sizes="(max-width: 680px) 78vw, 340px" alt={k.alt} width="600" height="450" loading="lazy" decoding="async" />
+                  <img src={k.src} srcset={`${k.src} 600w, ${k.mid} 1000w, ${k.stor} 1600w`} sizes="(max-width: 680px) 78vw, 340px" alt={k.alt} style={fokusStil(k.src)} width="600" height="450" loading="lazy" decoding="async" />
                   {k.ai && <AiMaerke lang={lang} />}
                 </div>
                 <figcaption>
@@ -841,6 +841,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       main.alt = d.alt ?? '';
       if (main.complete) main.style.opacity = '1';
       main.classList.toggle('contain', d.contain === '1');
+      if (d.pos) main.style.setProperty('--pos', d.pos); else main.style.removeProperty('--pos');
       if (d.ai === '1') fig.dataset.ai = '1'; else delete fig.dataset.ai;
       if (tag) tag.textContent = d.tag ?? '';
       if (cap) cap.textContent = d.cap ?? '';
@@ -925,7 +926,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-baand-spor{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;margin-top:22px;padding-bottom:14px;scrollbar-width:thin;overscroll-behavior-x:contain}
     .lp-bk{flex:0 0 clamp(250px,24vw,340px);scroll-snap-align:start;margin:0;display:flex;flex-direction:column}
     .lp-bk-ph{position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--soft);border:1px solid var(--line)}
-    .lp-bk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .lp-bk-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
     .lp-bk figcaption{display:flex;flex-direction:column;gap:4px;padding-top:12px}
     .lp-bk figcaption strong{font-size:17px;line-height:1.3}
     .lp-bk-pris{font-size:14.5px;color:var(--muted)}

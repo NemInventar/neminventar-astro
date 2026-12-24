@@ -350,7 +350,7 @@ footer a:hover{color:var(--ink)}
   background:var(--soft);cursor:pointer;line-height:0;
   transition:border-color .2s,transform .2s,box-shadow .2s;
 }
-.thumb img{width:84px;height:64px;object-fit:cover;display:block}
+.thumb img{width:84px;height:64px;object-fit:cover;object-position:var(--pos,50% 50%);display:block}
 .thumb:hover{border-color:var(--warm-soft);transform:translateY(-2px)}
 .thumb.active{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
 .swatches{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
@@ -1018,7 +1018,7 @@ footer a:hover{color:var(--ink)}
 .cd-facts .btn{margin-top:18px}
 .cd-hero{position:relative;margin:36px 0 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--soft);aspect-ratio:16/9}
 .cd-hero .hero-btn{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:zoom-in;display:block;width:100%}
-.cd-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transition:transform .9s var(--ease)}
+.cd-hero img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 60%);transition:transform .9s var(--ease)}
 .cd-hero:hover img{transform:scale(1.025)}
 .cd-hero .ptag,.cd-hero .img-tag{pointer-events:none}
 .cd-hero .img-tag{right:auto;max-width:calc(100% - 28px)}
@@ -1041,7 +1041,7 @@ footer a:hover{color:var(--ink)}
 .gfig{position:relative;margin:0;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft);aspect-ratio:4/3;cursor:zoom-in;text-align:left;font:inherit;color:inherit;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
 .gfig.big{grid-column:span 2;aspect-ratio:16/9}
 .gfig:hover{transform:translateY(-4px);box-shadow:0 22px 44px -24px rgba(23,20,14,.42);border-color:#D8D0BF}
-.gfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transition:transform .8s var(--ease)}
 .gfig:hover img{transform:scale(1.04)}
 .gfig.contain img{object-fit:contain;background:#fff}
 .gfig .img-tag{right:auto;max-width:calc(100% - 28px)}
