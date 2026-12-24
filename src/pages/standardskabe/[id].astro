@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
-import { SKABE, afsendesIso, afsendesTekst, billede, farverAf, hovedside, hulTekst, koeb, kr, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
+import { SKABE, afsendesIso, afsendesTekst, billede, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props as { s: Skab };
@@ -16,7 +16,7 @@ const spec: [string, string][] = [
   ['Mål', `${maalTekst(s)} med ${s.baenk ? 'bænk' : 'sokkel og låge'}`],
   ['Rum', `${s.rum} rum, ${s.rum > 1 ? 'hvert ' : ''}ca. ${s.inde.b} cm bredt og ${s.inde.h} cm højt indvendigt`],
   ['Materiale', 'Fyrrekrydsfiner, 18 mm, med olie'],
-  ['Låger', s.olie],
+  ['Låger', s.indeliggende ? `Indeliggende, plan med skabets forkant. ${s.olie}` : s.olie],
   ...(s.huller ? [['Huller', `${hulTekst(s)}, 8 mm`] as [string, string]] : []),
   ...(s.baenk ? [['Bænk', 'Sæde i birk, 41 cm over gulvet, med to åbne rum til sko under hver søjle'] as [string, string]] : []),
   ['Greb', 'Fræset i lågen'],
@@ -58,6 +58,9 @@ const jsonLd = [{
         <div class="ss-valg" role="group" aria-label="Størrelse"><b>Størrelse</b><div>
           {stoerrelserAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.rum} rum<small>{kr(x.inkl)} kr.</small></a>)}
         </div></div>
+        {laagerAf(s).length > 0 && <div class="ss-valg" role="group" aria-label="Låger"><b>Låger, samme pris</b><div>
+          {laagerAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.indeliggende ? 'Indeliggende' : 'Udenpåliggende'}<small>{x.indeliggende ? 'Inde i rammen' : 'Foran skabet'}</small></a>)}
+        </div></div>}
         <div class="detail-cta">
           <a class="btn btn-primary" href={koeb(s)} data-eks={s.id} data-produkt="locker" data-side="standardskabe">Køb <span class="arr">→</span></a>
           <a class="btn btn-ghost" href={`${base}${kontaktMedEmne('da', s.titel)}`}>Få et tilbud</a>

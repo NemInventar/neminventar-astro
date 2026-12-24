@@ -20,12 +20,16 @@ const model = lavPris({ D: gitter, MOMS: k.MOMS, web: salg, salg });
 
 // navn = titlens ord i ental · med = det, der følger efter antal rum · slags = valg i designeren oven på standarden (samme liste som
 // STANDARDSKABE i ni-apps produkter/locker/produkt.js, testen dér holder dem ens). Rækkefølgen er oversigtens
-const HUL = 'Hullerne i lågerne giver luft til tøj og sko.', SKO = 'Foran står en bænk i birk med åbne rum til sko.';
+const HUL = 'Hullerne i lågerne giver luft til tøj og sko.', INDE = 'Lågen sidder inde i rammen, plan med skabets forkant.', SKO = 'Foran står en bænk i birk med åbne rum til sko.';
 const TYPER = [
   { id: 'garderobeskab', navn: 'Garderobeskab', flertal: 'Garderobeskabe', slags: { raekker: 1, h: 180, d: 50 }, brug: 'Ét højt rum pr. person.' },
+  { id: 'garderobeskab-inde', navn: 'Garderobeskab', flertal: 'Garderobeskabe med indeliggende låger', slags: { raekker: 1, h: 180, d: 50, placering: 'inde' }, brug: `Ét højt rum pr. person. ${INDE}` },
   { id: 'omklaedningsskab', navn: 'Omklædningsskab', flertal: 'Omklædningsskabe', slags: { raekker: 2, h: 90, d: 50 }, brug: 'To rum over hinanden, så to personer deler én søjle.' },
+  { id: 'omklaedningsskab-inde', navn: 'Omklædningsskab', flertal: 'Omklædningsskabe med indeliggende låger', slags: { raekker: 2, h: 90, d: 50, placering: 'inde' }, brug: `To rum over hinanden. ${INDE}` },
   { id: 'sportslocker', navn: 'Sportslocker', flertal: 'Sportslockers', slags: { raekker: 2, h: 90, d: 50, huller: 'overalt' }, brug: `To rum over hinanden. ${HUL}` },
+  { id: 'sportslocker-inde', navn: 'Sportslocker', flertal: 'Sportslockers med indeliggende låger', slags: { raekker: 2, h: 90, d: 50, huller: 'overalt', placering: 'inde' }, brug: `To rum over hinanden. ${INDE} ${HUL}` },
   { id: 'sportslocker-hoej', navn: 'Høj sportslocker', flertal: 'Høje sportslockers', slags: { raekker: 1, h: 180, d: 50, huller: 'overalt' }, brug: `Ét højt rum pr. person. ${HUL}` },
+  { id: 'sportslocker-hoej-inde', navn: 'Høj sportslocker', flertal: 'Høje sportslockers med indeliggende låger', slags: { raekker: 1, h: 180, d: 50, huller: 'overalt', placering: 'inde' }, brug: `Ét højt rum pr. person. ${INDE} ${HUL}` },
   { id: 'sportslocker-lille', navn: 'Lille sportslocker', flertal: 'Små sportslockers', slags: { raekker: 3, h: 60, d: 45, huller: 'overalt' }, brug: `Tre rum over hinanden. ${HUL}` },
   { id: 'sportslocker-baenk', navn: 'Sportslocker med bænk', flertal: 'Sportslockers med bænk', soejler: [2, 3, 4], slags: { raekker: 2, h: 80, d: 50, huller: 'overalt', sokkel: 'baenk' }, brug: `To rum over hinanden. ${HUL} ${SKO}` },
   { id: 'sportslocker-baenk-hoej', navn: 'Høj sportslocker med bænk', flertal: 'Høje sportslockers med bænk', soejler: [2, 3, 4], slags: { raekker: 1, h: 160, d: 50, huller: 'overalt', sokkel: 'baenk' }, brug: `Ét højt rum pr. person. ${HUL} ${SKO}` },
@@ -62,9 +66,10 @@ for (const t of TYPER) for (const n of t.soejler ?? [1, 2, 3, 4]) for (const f o
   const mål = (i) => Math.round((Math.max(...dele.map((x) => x.pos[i] + x.str[i] / 2)) - Math.min(...dele.map((x) => x.pos[i] - x.str[i] / 2))) * 100);
   ud.push({
     id: `${t.id}-${rum}-rum-${f.id}`, type: t.id, gruppe: `${t.id}-${rum}-rum`, farve: f.farve, olie: f.olie,
-    titel: (hel.sokkel === 'baenk' ? `${t.navn} i træ, ${rum} rum, ${f.navn}` : `${t.navn} i træ med ${rum} rum${hel.huller === 'ingen' ? '' : ' og huller'}, ${f.navn}`), brug: t.brug,
+    titel: (hel.placering === 'inde' ? `${t.navn} i træ, indeliggende ${rum > 1 ? 'låger' : 'låge'}, ${rum} rum, ${f.id === 'fyr' ? 'fyr' : f.farve.toLowerCase()}`
+      : hel.sokkel === 'baenk' ? `${t.navn} i træ, ${rum} rum, ${f.navn}` : `${t.navn} i træ med ${rum} rum${hel.huller === 'ingen' ? '' : ' og huller'}, ${f.navn}`), brug: t.brug,
     rum, soejler: n, raekker, maal: { b: mål(0), h: mål(1), d: mål(2) }, inde: { b: Math.round(b - T), h: Math.round(h - T) },
-    ...(hel.huller !== 'ingen' ? { huller: hel.huller } : {}), ...(hel.sokkel === 'baenk' ? { baenk: true } : {}),
+    ...(hel.huller !== 'ingen' ? { huller: hel.huller } : {}), ...(hel.sokkel === 'baenk' ? { baenk: true } : {}), ...(hel.placering === 'inde' ? { indeliggende: true } : {}),
     ex, inkl: Math.round(ex * k.MOMS), lev, st,
   });
 }

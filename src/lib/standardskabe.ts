@@ -3,7 +3,7 @@
 import DATA from '../data/standardskabe.json';
 import { eksempelLink } from './forside';
 
-export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean };
+export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean; indeliggende?: boolean };
 export const SKABE = DATA.skabe as Skab[];
 export const TYPER = DATA.typer;
 /** Mål i ord, ens på siden og i Google-filen. */
@@ -17,6 +17,11 @@ export const koeb = (s: Skab) => `${eksempelLink({ produkt: 'locker', st: s.st }
 /** Samme skab i de andre farver (også skabet selv), og samme type og farve i de andre størrelser. */
 export const farverAf = (s: Skab) => SKABE.filter((x) => x.gruppe === s.gruppe);
 export const stoerrelserAf = (s: Skab) => SKABE.filter((x) => x.type === s.type && x.farve === s.farve);
+/** Samme skab med den anden slags låge (samme pris, Joachim 24-12-2026), når det findes: [udenpåliggende, indeliggende]. */
+export const laagerAf = (s: Skab) => {
+  const ude = SKABE.find((x) => x.id === s.id.replace('-inde-', '-')), inde = SKABE.find((x) => x.id === s.id.replace('-inde-', '-').replace(s.type.replace(/-inde$/, ''), (t) => `${t}-inde`));
+  return ude && inde ? [ude, inde] : [];
+};
 /** Farven i klar olie er gruppens hovedside: farvesiderne ligner hinanden, så søgemaskinerne får én adresse pr. størrelse. */
 export const hovedside = (s: Skab) => farverAf(s)[0];
 

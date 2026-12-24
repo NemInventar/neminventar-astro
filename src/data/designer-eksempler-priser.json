@@ -1,5 +1,5 @@
 {
- "regnet": "2026-12-24T01:28:52+00:00",
+ "regnet": "2026-12-24T09:51:29+00:00",
  "kilde": "https://designer.neminventar.dk/designer.html",
  "note": "privat, inkl. moms, ekskl. levering — designerens egen prismodel (scripts/designer_eksempler.py)",
  "priser": {
@@ -114,8 +114,8 @@
    "gitter": "2026-12-17T22:29:53+00:00"
   },
   "charcoal-indeliggende-klare": {
-   "inkl": 56250,
-   "ex": 45000,
+   "inkl": 51375,
+   "ex": 41100,
    "gitter": "2026-12-17T22:29:53+00:00"
   },
   "cocoa-elevskabe-baenk-efter": {
@@ -284,13 +284,13 @@
    "gitter": "2026-12-17T22:29:53+00:00"
   },
   "kontor-hvid-indeliggende": {
-   "inkl": 67500,
-   "ex": 54000,
+   "inkl": 60750,
+   "ex": 48600,
    "gitter": "2026-12-17T22:29:53+00:00"
   },
   "kontor-skyline-birk": {
-   "inkl": 124975,
-   "ex": 99980,
+   "inkl": 116725,
+   "ex": 93380,
    "gitter": "2026-12-17T22:29:53+00:00"
   },
   "lav-raekke-cocoa": {
@@ -464,8 +464,8 @@
    "gitter": "2026-11-20T20:42:23+00:00"
   },
   "skolegang-fem-farver": {
-   "inkl": 282000,
-   "ex": 225600,
+   "inkl": 259500,
+   "ex": 207600,
    "gitter": "2026-12-17T22:29:53+00:00"
   },
   "skolegang-siddepladser": {

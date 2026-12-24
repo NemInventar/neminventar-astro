@@ -354,8 +354,8 @@
    }
   },
   "kontor-skyline-birk": {
-   "ex": 92760,
-   "vist": 99980,
+   "ex": 86780,
+   "vist": 93380,
    "st": {
     "soejler": 13,
     "raekker": 2,
@@ -581,8 +581,8 @@
    }
   },
   "skolegang-fem-farver": {
-   "ex": 205200,
-   "vist": 225600,
+   "ex": 187200,
+   "vist": 207600,
    "st": {
     "soejler": 20,
     "raekker": 3,
@@ -596,7 +596,7 @@
     "sokkel": "baenk",
     "skohylder": "ingen",
     "greb": "fraeset",
-    "laas": "haengelaas",
+    "laas": "noegle",
     "haengsel": "standard"
    }
   },
@@ -844,8 +844,8 @@
    }
   },
   "kontor-hvid-indeliggende": {
-   "ex": 43920,
-   "vist": 54000,
+   "ex": 39600,
+   "vist": 48600,
    "st": {
     "soejler": 6,
     "raekker": 3,
@@ -1292,8 +1292,8 @@
    }
   },
   "charcoal-indeliggende-klare": {
-   "ex": 36600,
-   "vist": 45000,
+   "ex": 33000,
+   "vist": 41100,
    "st": {
     "soejler": 5,
     "raekker": 3,
@@ -1308,7 +1308,7 @@
     },
     "placering": "inde",
     "greb": "fraeset",
-    "laas": "noegle",
+    "laas": "haengelaas",
     "haengsel": "standard"
    }
   },
