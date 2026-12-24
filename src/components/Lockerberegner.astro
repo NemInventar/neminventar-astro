@@ -63,6 +63,7 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
 <script>
   import DATA from '../data/locker-beregner.json';
   import { laesValg, skrivValg, beregn, designerUrl, opstilling, overslagTekst, type Data, type Valg } from '../lib/lockerberegner';
+  import { medKilde, valgMedKilde } from '../lib/kilde';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   // Til "Få overslaget på mail" (OverslagPaaMail): det seneste overslag, også hvis blokken hydreres efter beregningen
@@ -99,10 +100,12 @@ const dato = new Date(DATA.regnet).toLocaleDateString('da-DK', { day: 'numeric',
     const overskud = r.antalRum - valg.brugere;
     $('lb-note').textContent = overskud > 0
       ? `${kr.format(overskud)} ekstra rum, så søjlerne er fyldt.` : '';
-    knap.href = designerUrl(r.tilstand); knap.removeAttribute('aria-disabled');
-    meld({ tekst: overslagTekst(valg as Valg, r), link: knap.href });
+    // Annoncens utm_* og klik-id'er følger med i knappen og bliver stående i adressen. Linket i mailen er uden.
+    const link = designerUrl(r.tilstand);
+    knap.href = medKilde(link, location.search); knap.removeAttribute('aria-disabled');
+    meld({ tekst: overslagTekst(valg as Valg, r), link });
     if (skrivAdresse) {
-      const url = `${location.pathname}?${skrivValg(valg)}#beregner`;
+      const url = `${location.pathname}?${valgMedKilde(skrivValg(valg), location.search)}#beregner`;
       try { history.replaceState(null, '', url); } catch { /* ingen adresse at opdatere */ }
     }
   }

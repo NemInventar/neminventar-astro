@@ -31,6 +31,13 @@ export function kildeParametre(params: URLSearchParams): Record<string, string> 
   return ud;
 }
 
+// En side, der selv skriver sine valg i adressen (lockerberegneren): valgene (en færdig query-streng) med annoncens utm_*
+// og klik-id'er bagefter, så kilden stadig står i adressen, når besøgeren går videre til designeren eller formularen.
+export function valgMedKilde(valg: string, search: string): string {
+  const kilde = new URLSearchParams(kildeParametre(new URLSearchParams(search))).toString();
+  return [valg, kilde].filter(Boolean).join('&');
+}
+
 export function foersteBesoeg(loc: { referrer: string; href: string; host: string }, store?: Store): Attribution {
   try {
     const s = store?.getItem(KEY);
