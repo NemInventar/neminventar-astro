@@ -312,12 +312,13 @@ const katalog = KATALOG_TOP.map((k) => {
   @media (max-width:520px){#hpProd{display:flex;flex-wrap:wrap;width:100%;border-radius:22px}#hpProd button{flex:1 1 auto;padding:8px 9px}}
 
   .hp-stage{position:relative;aspect-ratio:16/11;max-width:100%;background:linear-gradient(180deg,#EFE8DA 0%,#EAE2D2 72%,#DCD3C3 72.2%,#D6CDBC 100%)}
-  .hp-still{position:absolute;inset:0;margin:0;transition:opacity .35s}
+  /* stillbilledet står helt, til 3D'en er tonet ind oven på det — tonede begge, blegnede feltet midt i skiftet */
+  .hp-still{position:absolute;inset:0;margin:0}
   .hp-still img{width:100%;height:100%;object-fit:cover}
   .hp-canvas{position:absolute;inset:0;opacity:0;transition:opacity .35s;pointer-events:none}
   .hp-canvas :global(canvas){width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
   .hp-stage.is-3d .hp-canvas{opacity:1;pointer-events:auto}
-  .hp-stage.is-3d .hp-still{opacity:0}
+  .hp-stage.is-3d .hp-still{opacity:0;transition:opacity 0s .35s}
   .hp-tag{position:absolute;left:12px;bottom:12px;font-size:11px;font-weight:600;letter-spacing:.06em;background:rgba(250,248,243,.92);color:var(--ink);border-radius:999px;padding:4px 10px}
   .hp-hint{position:absolute;left:14px;top:14px;display:flex;gap:8px;align-items:center;background:rgba(250,248,243,.9);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 10px;font-size:12px;color:var(--muted)}
   .hp-hint[hidden]{display:none}
