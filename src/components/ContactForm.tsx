@@ -299,6 +299,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
   const [moede, setMoede] = useState('');
   const [drag, setDrag] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
+  const sidsteBesked = useRef('');
 
   // Kommer man fra en produkt- eller landingsside ("Få pris på denne"), står emnet i ?emne=… og skrives
   // øverst i beskeden, så vi ved, hvad henvendelsen handler om. Sættes efter mount, så server og klient er ens.
@@ -308,7 +309,10 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     // efter mount, så server- og klient-HTML er ens
     const us = spor ? null : q.get('spor');
     if (us === 'skitse' || us === 'udbud') setUrlSpor(us);
-    if (besked) setForm((f) => ({ ...f, message: `${besked}\n\n` }));
+    // Skifter siden beskedens start (fx betalingsmåden på /de/standardspinde/), beholdes det, kunden selv har skrevet efter den
+    const foer = sidsteBesked.current;
+    sidsteBesked.current = besked;
+    if (besked) setForm((f) => ({ ...f, message: foer && f.message.startsWith(foer) ? besked + f.message.slice(foer.length) : `${besked}\n\n` }));
     else if (emne) setForm((f) => (f.message ? f : { ...f, message: `${lang === 'de' ? 'Betreff:' : en ? 'Re:' : 'Vedr.'} ${emne}\n\n` }));
     setUrlVariant(variantFraUrl(location.search));
     // Erhverv er altid forvalgt (11-12-2026, Joachim: "Bare luk for private. Det er aftalen") — også fra en side med et privat emne

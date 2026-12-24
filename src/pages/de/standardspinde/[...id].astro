@@ -1,0 +1,133 @@
+---
+// Standardskabene på tysk: oversigten (/de/standardspinde/) og ét skab pr. side. UDKAST: ingen af siderne bygges, før
+// NI_DE_UDKAST=1 (lib/standardspinde-de.ts siger, hvad der mangler). Samme layout som /standardskabe/.
+import Base from '../../../layouts/Base.astro';
+import SpindBestellung from '../../../components/SpindBestellung.tsx';
+import { cdn } from '../../../lib/img';
+import { PHONE, PHONE_TEL } from '../../../lib/contact';
+import { AFSENDES, SKABE, TYPER, afsendesIso, billede, farverAf, hovedside, laagerAf, sti, stoerrelserAf, type Skab } from '../../../lib/standardskabe';
+import { FARBE_DE, TYP_DE, UDKAST, datoDe, eur, faecher, masseDe, prisDe, slugDe, specDe, stiDe, titelDe } from '../../../lib/standardspinde-de';
+
+export const getStaticPaths = () => !UDKAST ? [] : [
+  { params: { id: undefined }, props: { s: null } },
+  ...SKABE.map((s) => ({ params: { id: slugDe(s) }, props: { s } })),
+];
+const { s } = Astro.props as { s: Skab | null };
+const base = import.meta.env.BASE_URL, site = Astro.site!;
+const abs = (p: string) => new URL(base + p, site).href;
+const hoved = SKABE.filter((x) => hovedside(x).id === x.id);
+// Hvert andet kort i en farve, som på den danske oversigt
+const vist = (t: number, n: number) => { const f = farverAf(hoved.filter((x) => x.type === TYPER[t].id)[n]); return f[n % 2 ? 1 + ((t + (n >> 1)) % (f.length - 1)) : 0]; };
+const lavest = Math.min(...SKABE.map(prisDe)), flest = Math.max(...SKABE.map((x) => x.rum));
+const titel = s ? titelDe(s) : 'Spinde aus Holz mit festem Preis | Nem Inventar';
+const beskrivelse = s
+  ? `${titelDe(s)}. ${masseDe(s)}. ${eur(prisDe(s))} € zzgl. MwSt. und Lieferung. In eigener Fertigung gebaut.`
+  : `Sportspinde, Garderobenspinde, Umkleidespinde und Schulspinde aus geöltem Kiefernsperrholz in festen Maßen, mit 1 bis ${flest} Fächern und in sechs Farben. Ab ${eur(lavest)} € zzgl. MwSt.`;
+const foto = s ? new URL(cdn(billede(s), 1200), site).href : undefined;
+const versand = datoDe(AFSENDES);
+const da = s ? sti(s) : 'standardskabe/', de = s ? stiDe(s) : stiDe();
+const jsonLd = s ? [{
+  '@context': 'https://schema.org', '@type': 'Product', name: titelDe(s), sku: `NI-${s.id}`, image: foto, url: abs(de), description: beskrivelse,
+  material: 'Kiefernsperrholz', color: FARBE_DE[s.farve][0], brand: { '@type': 'Brand', name: 'Nem Inventar' },
+  offers: { '@type': 'Offer', url: abs(de), price: prisDe(s), priceCurrency: 'EUR', availability: 'https://schema.org/BackOrder', availabilityStarts: afsendesIso, itemCondition: 'https://schema.org/NewCondition',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: prisDe(s), priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+    eligibleCustomerType: 'http://purl.org/goodrelations/v1#Business', seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: abs('') } },
+}] : [];
+---
+<Base lang="de" title={titel} description={beskrivelse} image={foto} jsonLd={jsonLd} canonicalSti={s ? stiDe(hovedside(s)) : undefined}
+  alternates={!s || hovedside(s).id === s.id ? [{ hreflang: 'de', href: abs(de) }, { hreflang: 'da', href: abs(da) }] : []}>
+{s ? (<>
+  <section class="pd"><div class="wrap">
+    <div class="crumbrow"><a href={base + stiDe()} class="crumb">← Alle Spinde</a></div>
+    <div class="pd-grid">
+      <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={titelDe(s)} fetchpriority="high" /><figcaption>3D-Visualisierung in den echten Maßen. Die Maserung ist bei jedem Spind anders.</figcaption></figure>
+      <div class="detail-body">
+        <span class="kicker">Spind mit festem Preis</span>
+        <h1>{titelDe(s)}</h1>
+        <p class="lead">{TYP_DE[s.type][2]}</p>
+        <p class="ss-pris"><strong>{eur(prisDe(s))} €</strong> zzgl. MwSt. und Lieferung</p>
+        <p class="ss-lev">Fertig montierter Spind. Die Lieferung nach Deutschland nennen wir Ihnen mit der Bestätigung, bevor Sie bezahlen. Aufstellen und Befestigen übernehmen Sie vor Ort.</p>
+        <p class="ss-lev"><strong>Wird auf Bestellung gebaut.</strong> Wenn Sie heute bestellen, versenden wir voraussichtlich um den <time datetime={afsendesIso}>{versand}</time>.</p>
+        <div class="ss-valg" role="group" aria-label="Farbe"><b>Farbe</b><div class="ss-farver">
+          {farverAf(s).map((x) => <a href={base + stiDe(x)} class="ss-farve" aria-current={x.id === s.id ? 'true' : undefined}><img src={cdn(billede(x), 240)} alt="" width="120" height="120" loading="lazy" /><span>{FARBE_DE[x.farve][0].replace('Dunkelbraun', 'Dunkel\u00adbraun')}</span></a>)}
+        </div></div>
+        <div class="ss-valg" role="group" aria-label="Größe"><b>Größe</b><div>
+          {stoerrelserAf(s).map((x) => <a href={base + stiDe(x)} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{faecher(x.rum)}<small>{eur(prisDe(x))} €</small></a>)}
+        </div></div>
+        {laagerAf(s).length > 0 && <div class="ss-valg" role="group" aria-label="Türen"><b>Türen, gleicher Preis</b><div>
+          {laagerAf(s).map((x) => <a href={base + stiDe(x)} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.indeliggende ? 'Innenliegend' : 'Aufliegend'}<small>{x.indeliggende ? 'Im Rahmen' : 'Vor dem Schrank'}</small></a>)}
+        </div></div>}
+        <div class="detail-cta"><a class="btn btn-primary" href="#bestellen">Bestellung anfragen <span class="arr">→</span></a></div>
+        <p class="ss-lev ss-betal">Zahlung mit <strong>PayPal</strong> oder auf <strong>Rechnung</strong>. Für Unternehmen, Schulen, Vereine und öffentliche Einrichtungen.</p>
+        <dl class="ss-spec">{specDe(s).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </div>
+  </div></section>
+  <section class="contact" id="bestellen"><div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="label">Bestellung</span>
+      <h2>PayPal oder <em>Rechnung.</em></h2>
+      <ol class="sb-trin">
+        <li>Sie senden uns Stückzahl und Lieferadresse. Das ist noch kein Kauf.</li>
+        <li>Wir bestätigen Preis, Lieferung, MwSt. und Termin.</li>
+        <li>Wenn alles passt, sagen Sie zu und bezahlen mit PayPal oder auf Rechnung.</li>
+      </ol>
+      <a href={`tel:${PHONE_TEL}`} class="contact-tel">{PHONE}</a>
+      <div class="lines"><span class="k">E-Mail</span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></div>
+    </div>
+    <SpindBestellung client:load id={s.id} titel={titelDe(s)} preis={eur(prisDe(s))} />
+  </div></section>
+</>) : (
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div>
+      <span class="label">Spinde mit festem Preis</span>
+      <h1>Spinde aus Holz <em>mit festem Preis.</em></h1>
+      <p class="lede">Geöltes Kiefernsperrholz, Schlüsselschloss und gefräster Griff. Wählen Sie Größe und Farbe und sehen Sie sofort den Preis. Zahlung mit PayPal oder auf Rechnung, für Unternehmen, Schulen, Vereine und öffentliche Einrichtungen.</p>
+      <nav class="ss-hop" aria-label="Arten">{TYPER.map((t) => <a href={`#${t.id}`}>{TYP_DE[t.id][1]}</a>)}</nav>
+    </div></div>
+    {TYPER.map((t, ti) => (
+      <section class="ss-type" id={t.id}>
+        <h2>{TYP_DE[t.id][1]}</h2><p>{TYP_DE[t.id][2]}</p>
+        <div class="ss-grid">{hoved.filter((x) => x.type === t.id).map((_, n) => vist(ti, n)).map((x) => (
+          <a class="ss-kort" href={base + stiDe(x)}>
+            <img src={cdn(billede(x), 600)} alt={titelDe(x)} width="600" height="600" loading="lazy" decoding="async" />
+            <h3>{faecher(x.rum)}</h3><p>{x.maal.b} × {x.maal.h} × {x.maal.d} cm · {farverAf(x).length} Farben</p>
+            <p class="ss-kr"><strong>Ab {eur(Math.min(...farverAf(x).map(prisDe)))} €</strong> zzgl. MwSt.</p>
+          </a>))}</div>
+      </section>))}
+    <p class="ss-type">Brauchen Sie eine ganze Wand oder andere Maße? Siehe <a href={`${base}de/`}>Spinde mit Sitzbank nach Maß</a>.</p>
+  </div></section>
+)}
+  <style>
+    .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
+    .sec-head h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:8px 0 12px}
+    .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
+    .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}.ss-foto img{display:block;width:100%;height:auto}
+    .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}
+    .ss-lev{color:var(--muted);font-size:15px;margin:0 0 18px}p.ss-betal{margin-top:16px}.ss-betal strong{color:var(--ink)}
+    .ss-valg{margin:0 0 18px}.ss-valg b{display:block;font-size:14px;margin-bottom:8px}.ss-valg>div{display:flex;flex-wrap:wrap;gap:8px}
+    .ss-valg a{border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:13.5px;text-align:center}
+    .ss-valg a:hover{border-color:var(--warm-soft)}.ss-valg a[aria-current]{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+    .ss-valg>.ss-farver{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:560px}@media (max-width:560px){.ss-valg>.ss-farver{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .ss-farve{padding:4px 2px 8px;font-size:12.5px}.ss-farve span{display:block;overflow-wrap:anywhere;hyphens:manual}.ss-farve img{display:block;width:100%;height:auto;border-radius:8px}
+    .ss-str{padding:10px 14px;font-weight:600}.ss-str small{display:block;font-weight:400;color:var(--muted)}
+    .ss-spec{margin:24px 0 18px;border-top:1px solid var(--line)}.ss-spec div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+    .ss-spec dt{color:var(--muted)}.ss-spec dd{margin:0}
+    .sb-trin{margin:18px 0 24px;padding-left:20px;line-height:1.6}.sb-trin li{margin-bottom:8px}
+    .ss-hop{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.ss-hop a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink);background:#fff}.ss-hop a:hover{border-color:var(--warm-soft)}
+    .ss-type{margin-top:44px;scroll-margin-top:90px}.ss-type h2{font-size:28px;margin:0 0 4px}.ss-type>p{color:var(--muted);margin:0 0 18px}
+    .ss-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .ss-kort{display:block;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding-bottom:14px}
+    .ss-kort:hover{border-color:var(--warm-soft)}.ss-kort img{display:block;width:100%;height:auto}
+    .ss-kort h3{font-size:19px;margin:10px 14px 2px}.ss-kort p{margin:0 14px;font-size:14px;color:var(--muted)}.ss-kort .ss-kr{margin-top:8px;font-size:15px}.ss-kr strong{color:var(--ink)}
+    @media (max-width:900px){.ss-grid{grid-template-columns:1fr 1fr;gap:12px}}
+  </style>
+  <style is:global>
+    .sb-zahlung{border:0;padding:0;margin:0 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .sb-zahlung legend{font-weight:600;margin-bottom:10px}
+    .sb-zahlung label{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+    .sb-zahlung label.on{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+    .sb-zahlung input{margin-top:4px;accent-color:var(--warm)}.sb-zahlung small{display:block;color:var(--muted);margin-top:2px}
+    @media (max-width:560px){.sb-zahlung{grid-template-columns:1fr}}
+  </style>
+</Base>
