@@ -21,6 +21,7 @@ import EKS from '../../data/designer-eksempler.json';
 
 type Foto = { src: string; alt: string; cap: string; pos?: string };
 type Vis = { id: string; alt: string; cap: string };
+type PrisRaekke = { t: string; maal: string; p: LockerPris };
 interface Props {
   lang: 'sv' | 'nb';
   sti: string; // fx 'sv/skolskap/'
@@ -30,8 +31,8 @@ interface Props {
   intro: string[];
   fakta: string[];
   top: ({ foto: Foto } | { vis: Vis })[]; // de to billeder øverst
-  afsnit: { h2: string; p: string[] }[];
-  pris: { intro: string; raekker: { t: string; maal: string; p: LockerPris }[]; efter?: string };
+  afsnit: { h2: string; p: string[]; raekker?: PrisRaekke[]; efter?: string[] }[]; // raekker = en pristabel efter teksten, efter = tekst under den
+  pris: { intro: string; raekker: PrisRaekke[]; efter?: string; forst?: boolean }; // forst = tabellen før afsnittene (prissiden)
   fotos?: Foto[]; fotoNote?: string;
   vis: Vis[];
   faq: { q: string; a: string }[];
@@ -73,6 +74,10 @@ const plain = (s: string) => s.replace(LINK, '$1');
 
 const faq = [...P.faq, ...T.faq];
 const oevrige = L.sider.filter((s) => s.sti !== P.sti);
+// Hovedtabellen står efter afsnittene, på prissiden før dem.
+const hovedpris = { h2: T.prisH, p: [`${P.pris.intro} ${T.prisP}`], raekker: P.pris.raekker, efter: [P.pris.efter, P.pris.forst ? null : T.prisMer].filter((t): t is string => !!t), id: 'pris' };
+const levering = { h2: T.leveringH, p: T.levering };
+const blokke: { h2: string; p: string[]; raekker?: PrisRaekke[]; efter?: string[]; id?: string }[] = P.pris.forst ? [hovedpris, ...P.afsnit, levering] : [...P.afsnit, levering, hovedpris];
 
 const jsonLd = [
   {
@@ -127,21 +132,19 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
   <section class="sec" id="skap"><div class="wrap">
     <div class="guide-aside">
       <div class="prose lp-prose rv">
-        {P.afsnit.map((a) => (
+        {blokke.map((a) => (
           <Fragment>
-            <h2 class="lp-h2">{a.h2}</h2>
+            <h2 class="lp-h2" id={a.id}>{a.h2}</h2>
             {a.p.map((t) => <p>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
+            {a.raekker && (
+              <div class="lp-tabel"><table>
+                <thead><tr>{T.prisTh.map((t) => <th>{t}</th>)}</tr></thead>
+                <tbody>{a.raekker.map((r) => <tr><td>{r.t}</td><td>{r.maal}</td><td><a href={r.p.link}>{num(r.p.dkk)}</a></td><td>{num(L.valuta(r.p.dkk))}</td></tr>)}</tbody>
+              </table></div>
+            )}
+            {a.efter?.map((t) => <p>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
           </Fragment>
         ))}
-        <h2 class="lp-h2">{T.leveringH}</h2>
-        {T.levering.map((t) => <p>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
-        <h2 class="lp-h2" id="pris">{T.prisH}</h2>
-        <p>{P.pris.intro} {T.prisP}</p>
-        <div class="lp-tabel"><table>
-          <thead><tr>{T.prisTh.map((t) => <th>{t}</th>)}</tr></thead>
-          <tbody>{P.pris.raekker.map((r) => <tr><td>{r.t}</td><td>{r.maal}</td><td><a href={r.p.link}>{num(r.p.dkk)}</a></td><td>{num(L.valuta(r.p.dkk))}</td></tr>)}</tbody>
-        </table></div>
-        {P.pris.efter && <p>{P.pris.efter}</p>}
       </div>
       <aside class="guide-cta rv">
         <h3>{T.asideH}</h3>
@@ -231,6 +234,6 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
     @media(max-width:1020px){.ls-foton{grid-template-columns:1fr 1fr}}
     .lp-tabel a,.lp-prose a,.hero2-sub a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     .lp-tabel td:first-child{white-space:normal}
-    @media(max-width:600px){.lp-tabel th,.lp-tabel td{padding:10px 7px;font-size:12.5px;white-space:normal}.lp-tabel th:first-child,.lp-tabel td:first-child{padding-left:12px}.lp-tabel td:nth-child(n+3){white-space:nowrap}}
+    @media(max-width:600px){.lp-tabel th,.lp-tabel td{padding:10px 7px;font-size:12.5px;white-space:normal}.lp-tabel th:first-child,.lp-tabel td:first-child{padding-left:12px}.lp-tabel td:nth-child(n+2){white-space:nowrap}}
   </style>
 </Base>

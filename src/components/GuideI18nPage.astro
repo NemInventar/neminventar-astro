@@ -11,6 +11,7 @@ import AiMaerke from './AiMaerke.astro';
 import { GUIDE_DIR, guidePath, translationsOf, localHref, type GuideI18n, type GuideLang } from '../lib/guides-i18n';
 import type { WebLanding } from '../lib/supabase';
 import { PHONE, PHONE_TEL } from '../lib/contact';
+import { nordiskeAf } from '../lib/lockersider';
 import { LANDING_EN, landingEnSti, HAANDSKREVET_NAVN, enHref } from '../lib/engelsk';
 
 interface Props { page: GuideI18n; guides: GuideI18n[]; daPages: WebLanding[] }
@@ -79,6 +80,7 @@ const url = abs(guidePath(lang, page.slug));
 const alternates = [
   { hreflang: 'da', href: abs(page.da_slug + '/') },
   ...translationsOf(page.da_slug, daPages).map((t) => ({ hreflang: t.lang, href: abs(t.path) })),
+  ...nordiskeAf(page.da_slug).map((n) => ({ hreflang: n.lang, href: abs(n.path) })),
 ];
 const jsonLd = [
   {

@@ -10,6 +10,8 @@ export const LOCKERPRIS = {
   birch: { dkk: 2240, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
   compact: { dkk: 2500, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrb21wYWt0IiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
   code: { dkk: 2300, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoia29kZSJ9' },
+  // samme væg med blåbejdsede låger
+  stained: { dkk: 2200, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIiwiZnJvbnQiOiJmYXJ2ZSIsImZhcnZlIjp7ImxhYWdlIjoiYmxhYSJ9fQ' },
   pupil: { dkk: 1700, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjozLCJiIjozMCwiaCI6NDAsImQiOjQwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
   tall30: { dkk: 2840, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
   tall40: { dkk: 3420, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjoyLCJiIjo0MCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
@@ -23,6 +25,14 @@ export const LOCKERPRIS = {
   fullHeight: { dkk: 6140, link: D + 'eyJzb2VqbGVyIjoxMCwicmFla2tlciI6MSwiYiI6MzAsImgiOjE5MCwiZCI6NTAsIm1hdCI6ImtyeWRzIiwiaHVsbGVyIjoidG9wIiwiaHlsZGVyIjoiZW4iLCJrcm9nIjoia3JvZyIsImxhYXMiOiJub2VnbGUifQ' },
   // 12 rum på 30 × 90 cm i kompaktlaminat med kodelås
   gym: { dkk: 4140, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrb21wYWt0IiwiZmFydmUiOnsia29tcGFrdCI6ImNoaWNhZ28tY29uY3JldGUifSwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJrb2RlIn0' },
+  // 48 rum på 30 × 50 cm i fyr med nøglelås, 16 søjler og tre rækker
+  wall48: { dkk: 1900, link: D + 'eyJzb2VqbGVyIjoxNiwicmFla2tlciI6MywiYiI6MzAsImgiOjUwLCJkIjo0NSwibWF0Ijoia3J5ZHMiLCJoYWVuZ3NlbCI6InN0YW5kYXJkIiwibGFhcyI6Im5vZWdsZSJ9' },
+} satisfies Record<string, LockerPris>;
+
+// Hele væggen (ikke pr. rum): 24 rum på 30 × 50 cm i fyr med nøglelås, uden og med to bænke på 120 cm med ryg. Regnet samme sted 25-12-2026.
+export const LOCKERVAEG = {
+  wall24: { dkk: 46560, link: D + 'eyJzb2VqbGVyIjoxMiwicmFla2tlciI6MiwiYiI6MzAsImgiOjUwLCJkIjo0NSwibWF0Ijoia3J5ZHMiLCJoYWVuZ3NlbCI6InN0YW5kYXJkIiwibGFhcyI6Im5vZWdsZSJ9' },
+  bench24: { dkk: 56520, link: D + 'eyJzb2VqbGVyIjoxMiwicmFla2tlciI6MiwiYiI6MzAsImgiOjUwLCJkIjo0NSwibWF0Ijoia3J5ZHMiLCJoYWVuZ3NlbCI6InN0YW5kYXJkIiwibGFhcyI6Im5vZWdsZSIsImJhZW5rZSI6ImVmdGVyIiwiYmxvayI6NiwiYmwiOjEyMH0' },
 } satisfies Record<string, LockerPris>;
 
 export const EUR_KURS = 7.46; // kr. for 1 euro
