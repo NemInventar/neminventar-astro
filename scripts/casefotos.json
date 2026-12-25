@@ -17,7 +17,7 @@
   "sundby/06_vaskebord-kompaktlaminat-lys-plade.jpg": {"ro": true, "snit": [0, 0.06, 1, 0.755]},
   "sundby/07_slaabaenk-planker-i-massiv-fyr.jpg": {"ro": true, "snit": [0, 0.03, 1, 0.919]},
   "sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg": {"front": {"hjoerner": [[1229, 424], [1517, 431], [1409, 992], [1166, 1021]], "maal": [0.8, 1.72], "sted": [1400, 560], "pxm": 640, "laerred": [2300, 2000]}, "snit": [0.0392, 0.145, 0.9478, 0.8415]},
-  "morkhoj/20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg": {"hvid": 0.2, "median": 0.5, "skygge": 0.35, "maet": 0.95, "stoej": 0, "s": 0.2, "maks": 6},
+  "morkhoj/20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg": {"hvid": 0.2, "median": 0.5, "skygge": 0.35, "maet": 0.95, "stoej": 0, "s": 0.2, "maks": 6, "skilte": [[0.33, 0.108, 0.362, 0.151], [0.435, 0.118, 0.472, 0.1585]]},
   "morkhoj/26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg": {"hvid": 0.2, "median": 0.5, "skygge": 0.35, "maet": 0.95, "stoej": 0, "s": 0.2, "maks": 6},
   "morkhoj/34_niche-med-ryghynde-og-stikkontakt.jpg": {"hvid": 0.2, "median": 0.5, "skygge": 0.35, "maet": 0.95, "stoej": 0, "s": 0.2, "maks": 6},
   "morkhoj/33_lockere-roede-ved-doer-til-klasserum.jpg": {"kilde": "12eb232", "lampe": {"punkt": [0.15, 0.01, 0.7, 0.09], "wb": 0.3, "orange": 0.36, "skygge": 0.6}, "snit": [0, 0.03, 0.775, 0.985]}

@@ -1,6 +1,6 @@
 """Fremkalder casefotoene (public/billeder/morkhoj og sundby): retter lodrette linjer op som en ren kameradrejning, hvidbalance,
 lys, mætning, støj og skarphed. Intet males til, fjernes eller genereres: alt i billedet er det, kameraet så. Derfor må de
-stadig hedde "Foto fra leverancen".
+stadig hedde "Foto fra leverancen". Eneste undtagelse: navne på skilte ("skilte" i casefotos.json) bliver til blankt papir.
 
   python scripts/casefotos.py            alle billeder i scripts/casefotos.json
   python scripts/casefotos.py sundby/08  kun dem, der passer
@@ -110,7 +110,17 @@ def lampelys(im, punkt, wb=.42, lys=.80, orange=.42, skygge=.5):
     lab[..., 0] = np.clip(L, 0, 1) * 100
     return (np.clip(cv2.cvtColor(lab, cv2.COLOR_Lab2BGR), 0, 1) * 255).round().astype(np.uint8)
 
+def blankt_skilt(y, felt):
+    """Navne på børn vises aldrig: skriften på et papirskilt i feltet bliver til skiltets eget papir. felt = [x0,y0,x1,y1] i brøkdele."""
+    h, w = y.shape[:2]; a, b, c, d = int(felt[0] * w), int(felt[1] * h), int(felt[2] * w), int(felt[3] * h); u = y[b:d, a:c].astype(np.float32)
+    m = ((u[..., 0] > u[..., 2] - 12) & (u.mean(2) > 150)).astype(np.uint8); m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m); m = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8); m = cv2.erode(m, np.ones((3, 3), np.uint8))
+    papir = (m > 0) & (u.mean(2) > np.percentile(u.mean(2)[m > 0], 45)); k = papir.astype(np.float32); s = (0, 0)
+    fyld = cv2.GaussianBlur(u * k[..., None], s, 12) / np.maximum(cv2.GaussianBlur(k, s, 12), 1e-3)[..., None]
+    v = cv2.GaussianBlur(m.astype(np.float32), s, .8)[..., None]; y[b:d, a:c] = np.clip(u * (1 - v) + fyld * v, 0, 255).astype(np.uint8); return y
+
 def gem(y, o, info, g):
+    for felt in o.get("skilte", []): y = blankt_skilt(y.copy(), felt)
     if o.get("snit"):
         a, b, c, d = o["snit"]; h, w = y.shape[:2]; y = y[int(b * h):int(d * h), int(a * w):int(c * w)]
     ud = os.path.join(o["ud"], o["navn"]); os.makedirs(os.path.dirname(ud), exist_ok=True)
