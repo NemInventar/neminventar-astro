@@ -4,7 +4,6 @@
 // lockers i trä per fack" uden at nævne os. Siden svarer på det. Alle tal kommer fra lib/lockerpriser.ts, aldrig i hånden.
 // Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { morkhoj } from '../../lib/catalog';
 import { landingEnSti } from '../../lib/engelsk';
 import { LOCKERPRIS as P, LOCKERVAEG as V, iSek, type LockerPris } from '../../lib/lockerpriser';
 const en = landingEnSti('hvad-koster-lockers');
@@ -28,8 +27,8 @@ const BUILD = 'https://vbn.aau.dk/ws/portalfiles/portal/465276076/BUILD_Levetids
   ]}
   fakta={['Pris per fack', 'Exklusive moms, frakt och montering', 'Furuplywood, björkplywood eller kompaktlaminat', 'Nyckellås, hänglås eller kodlås', 'Klicka på ett pris för att öppna skåpet i 3D']}
   top={[
-    { vis: { id: 'lockers', alt: 'Lockers med tolv fack i furuplywood med blå dörrar och nyckellås i en skolkorridor', cap: 'Tolv fack med blå dörrar' } },
-    { foto: { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Röda elevskåp i plywood med perforerade dörrar och kodlås över öppna skohyllor', cap: 'Elevskåp med kodlås' } },
+    { id: 'lockers', alt: 'Lockers med tolv fack i furuplywood med blå dörrar och nyckellås i en skolkorridor', cap: 'Tolv fack med blå dörrar' },
+    { id: 'roede-huller-skorum', alt: 'Elevskåp med röda dörrar med lufthål över öppna skofack', cap: 'Elevskåp med skofack' },
   ]}
   pris={{
     forst: true,

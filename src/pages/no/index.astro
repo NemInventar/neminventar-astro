@@ -2,7 +2,6 @@
 // Norsk forside = lockers (720 søgninger/md. i Norge), låsbare skap (720), skap med lås (390). Modstykke til /lockers/ og /en/lockers/.
 // Skabelon og regler: components/sider/Lockerside.astro. Prisen i teksten hentes fra lib/lockerpriser.ts, så den aldrig er et håndtal.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { morkhoj } from '../../lib/catalog';
 import { LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
 const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom](${p.link})`;
 ---
@@ -21,8 +20,8 @@ const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom
   ]}
   fakta={['Furukryssfiner eller bjørkekryssfiner', 'Kompaktlaminat nær dusjer', 'Hengelås, nøkkellås eller kodelås', '3D-tegning til godkjenning', 'IFC til Revit og ArchiCAD', 'Prototype ved serier']}
   top={[
-    { foto: { src: morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), alt: 'Røde lockers i kryssfiner over en benk og åpne skohyller i en skolekorridor', cap: 'Lockers, benk og skohyller i ett møbel', pos: '50% 58%' } },
-    { foto: { src: '/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg', alt: 'Skap i kryssfiner med mange små låsbare rom i en flislagt garderobe', cap: 'Låsbare rom i en garderobe', pos: '62% 55%' } },
+    { id: 'groenne-laager-skobaenk', alt: 'Lockers med mørkegrønne dører med luftehull over en benk med åpne skohyller', cap: 'Lockers, benk og skohyller i ett møbel' },
+    { id: 'skolegang-fem-farver', alt: 'Lockers i kryssfiner med dører i fem farger over en åpen benk i en skolekorridor', cap: 'Dører i fem farger' },
   ]}
   afsnit={[
     { h2: 'Rom som passer til innholdet', p: [
@@ -59,13 +58,6 @@ const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom
     ],
     efter: 'I et byggeprosjekt regner vi ut prisen fra tegningene og beskrivelsen, post for post.',
   }}
-  fotos={[
-    { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Røde lockers i kryssfiner med hull i dørene og kodelås over åpne skohyller', cap: 'Dører med hull og kodelås' },
-    { src: morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg'), alt: 'Røde lockers ved siden av døren til et klasserom', cap: 'Skap ved døren til klasserommet', pos: '40% 55%' },
-    { src: '/billeder/sundby/03_omklaedning-med-vaegbaenke-og-lockerskab.jpg', alt: 'Garderobe med veggbenker i tre og et skap med låsbare rom', cap: 'Veggbenker og skap i en garderobe' },
-    { src: '/billeder/mobil-lockers/mobil-lockers-krydsfiner-foto.jpg', alt: 'Skap i kryssfiner med 30 små rom og en dreielås med øye for hengelås på hver dør', cap: 'Skap med 30 små rom', pos: '50% 40%' },
-  ]}
-  fotoNote="Skapene og benkene er fra oss. Gulv, fliser og vegger er laget av andre."
   vis={[
     { id: 'elevskabe-baenke-groenne-laager', alt: 'Elevskap i furukryssfiner med grønne dører, og benker med ryggstøtte og pute mellom skapene', cap: 'Elevskap med benker' },
     { id: 'fyr-omklaedning-baenk', alt: 'Skap i furukryssfiner med fire rader låsbare rom og en benk foran, i en garderobe', cap: '40 rom med benk' },

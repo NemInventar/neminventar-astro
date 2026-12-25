@@ -3,7 +3,6 @@
 // Mobilskåp er en række og et spørgsmål her og ikke en egen side: stålskabe til telefoner koster en brøkdel, og siden
 // påstår intet om den svenske lov om mobilfri skole. Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { morkhoj } from '../../lib/catalog';
 import { LOCKERPRIS as P } from '../../lib/lockerpriser';
 ---
 <Lockerside
@@ -11,7 +10,7 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
   sti="sv/skolskap/"
   brod="Skolskåp"
   title="Skolskåp och elevskåp i trä efter mått | Nem Inventar"
-  description="Skolskåp och elevskåp i furuplywood och björkplywood, efter mått för korridoren. Med bänk, skohylla och kodlås. Se exempel, foton och pris per fack."
+  description="Skolskåp och elevskåp i furuplywood och björkplywood, efter mått för korridoren. Med bänk, skohylla och kodlås. Se exempel och pris per fack."
   serviceType="Skolskåp och elevskåp efter mått"
   label="Skolskåp"
   h1={['Skolskåp i trä med bänk och', 'skohylla.']}
@@ -21,8 +20,8 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
   ]}
   fakta={['Furuplywood eller björkplywood', 'Dörrar i skolans färger', 'Kodlås, nyckellås eller hänglås', 'Bänk och skohylla', '3D-ritning för godkännande', 'Prototyp vid serier']}
   top={[
-    { foto: { src: morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), alt: 'Röda elevskåp i plywood över en sittbänk och öppna skohyllor', cap: 'Elevskåp, bänk och skohyllor', pos: '50% 58%' } },
-    { foto: { src: morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg'), alt: 'Röda elevskåp bredvid dörren till ett klassrum', cap: 'Skåp vid klassrumsdörren', pos: '40% 55%' } },
+    { id: 'roede-huller-skorum', alt: 'Elevskåp med röda dörrar med lufthål över öppna skofack i en skolkorridor', cap: 'Lufthål i dörrarna och skofack under' },
+    { id: 'elevskabe-paa-baenk-blaa', alt: 'Elevskåp med blå dörrar på en bänk med öppna skofack', cap: 'Blå dörrar på en bänk' },
   ]}
   afsnit={[
     { h2: 'Elevskåp i rätt höjd för eleverna', p: [
@@ -53,13 +52,6 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
       { t: 'Mobilskåp med 30 små fack i furuplywood, beslag för hänglås', maal: '26 × 16 cm', p: P.phone },
     ],
   }}
-  fotos={[
-    { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Röda elevskåp med perforerade dörrar och kodlås över öppna skohyllor', cap: 'Perforerade dörrar med kodlås' },
-    { src: morkhoj('21_baenk-blaa-krydsfiner-med-hynder-og-roede-lockere.jpg'), alt: 'Blå sittbänk i plywood med dynor framför röda elevskåp', cap: 'Sittbänk med dynor', pos: '50% 55%' },
-    { src: morkhoj('30_lockere-roede-i-hjoerne-med-skohylder.jpg'), alt: 'Röda elevskåp runt ett hörn med skohyllor under', cap: 'Skåp runt hörnet', pos: '50% 55%' },
-    { src: morkhoj('35_detalje-haengsel-og-perforering-roed-laage.jpg'), alt: 'Närbild av gångjärn och hål i en röd skåpdörr', cap: 'Gångjärn och hål i dörren' },
-  ]}
-  fotoNote="Foton från en skola. Skåp och bänkar är från oss. Golv, belysning och väggar är gjorda av andra."
   vis={[
     { id: 'elevskabe-baenke-groenne-laager', alt: 'Elevskåp i furuplywood med gröna dörrar och bänkar med ryggstöd och dyna mellan skåpen', cap: 'Gröna dörrar och bänkar' },
     { id: 'blaa-skolegang-baenk-imellem', alt: 'Skolkorridor med blå elevskåp och bänkar med dyna mellan skåpen', cap: '48 fack med bänkar emellan' },

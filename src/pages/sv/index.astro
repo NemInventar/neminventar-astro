@@ -1,7 +1,6 @@
 ---
 // Svensk forside = lockers. Modstykke til /lockers/ og /en/lockers/. Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { morkhoj } from '../../lib/catalog';
 import { LOCKERPRIS as P } from '../../lib/lockerpriser';
 ---
 <Lockerside
@@ -19,8 +18,8 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
   ]}
   fakta={['Furuplywood eller björkplywood', 'Kompaktlaminat nära duschar', 'Hänglås, nyckellås eller kodlås', '3D-ritning för godkännande', 'IFC till Revit och ArchiCAD', 'Prototyp vid serier']}
   top={[
-    { foto: { src: morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), alt: 'Röda lockers i plywood över en sittbänk och öppna skohyllor i en skolkorridor', cap: 'Lockers, bänk och skohyllor i en möbel', pos: '50% 58%' } },
-    { foto: { src: '/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg', alt: 'Skåp i plywood med många små låsbara fack i ett kaklat omklädningsrum', cap: 'Låsbara fack i ett omklädningsrum', pos: '62% 55%' } },
+    { id: 'groenne-laager-skobaenk', alt: 'Lockers med mörkgröna dörrar med lufthål över en bänk med öppna skofack', cap: 'Lockers, bänk och skofack i en möbel' },
+    { id: 'skolegang-fem-farver', alt: 'Lockers i plywood med dörrar i fem färger över en öppen bänk i en skolkorridor', cap: 'Dörrar i fem färger' },
   ]}
   afsnit={[
     { h2: 'Anpassa facket efter innehållet', p: [
@@ -54,13 +53,6 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
     ],
     efter: 'I ett byggprojekt räknar vi priset utifrån ritningarna och beskrivningen, post för post.',
   }}
-  fotos={[
-    { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Röda lockers i plywood med perforerade dörrar och kodlås över öppna skohyllor', cap: 'Perforerade dörrar med kodlås' },
-    { src: morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg'), alt: 'Röda lockers bredvid dörren till ett klassrum', cap: 'Skåp vid klassrumsdörren', pos: '40% 55%' },
-    { src: '/billeder/sundby/03_omklaedning-med-vaegbaenke-og-lockerskab.jpg', alt: 'Omklädningsrum med väggbänkar i trä och ett skåp med låsbara fack', cap: 'Väggbänkar och skåp i ett omklädningsrum' },
-    { src: '/billeder/mobil-lockers/mobil-lockers-krydsfiner-foto.jpg', alt: 'Skåp i plywood med 30 små fack, varje dörr med vridlås och ögla för hänglås', cap: 'Skåp med 30 små fack', pos: '50% 40%' },
-  ]}
-  fotoNote="Skåp och bänkar är från oss. Golv, kakel och väggar är gjorda av andra."
   vis={[
     { id: 'elevskabe-baenke-groenne-laager', alt: 'Elevskåp i furuplywood med gröna dörrar och bänkar med ryggstöd och dyna mellan skåpen', cap: 'Elevskåp med bänkar' },
     { id: 'fyr-omklaedning-baenk', alt: 'Skåp med 40 fack i furuplywood på en bänk med skofack under sitsen', cap: '40 fack på en bänk' },

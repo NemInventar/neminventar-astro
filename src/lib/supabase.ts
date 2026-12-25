@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 // SUPABASE_ANON_KEY er en server-secret: havner aldrig i klient-bundtet og aldrig i koden.
 // Kommer fra .env lokalt (gitignored) og fra GitHub Actions secret i CI.
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from 'astro:env/server';
+import { udenFotos, produktUdenFotos } from './foto';
 
 // Vi læser KUN de kuraterede read-only views (v_web_products / v_web_cases) — aldrig rå ERP-tabeller.
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -112,7 +113,7 @@ export function getWebLandingPages(): Promise<WebLanding[]> {
       .select('*')
       .order('web_display_order', { ascending: true, nullsFirst: false });
     if (error) throw new Error(`Supabase v_web_landing_pages: ${error.message}`);
-    return data ?? [];
+    return (data ?? []).map((p) => ({ ...p, images: udenFotos(p.images as WebImage[] | null) })); // fotos står kun på sagerne (lib/foto.ts)
   })();
   return landingCache;
 }
@@ -135,7 +136,7 @@ export async function getWebProducts(): Promise<WebProduct[]> {
     .select('*')
     .order('web_display_order', { ascending: true, nullsFirst: false });
   if (error) throw new Error(`Supabase v_web_products: ${error.message}`);
-  return data ?? [];
+  return (data ?? []).map(produktUdenFotos);
 }
 
 export async function getWebColors(): Promise<WebColor[]> {

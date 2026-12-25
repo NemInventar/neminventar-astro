@@ -249,10 +249,6 @@
    }
   ],
   "image_alts": {
-   "/billeder/morkhoj/03_klasserum-tavlevaeg-og-opslagstavler.jpg": {
-    "alt": "Board wall with glass boards and pinboards in a classroom",
-    "caption": "Board wall and pinboards"
-   },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1782848661397.png": {
     "alt": "Open cloakroom shelving in pine plywood with upholstered seating niches",
     "caption": "Cloakroom shelving with seating niches"
@@ -329,10 +325,6 @@
    }
   ],
   "image_alts": {
-   "/billeder/morkhoj/27_hoejskab-blaa-krydsfiner-og-siddepladser.jpg": {
-    "alt": "Tall cabinet in blue plywood between two seats at Mørkhøj School",
-    "caption": "Tall cabinet between seats"
-   },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1790719131905.jpg": {
     "alt": "Row of tall cabinets in birch plywood with clear oil, one door open with plywood shelves",
     "caption": "Cabinets in birch plywood with clear oil"
@@ -569,13 +561,9 @@
    }
   ],
   "image_alts": {
-   "/billeder/morkhoj/20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg": {
-    "alt": "Red plywood lockers with perforated doors, combination locks and shoe shelves at Mørkhøj School",
-    "caption": "Lockers with combination locks and shoe shelves"
-   },
-   "/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg": {
-    "alt": "Plywood locker cabinet with small lockable compartments and a pine wall bench at Sundby Sports Park",
-    "caption": "Locker cabinet for the changing rooms in a sports hall"
+   "/billeder/designer-eksempler/roede-huller-skorum.jpg": {
+    "alt": "Plywood lockers with red perforated doors above open shoe compartments",
+    "caption": "Perforated doors above shoe compartments"
    },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796545268551.jpg": {
     "alt": "Wall-hung phone locker in birch plywood with thirty small doors stained in a gradient from yellow through green to blue, some standing open onto a felt-lined compartment with a phone",
@@ -670,17 +658,9 @@
    }
   ],
   "image_alts": {
-   "/billeder/morkhoj/20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg": {
-    "alt": "Red plywood lockers with perforated doors, code locks and shoe shelves at Mørkhøj School",
-    "caption": "342 lockers for Mørkhøj School"
-   },
-   "/billeder/morkhoj/01_garderobe-lockere-og-baenk-med-skorum-roed.jpg": {
-    "alt": "Red cloakroom lockers with a bench and shoe compartments at Mørkhøj School",
-    "caption": "Lockers with bench and shoe compartments"
-   },
-   "/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg": {
-    "alt": "Plywood locker cabinet with small lockable compartments and a pine wall bench at Sundby Sports Park",
-    "caption": "Locker cabinet for changing rooms in a sports hall"
+   "/billeder/designer-eksempler/roede-huller-skorum.jpg": {
+    "alt": "Plywood lockers with red perforated doors above open shoe compartments",
+    "caption": "Perforated doors above shoe compartments"
    },
    "/billeder/designer-eksempler/elevskabe.jpg": {
     "alt": "24 pupil lockers in pine plywood with green doors and key locks",
@@ -1090,10 +1070,6 @@
    }
   ],
   "image_alts": {
-   "/billeder/morkhoj/22_klasserum-hoejskabe-blaa-og-vindueskarm-med-hynde.jpg": {
-    "alt": "Tall cabinets in blue-stained plywood and a window sill with a cushion in a classroom",
-    "caption": "Tall cabinets and a seat on the window sill"
-   },
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796545362317.jpg": {
     "alt": "Six identical oak doors side by side, each with its own finish: clear oil, white stain, dark stain, black stain, golden stain and gloss lacquer",
     "caption": "The same oak in six finishes"
@@ -1101,10 +1077,6 @@
    "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1796540752452.jpg": {
     "alt": "Tall cabinets in black-stained birch plywood, where the door edges stand out as light lines, and an open door shows the light cabinet inside",
     "caption": "Black stain and light edges"
-   },
-   "/billeder/morkhoj/27_hoejskab-blaa-krydsfiner-og-siddepladser.jpg": {
-    "alt": "Tall cabinet in blue-stained plywood between two seats",
-    "caption": "Tall cabinet between seats"
    },
    "/billeder/materialer/lak-eller-olie-reparation.png": {
     "alt": "Drawing of two surfaces: an oiled surface that is sanded and oiled on site, and a lacquered surface where a spot repair shows a visible edge, and which is therefore re-lacquered lying flat",

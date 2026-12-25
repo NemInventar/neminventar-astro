@@ -14,7 +14,6 @@ import MobilKnap from '../../components/MobilKnap.astro';
 import FilmFelt from '../../components/FilmFelt.astro';
 import AiMaerke from '../../components/AiMaerke.astro';
 import { cdn } from '../../lib/img';
-import { morkhoj } from '../../lib/catalog';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import { fraEksempel } from '../../lib/eksempelpris';
 import { getWebLandingPages } from '../../lib/supabase';
@@ -63,12 +62,10 @@ const tableSize = [
   { t: '16 office lockers in birch plywood, code lock', size: '35 × 45 cm', p: P.office },
 ];
 
-// Rigtige fotos fra leverancer og visualiseringer fra designeren holdes adskilt og mærkes hver for sig.
-const photos = [
-  { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Red plywood lockers with perforated doors and code locks above open shoe shelves in a school', cap: 'Code locks, perforated doors and shoe shelves', pos: '50% 50%' },
-  { src: morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), alt: 'Red plywood lockers over a bench and open shoe shelves in a school cloakroom', cap: 'Lockers, bench and shoe shelves as one unit', pos: '50% 58%' },
-  { src: '/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg', alt: 'Plywood locker cabinet with many small lockable compartments in a tiled changing room', cap: 'Locker cabinet in a changing room', pos: '62% 55%' },
-  { src: '/billeder/mobil-lockers/mobil-lockers-krydsfiner-foto.jpg', alt: 'Plywood locker cabinet with 30 small compartments, each door with a turn lock and an eye for a padlock', cap: '30 small compartments, the type used for phone lockers', pos: '50% 40%' },
+// De to billeder øverst. Alle billeder på siden er visualiseringer; fotos står på sagerne (lib/foto.ts).
+const top = [
+  { src: '/billeder/designer-eksempler/groenne-laager-skobaenk.jpg', alt: 'Lockers with dark green ventilated doors above a bench with open shoe compartments' },
+  { src: '/billeder/designer-eksempler/skolegang-fem-farver.jpg', alt: 'Plywood lockers with doors in five colours above an open bench in a school corridor' },
 ];
 const VIS: { id: string; alt: string; cap: string }[] = [
   { id: 'elevskabe-baenke-groenne-laager', alt: 'Pupil lockers in pine plywood with green doors and benches with backrest and cushion between the units', cap: 'Pupil lockers with benches' },
@@ -177,7 +174,7 @@ const jsonLd = [
   lang="en"
   title="Custom plywood lockers for schools, sports halls and offices | Nem Inventar"
   description={description}
-  image={new URL(cdn(photos[0].src), site).href}
+  image={new URL(cdn(top[0].src), site).href}
   jsonLd={jsonLd}
   alternates={[
     { hreflang: 'da', href: abs('lockers/') },
@@ -194,15 +191,13 @@ const jsonLd = [
       <a href={designer} class="btn btn-ghost" title="The designer shows the price for delivery in Denmark.">Build your lockers in 3D</a>
       <p class="lk-svar">We reply within one working day. Delivery is typically 8–12 weeks from order.</p>
     </div>
-    <div class="duo" aria-label="Photos from our deliveries">
-      <div class="slot a">
-        <img class="is-on" src={cdn(photos[1].src)} alt={photos[1].alt} style={`--pos:${photos[1].pos}`} fetchpriority="high" />
-        <span class="img-tag"><b>Photo</b>{photos[1].cap}</span>
-      </div>
-      <div class="slot b">
-        <img class="is-on" src={cdn(photos[2].src)} alt={photos[2].alt} style={`--pos:${photos[2].pos}`} fetchpriority="high" />
-        <span class="img-tag"><b>Photo</b>{photos[2].cap}</span>
-      </div>
+    <div class="duo" aria-label="Examples of our lockers">
+      {top.map((t, i) => (
+        <div class={`slot ${i ? 'b' : 'a'}`}>
+          <img class="is-on" src={cdn(t.src)} alt={t.alt} fetchpriority="high" />
+          <AiMaerke lang="en" />
+        </div>
+      ))}
     </div>
     <div class="hero2-sub">
       <p>Nem Inventar ApS is a Danish company in Copenhagen that designs and builds custom lockers for schools, sports halls, swimming halls, staff rooms and offices, in pine plywood, birch plywood and compact laminate. We model each wall of lockers in 3D, build it in our own production and, in Denmark, install it ourselves.</p>
@@ -279,21 +274,6 @@ const jsonLd = [
     </div>
   </div></section>
 
-  <section class="sec" style="padding-top:0"><div class="wrap">
-    <div class="sec-head rv">
-      <div>
-        <span class="label">Photos</span>
-        <h2>From our <em>deliveries.</em></h2>
-      </div>
-    </div>
-    <div class="cd-gallery rv lk-photos">
-      {photos.map((p) => (
-        <figure class="gfig" style="cursor:default"><img src={cdn(p.src, 800)} alt={p.alt} loading="lazy" decoding="async" style={`object-position:${p.pos}`} /><figcaption class="img-tag"><b>Photo</b>{p.cap}</figcaption></figure>
-      ))}
-    </div>
-    <p class="cd-note rv">Photos from a school cloakroom and a sports hall changing room. We built the lockers; floors, tiles, walls and the other furniture are by others.</p>
-  </div></section>
-
   {visuals.length > 0 && (
     <section class="sec" style="padding-top:0"><div class="wrap">
       <div class="sec-head rv">
@@ -347,8 +327,6 @@ const jsonLd = [
   <style>
     .lk-svar{flex-basis:100%;margin:0;font-size:14.5px;color:var(--muted);text-align:right}
     @media(max-width:1020px){.lk-svar{text-align:left}}
-    .lk-photos{grid-template-columns:repeat(4,1fr)}
-    @media(max-width:1020px){.lk-photos{grid-template-columns:1fr 1fr}}
     .lp-tabel a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     .lp-tabel td:first-child{white-space:normal}
   </style>

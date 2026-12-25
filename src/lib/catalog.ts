@@ -2,6 +2,7 @@
 // Ét sted, så familier, tal og foto-mærker er ens overalt. Indholdet kommer stadig fra Supabase-views.
 import type { WebCase, WebColor, WebProduct } from './supabase';
 import { varianterAf } from './varianter';
+import { erLeverancefoto } from './foto';
 import RENE from '../data/rene-billeder.json';
 import FOKUS from '../data/billed-fokus.json';
 
@@ -34,30 +35,19 @@ export const famOf = (p: WebProduct): string =>
   : 'vaegge';
 
 // ---------- Fotos fra leverancen ----------
-// Et foto er noget, vi selv har lagt i public/ (eller det ligger på vores eget domæne). Alt andet er renders.
-export const isPhoto = (src: string | null | undefined): boolean => !!src && (src.startsWith('/') || src.includes('neminventar.dk/'));
-export const morkhoj = (file: string) => `/billeder/morkhoj/${file}`;
+// Fotos fra leverancerne ligger i faste mapper i public/ (lib/foto.ts) og vises kun på sagerne. Alt andet er visualiseringer.
+export const isPhoto = erLeverancefoto;
 // Sagen, fotografens fotos kommer fra. Navnet slås op i cases, så det følger case_web.
 export const PHOTO_PROJECT_SLUG = 'morkhoj-skole';
-export const photoProjectName = (cases: WebCase[]) => cases.find((c) => c.slug === PHOTO_PROJECT_SLUG)?.name ?? 'leverancen';
-// Arketyper, hvor et foto viser netop den type. Garderobeskabene har allerede fotoet som hero i product_web;
-// de tre andre skal samme vej (product_web.hero_image_id), så listen her kan forsvinde.
-export const PHOTO: Record<string, { file: string; pos: string }> = {
-  'garderobeskab-perforerede-lager': { file: '33_lockere-roede-ved-doer-til-klasserum.jpg', pos: '40% 55%' },
-  'hoejskab-krydsfiner': { file: '32_hoejskabe-blaa-og-siddeplads-ved-vindue.jpg', pos: '40% 45%' },
-  'opbevaringsskab-bejdset-krydsfiner': { file: '27_hoejskab-blaa-krydsfiner-og-siddepladser.jpg', pos: '50% 50%' },
-  'koekkenvaeg-bejdset-krydsfiner': { file: '24_tekoekken-blaa-fronter-staalbordplade.jpg', pos: '40% 55%' },
-};
 export const productImage = (p: WebProduct) => {
-  const o = PHOTO[p.slug];
-  const img = o ? morkhoj(o.file) : (p.primary_image ?? '');
-  return { img, pos: o?.pos ?? '50% 60%', foto: isPhoto(img) };
+  const img = p.primary_image ?? '';
+  return { img, pos: '50% 60%', foto: isPhoto(img) };
 };
 // Kortets billede = det billede, typesiden åbner på: første variant, ellers typens eget billede (fotoet, hvis der er et).
-// Et kort fører til det, det viser (Fable 06-10-2026). Fotoet fra leverancen står på typesiden for sig.
+// Et kort fører til det, det viser (Fable 06-10-2026).
 export const typeBillede = (p: WebProduct, colors: WebColor[]) => {
   const v = varianterAf(p, colors)[0];
-  return v ? { img: v.img, pos: '50% 60%', foto: isPhoto(v.img) } : productImage(p);   // en variant kan være et foto (mobil-lockers)
+  return v ? { img: v.img, pos: '50% 60%', foto: isPhoto(v.img) } : productImage(p);
 };
 // Uden sagsnavn (Joachim 05-10-2026: vis produktet, ikke sagen — navnet står på projektkortet).
 export const fotoTag = (foto: boolean, lang: 'da' | 'en' = 'da') =>

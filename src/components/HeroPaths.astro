@@ -7,7 +7,7 @@
 // "Byg selv i designeren" og "Hent IFC" følger det, man har sat sammen.
 import type { WebProduct, WebColor } from '../lib/supabase';
 import { cdn } from '../lib/img';
-import { isPhoto, morkhoj, productImage, AI_TITEL, AI_MAERKE, AI_KORT } from '../lib/catalog';
+import { isPhoto, productImage, AI_TITEL, AI_MAERKE, AI_KORT } from '../lib/catalog';
 import { KATALOG_TOP, DESIGNER_URL, designerLink, billedeAf } from '../lib/forside';
 import { varianterAf, prisHref, variantTilbud, typeTilbud } from '../lib/varianter';
 import SendPanel from './SendPanel';
@@ -72,12 +72,12 @@ const hoejskabRender = products.find((p) => p.slug === 'hoejskab-krydsfiner');
 // Stillbilledet er designerens egen 3D, præcis som indlejringen starter produktet (24-12-2026): det står med det samme, og
 // skiftet til 3D'en ses næsten ikke. src = computer, srcM = telefon (feltet er højt dér). Lavet med lyset og træet fra
 // indlejr.v2.js — ændres et startdesign (S i scriptet, lib/forside-lockers.ts), skal billedet laves om.
-// foto = det, knappen på 3D'en viser: fotoet fra en leverance eller produktet i et rum. Uden foto er der ingen knap.
+// foto = det, knappen på 3D'en viser: en visualisering af produktet i et rum. Uden foto er der ingen knap.
 const start3d = (p: string, alt: string) => ({ src: `${base}forside/3d-${p}.jpg`, srcM: `${base}forside/3d-${p}-tlf.jpg`, tag: AI_TAG, alt, pos: '50% 50%' });
 const STILL = {
   locker: {
     ...start3d('locker', en ? 'Lockers with doors in five colours above an open bench' : 'Lockers med låger i fem farver over en åben bænk'),
-    foto: { src: cdn(morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), 1400), tag: en ? 'Photo from a delivery' : 'Foto fra en leverance', alt: en ? 'Red lockers with perforated doors and code locks over a bench with shoe shelves' : 'Røde lockers med perforerede låger og kodelås over en bænk med skohylder', pos: '50% 58%' },
+    foto: { src: cdn('/billeder/designer-eksempler/skolegang-fem-farver.jpg', 1400), tag: AI_TAG, alt: en ? 'Lockers with doors in five colours above an open bench in a school corridor' : 'Lockers med låger i fem farver over en åben bænk i en skolegang', pos: '50% 55%' },
   },
   hoejskab: {
     ...start3d('hoejskab', en ? 'Four tall plywood cabinets stained blue' : 'Fire højskabe i krydsfiner med blå olie'),

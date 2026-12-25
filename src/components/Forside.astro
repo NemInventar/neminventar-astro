@@ -18,7 +18,6 @@ import ProcessSteps from './ProcessSteps.astro';
 import ProjectCard from './ProjectCard.astro';
 import { getWebProducts, getWebCases, getWebLandingPages, getWebColors } from '../lib/supabase';
 import { cdn } from '../lib/img';
-import { morkhoj } from '../lib/catalog';
 import { KATALOG_TOP, PROJEKTER, INDLEJR_URL } from '../lib/forside';
 import { TEAM } from '../lib/team';
 import { PHONE, PHONE_TEL } from '../lib/contact';
@@ -77,7 +76,7 @@ const T = en ? {
   kontakt: { label: 'Kontakt', h: ['Send os tegningerne.', 'Eller en skitse.'], lede: 'Et udbud, en tegning eller et foto af rummet med mål er nok til en pris. Vi svarer inden for én arbejdsdag.',
     send: 'Send materialet', design: 'Design det selv', adr: 'Nem Inventar ApS · Mågevej 73, st. · 2400 København NV · CVR 45085473' },
 };
-const ogImage = new URL(cdn(morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg')), site).href;
+const ogImage = new URL(cdn('/billeder/designer-eksempler/skolegang-fem-farver.jpg'), site).href;
 
 // Katalogpanelets typer som ItemList (søgemaskiner og AI-assistenter kan læse, hvad vi bygger)
 const itemList = {

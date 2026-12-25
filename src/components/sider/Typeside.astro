@@ -45,7 +45,7 @@ const fam = famOf(product);
 
 const T = en ? {
   back: '← The catalogue', vaelg: 'Choose colour', altI: (navn: string, l: string) => `${navn} in ${l.toLowerCase()}`,
-  fotoAlt: (navn: string) => `${navn}, photo from a delivery`, fotoTaet: 'From a delivery, close up.', fotoRum: 'From a delivery: what the type looks like in a real room.',
+
   materialer: 'Materials', overflade: 'Finish', velegnet: 'Suitable for',
   farveFaq: { q: 'Can I get other colours?', a: 'Yes, of course. Here we show the colours we keep in stock. The oil, the laminate and the fabric come in many more colours, and from a sample or a RAL or NCS code we find the closest match. Write the colour in your enquiry.' },
   prisLinje: (link: string, [a, b]: Pris2) => `<b>The standard version in the designer: <a href="${link}">DKK ${a.kr}</a> ${a.moms}</b> <span class="pd-ex">(DKK ${b.kr} ${b.moms})</span> · excl. delivery · change the size and number, and the price follows · drawn in 3D for approval before we build · prices for delivery in Denmark`,
@@ -59,7 +59,7 @@ const T = en ? {
   hele: 'The whole catalogue →', laesMere: 'Read more:', breadcrumb: 'Products', katalog: 'Products',
 } : {
   back: '← Kataloget', vaelg: 'Vælg kulør', altI: (navn: string, l: string) => `${navn} i ${l.toLowerCase()}`,
-  fotoAlt: (navn: string) => `${navn}, foto fra en leverance`, fotoTaet: 'Fra en leverance, tæt på.', fotoRum: 'Fra en leverance: sådan ser typen ud i et rigtigt rum.',
+
   materialer: 'Materialer', overflade: 'Overflade', velegnet: 'Velegnet til',
   // Andre farver (Joachim 06-10-2026: "Kan man få andre farver??? Og så sige ja selvfølgelig."). Gælder alle typer.
   farveFaq: { q: 'Kan man få andre farver?', a: 'Ja, selvfølgelig. Her viser vi de farver, vi har på lager. Olien, laminatet og stoffet findes i mange flere farver, og ud fra en prøve eller en RAL- eller NCS-kode finder vi den, der ligger tættest på. Skriv farven i forespørgslen.' },
@@ -85,12 +85,6 @@ const v0 = varianter[0] ?? null;
 const pi = productImage(product);
 const mainImg = v0?.img ?? pi.img;
 const altAf = (label?: string) => (label ? T.altI(product.name, label) : product.name);
-// Fotoet fra leverancen: et rigtigt eksempel, ikke et valg. Er typens foto selv en variant (mobil-lockers 08-10-2026:
-// fotoet er klar olie), vises i stedet et foto uden kulør (en detalje) — aldrig det samme billede to gange.
-const iVariant = (src: string) => varianter.some((v) => v.img === src);
-const ekstraFoto = (product.images_meta ?? []).find((m) => !m.color && isPhoto(m.url))?.url ?? null;
-const foto = pi.foto && !iVariant(pi.img) ? pi.img : ekstraFoto;
-const fotoTekst = foto && foto === ekstraFoto ? T.fotoTaet : T.fotoRum;
 const designerProdukt = DESIGNER_AF[product.slug];
 // Designeren og IFC-filen åbner i den valgte kulør (lib/forside designerLink); null for typer uden model i designeren.
 // På engelsk åbner designeren på engelsk (?lang=en, #71).
@@ -191,12 +185,6 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
               </a>
             ))}
           </div>
-        )}
-        {foto && (
-          <figure class="pd-foto">
-            <img src={cdn(foto, 1000)} alt={T.fotoAlt(product.name)} style={`--pos:${foto === ekstraFoto ? '50% 50%' : pi.pos}`} loading="lazy" decoding="async" />
-            <figcaption>{fotoTekst}</figcaption>
-          </figure>
         )}
       </div>
       <div class="detail-body">
@@ -306,9 +294,6 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
     .pd-faq{margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
     .pd-faq summary{cursor:pointer;font-weight:600;font-size:15px}
     .pd-faq p{margin:8px 0 2px;font-size:14.5px;color:var(--muted);max-width:60ch}
-    .pd-foto{margin:22px 0 0;border-top:1px solid var(--line);padding-top:18px}
-    .pd-foto img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:var(--pos,50% 50%);border-radius:14px}
-    .pd-foto figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
     @media (max-width:600px){.vtiles{grid-template-columns:1fr 1fr}}
   </style>
   <script>
