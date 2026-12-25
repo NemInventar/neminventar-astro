@@ -32,3 +32,14 @@ test('boksen begynder med vejen til formularen og leveringstiden, og telefonen h
   assert.match(side, /<MobilKnap href="#kontaktformular"/);
   assert.match(las('../pages/en/lockers.astro'), /<MobilKnap href=\{contact\}/);
 });
+
+test('emnet først: pris og emnetekst står før eksemplerne, og materialeblokken efter projekterne', () => {
+  const emner = side.match(/const EMNE_FOERST = new Set\(\[([^\]]+)\]\)/)![1].match(/[a-z-]+/g)!;
+  assert.deepEqual(emner, ['lockers', 'omklaedningsskabe', 'mobilskab']);
+  const [pris, tekst, baand] = ['{prisBlok && <Prisafsnit', '{emneFoerst && <div class="lp-emne">', '{baand.length > 1 && ('].map((x) => side.indexOf(x));
+  assert.ok(pris > 0 && pris < tekst && tekst < baand);
+  assert.match(side, /return skabelon \? \[projekter, materialet, tekst\] : \[tekst, projekter\];/);
+  // produktsiderne peger på en af de samme emnesider (lib/forside TYPE_EMNE)
+  const typer = [...las('./forside.ts').matchAll(/emne: '([a-z-]+)', da:/g)].map((m) => m[1]);
+  assert.ok(typer.length >= 5 && typer.every((t) => emner.includes(t)));
+});

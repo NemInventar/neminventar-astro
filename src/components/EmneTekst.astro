@@ -1,0 +1,35 @@
+---
+// Sidens egen tekst (landing_web.body): indledningen står åben, hvert afsnit med overskrift foldes ud ved klik, og teksten
+// står altid i HTML'en. Bruges af Landingsside.astro, enten sidst på siden eller lige efter toppen (EMNE_FOERST).
+type Seg = { t: string; href?: string; da?: boolean };
+type Tabel = { hoved: string[]; rk: string[][] } | null;
+interface Props { blokke: { h: string | null; afsnit: string[] }[]; segs: (s: string) => Seg[]; tabel: (s: string) => Tabel; label?: string }
+const { blokke, segs, tabel, label } = Astro.props;
+---
+{label && <span class="label lp-tekst-label">{label}</span>}
+<div class="prose lp-prose">
+  {blokke.map((b) => {
+    const afsnit = b.afsnit.map((para) => {
+      const t = tabel(para);
+      return t ? (
+        <div class="lp-tabel"><table>
+          <thead><tr>{t.hoved.map((c) => <th>{c}</th>)}</tr></thead>
+          <tbody>{t.rk.map((r) => <tr>{r.map((c) => <td>{segs(c).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
+        </table></div>
+      ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>;
+    });
+    return b.h ? <details class="lp-sek"><summary><h2 class="lp-h2">{b.h}</h2></summary>{afsnit}</details> : afsnit;
+  })}
+</div>
+<style>
+  .lp-tekst-label{display:block;margin-bottom:14px}
+  .lp-prose{margin-top:0;max-width:860px}
+  .lp-sek{border-top:1px solid var(--line);padding:18px 0}
+  .lp-sek:last-child{border-bottom:1px solid var(--line)}
+  .lp-sek summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .lp-sek summary::-webkit-details-marker{display:none}
+  .lp-sek summary::after{content:"+";color:var(--warm);font-size:24px;line-height:1;flex:none}
+  .lp-sek[open] summary::after{content:"–"}
+  .lp-sek summary .lp-h2{margin:0;font-size:clamp(19px,1.8vw,23px)}
+  .lp-sek[open] summary{margin-bottom:14px}
+</style>

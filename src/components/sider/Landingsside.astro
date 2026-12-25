@@ -19,6 +19,9 @@ import DesignerEksempler from '../DesignerEksempler.astro';
 import Lockerberegner from '../Lockerberegner.astro';
 import Standardskabe from '../Standardskabe.astro';
 import Vaerktoejskasse from '../Vaerktoejskasse.astro';
+import EmneTekst from '../EmneTekst.astro';
+import MaterialeBlok from '../MaterialeBlok.astro';
+import Prisafsnit from '../Prisafsnit.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
 import { annonceFra, eksempelPrisTekst, fraEksempel as fraUdgave } from '../../lib/eksempelpris';
@@ -85,6 +88,11 @@ const SKABELON_SIDER = new Set([
 ]);
 // Også på engelsk (18-12-2026): samme opbygning, teksterne i S herunder og materialeblokken i src/data/engelsk/materiale.json.
 const skabelon = SKABELON_SIDER.has(daPage.slug);
+// Emnet først (25-12-2026): den, der har søgt "lockers" eller "omklædningsskabe", skal se priser og svar om netop det lige
+// efter toppen. På mobil stod sidens egen tekst først på skærm 9-15. Her kommer sidens pristabel og tekst før eksemplerne,
+// og den fælles materialeblok efter projekterne. Teksterne er de samme; kun rækkefølgen er en anden end på de øvrige sider.
+const EMNE_FOERST = new Set(['lockers', 'omklaedningsskabe', 'mobilskab']);
+const emneFoerst = skabelon && EMNE_FOERST.has(daPage.slug);
 // hreflang: den engelske udgave (oversat, håndskrevet eller guide), guidernes tyske udgave og de svenske og norske lockersider.
 const enSti = landingEnSti(daPage.slug);
 const sprog = [
@@ -133,7 +141,7 @@ const S = en ? {
   overslag: 'A quick budget price?', aabn3d: 'Open our 3D designer', aabn3dS: 'Build it and see the price straight away →', ret3dS: 'Change the size and see the price straight away →', send3dS: 'Change the size and send it to us →',
   eksempler: 'Examples with price and 3D', eksemplerS: 'Pick one and build on it →',
   viden: 'More to read', ressourcer: 'Resources', ressourcerS: 'Specification text, IFC, material guide and maintenance →',
-  materialet: 'The material', baandH: ['From the plain to the', 'colourful.'], godt: 'Good to know',
+  materialet: 'The material', priser: 'Prices', baandH: ['From the plain to the', 'colourful.'], godt: 'Good to know',
   kontakt: 'Contact', kfH: ['Let us talk about your', 'project.'], kfSub: 'You are welcome to send drawings or the whole tender.', vedr: 'Re:',
   hellere: 'Rather talk? Book a call', salg: 'Sales and quotes',
   trin: [
@@ -149,7 +157,7 @@ const S = en ? {
   overslag: 'Hurtigt overslag?', aabn3d: 'Åbn vores 3D-designer', aabn3dS: 'Byg væggen og se prisen med det samme →', ret3dS: 'Ret målene og se prisen med det samme →', send3dS: 'Ret målene, og send den til os →',
   eksempler: 'Eksempler med pris og 3D', eksemplerS: 'Vælg et, og byg videre på det →',
   viden: 'Mere viden', ressourcer: 'Ressourcer', ressourcerS: 'Beskrivelsestekst, IFC, materialeguide og vedligehold →',
-  materialet: 'Materialet', baandH: ['Fra det enkle til det', 'farverige.'], godt: 'Godt at vide',
+  materialet: 'Materialet', priser: 'Priser', baandH: ['Fra det enkle til det', 'farverige.'], godt: 'Godt at vide',
   kontakt: 'Kontakt', kfH: ['Lad os tale om jeres', 'projekt.'], kfSub: 'Send os gerne tegninger eller hele udbuddet.', vedr: 'Vedr.',
   hellere: 'Hellere tale sammen? Bestil et opkald', salg: 'Salg og tilbud',
   trin: [
@@ -221,6 +229,8 @@ for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
   if (para.startsWith('## ')) blokke.push({ h: para.slice(3).trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'), afsnit: [] });
   else blokke[blokke.length - 1].afsnit.push(para);
 }
+// Prisafsnittet: det første afsnit med en tabel, hvis beløb åbner i designeren. Det står for sig selv på EMNE_FOERST-siderne.
+const prisBlok = emneFoerst ? blokke.find((b) => b.h && b.afsnit.some((a) => tabel(a) && a.includes('https://designer.neminventar.dk/'))) : undefined;
 const videos = (page.images ?? []).filter((im) => im.kind === 'video');
 const hero = images[0];
 const isGuide = page.kind === 'guide';
@@ -286,6 +296,7 @@ const materiale: MatDel[] = !skabelon ? [] : (page.materiale_tekst ?? '').split(
   return { p: s };
 });
 const matH2 = materiale.find((d) => d.h2)?.h2;
+const matDele = materiale.filter((d) => !d.h2);
 // Boksen i toppen: overslaget i designeren og ressourcerne på sidens første produkttype.
 // "Hurtigt overslag?" åbner noget, siden handler om: sidens første eksempel, ellers "overslag" i src/data/landing-top.json
 // (id på et eksempel, en adresse i designeren eller "ingen", når designeren ikke kan bygge det). Har siden ingen af delene,
@@ -568,20 +579,10 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
 
       {rolig && <Vaerktoejskasse lang={lang} />}
 
-      {skabelon && matH2 && (
-        // Skabelonens blok 2: hvorfor materialet, og hvordan overfladen ændrer udtrykket. Leder over i eksemplerne.
-        <div class="lp-mat">
-          <div>
-            <span class="label">{S.materialet}</span>
-            <h2>{matH2[0]} <em>{matH2[1]}</em></h2>
-          </div>
-          <div class="lp-mat-tekst">
-            {materiale.filter((d) => !d.h2).map((d) => d.h3 ? <h3>{d.h3}</h3>
-              : d.link ? <a class="ulink" href={d.link.href}>{d.link.t} →</a>
-              : <p>{segs(d.p!).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>)}
-          </div>
-        </div>
-      )}
+      {skabelon && matH2 && !emneFoerst && <MaterialeBlok label={S.materialet} h2={matH2} dele={matDele} segs={segs} />}
+
+      {prisBlok && <Prisafsnit h={prisBlok.h!} afsnit={prisBlok.afsnit} segs={segs} tabel={tabel} label={S.priser} side={sideNavn} />}
+      {emneFoerst && <div class="lp-emne"><EmneTekst blokke={blokke.filter((b) => b !== prisBlok)} segs={segs} tabel={tabel} label={S.godt} /></div>}
 
       {baand.length > 1 && (
         <div class="lp-baand">
@@ -719,26 +720,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
 
   {(() => {
   // Skabelonen viser projekterne før teksten ("Har de gjort det før?" før "Hvad skal vi tage stilling til?").
-  const tekst = !isGuide && paragraphs.length > 0 && (
-    <section class="sec lp-tekst"><div class="wrap">
-      {skabelon && <span class="label lp-tekst-label">{S.godt}</span>}
-      <div class="prose lp-prose">
-        {(() => {
-          const afsnit = (para: string) => {
-            const t = tabel(para);
-            return t ? (
-              <div class="lp-tabel"><table>
-                <thead><tr>{t.hoved.map((c) => <th>{c}</th>)}</tr></thead>
-                <tbody>{t.rk.map((r) => <tr>{r.map((c) => <td>{segs(c).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</td>)}</tr>)}</tbody>
-              </table></div>
-            ) : <p>{segs(para).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>;
-          };
-          return blokke.map((b) => b.h
-            ? <details class="lp-sek"><summary><h2 class="lp-h2">{b.h}</h2></summary>{b.afsnit.map(afsnit)}</details>
-            : b.afsnit.map(afsnit));
-        })()}
-      </div>
-    </div></section>
+  const tekst = !isGuide && paragraphs.length > 0 && !emneFoerst && (
+    <section class="sec lp-tekst"><div class="wrap"><EmneTekst blokke={blokke} segs={segs} tabel={tabel} label={skabelon ? S.godt : undefined} /></div></section>
   );
   const projekter = relCases.length > 0 && (
     <section class="sec" id="projekter"><div class="wrap">
@@ -755,7 +738,10 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       </div>
     </div></section>
   );
-  return skabelon ? [projekter, tekst] : [tekst, projekter];
+  const materialet = emneFoerst && matH2 && (
+    <section class="sec lp-mat-sek"><div class="wrap"><MaterialeBlok label={S.materialet} h2={matH2} dele={matDele} segs={segs} /></div></section>
+  );
+  return skabelon ? [projekter, materialet, tekst] : [tekst, projekter];
   })()}
 
   {relProducts.length > 0 && (
@@ -993,15 +979,6 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-sted-t span{color:var(--muted);font-size:15px;line-height:1.45}
     .lp-facts.three{margin-top:28px}
     .lp-tekst{padding-top:0}
-    .lp-tekst .lp-prose{margin-top:0;max-width:860px}
-    .lp-sek{border-top:1px solid var(--line);padding:18px 0}
-    .lp-sek:last-child{border-bottom:1px solid var(--line)}
-    .lp-sek summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .lp-sek summary::-webkit-details-marker{display:none}
-    .lp-sek summary::after{content:"+";color:var(--warm);font-size:24px;line-height:1;flex:none}
-    .lp-sek[open] summary::after{content:"–"}
-    .lp-sek summary .lp-h2{margin:0;font-size:clamp(19px,1.8vw,23px)}
-    .lp-sek[open] summary{margin-bottom:14px}
     /* Landingssideskabelonen (SKABELON_SIDER). Boksen i toppen: tre afsnit med én række pr. vej. */
     .lp-ref{border:1px solid var(--line);border-radius:14px;background:#fff;margin-top:28px;overflow:hidden}
     .lp-ref-h{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);padding:10px 16px 4px}
@@ -1031,17 +1008,9 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     /* på telefon og tablet står boksen lige under prisen, og den aktuelle sag efter indledningen */
     @media(max-width:1020px){.pd .detail-body > .lp-fra{order:1}.pd .detail-body > .lp-case{order:3;margin-top:16px}}
     @media(max-width:520px){.lp-ref > a, .lp-ref :global(.lp-ref-raekke){grid-template-columns:1fr;gap:2px}.lp-ref > a span, .lp-ref :global(.lp-ref-raekke span){text-align:left;font-size:14px}}
-    /* Blok 2: materialet */
-    .lp-mat{display:grid;grid-template-columns:1fr 1.5fr;gap:56px;align-items:start;margin-top:64px;padding-top:56px;border-top:1px solid var(--line)}
-    .lp-mat h2{font-size:clamp(28px,3vw,42px)}
-    .lp-mat-tekst{max-width:680px}
-    .lp-mat-tekst p{color:var(--ink-soft, #3d382f);margin:12px 0 0;font-size:17px;line-height:1.65}
-    .lp-mat-tekst p:first-child{margin-top:0}
-    .lp-mat-tekst p a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
-    .lp-mat-tekst h3{font-size:21px;margin:28px 0 0}
-    .lp-mat-tekst .ulink{display:inline-block;margin-top:18px}
-    @media(max-width:900px){.lp-mat{grid-template-columns:1fr;gap:18px;margin-top:44px;padding-top:40px}}
     .lp-baand-top .label{margin-bottom:6px}
+    .lp-emne{margin-top:56px}
+    @media(max-width:680px){.lp-emne{margin-top:40px}}
     /* Blok 4: kontaktformularen */
     .lp-kontakt{border-top:1px solid var(--line)}
     .lp-kontakt-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:start}
@@ -1049,6 +1018,5 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-kf-sub{color:var(--muted);font-size:18px;margin:10px 0 22px}
     .lp-kf-info .contact-tel{margin-top:0}
     @media(max-width:900px){.lp-kontakt-grid{grid-template-columns:1fr;gap:32px}}
-    .lp-tekst-label{display:block;margin-bottom:14px}
   </style>
 </Base>
