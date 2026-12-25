@@ -7,6 +7,7 @@ import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import AiMaerke from '../../components/AiMaerke.astro';
 import { DESIGNER_URL } from '../../lib/forside';
+import { LOCKERVAEG } from '../../lib/lockerpriser';
 const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.html'}?p=locker&lang=en`;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
@@ -18,12 +19,27 @@ const billeder = [
   { src: '/billeder/designer-eksempler/moerkegroenne-laager-skohylde.jpg', alt: 'Lockers with dark green doors above an open shoe shelf in a school corridor', cap: 'Open shoe shelf below' },
   { src: '/billeder/designer-eksempler/elevskabe-paa-baenk-blaa.jpg', alt: 'Lockers with blue doors on a bench with open shoe compartments', cap: 'Blue doors on a bench' },
 ];
+// Samme svar vises på siden og går ud som FAQPage. Priserne kommer fra lib/lockerpriser.ts.
+const dkk = (x: number) => `${x.toLocaleString('en-GB')} DKK`;
+const V = LOCKERVAEG;
+type Led = { t: string; href?: string };
+const FAQ: { q: string; a: Led[] }[] = [
+  { q: 'Who makes school lockers with a bench and a shoe shelf?', a: [{ t: 'We do at Nem Inventar, a Danish joinery firm with its own production. We build lockers, bench and open shoe compartments as one piece of furniture, made to measure in oiled pine or birch plywood. Close to the showers we build in compact laminate.' }] },
+  { q: 'What does a bench add to the price of school lockers?', a: [{ t: 'A wall of 24 compartments in pine plywood with key locks and two benches with backrests, each 120 cm long, costs ' }, { t: dkk(V.bench24.dkk), href: V.bench24.link }, { t: ' excl. VAT. The same compartments without benches cost ' }, { t: dkk(V.wall24.dkk), href: V.wall24.link }, { t: '. Both prices are without delivery and installation.' }] },
+  { q: 'Are wooden or steel lockers better for a school?', a: [{ t: 'Steel suits a school that wants finished modules in fixed sizes at a low price per compartment, and steel takes knocks well. Wood suits a school where the lockers have to fill the wall, be built together with a bench and shoe shelves or stand in a corridor where the noise matters. A scratch in oiled plywood can be sanded and re-oiled on site.' }] },
+  { q: 'Can a school or a sports club buy the lockers on invoice?', a: [{ t: 'Yes. We sell to schools, municipalities, clubs and companies. You get a quote, approve the drawing and pay by invoice. The payment plan and the due date are in the quote.' }] },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'en',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.map((l) => l.t).join('') } })),
+}];
 ---
 <Base
   lang="en"
   title="School lockers with bench and changing room lockers | Nem Inventar"
   description="School lockers and changing room lockers in plywood, built together with a locker bench and open shoe shelves, made to measure for schools, sports halls and swimming pools."
   image={new URL(cdn(billeder[0].src), site).href}
+  jsonLd={jsonLd}
   alternates={[
     { hreflang: 'en', href: new URL(base + 'en/lockers-with-bench/', site).href },
     { hreflang: 'de', href: new URL(base + 'de/', site).href },
@@ -93,6 +109,14 @@ const billeder = [
         <p class="lede">A floor plan with the walls marked and the number of users per room is enough to start. With the tender documents or a bill of quantities, we price item by item. Projects outside Denmark: send us the drawings and we will tell you what we can deliver.</p>
         <p class="lede">Materials, locks and prices per compartment for school, changing-room, staff and office lockers are on <a href={`${base}en/lockers/`} style="color:var(--ink);text-decoration:underline">plywood lockers made to measure</a>.</p>
       </div>
+    </div>
+  </div></section>
+
+  <section class="sec lp-faq" style="padding-top:0"><div class="wrap">
+    <span class="label">Questions and answers</span>
+    <h2>What schools <em>ask us.</em></h2>
+    <div class="faq-list rv">
+      {FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a.map((l) => (l.href ? <a href={l.href}>{l.t}</a> : l.t))}</p></details>)}
     </div>
   </div></section>
 
