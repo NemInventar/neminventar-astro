@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { hentKilde, sideMedKilde } from '../lib/kilde';
 import { formularFetch } from '../lib/api';
+import { meldOpkald } from '../lib/klikmaal';
 
 // "Bestil et opkald" — poster til contact-form edge function med kind='opkald'.
 // Funktionen opretter et lead i CRM, lægger en opgave på Milots huskeliste og giver ham besked
@@ -65,6 +66,7 @@ export default function CallbackForm({ defaultOpen = false, label, lang = 'da', 
         setStatus('ok');
         const w = window as unknown as { plausible?: (e: string, o?: object) => void };
         w.plausible?.('Opkald', { props: { side: location.pathname } });
+        if (!form.hp) void meldOpkald(location.search); // fra en annonce: tæller som "Bestil opkald" i Google Ads
       } else {
         throw new Error(data?.error || 'fejl');
       }
