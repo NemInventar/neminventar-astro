@@ -33,6 +33,7 @@ import { cdn } from '../../lib/img';
 import { famOf, famNavn, typeBillede, fotoTag, imgLabel, erAi, renKopi, fokus, fokusStil } from '../../lib/catalog';
 import AiMaerke from '../AiMaerke.astro';
 import { translationsOf } from '../../lib/guides-i18n';
+import { SV_AF_DA } from '../../lib/svensk';
 import { figGrupper, placerBilleder, talKolonner } from '../../lib/guide-billeder';
 import { side, kontaktMedEmne, designerSprog } from '../../lib/stier';
 import {
@@ -84,11 +85,12 @@ const SKABELON_SIDER = new Set([
 ]);
 // Også på engelsk (18-12-2026): samme opbygning, teksterne i S herunder og materialeblokken i src/data/engelsk/materiale.json.
 const skabelon = SKABELON_SIDER.has(daPage.slug);
-// hreflang: den engelske udgave (oversat, håndskrevet eller guide) og guidernes tyske udgave.
+// hreflang: den engelske udgave (oversat, håndskrevet eller guide), guidernes tyske udgave og de svenske lockersider.
 const enSti = landingEnSti(daPage.slug);
 const sprog = [
   ...(enSti ? [{ lang: 'en', path: enSti }] : []),
   ...translationsOf(daPage.slug, Astro.props.pages).filter((t) => t.lang !== 'en'),
+  ...(SV_AF_DA[daPage.slug] ? [{ lang: 'sv', path: SV_AF_DA[daPage.slug] }] : []),
 ];
 const alternates = sprog.length ? [
   { hreflang: 'da', href: new URL(`${base}${daPage.slug}/`, site).href },

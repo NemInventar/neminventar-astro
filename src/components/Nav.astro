@@ -15,22 +15,29 @@ import { sprogLink, type Alternate } from '../lib/sprog';
 import { landingHref } from '../lib/engelsk';
 // Engelsk udgave (/en/, backlog e2c66652): egne links, "Dansk" i stedet for "EN", ellers samme menu.
 // Tysk light-udgave (/de/, backlog 3de10daf): én landingsside + Impressum og Datenschutz.
+// Svensk light-udgave (/sv/, 25-12-2026): fire sider om lockers. Hver side har selv formularen (#kontakt), så knappen bliver på siden.
 // Sprogskiftet bliver på siden, når den findes på sproget (lib/sprog.ts), ellers sprogets forside.
-const { lang = 'da', origin = '', visMinSide = false, alternates = [] } = Astro.props as { lang?: 'da' | 'en' | 'de'; origin?: string; visMinSide?: boolean; alternates?: Alternate[] };
+const { lang = 'da', origin = '', visMinSide = false, alternates = [] } = Astro.props as { lang?: 'da' | 'en' | 'de' | 'sv'; origin?: string; visMinSide?: boolean; alternates?: Alternate[] };
 const base = origin ? `${origin.replace(/\/+$/, '')}/` : import.meta.env.BASE_URL; // slutter med '/'
 // En adresse på sitet. Med origin får en side afsluttende skråstreg her, for skraastreg.mjs retter kun links til sider i eget dist.
 const u = (p = '') => (origin && p && !/[#?.]/.test(p) && !p.endsWith('/') ? `${base}${p}/` : `${base}${p}`);
 const en = lang === 'en';
 const de = lang === 'de';
+const sv = lang === 'sv';
 const tilDa = sprogLink(base, 'da', alternates);
 const tilEn = sprogLink(base, 'en', alternates);
-const minSide = !visMinSide || de ? null : en ? { href: MIN_SIDE_EN, t: 'My account' } : { href: MIN_SIDE, t: 'Min side' };
-const home = de ? u('de/') : en ? u('en/') : u();
+const minSide = !visMinSide || de || sv ? null : en ? { href: MIN_SIDE_EN, t: 'My account' } : { href: MIN_SIDE, t: 'Min side' };
+const home = sv ? u('sv/') : de ? u('de/') : en ? u('en/') : u();
 // Knappen (05-12-2026, erhverv først): "Send tegninger eller udbud" åbner formularen på udbudssporet (?spor=, ContactForm).
-const cta = de ? { href: u('de/#kontakt'), t: 'Anfrage senden' } : en ? { href: u('en/contact/?spor=udbud#formular'), t: 'Send drawings or tender' } : { href: u('kontakt?spor=udbud#formular'), t: 'Send tegninger eller udbud' };
+const cta = sv ? { href: '#kontakt', t: 'Skicka förfrågan' } : de ? { href: u('de/#kontakt'), t: 'Anfrage senden' } : en ? { href: u('en/contact/?spor=udbud#formular'), t: 'Send drawings or tender' } : { href: u('kontakt?spor=udbud#formular'), t: 'Send tegninger eller udbud' };
 // "Designeren" fører til forsidens 3D (#design), indtil den offentlige designer findes (DESIGNER_URL). Med ?p=hoejskab
 // (22-10-2026): uden produkt åbnede designeren lockers — også for den, der kom fra en annonce for garderobeskabe.
-const links = de ? [
+const links = sv ? [
+  { href: u('sv/'), t: 'Lockers' },
+  { href: u('sv/omkladningsskap/'), t: 'Omklädningsskåp' },
+  { href: u('sv/skolskap/'), t: 'Skolskåp' },
+  { href: u('sv/kontorsskap/'), t: 'Kontorsskåp' },
+] : de ? [
   { href: u('de/'), t: 'Spind mit Sitzbank' },
   { href: u('de/ratgeber/'), t: 'Ratgeber' },
   { href: u('de/impressum/'), t: 'Impressum' },
@@ -61,7 +68,7 @@ const links = de ? [
   <a href={home} class="brand">NEM<b>·</b>INVENTAR</a>
   <div class="nav-links">
     {links.filter((l) => l.t !== 'Kontakt' && l.t !== 'Contact').map((l) => <a href={l.href} title={l.kort ? l.t : undefined}>{l.kort ?? l.t}{l.soon && <span class="soon">snart</span>}</a>)}
-    {de
+    {de || sv
       ? <><a href={tilDa} hreflang="da" lang="da" title="Dansk">Dansk</a><a href={tilEn} hreflang="en" lang="en" title="English">English</a></>
       : en
       ? <a href={tilDa} hreflang="da" lang="da" title="Dansk">Dansk</a>
@@ -82,12 +89,12 @@ const links = de ? [
     <a href={cta.href} class="nav-cta">{cta.t}</a>
   </div>
   <details class="nav-menu" id="navMenu">
-    <summary><span class="bars" aria-hidden="true"></span><span class="mtxt">{de ? 'Menü' : 'Menu'}</span></summary>
+    <summary><span class="bars" aria-hidden="true"></span><span class="mtxt">{sv ? 'Meny' : de ? 'Menü' : 'Menu'}</span></summary>
     <div class="nav-panel">
       <a href={cta.href} class="btn btn-primary np-cta">{cta.t} <span class="arr">→</span></a>{minSide && <a href={minSide.href}>{minSide.t}<span class="arr">→</span></a>}
       {links.map((l) => <a href={l.href}>{l.t}{l.soon && <span class="soon">snart</span>}<span class="arr">→</span></a>)}
       <div class="np-foot">
-        {de
+        {de || sv
           ? <><a href={tilDa} hreflang="da" lang="da">Dansk</a><a href={tilEn} hreflang="en" lang="en">English</a></>
           : en
           ? <a href={tilDa} hreflang="da" lang="da">Dansk</a>

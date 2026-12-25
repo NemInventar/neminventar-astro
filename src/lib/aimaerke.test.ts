@@ -21,14 +21,15 @@ test('erAi: kun visualiseringer; foto, eksempelfoto, tegning og video er det ikk
   assert.equal(erAi('video'), false);
 });
 
-test('samme tekst på alle visualiseringer, på tre sprog, og aldrig "AI-illustration" eller "AI-genereret"', () => {
+test('samme tekst på alle visualiseringer, på fire sprog, og aldrig "AI-illustration" eller "AI-genereret"', () => {
   assert.deepEqual(AI_MAERKE, {
     da: 'Visualisering · kan afvige fra det leverede',
     en: 'Visualisation · may differ from what is delivered',
     de: 'Visualisierung · kann vom Gelieferten abweichen',
+    sv: 'Visualisering · kan avvika från det levererade',
   });
-  assert.deepEqual(AI_KORT, { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung' });
-  for (const s of ['da', 'en', 'de']) assert.ok(AI_MAERKE[s].startsWith(AI_KORT[s] + ' · '), s);
+  assert.deepEqual(AI_KORT, { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung', sv: 'Visualisering' });
+  for (const s of ['da', 'en', 'de', 'sv']) assert.ok(AI_MAERKE[s].startsWith(AI_KORT[s] + ' · '), s);
   // tilgængeligt navn og lysboksens tekst = den samme tekst
   assert.match(cat, /export const AI_TITEL = AI_MAERKE;/);
   assert.match(cat, /AI_TITEL\.en\s*\n?\s*:\s*kind === 'foto' \? 'Foto fra leverancen'/);
@@ -91,7 +92,7 @@ test('ingen tekst brændt ind: -maerket-filerne vises som rene kopier, og kopien
     assert.ok(existsSync(new URL(`../../public${til}`, import.meta.url)), til);
   }
   assert.match(cat, /export const renKopi = /);
-  assert.match(kilde('../components/sider/Landingsside.astro'), /\.filter\(\(im\) => im\.kind !== 'video'\)\]\s*\.map\((renKopi|\(im\) => \(RENT\.has\(im\.src\) \? \{ \.\.\.im, src: RENT\.get\(im\.src\)! \} : renKopi\(im\)\))\)/);
+  assert.match(kilde('../components/sider/Landingsside.astro'), /const rens = \(im: Billede\): Billede => \(RENT\.has\(im\.src\) \? \{ \.\.\.im, src: RENT\.get\(im\.src\)! \} : renKopi\(im\)\);[\s\S]*\.filter\(\(im\) => im\.kind !== 'video'\)\.map\(rens\)[\s\S]*forrest\.map\(rens\)/);
   assert.match(kilde('../components/GuideI18nPage.astro'), /\.filter\(\(im\) => im\.kind !== 'video'\)\.map\(renKopi\)/);
   // eksempelbillederne får ikke længere tekst brændt ind
   assert.doesNotMatch(kilde('../../scripts/eksempelbillede_fra_forslag.py'), /rounded_rectangle|AI-illustration/);

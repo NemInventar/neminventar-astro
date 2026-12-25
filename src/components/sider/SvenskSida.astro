@@ -1,0 +1,244 @@
+---
+// Fælles skabelon til de svenske sider om lockers (/sv/, 25-12-2026). Teksterne står i src/pages/sv/*.astro.
+// Søgninger i Sverige pr. måned (DataForSEO 25-12-2026): lockers 1.300, omklädningsskåp 590, skåp i trä 590, skolskåp 390, kontorsskåp 260.
+// Det svenske marked er standardskabe i stål fra kataloger; vores sider handler om skabe i træ på mål.
+// Levering og montage i Sverige: kun efter aftale ("skicka ritningarna och adressen"), ingen påstand om svenske leverancer,
+// produktionsstedet nævnes ikke, og areaServed er ikke sat. Vi svarer på dansk eller engelsk, og det står på siden.
+// Sagsnavne højst 3 gange i den synlige tekst (scripts/lint-web-copy.py --dist).
+import Base from '../../layouts/Base.astro';
+import ContactForm from '../ContactForm.tsx';
+import MobilKnap from '../MobilKnap.astro';
+import AiMaerke from '../AiMaerke.astro';
+import { PHONE, PHONE_TEL } from '../../lib/contact';
+import { cdn } from '../../lib/img';
+import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
+import { fraEksempel } from '../../lib/eksempelpris';
+import { iSek, SEK_KURS, type LockerPris } from '../../lib/lockerpriser';
+import { SV_SIDER } from '../../lib/svensk';
+import EKS from '../../data/designer-eksempler.json';
+
+type Foto = { src: string; alt: string; cap: string; pos?: string };
+type Vis = { id: string; alt: string; cap: string };
+interface Props {
+  sti: string; // fx 'sv/skolskap/'
+  brod: string; // navn i brødkrummen
+  title: string; description: string;
+  label: string; h1: [string, string]; // [tekst, det fremhævede sidste ord]
+  intro: string[];
+  fakta: string[];
+  top: ({ foto: Foto } | { vis: Vis })[]; // de to billeder øverst
+  afsnit: { h2: string; p: string[] }[];
+  pris: { intro: string; raekker: { t: string; maal: string; p: LockerPris }[]; efter?: string };
+  fotos?: Foto[]; fotoNote?: string;
+  vis: Vis[];
+  faq: { q: string; a: string }[];
+  serviceType: string;
+  alternates?: { hreflang: string; sti: string }[];
+}
+const P = Astro.props;
+const base = import.meta.env.BASE_URL;
+const site = Astro.site!;
+const abs = (p: string) => new URL(base + p, site).href;
+const url = abs(P.sti);
+const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.html'}?p=locker&lang=en`;
+const num = (x: number) => x.toLocaleString('sv-SE');
+
+const visBillede = (v: Vis) => {
+  const e = EKS.find((x) => x.id === v.id);
+  if (!e) throw new Error(`Svensk side: eksemplet ${v.id} findes ikke i designer-eksempler.json`);
+  return { ...v, src: `/billeder/designer-eksempler/${v.id}.jpg`, href: DESIGNER_URL ? `${eksempelLink(fraEksempel(e))}&lang=en` : null };
+};
+const top = P.top.map((t) => ('foto' in t ? { ai: false, src: t.foto.src, alt: t.foto.alt, cap: t.foto.cap, pos: t.foto.pos ?? '50% 50%' } : { ai: true, src: visBillede(t.vis).src, alt: t.vis.alt, cap: t.vis.cap, pos: '50% 50%' }));
+const visuals = P.vis.map(visBillede);
+
+// Links i teksten: [tekst](https://…) eller [tekst](/sti). Samme tekst går ud som FAQPage.
+const LINK = /\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/g;
+const segs = (s: string) => {
+  const out: { t: string; href?: string }[] = [];
+  let last = 0;
+  for (const m of s.matchAll(LINK)) {
+    if (m.index! > last) out.push({ t: s.slice(last, m.index) });
+    out.push({ t: m[1], href: m[2].startsWith('/') ? base + m[2].slice(1) : m[2] });
+    last = m.index! + m[0].length;
+  }
+  if (last < s.length) out.push({ t: s.slice(last) });
+  return out;
+};
+const plain = (s: string) => s.replace(LINK, '$1');
+
+const levering = [
+  'I Danmark levererar och monterar vi själva. Gäller det en lokal i Sverige skickar ni ritningarna och adressen, så svarar vi vad vi kan leverera och om vi kan montera skåpen på plats. Pris för frakt och montering och leveranstiden står i offerten.',
+  'Vi ritar skåpen i 3D efter lokalen, och ni godkänner ritningen innan vi tillverkar. Arkitekten kan hämta modellen som IFC till Revit och ArchiCAD från vår [3D-designer](' + designer + ') och använda den i förfrågningsunderlaget. Är det en serie med många likadana fack bygger vi först en prototyp, så att lås och gångjärn är provade innan resten tillverkas.',
+];
+const faqFaelles = [
+  {
+    q: 'Levererar Nem Inventar till Sverige?',
+    a: 'Skicka ritningarna och adressen, så svarar vi vad vi kan leverera och om vi kan montera. I Danmark levererar och monterar vi själva. Vårt kontor ligger i Köpenhamn. Priserna på sidan är i danska kronor exklusive moms, frakt och montering.',
+  },
+  {
+    q: 'Vad ska vi skicka för att få en offert?',
+    a: 'En planritning med väggarna markerade och antalet användare räcker för att börja. Gäller det en upphandling skickar ni ritningarna, beskrivningen och mängdförteckningen till tilbud@neminventar.dk, så får ni ett pris per post. Vi läser svenska och svarar på danska eller engelska.',
+  },
+];
+const faq = [...P.faq, ...faqFaelles];
+const oevrige = SV_SIDER.filter((s) => s.sti !== P.sti);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Nem Inventar', item: abs('sv/') },
+      ...(P.sti === 'sv/' ? [] : [{ '@type': 'ListItem', position: 2, name: P.brod, item: url }]),
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: P.h1.join(' '),
+    serviceType: P.serviceType,
+    description: P.description,
+    provider: { '@id': abs('') + '#virksomhed' },
+    url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'sv',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a) } })),
+  },
+];
+const alternates = P.alternates?.length ? [{ hreflang: 'sv', href: url }, ...P.alternates.map((a) => ({ hreflang: a.hreflang, href: abs(a.sti) }))] : [];
+---
+<Base lang="sv" title={P.title} description={P.description} image={new URL(cdn(top[0].src), site).href} jsonLd={jsonLd} alternates={alternates}>
+  <header class="hero2"><div class="wrap hero2-grid">
+    <div class="hero2-head">
+      <span class="label">{P.label}</span>
+      <h1>{P.h1[0]} <em>{P.h1[1]}</em></h1>
+    </div>
+    <div class="hero2-cta">
+      <a href="#kontakt" class="btn btn-primary">Skicka förfrågan <span class="arr">→</span></a>
+      <a href={designer} class="btn btn-ghost" title="Designern är på engelska och visar pris för leverans i Danmark.">Bygg skåpen i 3D (på engelska)</a>
+      <p class="sv-svar">Ni får svar inom en arbetsdag, på danska eller engelska.</p>
+    </div>
+    <div class="duo" aria-label="Exempel">
+      {top.map((t, i) => (
+        <div class={`slot ${i ? 'b' : 'a'}`}>
+          <img class="is-on" src={cdn(t.src)} alt={t.alt} style={`--pos:${t.pos}`} fetchpriority="high" />
+          {t.ai ? <AiMaerke lang="sv" /> : <span class="img-tag"><b>Foto</b>{t.cap}</span>}
+        </div>
+      ))}
+    </div>
+    <div class="hero2-sub">{P.intro.map((t, i) => <p style={i ? 'margin-top:12px' : undefined}>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}</div>
+    <div class="facts2" aria-label="Det här väljer ni">{P.fakta.map((f) => <span class="fact2">{f}</span>)}</div>
+  </div></header>
+
+  <section class="sec" id="skap"><div class="wrap">
+    <div class="guide-aside">
+      <div class="prose lp-prose rv">
+        {P.afsnit.map((a) => (
+          <Fragment>
+            <h2 class="lp-h2">{a.h2}</h2>
+            {a.p.map((t) => <p>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
+          </Fragment>
+        ))}
+        <h2 class="lp-h2">Från ritning till leverans</h2>
+        {levering.map((t) => <p>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
+        <h2 class="lp-h2" id="pris">Pris per fack</h2>
+        <p>{P.pris.intro} Priserna är räknade i vår designer i december 2026, i danska kronor per fack exklusive moms, frakt och montering. Varje pris öppnar just det skåpet i designern, där ni kan ändra antal, mått, material och lås. Beloppen i svenska kronor är ungefärliga, vid kursen {SEK_KURS.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SEK för 1 DKK.</p>
+        <div class="lp-tabel"><table>
+          <thead><tr><th>Exempel</th><th>Bredd × höjd</th><th>DKK per fack</th><th>Ca SEK</th></tr></thead>
+          <tbody>{P.pris.raekker.map((r) => <tr><td>{r.t}</td><td>{r.maal}</td><td><a href={r.p.link}>{num(r.p.dkk)}</a></td><td>{num(iSek(r.p.dkk))}</td></tr>)}</tbody>
+        </table></div>
+        {P.pris.efter && <p>{P.pris.efter}</p>}
+      </div>
+      <aside class="guide-cta rv">
+        <h3>Har ni en ritning eller en upphandling?</h3>
+        <p>Skicka ritningarna och antalet användare eller mängdförteckningen. Ni får frågor och ett pris per post.</p>
+        <div class="detail-cta" style="flex-direction:column;align-items:stretch">
+          <a href="#kontakt" class="btn btn-primary" style="justify-content:center">Skicka förfrågan <span class="arr">→</span></a>
+          <a href={designer} class="btn btn-ghost" style="justify-content:center">Bygg skåpen i 3D (på engelska)</a>
+          <a href={`tel:${PHONE_TEL}`} class="btn btn-ghost" style="justify-content:center">{PHONE}</a>
+        </div>
+      </aside>
+    </div>
+  </div></section>
+
+  {P.fotos && P.fotos.length > 0 && (
+    <section class="sec" style="padding-top:0"><div class="wrap">
+      <div class="sec-head rv"><div>
+        <span class="label">Foton</span>
+        <h2>Från våra <em>leveranser.</em></h2>
+      </div></div>
+      <div class="cd-gallery rv sv-foton">
+        {P.fotos.map((p) => (
+          <figure class="gfig" style="cursor:default"><img src={cdn(p.src, 800)} alt={p.alt} loading="lazy" decoding="async" style={`object-position:${p.pos ?? '50% 50%'}`} /><figcaption class="img-tag"><b>Foto</b>{p.cap}</figcaption></figure>
+        ))}
+      </div>
+      {P.fotoNote && <p class="cd-note rv">{P.fotoNote}</p>}
+    </div></section>
+  )}
+
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-head rv"><div>
+      <span class="label">3D-visualiseringar</span>
+      <h2>Byggda i <em>designern.</em></h2>
+      <p class="lede">Bilderna är visualiseringar från vår designer. Öppna ett exempel, ändra antal fack, material eller lås och se priset.</p>
+    </div></div>
+    <div class="cd-gallery rv">
+      {visuals.map((v) => v.href ? (
+        <a class="gfig" href={v.href} style="cursor:pointer"><img src={cdn(v.src, 800)} alt={v.alt} loading="lazy" decoding="async" /><AiMaerke lang="sv" /><span class="img-tag">{v.cap}</span></a>
+      ) : (
+        <figure class="gfig" style="cursor:default"><img src={cdn(v.src, 800)} alt={v.alt} loading="lazy" decoding="async" /><AiMaerke lang="sv" /><figcaption class="img-tag">{v.cap}</figcaption></figure>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="sec lp-faq" style="padding-top:0"><div class="wrap">
+    <span class="label">Frågor och svar</span>
+    <h2>Det här frågar många <em>oss om.</em></h2>
+    <div class="faq-list rv">
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{segs(f.a).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>
+        </details>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="lp-related"><div class="wrap">
+    <div class="yd-row rv">
+      <span class="lbl">Se även:</span>
+      {oevrige.map((s) => <a class="pill" href={base + s.sti}>{s.navn}</a>)}
+      <a class="pill" href={`${base}en/lockers-with-bench/`} hreflang="en" lang="en">Lockers with bench</a>
+      <a class="pill" href={`${base}en/projects/`} hreflang="en" lang="en">Projects</a>
+    </div>
+  </div></section>
+
+  <section class="contact" id="kontakt"><div class="wrap contact-grid">
+    <div class="contact-info">
+      <span class="label">Förfrågan</span>
+      <h2>Skicka ritningarna och <em>antalet.</em></h2>
+      <p class="lead">En planritning med väggarna markerade och antalet användare räcker för att börja. Skriv gärna på svenska. Vi svarar på danska eller engelska inom en arbetsdag.</p>
+      <a href={`tel:${PHONE_TEL}`} class="contact-tel">{PHONE}</a>
+      <div class="lines">
+        <span class="k">Offert</span>
+        <a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a>
+        <span class="k">Adress</span>
+        <span>Nem Inventar ApS · Mågevej 73, st. · 2400 Köpenhamn NV · Danmark</span>
+      </div>
+    </div>
+    <ContactForm client:load lang="sv" />
+  </div></section>
+  <MobilKnap href="#kontakt" tekst="Skicka förfrågan" gem=".hero2-cta, .guide-cta, #kontakt, footer" />
+
+  <style>
+    .sv-svar{flex-basis:100%;margin:0;font-size:14.5px;color:var(--muted);text-align:right}
+    @media(max-width:1020px){.sv-svar{text-align:left}}
+    .sv-foton{grid-template-columns:repeat(4,1fr)}
+    @media(max-width:1020px){.sv-foton{grid-template-columns:1fr 1fr}}
+    .lp-tabel a,.lp-prose a,.hero2-sub a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+    .lp-tabel td:first-child{white-space:normal}
+  </style>
+</Base>

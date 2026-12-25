@@ -5,7 +5,7 @@
 // EU AI Act art. 50(4): synligt og tydeligt, men ikke større end nødvendigt.
 // Placeres i en positioneret beholder (.ph, .pd-main, figure) — samme plads som .ptag.
 import { AI_TITEL, AI_MAERKE, AI_KORT } from '../lib/catalog';
-interface Props { lang?: 'da' | 'en' | 'de'; id?: string }
+interface Props { lang?: 'da' | 'en' | 'de' | 'sv'; id?: string }
 const { lang = 'da', id } = Astro.props;
 const titel = AI_TITEL[lang];
 ---

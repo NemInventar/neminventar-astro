@@ -11,13 +11,14 @@ import { landingEnSti, landingPaaEngelsk, HAANDSKREVET_NAVN } from '../lib/engel
 //   visMinSide = "Min side" øverst i spalten "Nem Inventar" (engelsk: "My account"). Tysk har ingen Min side.
 // konto.neminventar.dk bruger KontoFooter.astro, ikke denne: footeren her henter landingssiderne fra ERP ved build.
 // Sprogskiftet bliver på siden, når den findes på sproget (lib/sprog.ts), ellers sprogets forside.
-const { lang = 'da', origin = '', visMinSide = false, alternates = [] } = Astro.props as { lang?: 'da' | 'en' | 'de'; origin?: string; visMinSide?: boolean; alternates?: Alternate[] };
+const { lang = 'da', origin = '', visMinSide = false, alternates = [] } = Astro.props as { lang?: 'da' | 'en' | 'de' | 'sv'; origin?: string; visMinSide?: boolean; alternates?: Alternate[] };
 const base = origin ? `${origin.replace(/\/+$/, '')}/` : import.meta.env.BASE_URL; // slutter med '/'
 // En adresse på sitet. Med origin får en side afsluttende skråstreg her, for skraastreg.mjs retter kun links til sider i eget dist.
 const u = (p = '') => (origin && p && !/[#?.]/.test(p) && !p.endsWith('/') ? `${base}${p}/` : `${base}${p}`);
-const minSide = !visMinSide || lang === 'de' ? null : lang === 'en' ? { href: MIN_SIDE_EN, t: 'My account' } : { href: MIN_SIDE, t: 'Min side' };
+const minSide = !visMinSide || lang === 'de' || lang === 'sv' ? null : lang === 'en' ? { href: MIN_SIDE_EN, t: 'My account' } : { href: MIN_SIDE, t: 'Min side' };
 const tilDa = sprogLink(base, 'da', alternates);
 const tilEn = sprogLink(base, 'en', alternates);
+const tilSv = sprogLink(base, 'sv', alternates);
 const landing = await getWebLandingPages();
 const emner = landing.filter((l) => l.kind === 'emne');
 const segmenter = landing.filter((l) => l.kind === 'segment');
@@ -35,7 +36,48 @@ const emnerEn = lang === 'en' ? [...paaEngelsk(emner), { sti: 'en/lockers-with-b
 const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
 // Tysk light-udgave (/de/): landingssiden, Impressum og Datenschutz (krævet af tysk ret).
 ---
-{lang === 'de' ? (
+{lang === 'sv' ? (
+<footer><div class="wrap">
+  <div class="foot2">
+    <div class="foot-brand">
+      <div class="brand">NEM<b style="color:var(--warm)">·</b>INVENTAR</div>
+      <p>Lockers, omklädningsskåp och bänkar i trä och kompaktlaminat, ritade i 3D och byggda efter mått i vår egen produktion.</p>
+      <p class="foot-tel"><a href={`tel:${PHONE_TEL}`}>{PHONE}</a></p>
+      <p><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></p>
+    </div>
+    <div>
+      <h4>På svenska</h4>
+      <ul>
+        <li><a href={u('sv/')}>Lockers i trä</a></li>
+        <li><a href={u('sv/omkladningsskap/')}>Omklädningsskåp</a></li>
+        <li><a href={u('sv/skolskap/')}>Skolskåp och elevskåp</a></li>
+        <li><a href={u('sv/kontorsskap/')}>Kontorsskåp och personalskåp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Juridik</h4>
+      <ul>
+        <li><a href={u('en/privacy/')} hreflang="en">Integritetspolicy (på engelska)</a></li>
+        <li><a href={u('en/cookies/')} hreflang="en">Cookies (på engelska)</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Andra språk</h4>
+      <ul>
+        <li><a href={tilDa} hreflang="da" lang="da">Dansk</a></li>
+        <li><a href={tilEn} hreflang="en" lang="en">English</a></li>
+        <li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© {year} Nem Inventar ApS · VAT-nr DK45085473</span>
+    <span>Mågevej 73, st. · 2400 Köpenhamn NV · Danmark</span>
+  </div>
+</div></footer>
+) : lang === 'de' ? (
 <footer><div class="wrap">
   <div class="foot2">
     <div class="foot-brand">
@@ -114,6 +156,7 @@ const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
         <li><a href={u('en/contact/')}>Contact</a></li>
         <li><a href={u('nem-inventar-brochure.pdf')} hreflang="da">Brochure (PDF, in Danish)</a></li>
         <li><a href={tilDa} hreflang="da" lang="da">På dansk</a></li>
+        <li><a href={tilSv} hreflang="sv" lang="sv">På svenska</a></li>
         <li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
         <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>
@@ -168,6 +211,7 @@ const segmenterEn = lang === 'en' ? paaEngelsk(segmenter) : [];
         <li><a href={u('kontakt')}>Kontakt</a></li>
         <li><a href={u('nem-inventar-brochure.pdf')}>Brochure (PDF)</a></li>
         <li><a href={tilEn} hreflang="en" lang="en">In English</a></li>
+        <li><a href={tilSv} hreflang="sv" lang="sv">På svenska</a></li>
         <li><a href={LINKEDIN} target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href={FACEBOOK} target="_blank" rel="noopener">Facebook</a></li>
         <li><a href={INSTAGRAM} target="_blank" rel="noopener">Instagram</a></li>

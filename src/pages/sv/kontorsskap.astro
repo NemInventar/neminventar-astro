@@ -1,0 +1,64 @@
+---
+// Kontorsskåp (260 søgninger/md. i Sverige) og personalskåp (90). Modstykke til /lockers-til-kontor/.
+// Vi har ingen fotos af kontorlockers, så siden viser visualiseringer med mærke. Skabelon: components/sider/SvenskSida.astro.
+import SvenskSida from '../../components/sider/SvenskSida.astro';
+import { landingEnSti } from '../../lib/engelsk';
+import { LOCKERPRIS as P } from '../../lib/lockerpriser';
+const en = landingEnSti('lockers-til-kontor');
+---
+<SvenskSida
+  sti="sv/kontorsskap/"
+  brod="Kontorsskåp"
+  title="Kontorsskåp och personalskåp med kodlås | Nem Inventar"
+  description="Kontorsskåp och personalskåp med kodlås till kontor med flexibla arbetsplatser. Björkplywood eller furuplywood efter mått, med pris per fack."
+  serviceType="Kontorsskåp efter mått"
+  label="Kontorsskåp"
+  h1={['Kontorsskåp med kodlås till den flexibla', 'arbetsplatsen.']}
+  intro={[
+    'När medarbetarna inte har ett eget skrivbord behöver de en plats där väska, jacka och dator kan låsas in. Vi tillverkar kontorsskåp och personalskåp i björkplywood och furuplywood efter mått, med kodlås eller nyckellås.',
+    'Skåpen ritas efter lokalen, så att de kan stå i en nisch, längs en korridor eller som en vägg mellan två delar av kontoret.',
+  ]}
+  fakta={['Björkplywood eller furuplywood', 'Kodlås eller nyckellås', 'Betsade dörrar', 'Krok och hylla i facket', '3D-ritning för godkännande', 'IFC till Revit och ArchiCAD']}
+  top={[
+    { vis: { id: 'lockers-kontor', alt: 'Åtta höga kontorsskåp i björkplywood med mörkgrå dörrar och kodlås', cap: 'Kontorsskåp med kodlås' } },
+    { vis: { id: 'kontor-skyline-birk', alt: 'Personalskåp i björkplywood i olika höjd med öppna hyllor för böcker och växter', cap: 'Skåp i olika höjd' } },
+  ]}
+  afsnit={[
+    { h2: 'Ett skåp i stället för ett eget skrivbord', p: [
+      'På ett kontor med flexibla platser tömmer medarbetaren skrivbordet när dagen är slut. I skåpet ligger datorn, laddaren, väskan och de papper som inte ska ligga framme. Då är borden tomma nästa morgon, och alla har en fast plats även om de sitter på olika ställen från dag till dag.',
+    ] },
+    { h2: 'Så stort ska facket vara', p: [
+      'Ett fack som är 35 cm brett och 45 cm högt rymmer väska och dator, och med två eller tre rader över varandra får många plats på en kort vägg. Ska jackan hänga i skåpet passar ett fack som är 40 cm brett och 90 cm högt, med krok för jackan och väskan i botten.',
+    ] },
+    { h2: 'Skåpen är en del av inredningen', p: [
+      'På ett kontor står skåpen där folk arbetar och tar emot gäster. Dörrarna kan betsas i en färg, till exempel mörkgrått, brunt eller grönt, medan stommen står i klar olja. Skåpen kan ha olika höjd med öppna hyllor för böcker och växter emellan. Vi har sju standardfärger och kan göra en projektfärg efter arkitektens färgprov.',
+    ] },
+    { h2: 'Kodlås utan nycklar att hålla reda på', p: [
+      'Har medarbetaren samma skåp varje dag är koden densamma varje morgon, och ingen behöver dela ut eller samla in nycklar. Med kodlås kan dörren vara utan handtag, eftersom låset är handtaget. Skåpen kan också få nyckellås eller beslag för hänglås.',
+    ] },
+    { h2: 'Personalskåp till pausrum och omklädning', p: [
+      'Personalskåp till pausrum och korridorer bygger vi på samma sätt, i den höjd och det antal ni behöver. Ska skåpen stå i ett omklädningsrum där det är fuktigt, se [omklädningsskåp](/sv/omkladningsskap/).',
+    ] },
+  ]}
+  pris={{
+    intro: 'Skillnaden mellan raderna kommer av fackets storlek, de betsade dörrarna och beslagen. Skåpen har standardgångjärn och fräst grepp där inget annat står.',
+    raekker: [
+      { t: '16 fack i björkplywood med kodlås', maal: '35 × 45 cm', p: P.office },
+      { t: '8 höga fack i furuplywood med nyckellås', maal: '40 × 90 cm', p: P.tall40 },
+      { t: '8 höga fack i björkplywood med kodlås, rostfria handtag och krok', maal: '40 × 90 cm', p: P.staff },
+      { t: 'Samma åtta fack med mörkgrå dörrar och bronsfärgade designhandtag', maal: '40 × 90 cm', p: P.staffDark },
+    ],
+  }}
+  vis={[
+    { id: 'kontor-dark-roast-elektronisk', alt: 'Kontorsskåp med 27 fack och mörkbruna dörrar utan handtag, med kodlås', cap: 'Mörkbruna dörrar utan handtag' },
+    { id: 'medarbejderskabe-fern', alt: 'Personalskåp med 30 fack och gröna dörrar i björkplywood', cap: 'Gröna dörrar, 30 fack' },
+    { id: 'personaleskabe', alt: 'Åtta personalskåp i björkplywood med kodlås och rostfria handtag', cap: 'Personalskåp i björkplywood' },
+    { id: 'personale-birk-krog-hylde', alt: 'Personalskåp i björkplywood med 18 fack, hylla och krok i varje', cap: 'Hylla och krok i varje fack' },
+  ]}
+  faq={[
+    { q: 'Vad kostar kontorsskåp i trä med kodlås?', a: `Ett skåp med 16 fack i björkplywood med kodlås, där varje fack är 35 cm brett och 45 cm högt, kostar från [2 640 DKK per fack](${P.office.link}) exklusive moms, frakt och montering. Höga fack med plats för jackan kostar mer och står i tabellen på sidan.` },
+    { q: 'Hur många kontorsskåp behöver vi?', a: 'Räkna ett fack per medarbetare utan eget skrivbord och några extra till gäster och nyanställda. Skicka en planritning och antalet, så ritar vi hur skåpen kan stå.' },
+    { q: 'Kan skåpen få samma färg som resten av inredningen?', a: 'Ja. Dörrarna kan betsas i en färg medan stommen står i klar olja. Vi har sju standardfärger och kan göra en projektfärg efter arkitektens färgprov.' },
+  ]}
+  alternates={[{ hreflang: 'da', sti: 'lockers-til-kontor/' }, ...(en ? [{ hreflang: 'en', sti: en }] : [])]}
+/>
