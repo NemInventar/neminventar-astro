@@ -98,6 +98,18 @@ def rolig(im, lys=0.80, wb=0.55, jaevn=0.22, maet=0.96):
     lab[..., 0] = np.clip(L, 0, 1) * 100; lab[..., 1:] *= maet
     return (np.clip(cv2.cvtColor(lab, cv2.COLOR_Lab2BGR), 0, 1) * 255).round().astype(np.uint8)
 
+def lampelys(im, punkt, wb=.42, lys=.80, orange=.42, skygge=.5):
+    """Et rum i lampelys: hvidbalance efter et sted på væggen, og stikket tages ud af de lyse, orange flader. Skabene i skygge løftes."""
+    l = lin(im.astype(np.float32) / 255); h, w = im.shape[:2]; a, b, c, d = punkt
+    v = np.median(l[int(b * h):int(d * h), int(a * w):int(c * w)].reshape(-1, 3), 0); l = l * (v.mean() / v) ** wb
+    l *= lys / np.percentile(l.mean(2), 95); l = l / (1 + np.maximum(l - .7, 0) * .9)
+    lab = cv2.cvtColor(np.clip(srgb(l), 0, 1).astype(np.float32), cv2.COLOR_BGR2Lab); L = lab[..., 0]
+    m = np.clip(1 - np.abs(np.degrees(np.arctan2(lab[..., 2], lab[..., 1])) - 68) / 32, 0, 1) ** .6 * np.clip((L - 48) / 18, 0, 1)
+    f = 1 - cv2.GaussianBlur(m.astype(np.float32), (0, 0), 3) * (1 - orange); lab[..., 1] *= f; lab[..., 2] *= f
+    L = L / 100; L = L + skygge * L * np.clip(1 - L / .6, 0, 1); L = L + .10 * (L - cv2.GaussianBlur(L, (0, 0), 40)) + .15 * (L - cv2.GaussianBlur(L, (0, 0), 1.2))
+    lab[..., 0] = np.clip(L, 0, 1) * 100
+    return (np.clip(cv2.cvtColor(lab, cv2.COLOR_Lab2BGR), 0, 1) * 255).round().astype(np.uint8)
+
 def gem(y, o, info, g):
     if o.get("snit"):
         a, b, c, d = o["snit"]; h, w = y.shape[:2]; y = y[int(b * h):int(d * h), int(a * w):int(c * w)]
@@ -107,6 +119,7 @@ def gem(y, o, info, g):
 
 def behandl(o):
     im = laes(o["kilde"], o["navn"]); info = None
+    if o.get("lampe"): return gem(lampelys(im, **o["lampe"]), o, "lampelys", [1])
     if o.get("front"): return gem(rolig(fra_front(im, o["front"])), o, "lige forfra", [1])
     if o.get("ret", True): im, info = op_ret(im, maks=o.get("maks", 14))
     if o.get("ro"): return gem(rolig(im), o, info, [1])
