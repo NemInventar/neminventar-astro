@@ -106,7 +106,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     ...[LOCKERSIDER.sv, LOCKERSIDER.nb].flatMap((l) => [
       `## ${l.llms.h}`,
-      ...l.sider.map((s) => `- [${s.navn}](${abs(s.sti)}): ${s.tekst}`),
+      ...l.sider.map((s) => `- [${s.fod}](${abs(s.sti)}): ${s.tekst}`),
       `- ${l.llms.note}`,
       '',
     ]),

@@ -18,6 +18,7 @@ export const LOCKERSIDER = {
       { sti: 'sv/omkladningsskap/', navn: 'Omklädningsskåp', fod: 'Omklädningsskåp', da: 'omklaedningsskabe', tekst: 'Omklädningsskåp och personalskåp till idrottshallar, simhallar, gym och arbetsplatser, i trä och i kompaktlaminat nära duscharna.' },
       { sti: 'sv/skolskap/', navn: 'Skolskåp', fod: 'Skolskåp och elevskåp', tekst: 'Skolskåp och elevskåp i trä efter mått, med bänk, skohylla och kodlås.' },
       { sti: 'sv/kontorsskap/', navn: 'Kontorsskåp', fod: 'Kontorsskåp och personalskåp', da: 'lockers-til-kontor', tekst: 'Kontorsskåp och personalskåp med kodlås till kontor med flexibla arbetsplatser.' },
+      { sti: 'sv/vad-kostar-lockers/', navn: 'Priser', fod: 'Vad kostar lockers?', da: 'hvad-koster-lockers', tekst: 'Vad lockers, elevskåp, omklädningsskåp och personalskåp i trä och kompaktlaminat kostar per fack, och vad material, lås, storlek och bänk betyder för priset.' },
     ] as Side[],
     nav: { send: 'Skicka förfrågan', menu: 'Meny', ring: 'Ring oss på' },
     fod: {
@@ -43,6 +44,7 @@ export const LOCKERSIDER = {
       prisH: 'Pris per fack',
       prisP: `Priserna är beräknade i vårt 3D-verktyg i december 2026, i danska kronor per fack exklusive moms, frakt och montering. Klicka på ett pris för att öppna just det skåpet i 3D-verktyget, där ni kan ändra antal, mått, material och lås. Beloppen i svenska kronor är ungefärliga, vid kursen ${kurs(SEK_KURS, 'sv-SE')} SEK för 1 DKK.`,
       prisTh: ['Exempel', 'Bredd × höjd', 'DKK per fack', 'Ca SEK'],
+      prisMer: 'Läs mer om [vad material, lås, storlek och bänk betyder för priset](/sv/vad-kostar-lockers/).',
       asideH: 'Har ni en ritning eller en upphandling?',
       asideP: 'Skicka ritningarna och antalet användare eller mängdförteckningen. Vi återkommer med eventuella frågor och ett pris per post.',
       fotoL: 'Foton', fotoH: ['Från våra', 'leveranser.'],
@@ -67,6 +69,7 @@ export const LOCKERSIDER = {
       { sti: 'no/', navn: 'Lockers', fod: 'Lockers og låsbare skap', da: 'lockers', tekst: 'Lockers og låsbare skap etter mål i furukryssfiner, bjørkekryssfiner og kompaktlaminat til skoler, idrettshaller og kontorer, med pris per rom.' },
       { sti: 'no/omkledningsskap/', navn: 'Omkledningsskap', fod: 'Omkledningsskap og garderobeskap', da: 'omklaedningsskabe', tekst: 'Omkledningsskap, garderobeskap og personalskap til idrettshaller, svømmehaller, treningssentre og arbeidsplasser, i tre og i kompaktlaminat nær dusjene.' },
       { sti: 'no/mobilhotell/', navn: 'Mobilhotell', fod: 'Mobilhotell og mobilskap', da: 'mobilskab', tekst: 'Mobilhotell og mobilskap i tre etter mål til skoler og arbeidsplasser, med ett låsbart rom til hver telefon.' },
+      { sti: 'no/hva-koster-lockers/', navn: 'Priser', fod: 'Hva koster lockers?', da: 'hvad-koster-lockers', tekst: 'Hva lockers, elevskap, omkledningsskap og personalskap i tre og kompaktlaminat koster per rom, og hva materiale, lås, størrelse og benk betyr for prisen.' },
     ] as Side[],
     nav: { send: 'Send forespørsel', menu: 'Meny', ring: 'Ring oss på' },
     fod: {
@@ -92,6 +95,7 @@ export const LOCKERSIDER = {
       prisH: 'Pris per rom',
       prisP: `Prisene er regnet ut i 3D-verktøyet vårt i desember 2026, i danske kroner per rom uten mva., frakt, toll og montering. Klikk på en pris for å åpne akkurat det skapet i 3D-verktøyet, der dere kan endre antall, mål, materiale og lås. Beløpene i norske kroner er omtrentlige, med kursen ${kurs(NOK_KURS, 'nb-NO')} NOK for 1 DKK.`,
       prisTh: ['Eksempel', 'Bredde × høyde', 'DKK per rom', 'Ca. NOK'],
+      prisMer: 'Les mer om [hva materiale, lås, størrelse og benk betyr for prisen](/no/hva-koster-lockers/).',
       asideH: 'Har dere en tegning eller et anbud?',
       asideP: 'Send tegningene og antall brukere, eller mengdeoversikten. Vi kommer tilbake med eventuelle spørsmål og en pris per post.',
       fotoL: 'Foto', fotoH: ['Fra våre', 'leveranser.'],

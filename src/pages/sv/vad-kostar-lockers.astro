@@ -1,0 +1,99 @@
+---
+// Prissiden på svensk, modstykke til /hvad-koster-lockers/. Næsten ingen søger på "lockers pris" i Sverige (DataForSEO 25-12-2026), men
+// skåp med lås (1.000/md.), låsbara skåp (880) og förvaringsskåp med lås (110) søges, og AI-assistenterne svarer på "vad kostar
+// lockers i trä per fack" uden at nævne os. Siden svarer på det. Alle tal kommer fra lib/lockerpriser.ts, aldrig i hånden.
+// Skabelon og regler: components/sider/Lockerside.astro.
+import Lockerside from '../../components/sider/Lockerside.astro';
+import { morkhoj } from '../../lib/catalog';
+import { landingEnSti } from '../../lib/engelsk';
+import { LOCKERPRIS as P, LOCKERVAEG as V, iSek, type LockerPris } from '../../lib/lockerpriser';
+const en = landingEnSti('hvad-koster-lockers');
+const n = (x: number) => x.toLocaleString('sv-SE');
+const dkk = (p: LockerPris) => `[${n(p.dkk)}\u00a0DKK](${p.link})`;
+const perFack = (p: LockerPris) => `[${n(p.dkk)}\u00a0DKK per fack](${p.link})`;
+const BUILD = 'https://vbn.aau.dk/ws/portalfiles/portal/465276076/BUILD_Levetidstabel_version_2021.pdf';
+---
+<Lockerside
+  lang="sv"
+  sti="sv/vad-kostar-lockers/"
+  brod="Vad kostar lockers?"
+  title="Vad kostar lockers och låsbara skåp i trä? | Nem Inventar"
+  description={`Elevskåp i trä från ${n(P.pupil.dkk)} DKK per fack exkl. moms. Se vad storlek, material, lås och bänk betyder för priset, och öppna varje skåp i 3D.`}
+  serviceType="Lockers och låsbara skåp efter mått"
+  label="Priser"
+  h1={['Vad kostar', 'lockers?']}
+  intro={[
+    `Elevskåp efter mått i furuplywood kostar från ${perFack(P.pupil)}, ungefär ${n(iSek(P.pupil.dkk))} SEK. Lockers med lite större fack kostar från ${perFack(P.pine)}. Priserna är exklusive moms, frakt och montering.`,
+    'Fackets storlek påverkar priset mest. Därefter kommer materialet och låset.',
+  ]}
+  fakta={['Pris per fack', 'Exklusive moms, frakt och montering', 'Furuplywood, björkplywood eller kompaktlaminat', 'Nyckellås, hänglås eller kodlås', 'Klicka på ett pris för att öppna skåpet i 3D']}
+  top={[
+    { vis: { id: 'lockers', alt: 'Lockers med tolv fack i furuplywood med blå dörrar och nyckellås i en skolkorridor', cap: 'Tolv fack med blå dörrar' } },
+    { foto: { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Röda elevskåp i plywood med perforerade dörrar och kodlås över öppna skohyllor', cap: 'Elevskåp med kodlås' } },
+  ]}
+  pris={{
+    forst: true,
+    intro: 'Med ett fack menar vi ett utrymme med egen dörr och eget lås. Skåpen i tabellen har standardgångjärn och urfräst grepp.',
+    raekker: [
+      { t: 'Elevskåp, 12 fack i furuplywood med nyckellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: 'Lockers, 12 fack i furuplywood med nyckellås', maal: '30 × 50 cm', p: P.pine },
+      { t: 'Omklädningsskåp, 12 fack i kompaktlaminat med nyckellås', maal: '30 × 50 cm', p: P.compact },
+      { t: 'Kontorsskåp, 16 fack i björkplywood med kodlås', maal: '35 × 45 cm', p: P.office },
+      { t: 'Personalskåp, 8 fack i furuplywood med nyckellås', maal: '40 × 90 cm', p: P.tall40 },
+      { t: 'Mobilskåp, 30 små fack i furuplywood med beslag för hänglås', maal: '26 × 16 cm', p: P.phone },
+    ],
+  }}
+  afsnit={[
+    { h2: 'Fackets storlek', p: [
+      'Ett lågt fack räcker till en skolväska, och med tre fack över varandra får ni plats med flest fack per meter vägg. Ett fack som är 90 cm högt har plats för en jacka på en krok och en väska i botten. Det passar för personal och i omklädningsrum. Kroken väljer ni till.',
+    ], raekker: [
+      { t: 'Tre fack över varandra', maal: '30 × 40 cm', p: P.pupil },
+      { t: 'Två fack över varandra', maal: '30 × 50 cm', p: P.pine },
+      { t: 'Två höga fack över varandra', maal: '30 × 90 cm', p: P.tall30 },
+      { t: 'Två höga och breda fack över varandra', maal: '40 × 90 cm', p: P.tall40 },
+    ], efter: ['Alla fyra är i furuplywood med nyckellås. De två lägsta facken är 40 och 45 cm djupa, de höga är 50 cm djupa.'] },
+    { h2: 'Materialet', p: [
+      'Tabellen visar samma skåp med 12 fack och nyckellås i olika material. Furuplywood är trä rakt igenom, och skikten syns som ränder i kanten. Skåpen oljas, så en repa kan slipas bort och ytan oljas om på plats. Björkplywood behandlas på samma sätt, men är ljusare och har en hårdare yta. Kompaktlaminat är laminat rakt igenom och suger inte vatten. Därför väljer vi det nära duscharna och i simhallar.',
+    ], raekker: [
+      { t: 'Furuplywood', maal: '30 × 50 cm', p: P.pine },
+      { t: 'Furuplywood med betsade dörrar', maal: '30 × 50 cm', p: P.stained },
+      { t: 'Björkplywood', maal: '30 × 50 cm', p: P.birch },
+      { t: 'Kompaktlaminat', maal: '30 × 50 cm', p: P.compact },
+    ], efter: [
+      `I den [danska livslängdstabellen från BUILD](${BUILD}) anges livslängden för skåp i laminerat trä och faner till 30 år. Fördelat på 30 år kostar ett fack i furuplywood ungefär ${n(Math.round(P.pine.dkk / 30))} DKK per år.`,
+    ] },
+    { h2: 'Låset', p: [
+      `Nyckellås och beslag för eget hänglås kostar lika mycket. Med kodlås blir priset ${n(P.code.dkk - P.pine.dkk)} DKK högre per fack, så att 12 fack i furuplywood kostar ${perFack(P.code)}.`,
+      'I en idrottshall växlar användarna hela dagen, och där är hänglås det enklaste, eftersom ingen behöver dela ut nycklar. Har samma person facket hela året passar nyckellås eller kodlås.',
+    ] },
+    { h2: 'Bänk och antal fack', p: [
+      `En bänk med ryggstöd mellan skåpen ger en sittplats när skorna ska av och på. En hel vägg med 24 fack i furuplywood kostar totalt ${dkk(V.wall24)} utan bänk. Med två bänkar, 120 cm långa vardera, kostar samma 24 fack totalt ${dkk(V.bench24)}.`,
+      `Antalet fack påverkar priset per fack mycket lite. Med 12 fack är det ${n(P.pine.dkk)} DKK per fack och med 48 fack ${dkk(P.wall48)}.`,
+    ] },
+    { h2: 'Trä eller plåt', p: [
+      'Plåtskåp säljs oftast som färdiga moduler i fasta mått, och då är priset per fack i regel lägre än för skåp efter mått. Plåt tål stötar, men en buckla blir kvar. Plywood är tystare när en dörr slår igen, och en repa kan slipas och oljas på plats. Skåp efter mått kan fylla hela väggen, även i en nisch eller runt en pelare.',
+    ] },
+    { h2: 'Så beställer ni', p: [
+      'Vi säljer till företag, skolor, kommuner och föreningar. Ni kan bygga skåpen i 3D-verktyget och skicka förslaget till oss därifrån, eller skicka ritningarna. Ni får en offert och betalar mot faktura. Betalningsvillkoren står i offerten.',
+      'Läs mer om [skolskåp](/sv/skolskap/), [omklädningsskåp](/sv/omkladningsskap/) och [kontorsskåp](/sv/kontorsskap/).',
+    ] },
+  ]}
+  vis={[
+    { id: 'elevskabe', alt: 'Elevskåp med 24 fack i tre rader, i furuplywood med gröna dörrar', cap: '24 elevskåp i tre rader' },
+    { id: 'lockers-kompakt', alt: 'Omklädningsskåp i ljusgrått kompaktlaminat med 15 fack och beslag för hänglås bredvid duscharna', cap: 'Kompaktlaminat nära duscharna' },
+    { id: 'personaleskabe', alt: 'Åtta personalskåp i björkplywood med kodlås och rostfria handtag', cap: 'Personalskåp med kodlås' },
+    { id: 'omklaedning-baenk-efter', alt: 'Omklädningsskåp i björkplywood med 32 fack och bänkar bredvid skåpen', cap: '32 fack med bänkar' },
+    { id: 'lockers-kontor', alt: 'Åtta höga kontorsskåp i björkplywood med mörkgrå dörrar och kodlås', cap: 'Kontorsskåp med mörka dörrar' },
+    { id: 'mobil-lockers', alt: 'Mobilskåp i furuplywood med 30 små fack och beslag för hänglås', cap: 'Mobilskåp med 30 fack' },
+  ]}
+  faq={[
+    { q: 'Vad kostar lockers i trä per fack?', a: `Lockers i furuplywood med nyckellås kostar från ${perFack(P.pine)} exklusive moms, frakt och montering, ungefär ${n(iSek(P.pine.dkk))} SEK. Priset gäller en vägg med 12 fack som är 30 cm breda och 50 cm höga. I björkplywood kostar samma skåp från ${n(P.birch.dkk)} DKK och i kompaktlaminat från ${n(P.compact.dkk)} DKK per fack.` },
+    { q: 'Vad kostar 24 elevskåp i trä?', a: `24 fack i furuplywood med nyckellås, 30 cm breda och 50 cm höga, kostar från ${dkk(V.wall24)} exklusive moms, frakt och montering. Med lägre fack, 40 cm höga, är priset från ${perFack(P.pupil)}.` },
+    { q: 'Vad kostar personalskåp i trä med kodlås?', a: `Åtta personalskåp i björkplywood med kodlås, rostfria handtag och en krok i varje kostar ${perFack(P.staff)} exklusive moms, frakt och montering. Facken är 40 cm breda och 90 cm höga. I furuplywood med nyckellås kostar samma storlek från ${n(P.tall40.dkk)} DKK per fack.` },
+    { q: 'Är träskåp eller plåtskåp bäst för en skola?', a: 'Plåtskåp i standardmått har ofta ett lägre pris per fack och tål stötar bra. Träskåp är tystare när dörrarna slår igen, en repa kan slipas och oljas på plats, och skåpen kan anpassas till väggen och få skolans färger. Till Mørkhøj Skole i Köpenhamnsområdet levererar vi 342 lockers i plywood med kodlås, tillsammans med Ason A/S och Rønnow Arkitekter.' },
+    { q: 'Kan vi se priset på lockers direkt på nätet?', a: 'Ja. I vårt 3D-verktyg ändras priset medan ni bygger skåpet. Verktyget är på engelska och visar priset i danska kronor exklusive moms och frakt. Leveransalternativen i verktyget gäller bara Danmark. Skicka förslaget till oss från verktyget, så får ni en offert.' },
+    { q: 'Kan en skola eller förening beställa mot faktura?', a: 'Ja. Vi säljer till företag, skolor, kommuner och föreningar. Ni får en offert, godkänner ritningen och betalar mot faktura enligt villkoren i offerten.' },
+    { q: 'Ingår frakt och montering i priset?', a: 'Nej, priserna på sidan är utan frakt och montering. Skicka ritningarna och adressen, så återkommer vi med besked om vad vi kan leverera och om vi kan montera. Priset för det står i offerten.' },
+  ]}
+  alternates={[{ hreflang: 'da', sti: 'hvad-koster-lockers/' }, ...(en ? [{ hreflang: 'en', sti: en }] : [])]}
+/>
