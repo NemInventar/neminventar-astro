@@ -429,7 +429,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     for (const f of Array.from(list)) {
       if (next.some((x) => x.name === f.name && x.size === f.size)) continue;
       if (!EXT.includes(extOf(f.name))) { errs.push(lang === 'sv' ? `${f.name}: filtypen kan inte skickas här` : lang === 'de' ? `${f.name}: dieser Dateityp kann hier nicht gesendet werden` : en ? `${f.name}: this file type cannot be sent here` : `${f.name}: den filtype kan ikke sendes her`); continue; }
-      if (f.size > MAX_MB * 1024 * 1024) { errs.push(`${f.name}: over ${MAX_MB} MB`); continue; }
+      if (f.size > MAX_MB * 1024 * 1024) { errs.push(lang === 'sv' ? `${f.name}: större än ${MAX_MB} MB` : `${f.name}: over ${MAX_MB} MB`); continue; }
       if (f.size === 0) { errs.push(lang === 'sv' ? `${f.name}: filen är tom` : lang === 'de' ? `${f.name}: die Datei ist leer` : en ? `${f.name}: the file is empty` : `${f.name}: filen er tom`); continue; }
       if (next.length >= MAX_FILES) { errs.push(lang === 'sv' ? `Högst ${MAX_FILES} filer åt gången` : lang === 'de' ? `Höchstens ${MAX_FILES} Dateien auf einmal` : en ? `Up to ${MAX_FILES} files at a time` : `Højst ${MAX_FILES} filer ad gangen`); break; }
       next.push(f);

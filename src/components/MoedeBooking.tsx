@@ -43,7 +43,7 @@ const TXT = {
     h: 'Boka 15 minuter på Teams', p: 'Då går vi igenom projektet tillsammans och bestämmer nästa steg. Mötet hålls på danska eller engelska. Välj en tid.', tz: '',
     henter: 'Hämtar lediga tider…', idag: 'I dag', imorgen: 'I morgon', idagL: 'i dag', imorgenL: 'i morgon', booker: 'Bokar…',
     book: (dag: string, tid: string) => `Boka ${dag} kl. ${tid}`,
-    booket: (dag: string, tid: string, hos: string) => `Mötet är bokat ${dag} kl. ${tid} med ${hos}.`,
+    booket: (dag: string, tid: string, hos: string) => `Mötet är bokat till ${dag} kl. ${tid} med ${hos}.`,
     invitation: (email: string) => `Inbjudan med länken till Teams har skickats till ${email}.`,
     fejl: 'Mötet kunde inte bokas. Ring +45 42 42 26 84.', optaget: 'Tiden har precis blivit bokad. Välj en annan.',
     dageAria: 'Välj dag', tiderAria: 'Välj tid',

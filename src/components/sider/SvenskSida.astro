@@ -67,17 +67,17 @@ const segs = (s: string) => {
 const plain = (s: string) => s.replace(LINK, '$1');
 
 const levering = [
-  'I Danmark levererar och monterar vi själva. Gäller det en lokal i Sverige skickar ni ritningarna och adressen, så svarar vi vad vi kan leverera och om vi kan montera skåpen på plats. Pris för frakt och montering och leveranstiden står i offerten.',
-  'Vi ritar skåpen i 3D efter lokalen, och ni godkänner ritningen innan vi tillverkar. Arkitekten kan hämta modellen som IFC till Revit och ArchiCAD från vår [3D-designer](' + designer + ') och använda den i förfrågningsunderlaget. Är det en serie med många likadana fack bygger vi först en prototyp, så att lås och gångjärn är provade innan resten tillverkas.',
+  'I Danmark levererar och monterar vi själva. Gäller det en lokal i Sverige skickar ni ritningarna och adressen, så återkommer vi med besked om vad vi kan leverera och om vi kan montera skåpen på plats. Leveranstid samt pris för frakt och eventuell montering står i offerten.',
+  'Vi ritar skåpen i 3D efter lokalen, och ni godkänner ritningen innan vi tillverkar. Arkitekten kan hämta modellen som IFC till Revit och ArchiCAD från vårt [3D-verktyg](' + designer + ') och använda den i förfrågningsunderlaget. Är det en serie med många likadana fack bygger vi först en prototyp, så att lås och gångjärn är provade innan resten tillverkas.',
 ];
 const faqFaelles = [
   {
     q: 'Levererar Nem Inventar till Sverige?',
-    a: 'Skicka ritningarna och adressen, så svarar vi vad vi kan leverera och om vi kan montera. I Danmark levererar och monterar vi själva. Vårt kontor ligger i Köpenhamn. Priserna på sidan är i danska kronor exklusive moms, frakt och montering.',
+    a: 'Skicka ritningarna och adressen, så återkommer vi med besked om vad vi kan leverera och om vi kan montera. I Danmark levererar och monterar vi själva. Vårt kontor ligger i Köpenhamn. Priserna på sidan är i danska kronor exklusive moms, frakt och montering.',
   },
   {
     q: 'Vad ska vi skicka för att få en offert?',
-    a: 'En planritning med väggarna markerade och antalet användare räcker för att börja. Gäller det en upphandling skickar ni ritningarna, beskrivningen och mängdförteckningen till tilbud@neminventar.dk, så får ni ett pris per post. Vi läser svenska och svarar på danska eller engelska.',
+    a: 'En planritning med väggarna markerade och antalet användare räcker för att börja. Gäller det en upphandling skickar ni ritningarna, den tekniska beskrivningen och mängdförteckningen till tilbud@neminventar.dk, så får ni ett pris per post. Vi läser svenska och svarar på danska eller engelska.',
   },
 ];
 const faq = [...P.faq, ...faqFaelles];
@@ -118,7 +118,7 @@ const alternates = P.alternates?.length ? [{ hreflang: 'sv', href: url }, ...P.a
     </div>
     <div class="hero2-cta">
       <a href="#kontakt" class="btn btn-primary">Skicka förfrågan <span class="arr">→</span></a>
-      <a href={designer} class="btn btn-ghost" title="Designern är på engelska och visar pris för leverans i Danmark.">Bygg skåpen i 3D (på engelska)</a>
+      <a href={designer} class="btn btn-ghost" title="3D-verktyget är på engelska och visar pris för leverans i Danmark.">Bygg skåpen i 3D (på engelska)</a>
       <p class="sv-svar">Ni får svar inom en arbetsdag, på danska eller engelska.</p>
     </div>
     <div class="duo" aria-label="Exempel">
@@ -145,7 +145,7 @@ const alternates = P.alternates?.length ? [{ hreflang: 'sv', href: url }, ...P.a
         <h2 class="lp-h2">Från ritning till leverans</h2>
         {levering.map((t) => <p>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}
         <h2 class="lp-h2" id="pris">Pris per fack</h2>
-        <p>{P.pris.intro} Priserna är räknade i vår designer i december 2026, i danska kronor per fack exklusive moms, frakt och montering. Varje pris öppnar just det skåpet i designern, där ni kan ändra antal, mått, material och lås. Beloppen i svenska kronor är ungefärliga, vid kursen {SEK_KURS.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SEK för 1 DKK.</p>
+        <p>{P.pris.intro} Priserna är beräknade i vårt 3D-verktyg i december 2026, i danska kronor per fack exklusive moms, frakt och montering. Klicka på ett pris för att öppna just det skåpet i 3D-verktyget, där ni kan ändra antal, mått, material och lås. Beloppen i svenska kronor är ungefärliga, vid kursen {SEK_KURS.toLocaleString('sv-SE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} SEK för 1 DKK.</p>
         <div class="lp-tabel"><table>
           <thead><tr><th>Exempel</th><th>Bredd × höjd</th><th>DKK per fack</th><th>Ca SEK</th></tr></thead>
           <tbody>{P.pris.raekker.map((r) => <tr><td>{r.t}</td><td>{r.maal}</td><td><a href={r.p.link}>{num(r.p.dkk)}</a></td><td>{num(iSek(r.p.dkk))}</td></tr>)}</tbody>
@@ -154,7 +154,7 @@ const alternates = P.alternates?.length ? [{ hreflang: 'sv', href: url }, ...P.a
       </div>
       <aside class="guide-cta rv">
         <h3>Har ni en ritning eller en upphandling?</h3>
-        <p>Skicka ritningarna och antalet användare eller mängdförteckningen. Ni får frågor och ett pris per post.</p>
+        <p>Skicka ritningarna och antalet användare eller mängdförteckningen. Vi återkommer med eventuella frågor och ett pris per post.</p>
         <div class="detail-cta" style="flex-direction:column;align-items:stretch">
           <a href="#kontakt" class="btn btn-primary" style="justify-content:center">Skicka förfrågan <span class="arr">→</span></a>
           <a href={designer} class="btn btn-ghost" style="justify-content:center">Bygg skåpen i 3D (på engelska)</a>
@@ -182,8 +182,8 @@ const alternates = P.alternates?.length ? [{ hreflang: 'sv', href: url }, ...P.a
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv"><div>
       <span class="label">3D-visualiseringar</span>
-      <h2>Byggda i <em>designern.</em></h2>
-      <p class="lede">Bilderna är visualiseringar från vår designer. Öppna ett exempel, ändra antal fack, material eller lås och se priset.</p>
+      <h2>Byggda i <em>3D-verktyget.</em></h2>
+      <p class="lede">Bilderna är visualiseringar från vårt 3D-verktyg. Öppna ett exempel, ändra antal fack, material eller lås och se priset.</p>
     </div></div>
     <div class="cd-gallery rv">
       {visuals.map((v) => v.href ? (
@@ -196,7 +196,7 @@ const alternates = P.alternates?.length ? [{ hreflang: 'sv', href: url }, ...P.a
 
   <section class="sec lp-faq" style="padding-top:0"><div class="wrap">
     <span class="label">Frågor och svar</span>
-    <h2>Det här frågar många <em>oss om.</em></h2>
+    <h2>Det här får vi ofta <em>frågor om.</em></h2>
     <div class="faq-list rv">
       {faq.map((f) => (
         <details>
@@ -219,7 +219,7 @@ const alternates = P.alternates?.length ? [{ hreflang: 'sv', href: url }, ...P.a
   <section class="contact" id="kontakt"><div class="wrap contact-grid">
     <div class="contact-info">
       <span class="label">Förfrågan</span>
-      <h2>Skicka ritningarna och <em>antalet.</em></h2>
+      <h2>Skicka ritningar och <em>antal användare.</em></h2>
       <p class="lead">En planritning med väggarna markerade och antalet användare räcker för att börja. Skriv gärna på svenska. Vi svarar på danska eller engelska inom en arbetsdag.</p>
       <a href={`tel:${PHONE_TEL}`} class="contact-tel">{PHONE}</a>
       <div class="lines">
