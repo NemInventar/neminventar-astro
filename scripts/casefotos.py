@@ -81,9 +81,35 @@ def tone(x, median, hl, skygge, kontrast):
     b2 = np.where(b2 > 0.72, 0.72 + (1 - 0.72) * np.tanh((b2 - 0.72) / (1 - 0.72) * hl) / np.tanh(hl), b2)
     n = np.clip(b2 + det * kontrast, 0, 1); return x * (lin(n) / Y)[..., None]
 
+def fra_front(im, o):
+    """Set lige forfra: de fire hjørner af en flade, vi kender målene på (px i originalen), bliver et rektangel. Stadig kun et nyt kamerasted."""
+    (b, h), (x, y), k = o["maal"], o["sted"], o["pxm"]; w, hh = o["laerred"]
+    dst = np.float32([[x, y], [x + b * k, y], [x + b * k, y + h * k], [x, y + h * k]])
+    return cv2.warpPerspective(im, cv2.getPerspectiveTransform(np.float32(o["hjoerner"]), dst), (w, hh), flags=cv2.INTER_LANCZOS4)
+
+def rolig(im, lys=0.80, wb=0.55, jaevn=0.22, maet=0.96):
+    """Rolig fremkaldelse: væggen næsten hvid, træet stadig varmt, hjørnerne løftet lidt, ingen udbrændte flader."""
+    u = im.astype(np.float32) / 255; l = lin(u); lab = cv2.cvtColor(u, cv2.COLOR_BGR2Lab)
+    v = np.median(l[(lab[..., 0] > 62) & (np.hypot(lab[..., 1], lab[..., 2]) < 12)], 0)
+    l = l * (v.mean() / v) ** wb; l *= lys / np.percentile(l.mean(2), 97); l = l / (1 + np.maximum(l - .7, 0) * .9)
+    lab = cv2.cvtColor(np.clip(srgb(l), 0, 1).astype(np.float32), cv2.COLOR_BGR2Lab); L = lab[..., 0] / 100
+    L = np.clip(L + (.62 - cv2.GaussianBlur(L, (0, 0), 160)) * jaevn, 0, 1)
+    L = L + .10 * (L - cv2.GaussianBlur(L, (0, 0), 40)) + .18 * (L - cv2.GaussianBlur(L, (0, 0), 1.3))
+    lab[..., 0] = np.clip(L, 0, 1) * 100; lab[..., 1:] *= maet
+    return (np.clip(cv2.cvtColor(lab, cv2.COLOR_Lab2BGR), 0, 1) * 255).round().astype(np.uint8)
+
+def gem(y, o, info, g):
+    if o.get("snit"):
+        a, b, c, d = o["snit"]; h, w = y.shape[:2]; y = y[int(b * h):int(d * h), int(a * w):int(c * w)]
+    ud = os.path.join(o["ud"], o["navn"]); os.makedirs(os.path.dirname(ud), exist_ok=True)
+    cv2.imencode(".jpg", y, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tofile(ud)
+    return o["navn"], info, [float(v) for v in g], round(float(np.median(cv2.cvtColor(y, cv2.COLOR_BGR2GRAY))) / 255, 2), y.shape[:2]
+
 def behandl(o):
     im = laes(o["kilde"], o["navn"]); info = None
+    if o.get("front"): return gem(rolig(fra_front(im, o["front"])), o, "lige forfra", [1])
     if o.get("ret", True): im, info = op_ret(im, maks=o.get("maks", 14))
+    if o.get("ro"): return gem(rolig(im), o, info, [1])
     if o.get("stoej", 3): im = cv2.fastNlMeansDenoisingColored(im, None, o.get("stoej", 3), o.get("stoej", 3) + 2, 5, 15)
     x, g = hvid(im, o.get("hvid", 0.6), o.get("punkt"))
     x = tone(x, o.get("median", 0.55), o.get("hl", 1.2), o.get("skygge", 0.35), o.get("kontrast", 1.05))
@@ -95,11 +121,7 @@ def behandl(o):
     if o.get("cyan") is not None:  # dagslysets blå stik på gulv og vægge, i billeder uden blåt inventar
         hsv = cv2.cvtColor(y, cv2.COLOR_BGR2HSV).astype(np.float32); m = np.clip(1 - np.abs(hsv[..., 0] - 98) / 22, 0, 1); m = cv2.GaussianBlur(np.minimum(1, m * 1.6), (0, 0), 5)
         hsv[..., 1] *= 1 - m * (1 - o["cyan"]); y = cv2.cvtColor(np.clip(hsv, 0, 255).astype(np.uint8), cv2.COLOR_HSV2BGR)
-    if o.get("snit"):
-        a, b, c, d = o["snit"]; h, w = y.shape[:2]; y = y[int(b * h):int(d * h), int(a * w):int(c * w)]
-    ud = os.path.join(o["ud"], o["navn"]); os.makedirs(os.path.dirname(ud), exist_ok=True)
-    cv2.imencode(".jpg", y, [cv2.IMWRITE_JPEG_QUALITY, 88])[1].tofile(ud)
-    return o["navn"], info, [float(v) for v in g], round(float(np.median(cv2.cvtColor(y, cv2.COLOR_BGR2GRAY))) / 255, 2), y.shape[:2]
+    return gem(y, o, info, g)
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8"); ops = json.load(open(os.path.join(ROD, "scripts", "casefotos.json"), encoding="utf-8")); kun = sys.argv[1:]
