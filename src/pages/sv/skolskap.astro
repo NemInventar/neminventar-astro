@@ -1,0 +1,76 @@
+---
+// Skolskåp (390 søgninger/md. i Sverige) og elevskåp (110). Intet dansk modstykke 1:1, derfor ingen hreflang.
+// Mobilskåp er en række og et spørgsmål her og ikke en egen side: stålskabe til telefoner koster en brøkdel, og siden
+// påstår intet om den svenske lov om mobilfri skole. Skabelon og regler: components/sider/SvenskSida.astro.
+import SvenskSida from '../../components/sider/SvenskSida.astro';
+import { morkhoj } from '../../lib/catalog';
+import { LOCKERPRIS as P } from '../../lib/lockerpriser';
+---
+<SvenskSida
+  sti="sv/skolskap/"
+  brod="Skolskåp"
+  title="Skolskåp och elevskåp i trä efter mått | Nem Inventar"
+  description="Skolskåp och elevskåp i furuplywood och björkplywood, efter mått för korridoren. Med bänk, skohylla och kodlås. Se exempel, foton och pris per fack."
+  serviceType="Skolskåp och elevskåp efter mått"
+  label="Skolskåp"
+  h1={['Skolskåp i trä med bänk och', 'skohylla.']}
+  intro={[
+    'Vi ritar och tillverkar skolskåp och elevskåp i plywood efter måtten på korridoren och antalet elever. Skåp, sittbänk och skohylla kan byggas som en möbel, så att varje elev har en plats för väska, jacka och skor.',
+    'Till Mørkhøj Skole i Köpenhamnsområdet levererar vi tillsammans med Ason A/S och Rønnow Arkitekter 342 lockers med kodlås och skohyllor. Den första etappen överlämnades 2026.',
+  ]}
+  fakta={['Furuplywood eller björkplywood', 'Dörrar i skolans färger', 'Kodlås, nyckellås eller hänglås', 'Bänk och skohylla', '3D-ritning för godkännande', 'Prototyp vid serier']}
+  top={[
+    { foto: { src: morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), alt: 'Röda elevskåp i plywood över en sittbänk och öppna skohyllor', cap: 'Elevskåp, bänk och skohyllor', pos: '50% 58%' } },
+    { foto: { src: morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg'), alt: 'Röda elevskåp bredvid dörren till ett klassrum', cap: 'Skåp vid klassrumsdörren', pos: '40% 55%' } },
+  ]}
+  afsnit={[
+    { h2: 'Elevskåp i rätt höjd för eleverna', p: [
+      'De yngsta eleverna ska nå sitt skåp, och dörren öppnas många gånger om dagen. Ett fack som är 30 cm brett och 40 cm högt rymmer en skolväska och en matlåda, och tre fack över varandra ger en vägg som är ungefär 130 cm hög. Väggen ovanför är fri.',
+      'På gymnasiet är väskan större, och ofta ska jackan hänga i skåpet. Då passar ett fack som är 30 eller 40 cm brett och 90 cm högt, med två fack över varandra.',
+    ] },
+    { h2: 'Bänk och skohylla under skåpen', p: [
+      'När rasten är slut kommer alla in samtidigt. Öppna skohyllor under skåpen håller våta skor borta från golvet, och på en bänk framför kan eleverna sitta när de byter skor. En bänk med ryggstöd och dyna kan också stå mellan skåpen, så att korridoren får sittplatser under rasten. Golvet under bänken är lätt att städa.',
+    ] },
+    { h2: 'Kodlås, nyckellås eller hänglås', p: [
+      'Med kodlås behöver skolan inte hålla ordning på nycklar, och eleven kan inte glömma dem hemma. Nyckellås är det billigaste av låsen. Med ett beslag för hänglås tar eleven med sitt eget lås. Till en korridor med mycket trafik kan skåpen få gångjärn för offentliga miljöer.',
+    ] },
+    { h2: 'Dörrar i skolans färger', p: [
+      'Dörrarna kan betsas eller oljas i en kulör medan stommen är klaroljad, så att plywoodens skikt syns i kanten. Varje årskurs kan få sin färg, så att eleverna hittar till sin del av korridoren. Dörrarna kan också få ett mönster av hål, som släpper in luft till våta gympakläder.',
+    ] },
+    { h2: 'Skolskåp i trä eller plåt', p: [
+      'Plåtskåp säljs oftast som färdiga moduler i fasta mått, ofta till ett lägre pris per fack, och plåt tål stötar bra. Plywood är tystare när en dörr slår igen, och det märks i en korridor med hundra skåp. En repa i en oljad dörr kan slipas bort och ytan oljas om på plats, och skåp efter mått kan fylla en nisch eller byggas runt en pelare.',
+    ] },
+  ]}
+  pris={{
+    intro: 'Skolskåp prissätts per fack, det vill säga en dörr med ett lås. Skåpen har standardgångjärn och urfräst grepp. Bänk och skohylla räknas efter måtten.',
+    raekker: [
+      { t: '12 elevskåp i furuplywood, tre rader, nyckellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: '12 fack i furuplywood med nyckellås', maal: '30 × 50 cm', p: P.pine },
+      { t: 'Samma skåp med kodlås', maal: '30 × 50 cm', p: P.code },
+      { t: '12 höga fack i furuplywood med nyckellås', maal: '30 × 90 cm', p: P.tall30 },
+      { t: '8 höga och breda fack i furuplywood med nyckellås', maal: '40 × 90 cm', p: P.tall40 },
+      { t: 'Mobilskåp med 30 små fack i furuplywood, beslag för hänglås', maal: '26 × 16 cm', p: P.phone },
+    ],
+  }}
+  fotos={[
+    { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Röda elevskåp med perforerade dörrar och kodlås över öppna skohyllor', cap: 'Perforerade dörrar med kodlås' },
+    { src: morkhoj('21_baenk-blaa-krydsfiner-med-hynder-og-roede-lockere.jpg'), alt: 'Blå sittbänk i plywood med dynor framför röda elevskåp', cap: 'Sittbänk med dynor', pos: '50% 55%' },
+    { src: morkhoj('30_lockere-roede-i-hjoerne-med-skohylder.jpg'), alt: 'Röda elevskåp runt ett hörn med skohyllor under', cap: 'Skåp runt hörnet', pos: '50% 55%' },
+    { src: morkhoj('35_detalje-haengsel-og-perforering-roed-laage.jpg'), alt: 'Närbild av gångjärn och hål i en röd skåpdörr', cap: 'Gångjärn och hål i dörren' },
+  ]}
+  fotoNote="Foton från en skola. Skåp och bänkar är från oss. Golv, belysning och väggar är gjorda av andra."
+  vis={[
+    { id: 'elevskabe-baenke-groenne-laager', alt: 'Elevskåp i furuplywood med gröna dörrar och bänkar med ryggstöd och dyna mellan skåpen', cap: 'Gröna dörrar och bänkar' },
+    { id: 'blaa-skolegang-baenk-imellem', alt: 'Skolkorridor med blå elevskåp och bänkar med dyna mellan skåpen', cap: '48 fack med bänkar emellan' },
+    { id: 'gymnasium-ramme-hvide-laager', alt: 'Höga elevskåp med vita dörrar och kodlås på ett gymnasium', cap: 'Höga skåp till gymnasiet' },
+    { id: 'birk-skolegang-haengelaas', alt: 'Skolkorridor med elevskåp i björkplywood och beslag för hänglås', cap: 'Björkplywood längs korridoren' },
+    { id: 'moerkegroenne-laager-skohylde', alt: 'Elevskåp med mörkgröna dörrar över en öppen skohylla', cap: 'Gröna dörrar över en skohylla' },
+    { id: 'mobil-lockers', alt: 'Vägghängt mobilskåp i furuplywood med 30 små fack och hänglås', cap: 'Mobilskåp till klassrummet' },
+  ]}
+  faq={[
+    { q: 'Vem tillverkar skolskåp i trä?', a: 'Nem Inventar ApS, ett danskt snickeriföretag, ritar och tillverkar skolskåp och elevskåp i furuplywood och björkplywood efter mått, i egen produktion. Skåpen kan få bänk, skohylla och kodlås.' },
+    { q: 'Vad kostar ett elevskåp i trä?', a: `Ett skåp med 12 fack i furuplywood med nyckellås, där varje fack är 30 cm brett och 40 cm högt, kostar från [1 700 DKK per fack](${P.pupil.link}) exklusive moms, frakt och montering. Höga fack för jacka och väska kostar från 2 840 DKK per fack.` },
+    { q: 'Hur stort ska ett elevskåp vara?', a: 'Till skolväska och matlåda räcker 30 cm på bredden och 40 cm på höjden, och tre fack över varandra blir ungefär 130 cm högt. Ska jackan hänga i skåpet behövs ett fack som är 90 cm högt.' },
+    { q: 'Tillverkar ni mobilskåp till klassrum?', a: `Ja. Ett mobilskåp i plywood har 30 små fack och hänger på väggen vid klassrumsdörren. Med beslag för hänglås kostar det från [1 000 DKK per fack](${P.phone.link}) exklusive moms, frakt och montering. Behöver ni enklare skåp i standardmått är plåt ofta billigare.` },
+  ]}
+/>

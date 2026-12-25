@@ -20,6 +20,8 @@ import { fraEksempel } from '../../lib/eksempelpris';
 import { getWebLandingPages } from '../../lib/supabase';
 import { guidesFor, guidePath } from '../../lib/guides-i18n';
 import EKS from '../../data/designer-eksempler.json';
+import { LOCKERPRIS, EUR_KURS } from '../../lib/lockerpriser';
+import { SV_AF_DA } from '../../lib/svensk';
 import { landingEnSti, LANDING_EN, GUIDE_NAVN } from '../../lib/engelsk';
 
 const base = import.meta.env.BASE_URL;
@@ -39,20 +41,9 @@ const gCompact = guide('kompaktlaminat-eller-laminat');
 const gQuote = guide('forespoergsel-paa-fast-inventar');
 
 // Priser fra designeren 23-12-2026 (beslagpriserne fra samme dag), kr. pr. rum ekskl. moms, med STANDARDHÆNGSEL og fræset greb
-// (fra-priser, Joachim 23-12-2026). Linket åbner præcis den væg. Samme tal som den danske prisguide (/hvad-koster-lockers).
-const EUR_RATE = 7.46;
-const D = 'https://designer.neminventar.dk/designer?lang=en&p=locker&t=';
-const P = {
-  pine: { dkk: 1940, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
-  birch: { dkk: 2240, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
-  compact: { dkk: 2500, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrb21wYWt0IiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUifQ' },
-  code: { dkk: 2300, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6NTAsImQiOjQ1LCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoia29kZSJ9' },
-  pupil: { dkk: 1700, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjozLCJiIjozMCwiaCI6NDAsImQiOjQwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
-  tall30: { dkk: 2840, link: D + 'eyJzb2VqbGVyIjo2LCJyYWVra2VyIjoyLCJiIjozMCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
-  tall40: { dkk: 3420, link: D + 'eyJzb2VqbGVyIjo0LCJyYWVra2VyIjoyLCJiIjo0MCwiaCI6OTAsImQiOjUwLCJtYXQiOiJrcnlkcyIsImhhZW5nc2VsIjoic3RhbmRhcmQiLCJsYWFzIjoibm9lZ2xlIn0' },
-  phone: { dkk: 1000, link: D + 'eyJzb2VqbGVyIjozLCJyYWVra2VyIjoxMCwiYiI6MjYsImgiOjE2LCJkIjoyOCwibWF0Ijoia3J5ZHMiLCJzb2trZWwiOiJ1ZGVuIiwibGFhcyI6ImhhZW5nZWxhYXMifQ' },
-  office: { dkk: 2640, link: D + 'eyJzb2VqbGVyIjo4LCJyYWVra2VyIjoyLCJiIjozNSwiaCI6NDUsImQiOjQ1LCJtYXQiOiJiaXJrIiwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJrb2RlIn0' },
-};
+// (fra-priser, Joachim 23-12-2026). Linket åbner præcis den væg. Samme tal som den danske prisguide (/hvad-koster-lockers). Tallene bor i src/lib/lockerpriser.ts.
+const EUR_RATE = EUR_KURS;
+const P = LOCKERPRIS;
 const num = (x: number) => x.toLocaleString('en-GB');
 const dkk = (x: number) => `${num(x)} DKK`;
 const eur = (x: number) => `€${num(Math.round(x / EUR_RATE))}`;
@@ -191,6 +182,7 @@ const jsonLd = [
   alternates={[
     { hreflang: 'da', href: abs('lockers/') },
     { hreflang: 'en', href: url },
+    { hreflang: 'sv', href: abs(SV_AF_DA.lockers) },
   ]}>
   <header class="hero2"><div class="wrap hero2-grid">
     <div class="hero2-head">

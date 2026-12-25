@@ -1,0 +1,71 @@
+---
+// Omklädningsskåp (590 søgninger/md. i Sverige), klädskåp omklädningsrum (110), personalskåp (90). Modstykke til /omklaedningsskabe/.
+// Skabelon og regler: components/sider/SvenskSida.astro.
+import SvenskSida from '../../components/sider/SvenskSida.astro';
+import { landingEnSti } from '../../lib/engelsk';
+import { LOCKERPRIS as P } from '../../lib/lockerpriser';
+const en = landingEnSti('omklaedningsskabe');
+---
+<SvenskSida
+  sti="sv/omkladningsskap/"
+  brod="Omklädningsskåp"
+  title="Omklädningsskåp i trä och kompaktlaminat | Nem Inventar"
+  description="Omklädningsskåp och personalskåp efter mått till idrottshall, simhall, gym och arbetsplats. Trä, eller kompaktlaminat nära duscharna. Pris per fack."
+  serviceType="Omklädningsskåp efter mått"
+  label="Omklädningsskåp"
+  h1={['Omklädningsskåp efter mått till idrottshall, simhall och', 'personal.']}
+  intro={[
+    'Vi tillverkar omklädningsskåp och personalskåp efter mått, i oljad furuplywood och björkplywood där det är torrt och i kompaktlaminat där skåpen står nära duscharna. Vi ritar dem efter omklädningsrummet och antalet användare.',
+    'Till omklädningsrummen i Sundby Idrætspark i Köpenhamn tillverkar vi tillsammans med Ason A/S och WE Architecture lockers med 150 låsbara fack i lackerad plywood.',
+  ]}
+  fakta={['Trä eller kompaktlaminat', 'Hål i dörrarna för luft', 'Hänglås, nyckellås eller kodlås', 'Bänk och skofack i samma möbel', '3D-ritning för godkännande', 'IFC till Revit och ArchiCAD']}
+  top={[
+    { foto: { src: '/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg', alt: 'Skåp i plywood med många små låsbara fack bredvid en väggbänk i ett kaklat omklädningsrum', cap: 'Låsbara fack och väggbänk', pos: '62% 55%' } },
+    { foto: { src: '/billeder/sundby/03_omklaedning-med-vaegbaenke-og-lockerskab.jpg', alt: 'Omklädningsrum med väggbänkar i trä och ett skåp med låsbara fack', cap: 'Väggbänkar och skåp', pos: '50% 55%' } },
+  ]}
+  afsnit={[
+    { h2: 'Hål i dörrarna, så att våta kläder får luft', p: [
+      'En våt handduk i ett stängt skåp torkar långsamt, och fukten blir kvar till nästa person som använder skåpet. Dörrarna kan därför få ett fält med hål upptill och nedtill eller hål över hela dörren, så att luften strömmar igenom även när skåpet är låst. Inuti kan skåpet ha hylla och krokar och plats för skor i botten.',
+    ] },
+    { h2: 'Kompaktlaminat nära duscharna', p: [
+      'Nära duscharna kommer användarna med våta handdukar och badkläder, och luften är fuktig. Kompaktlaminat är högtryckslaminat (HPL) rakt igenom. Det finns ingen kärna av spånskiva eller MDF som kan suga vatten och svälla, och ytan tål att tvättas varje dag. Därför väljer vi det till simhallar och gym.',
+      'Ligger duscharna i ett eget rum kan skåpen byggas i plywood, oljad eller lackerad. Det ger omklädningsrummet en varmare karaktär, och en repa i en oljad dörr kan slipas bort och ytan oljas om på plats.',
+    ] },
+    { h2: 'Personalskåp till arbetsplatsen', p: [
+      'Personalskåp står där medarbetarna byter till arbetskläder, och varje skåp ska rymma både privata kläder och arbetskläder. Ett fack som är 40 cm brett och 90 cm högt har plats för en jacka på kroken och väskan i botten, och två rader över varandra ger två skåp per kolumn.',
+      'Ska arbetskläderna hänga i full längd bygger vi ett högt skåp per person, med hylla för hjälm och handskar upptill, krok för jackan och plats för skyddsskorna i botten. Inredningen påminner om den i ett vanligt klädskåp av plåt. Skillnaden är att skåpen byggs efter väggen och att dörrarna är i trä.',
+    ] },
+    { h2: 'Omklädningsskåp med lås', p: [
+      'I en idrottshall eller ett gym växlar användarna hela dagen. Där är ett beslag för eget hänglås det enklaste, för då delar ingen ut eller samlar in nycklar, och facket är ledigt så snart låset är borta. Med kodlås behöver användaren inte ta med ett hänglås. Till personal som har samma skåp varje dag passar nyckellås eller kodlås.',
+    ] },
+    { h2: 'Skåp och bänk i samma möbel', p: [
+      'Skåpen kan stå på en bänk med skofack under sitsen, eller ha en bänk med ryggstöd mellan sig. Då finns det en sittplats framför skåpet, och skorna står inte på golvet. Byggs skåpen som en sammanhängande rad blir det färre skarvar att göra rent i.',
+    ] },
+  ]}
+  pris={{
+    intro: 'De två första raderna är samma skåp i två material. Skåpen har standardgångjärn och urfräst grepp om inget annat anges.',
+    raekker: [
+      { t: '12 fack i oljad furuplywood med nyckellås', maal: '30 × 50 cm', p: P.pine },
+      { t: 'Samma skåp i kompaktlaminat', maal: '30 × 50 cm', p: P.compact },
+      { t: '12 höga fack i kompaktlaminat med kodlås, till gym', maal: '30 × 90 cm', p: P.gym },
+      { t: '8 personalskåp i furuplywood med nyckellås', maal: '40 × 90 cm', p: P.tall40 },
+      { t: '8 personalskåp i björkplywood med kodlås, rostfria handtag och krok', maal: '40 × 90 cm', p: P.staff },
+      { t: '10 skåp i full höjd i furuplywood med hylla, krok, hål upptill och nyckellås', maal: '30 × 190 cm', p: P.fullHeight },
+    ],
+  }}
+  vis={[
+    { id: 'sportshal-huller-baenk', alt: 'Omklädningsskåp i furuplywood med hål över hela dörrarna och en bänk med ryggstöd och dyna mellan skåpen', cap: 'Ventilerade dörrar och bänk' },
+    { id: 'sort-kompakt-fitness', alt: 'Omklädningsskåp i svart kompaktlaminat med kodlås i ett gym', cap: 'Svart kompaktlaminat till gym' },
+    { id: 'hvid-kompakt-skorum', alt: 'Vita skåp i kompaktlaminat med kodlås på skofack i en simhall', cap: 'Vitt kompaktlaminat till simhall' },
+    { id: 'hoeje-roedbrune-huller', alt: 'Fem höga rödbruna skåp i furuplywood med hål i dörrarna', cap: 'Höga skåp med hål i dörrarna' },
+    { id: 'omklaedning-baenk-efter', alt: 'Omklädningsskåp i björkplywood med 32 fack och bänkar bredvid skåpen', cap: '32 fack med bänkar' },
+    { id: 'personaleskabe', alt: 'Åtta personalskåp i björkplywood med kodlås och rostfria handtag', cap: 'Personalskåp med kodlås' },
+  ]}
+  faq={[
+    { q: 'Vilket material ska omklädningsskåp vara i?', a: 'Nära duscharna och i en simhall är kompaktlaminat (HPL) rätt val, eftersom skivan är laminat rakt igenom och inte suger vatten. Ligger duscharna i ett eget rum fungerar oljad eller lackerad plywood, och hål i dörrarna låter våta kläder torka.' },
+    { q: 'Vad kostar ett omklädningsskåp i trä?', a: `Ett skåp med 12 fack i oljad furuplywood med nyckellås kostar från [1 940 DKK per fack](${P.pine.link}) exklusive moms, frakt och montering. Samma skåp i kompaktlaminat kostar från 2 500 DKK per fack.` },
+    { q: 'Kan personalskåp tillverkas i trä i stället för plåt?', a: 'Ja. Vi bygger personalskåp i furuplywood eller björkplywood med hylla, krok, lås och hål i dörren, så att kläderna får luft. Skåpen kan vara i full höjd eller ha två fack över varandra.' },
+    { q: 'Kan omklädningsskåp byggas ihop med en bänk?', a: 'Ja. Skåp, bänk och skofack kan byggas som en möbel, så att det finns en sittplats framför skåpen och skorna står ovanför golvet.' },
+  ]}
+  alternates={[{ hreflang: 'da', sti: 'omklaedningsskabe/' }, ...(en ? [{ hreflang: 'en', sti: en }] : [])]}
+/>

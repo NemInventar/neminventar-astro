@@ -1,5 +1,6 @@
 // /llms.txt — kort, maskinlæsbar oversigt til AI-assistenter (ChatGPT, Claude, Perplexity …).
 // Genereres ved build fra de samme views som sitet, så den aldrig driver fra indholdet.
+import { SV_SIDER } from '../lib/svensk';
 import type { APIRoute } from 'astro';
 import { getWebLandingPages, getWebCases, getWebProducts } from '../lib/supabase';
 import { guidesFor, guidePath } from '../lib/guides-i18n';
@@ -102,6 +103,10 @@ export const GET: APIRoute = async ({ site }) => {
     '## Deutsch',
     `- [Spind mit Sitzbank für Schulen](${abs('de/')}): Spinde mit Sitzbank und Schuhregal aus Sperrholz nach Maß für Schulen, Sporthallen und Schwimmbäder. Lieferung aus Dänemark, Montage in Deutschland derzeit nicht im Angebot.`,
     ...guidesFor('de', pages).map((g) => `- [${g.h1}](${abs(guidePath('de', g.slug))}): ${g.lead ?? g.seo_description}`),
+    '',
+    '## Svenska',
+    ...SV_SIDER.map((s) => `- [${s.navn}](${abs(s.sti)}): ${s.tekst}`),
+    '- Priserna är i danska kronor exklusive moms, frakt och montering. Leverans och montering i Sverige: skicka ritningarna och adressen, så svarar vi vad vi kan erbjuda. Vi svarar på danska eller engelska.',
     '',
     '## Kontakt',
     `- [Kontakt](${abs('kontakt')}): Send tegninger, snedkerbeskrivelse eller tilbudsliste til tilbud@neminventar.dk.`,
