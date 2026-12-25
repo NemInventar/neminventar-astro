@@ -203,3 +203,15 @@ test('POST /fortrydelse → funktionen fortrydelse; GET findes ikke', async () =
   assert.equal(kald[0].headers.get('cookie'), null);
   assert.equal((await req('/fortrydelse')).status, 404);
 });
+
+test('POST /google-konvertering → funktionen; GET (filen til Google) findes ikke på proxyen', async () => {
+  const body = '{"navn":"Bestil opkald","klik_type":"gclid","klik_id":"EAIaIQobChMI_abc-123"}';
+  const r = await req('/google-konvertering', { method: 'POST', headers: { ...BESOEG, 'content-type': 'text/plain' }, body });
+  assert.equal(r.status, 200);
+  assert.equal(kald[0].url, `${S}/functions/v1/google-konvertering`);
+  assert.equal(kald[0].body, body);
+  assert.equal(kald[0].headers.get('origin'), 'https://neminventar.dk');
+  assert.equal(kald[0].headers.get('cookie'), null);
+  for (const sti of ['/google-konvertering', '/google-konvertering/henvendelse.csv']) assert.equal((await req(sti)).status, 404, sti);
+  assert.equal(kald.length, 1);
+});

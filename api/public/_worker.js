@@ -9,6 +9,8 @@
 //   GET|POST|OPTIONS /contact-form                     → Supabase edge function contact-form. CORS styres af funktionen.
 //   POST|OPTIONS     /moede-booking                    → Supabase edge function moede-booking (takkesidens møde, 09-12-2026).
 //   POST|OPTIONS     /fortrydelse                      → Supabase edge function fortrydelse (neminventar.dk/fortryd/).
+//   POST|OPTIONS     /google-konvertering              → Supabase edge function google-konvertering (bestilt opkald fra en
+//                                                        annonce, 25-12-2026). GET er lukket her: filen til Google hentes direkte.
 //   PUT|OPTIONS      /storage/v1/object/upload/sign/*  → Supabase Storage: filupload, token i query-strengen.
 //   GET              /js/script.js                     → Plausible-scriptet (cache 1 dag).
 //   POST             /api/event                        → Plausible (deres proxy-vejledning for Cloudflare).
@@ -129,6 +131,7 @@ export default {
       if (p === '/contact-form' && (m === 'GET' || m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'contact-form');
       if (p === '/fortrydelse' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'fortrydelse');
       if (p === '/moede-booking' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'moede-booking');
+      if (p === '/google-konvertering' && (m === 'POST' || m === 'OPTIONS')) return await funktion(req, 'google-konvertering');
       if (p.startsWith(UPLOAD) && p.length > UPLOAD.length && (m === 'PUT' || m === 'OPTIONS')) return await upload(req, url);
       if (p === '/js/script.js' && m === 'GET') return await script(req, ctx);
       if (p === '/api/event' && m === 'POST') return await event(req);
