@@ -1,8 +1,8 @@
-// Lockerpriser til de håndskrevne sider på engelsk og svensk (/en/lockers/, /sv/). Ét hjem, så sprogene ikke skrider fra
+// Lockerpriser til de håndskrevne sider på engelsk, svensk og norsk (/en/lockers/, /sv/, /no/). Ét hjem, så sprogene ikke skrider fra
 // hinanden. Regnet i designeren 23-12-2026 og kontrolleret mod api.neminventar.dk 25-12-2026: kr. pr. rum ekskl. moms, uden
 // levering og montage, med STANDARDHÆNGSEL og fræset greb, hvor andet ikke står. Linket åbner præcis den væg.
 // Samme tal som de danske sider (/hvad-koster-lockers, /omklaedningsskabe, /lockers-til-kontor).
-// EUR og SEK regnes fra kurserne herunder, så de aldrig er håndtal.
+// EUR, SEK og NOK regnes fra kurserne herunder, så de aldrig er håndtal.
 const D = 'https://designer.neminventar.dk/designer?lang=en&p=locker&t=';
 export type LockerPris = { dkk: number; link: string };
 export const LOCKERPRIS = {
@@ -28,3 +28,5 @@ export const LOCKERPRIS = {
 export const EUR_KURS = 7.46; // kr. for 1 euro
 export const SEK_KURS = 1.5035; // svenske kroner for 1 dansk krone, ECB 24-12-2026
 export const iSek = (dkk: number) => Math.round(dkk * SEK_KURS);
+export const NOK_KURS = 1.4267; // norske kroner for 1 dansk krone, ECB 24-12-2026
+export const iNok = (dkk: number) => Math.round(dkk * NOK_KURS);

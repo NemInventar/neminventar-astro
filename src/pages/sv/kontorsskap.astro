@@ -1,12 +1,13 @@
 ---
 // Kontorsskåp (260 søgninger/md. i Sverige) og personalskåp (90). Modstykke til /lockers-til-kontor/.
-// Vi har ingen fotos af kontorlockers, så siden viser visualiseringer med mærke. Skabelon: components/sider/SvenskSida.astro.
-import SvenskSida from '../../components/sider/SvenskSida.astro';
+// Vi har ingen fotos af kontorlockers, så siden viser visualiseringer med mærke. Skabelon: components/sider/Lockerside.astro.
+import Lockerside from '../../components/sider/Lockerside.astro';
 import { landingEnSti } from '../../lib/engelsk';
 import { LOCKERPRIS as P } from '../../lib/lockerpriser';
 const en = landingEnSti('lockers-til-kontor');
 ---
-<SvenskSida
+<Lockerside
+  lang="sv"
   sti="sv/kontorsskap/"
   brod="Kontorsskåp"
   title="Kontorsskåp och personalskåp med kodlås | Nem Inventar"

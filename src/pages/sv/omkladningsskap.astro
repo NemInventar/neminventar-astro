@@ -1,12 +1,13 @@
 ---
 // Omklädningsskåp (590 søgninger/md. i Sverige), klädskåp omklädningsrum (110), personalskåp (90). Modstykke til /omklaedningsskabe/.
-// Skabelon og regler: components/sider/SvenskSida.astro.
-import SvenskSida from '../../components/sider/SvenskSida.astro';
+// Skabelon og regler: components/sider/Lockerside.astro.
+import Lockerside from '../../components/sider/Lockerside.astro';
 import { landingEnSti } from '../../lib/engelsk';
 import { LOCKERPRIS as P } from '../../lib/lockerpriser';
 const en = landingEnSti('omklaedningsskabe');
 ---
-<SvenskSida
+<Lockerside
+  lang="sv"
   sti="sv/omkladningsskap/"
   brod="Omklädningsskåp"
   title="Omklädningsskåp i trä och kompaktlaminat | Nem Inventar"

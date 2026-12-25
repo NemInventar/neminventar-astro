@@ -1,12 +1,13 @@
 ---
 // Skolskåp (390 søgninger/md. i Sverige) og elevskåp (110). Intet dansk modstykke 1:1, derfor ingen hreflang.
 // Mobilskåp er en række og et spørgsmål her og ikke en egen side: stålskabe til telefoner koster en brøkdel, og siden
-// påstår intet om den svenske lov om mobilfri skole. Skabelon og regler: components/sider/SvenskSida.astro.
-import SvenskSida from '../../components/sider/SvenskSida.astro';
+// påstår intet om den svenske lov om mobilfri skole. Skabelon og regler: components/sider/Lockerside.astro.
+import Lockerside from '../../components/sider/Lockerside.astro';
 import { morkhoj } from '../../lib/catalog';
 import { LOCKERPRIS as P } from '../../lib/lockerpriser';
 ---
-<SvenskSida
+<Lockerside
+  lang="sv"
   sti="sv/skolskap/"
   brod="Skolskåp"
   title="Skolskåp och elevskåp i trä efter mått | Nem Inventar"

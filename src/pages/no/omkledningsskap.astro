@@ -1,0 +1,73 @@
+---
+// Omkledningsskap (2.900 søgninger/md. i Norge), garderobe innredning (720), garderobeskap med lås (50), personalskap.
+// Modstykke til /omklaedningsskabe/. Skabelon og regler: components/sider/Lockerside.astro.
+import Lockerside from '../../components/sider/Lockerside.astro';
+import { landingEnSti } from '../../lib/engelsk';
+import { LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+const en = landingEnSti('omklaedningsskabe');
+const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom](${p.link})`;
+---
+<Lockerside
+  lang="nb"
+  sti="no/omkledningsskap/"
+  brod="Omkledningsskap"
+  title="Omkledningsskap og garderobeskap med lås | Nem Inventar"
+  description="Omkledningsskap, garderobeskap og personalskap etter mål. Kryssfiner i tørre garderober og kompaktlaminat nær dusjene. Se eksempler og pris per rom."
+  serviceType="Omkledningsskap etter mål"
+  label="Omkledningsskap"
+  h1={['Omkledningsskap etter mål til idrettshall, svømmehall og', 'arbeidsplass.']}
+  intro={[
+    'Vi bygger omkledningsskap, garderobeskap og personalskap etter mål. I tørre garderober bruker vi oljet furukryssfiner eller bjørkekryssfiner, og der skapene står nær dusjene, bruker vi kompaktlaminat. Vi tegner skapene ut fra garderoben og antall brukere.',
+    'Til garderobene i Sundby Idrætspark i København bygger vi lockers med 150 låsbare rom i lakkert kryssfiner, sammen med Ason A/S og WE Architecture.',
+  ]}
+  fakta={['Kryssfiner eller kompaktlaminat', 'Hull i dørene for lufting', 'Hengelås, nøkkellås eller kodelås', 'Benk og skorom i samme møbel', '3D-tegning til godkjenning', 'IFC til Revit og ArchiCAD']}
+  top={[
+    { foto: { src: '/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg', alt: 'Skap i kryssfiner med mange små låsbare rom ved siden av en veggbenk i en flislagt garderobe', cap: 'Låsbare rom og veggbenk', pos: '62% 55%' } },
+    { foto: { src: '/billeder/sundby/03_omklaedning-med-vaegbaenke-og-lockerskab.jpg', alt: 'Garderobe med veggbenker i tre og et skap med låsbare rom', cap: 'Veggbenker og skap', pos: '50% 55%' } },
+  ]}
+  afsnit={[
+    { h2: 'Hull i dørene, så vått tøy får luft', p: [
+      'Et vått håndkle tørker sent i et lukket skap, og fukten blir værende til neste bruker kommer. Dørene kan derfor få hull øverst og nederst eller over hele døren, så luften slipper gjennom også når skapet er låst. Inni kan skapet ha hyller, kroker og plass til sko i bunnen.',
+    ] },
+    { h2: 'Kompaktlaminat nær dusjene', p: [
+      'Nær dusjene kommer brukerne med våte håndklær og badetøy, og luften er fuktig. Kompaktlaminat er høytrykkslaminat (HPL) tvers igjennom. Det har ingen kjerne av sponplate eller MDF som kan trekke vann og svelle, og overflaten tåler vask hver dag. Derfor bruker vi det i svømmehaller og treningssentre.',
+      'Er dusjene skilt fra garderoben, kan skapene bygges i kryssfiner, oljet eller lakkert. Det gir garderoben et varmere preg, og en ripe i en oljet dør kan slipes ned og oljes på nytt der skapet står.',
+    ] },
+    { h2: 'Personalskap på arbeidsplassen', p: [
+      'Personalskap står der de ansatte skifter til arbeidsklær, og hvert skap må ha plass til både private klær og arbeidsklær. Et rom på 40 cm i bredden og 90 cm i høyden har plass til en jakke på kroken og en veske i bunnen. Med to rom over hverandre får to ansatte hvert sitt skap i samme bredde.',
+      'Skal arbeidsklærne henge i full lengde, bygger vi et høyt skap til hver ansatt, med hylle til hjelm og hansker øverst, krok til jakken og plass til vernesko i bunnen. Innvendig ligner det et vanlig garderobeskap i stål. Forskjellen er at skapene bygges etter veggen, og at dørene er i tre. Skal skapene stå på kontoret, kan dere lese mer under [lockers](/no/).',
+    ] },
+    { h2: 'Garderobeskap med lås', p: [
+      'I en idrettshall eller på et treningssenter kommer og går brukerne hele dagen. Der holder det med et beslag for egen hengelås. Ingen trenger å dele ut eller samle inn nøkler, og rommet er ledig så snart låsen er tatt av. Med kodelås slipper brukeren å ta med hengelås. Til ansatte som har det samme skapet hver dag, passer nøkkellås eller kodelås.',
+    ] },
+    { h2: 'Garderobeinnredning med skap og benk i ett', p: [
+      'Skal dere ha ny garderobeinnredning, kan skap, benk og skorom tegnes sammen. Skapene kan stå på en benk med skorom under setet, eller ha en benk med ryggstøtte mellom seg. Da er det en sitteplass foran skapet, og skoene står ikke på gulvet. Bygges skapene i én sammenhengende rekke, blir det færre skjøter å gjøre rent i.',
+    ] },
+  ]}
+  pris={{
+    intro: 'Tabellen viser fra-priser. De to første radene er det samme skapet i to materialer. Skapene har standardhengsler og utfrest grep når ikke annet står.',
+    raekker: [
+      { t: '12 rom i oljet furukryssfiner med nøkkellås', maal: '30 × 50 cm', p: P.pine },
+      { t: 'Samme skap i kompaktlaminat', maal: '30 × 50 cm', p: P.compact },
+      { t: '12 høye rom i kompaktlaminat med kodelås, til treningssenter', maal: '30 × 90 cm', p: P.gym },
+      { t: '8 personalskap i furukryssfiner med nøkkellås', maal: '40 × 90 cm', p: P.tall40 },
+      { t: '8 personalskap i bjørkekryssfiner med kodelås, rustfrie håndtak og krok', maal: '40 × 90 cm', p: P.staff },
+      { t: '10 skap i full høyde i furukryssfiner med hylle, krok, hull øverst og nøkkellås', maal: '30 × 190 cm', p: P.fullHeight },
+    ],
+  }}
+  vis={[
+    { id: 'sportshal-huller-baenk', alt: 'Omkledningsskap i furukryssfiner med hull over hele dørene, og en benk med ryggstøtte og pute mellom skapene', cap: 'Dører med hull, og benk' },
+    { id: 'sort-kompakt-fitness', alt: 'Omkledningsskap i svart kompaktlaminat med kodelås på et treningssenter', cap: 'Svart kompaktlaminat til treningssenter' },
+    { id: 'hvid-kompakt-skorum', alt: 'Hvite skap i kompaktlaminat med kodelås over åpne skorom i en svømmehall', cap: 'Hvitt kompaktlaminat til svømmehall' },
+    { id: 'hoeje-roedbrune-huller', alt: 'Fem høye rødbrune garderobeskap i furukryssfiner med hull i dørene', cap: 'Høye skap med hull i dørene' },
+    { id: 'omklaedning-baenk-efter', alt: 'Omkledningsskap i bjørkekryssfiner med 32 rom og benker ved siden av skapene', cap: '32 rom med benker' },
+    { id: 'personaleskabe', alt: 'Åtte personalskap i bjørkekryssfiner med kodelås og rustfrie håndtak', cap: 'Personalskap med kodelås' },
+  ]}
+  faq={[
+    { q: 'Hvilket materiale bør omkledningsskap være i?', a: 'Nær dusjene og i en svømmehall passer kompaktlaminat (HPL), fordi platen er laminat tvers igjennom og ikke trekker vann. Er dusjene skilt fra garderoben, kan skapene være i oljet eller lakkert kryssfiner, og hull i dørene lar vått tøy tørke.' },
+    { q: 'Hva koster et garderobeskap i tre med lås?', a: `Et skap med 12 rom i oljet furukryssfiner med nøkkellås koster fra ${perRom(P.pine)}. Det samme skapet i kompaktlaminat koster fra ${perRom(P.compact)}. Prisene er uten mva., frakt, toll og montering.` },
+    { q: 'Kan personalskap bygges i tre i stedet for stål?', a: 'Ja. Vi bygger personalskap i furukryssfiner eller bjørkekryssfiner med hylle, krok, lås og hull i døren, så klærne får luft. Skapene kan være i full høyde eller ha to rom over hverandre.' },
+    { q: 'Kan skap og benk bygges sammen?', a: 'Ja. Skap, benk og skorom kan bygges som ett møbel, så det er en sitteplass foran skapene og skoene ikke står på gulvet.' },
+  ]}
+  alternates={[{ hreflang: 'da', sti: 'omklaedningsskabe/' }, ...(en ? [{ hreflang: 'en', sti: en }] : [])]}
+/>

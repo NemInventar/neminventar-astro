@@ -1,0 +1,84 @@
+---
+// Norsk forside = lockers (720 søgninger/md. i Norge), låsbare skap (720), skap med lås (390). Modstykke til /lockers/ og /en/lockers/.
+// Skabelon og regler: components/sider/Lockerside.astro. Prisen i teksten hentes fra lib/lockerpriser.ts, så den aldrig er et håndtal.
+import Lockerside from '../../components/sider/Lockerside.astro';
+import { morkhoj } from '../../lib/catalog';
+import { LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom](${p.link})`;
+---
+<Lockerside
+  lang="nb"
+  sti="no/"
+  brod="Lockers"
+  title="Lockers og låsbare skap i tre etter mål | Nem Inventar"
+  description="Lockers og låsbare skap etter mål i kryssfiner og kompaktlaminat, til skole, idrettshall og kontor. Med kodelås eller nøkkellås. Se pris per rom."
+  serviceType="Lockers etter mål"
+  label="Lockers etter mål"
+  h1={['Lockers og låsbare skap i tre til skole, idrettshall og', 'kontor.']}
+  intro={[
+    'Nem Inventar ApS er et dansk snekkerfirma med kontor i København. Vi tegner og bygger lockers og låsbare skap i furukryssfiner, bjørkekryssfiner og kompaktlaminat, tilpasset lokalet og antall brukere. Skapene bygges i vår egen produksjon.',
+    'Til Mørkhøj Skole i Københavnsområdet leverer vi 342 lockers i kryssfiner med kodelås og skohyller, sammen med Ason A/S og Rønnow Arkitekter. Til garderobene i Sundby Idrætspark bygger vi lockers med 150 låsbare rom i lakkert kryssfiner, sammen med Ason A/S og WE Architecture.',
+  ]}
+  fakta={['Furukryssfiner eller bjørkekryssfiner', 'Kompaktlaminat nær dusjer', 'Hengelås, nøkkellås eller kodelås', '3D-tegning til godkjenning', 'IFC til Revit og ArchiCAD', 'Prototype ved serier']}
+  top={[
+    { foto: { src: morkhoj('26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg'), alt: 'Røde lockers i kryssfiner over en benk og åpne skohyller i en skolekorridor', cap: 'Lockers, benk og skohyller i ett møbel', pos: '50% 58%' } },
+    { foto: { src: '/billeder/sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg', alt: 'Skap i kryssfiner med mange små låsbare rom i en flislagt garderobe', cap: 'Låsbare rom i en garderobe', pos: '62% 55%' } },
+  ]}
+  afsnit={[
+    { h2: 'Rom som passer til innholdet', p: [
+      'Hver bruker får sitt eget rom med dør og lås, og størrelsen avhenger av hva som skal ligge der. Et rom på 30 cm i bredden og 40 cm i høyden har plass til en skolesekk og en matpakke. Til veske og PC på kontoret passer 35 × 45 cm. Skal jakken henge i skapet, passer et rom som er 40 cm bredt og 90 cm høyt.',
+      'Antall rom i bredden og høyden følger veggen. Skapene kan fylle en nisje eller bygges rundt en søyle, så dere slipper en glipe mellom skap og vegg som må holdes ren.',
+    ] },
+    { h2: 'Furukryssfiner, bjørkekryssfiner eller kompaktlaminat', p: [
+      'Vi tar som regel utgangspunkt i oljet furukryssfiner. Får en oljet dør en ripe, kan den slipes ned og oljes på nytt der skapet står, uten at døren må byttes. Bjørkekryssfiner er lysere og har en finere overflate. Dørene kan beises i en farge mens skroget bare får klar olje.',
+      'Nær dusjene og i svømmehaller bygger vi skapene i kompaktlaminat. Det er høytrykkslaminat (HPL) tvers igjennom, så det finnes ingen kjerne som kan trekke vann og svelle. Les mer om det under [omkledningsskap](/no/omkledningsskap/).',
+    ] },
+    { h2: 'Skap med lås til faste og skiftende brukere', p: [
+      'Bruker samme person skapet hver dag, passer kodelås eller nøkkellås. Med kodelås slipper dere å dele ut og samle inn nøkler, og døren kan være uten håndtak, fordi låsen også er håndtaket. I en idrettshall kommer og går brukerne hele dagen. Der holder det med et beslag for egen hengelås.',
+    ] },
+    { h2: 'Skap, benk og skohylle i ett møbel', p: [
+      'På skolen og i garderoben kommer gjerne alle samtidig. Åpne skohyller kan ligge under skapene med en benk foran, eller en benk med ryggstøtte og pute kan stå mellom skapene. Da kan brukerne sitte når de skifter sko, og skoene blir ikke stående på gulvet.',
+    ] },
+    { h2: 'Små låsbare rom til telefoner', p: [
+      'Et [mobilhotell](/no/mobilhotell/) er et skap med mange små rom, ett til hver telefon. Det festes til veggen og kan bygges i samme kryssfiner som de andre skapene i lokalet.',
+    ] },
+    { h2: 'Tre eller stål', p: [
+      'Skap i stål selges som regel som ferdige moduler i faste mål, ofte til en lavere pris per rom, og stål tåler støt godt. Kryssfiner er stillere når en dør smeller igjen. Skap etter mål kan fylle veggen, og dørene kan få skolens eller firmaets farger. På et kontor eller i et inngangsparti blir skapene en del av innredningen.',
+    ] },
+  ]}
+  pris={{
+    intro: 'Vi priser lockers per rom, det vil si én dør med én lås. Tabellen viser fra-priser for skap med standardhengsler og utfrest grep.',
+    raekker: [
+      { t: '12 rom i furukryssfiner med nøkkellås', maal: '30 × 50 cm', p: P.pine },
+      { t: 'Samme skap i bjørkekryssfiner', maal: '30 × 50 cm', p: P.birch },
+      { t: 'Samme skap i kompaktlaminat', maal: '30 × 50 cm', p: P.compact },
+      { t: 'Samme skap i furukryssfiner med kodelås', maal: '30 × 50 cm', p: P.code },
+      { t: '12 elevskap i furukryssfiner med nøkkellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: '8 høye rom i furukryssfiner med nøkkellås', maal: '40 × 90 cm', p: P.tall40 },
+      { t: '16 rom til kontor i bjørkekryssfiner med kodelås', maal: '35 × 45 cm', p: P.office },
+    ],
+    efter: 'I et byggeprosjekt regner vi ut prisen fra tegningene og beskrivelsen, post for post.',
+  }}
+  fotos={[
+    { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Røde lockers i kryssfiner med hull i dørene og kodelås over åpne skohyller', cap: 'Dører med hull og kodelås' },
+    { src: morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg'), alt: 'Røde lockers ved siden av døren til et klasserom', cap: 'Skap ved døren til klasserommet', pos: '40% 55%' },
+    { src: '/billeder/sundby/03_omklaedning-med-vaegbaenke-og-lockerskab.jpg', alt: 'Garderobe med veggbenker i tre og et skap med låsbare rom', cap: 'Veggbenker og skap i en garderobe' },
+    { src: '/billeder/mobil-lockers/mobil-lockers-krydsfiner-foto.jpg', alt: 'Skap i kryssfiner med 30 små rom og en dreielås med øye for hengelås på hver dør', cap: 'Skap med 30 små rom', pos: '50% 40%' },
+  ]}
+  fotoNote="Skapene og benkene er fra oss. Gulv, fliser og vegger er laget av andre."
+  vis={[
+    { id: 'elevskabe-baenke-groenne-laager', alt: 'Elevskap i furukryssfiner med grønne dører, og benker med ryggstøtte og pute mellom skapene', cap: 'Elevskap med benker' },
+    { id: 'fyr-omklaedning-baenk', alt: 'Skap i furukryssfiner med fire rader låsbare rom og en benk foran, i en garderobe', cap: '40 rom med benk' },
+    { id: 'lockers-kompakt', alt: 'Skap i lysegrått kompaktlaminat med 15 rom i en garderobe ved dusjene', cap: 'Kompaktlaminat til garderober' },
+    { id: 'lockers-kontor', alt: 'Åtte høye kontorskap i bjørkekryssfiner med mørkegrå dører og kodelås', cap: 'Kontorskap med kodelås' },
+    { id: 'personaleskabe', alt: 'Åtte personalskap i bjørkekryssfiner med kodelås og rustfrie håndtak', cap: 'Personalskap i bjørkekryssfiner' },
+    { id: 'moerkegroenne-laager-skohylde', alt: 'Skap med mørkegrønne dører og kodelås over en åpen skohylle', cap: 'Grønne dører over en skohylle' },
+  ]}
+  faq={[
+    { q: 'Hvem lager lockers i tre etter mål?', a: 'Nem Inventar ApS, et dansk snekkerfirma, tegner og bygger lockers etter mål i furukryssfiner, bjørkekryssfiner og kompaktlaminat til skoler, idrettshaller og kontorer, i egen produksjon. Dere kan bygge skapene i [3D-verktøyet](https://designer.neminventar.dk/designer?p=locker&lang=en) vårt og se prisen, eller sende tegninger til tilbud@neminventar.dk.' },
+    { q: 'Hva koster et låsbart skap i tre?', a: `Et skap med 12 rom i furukryssfiner med nøkkellås, der hvert rom er 30 cm bredt og 50 cm høyt, koster fra ${perRom(P.pine)}. Prisen er uten mva., frakt, toll og montering. Tabellen på siden viser hva skapet koster i bjørkekryssfiner og kompaktlaminat, og med kodelås.` },
+    { q: 'Hvilke låser kan skapene få?', a: 'Kodelås, nøkkellås eller et beslag for brukerens egen hengelås. Kodelås og nøkkellås passer når samme person har skapet hver dag. Hengelås passer der brukerne kommer og går i løpet av dagen.' },
+    { q: 'Kan arkitekten få en IFC-modell av skapene?', a: 'Ja. Bygg skapene i 3D-verktøyet vårt og last ned modellen som IFC til Revit eller ArchiCAD. Verktøyet er på engelsk.' },
+  ]}
+  alternates={[{ hreflang: 'da', sti: 'lockers/' }, { hreflang: 'en', sti: 'en/lockers/' }]}
+/>

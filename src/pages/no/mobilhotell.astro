@@ -1,0 +1,71 @@
+---
+// Mobilhotell (720 søgninger/md. i Norge) og mobilskap, til skoler og arbejdspladser. Modstykke til /mobilskab/.
+// Siden påstår intet om regler for mobil i skolen. Øverst: fotoet af skabet med 30 små rum og en visualisering med mærke.
+// Skabelon og regler: components/sider/Lockerside.astro.
+import Lockerside from '../../components/sider/Lockerside.astro';
+import { landingEnSti } from '../../lib/engelsk';
+import { LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+const en = landingEnSti('mobilskab');
+const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom](${p.link})`;
+---
+<Lockerside
+  lang="nb"
+  sti="no/mobilhotell/"
+  brod="Mobilhotell"
+  title="Mobilhotell og mobilskap i tre med lås | Nem Inventar"
+  description="Mobilhotell i kryssfiner med et låsbart rom til hver telefon. Til klasserom og arbeidsplasser, med hengelås, nøkkellås eller kodelås. Pris per rom."
+  serviceType="Mobilhotell etter mål"
+  label="Mobilhotell"
+  h1={['Mobilhotell i tre med et låsbart rom til hver', 'telefon.']}
+  intro={[
+    'Et mobilhotell er et skap med mange små rom, ett til hver telefon. Vi bygger mobilhoteller og mobilskap i kryssfiner til skoler og arbeidsplasser, etter hvor mange telefoner som skal låses inn. Skapet festes til veggen, for eksempel ved døren til klasserommet.',
+    'Standardutgaven har 30 rom, tre i bredden og ti i høyden. Hvert rom er 26 cm bredt, 16 cm høyt og 28 cm dypt, så det er plass til en telefon og en lader.',
+  ]}
+  fakta={['30 rom i standardutgaven', 'Furukryssfiner eller bjørkekryssfiner', 'Hengelås, nøkkellås eller kodelås', 'Dører i egen farge', 'Festes til veggen', '3D-tegning til godkjenning']}
+  top={[
+    { foto: { src: '/billeder/mobil-lockers/mobil-lockers-krydsfiner-foto.jpg', alt: 'Smalt skap i kryssfiner med 30 små rom, tre i bredden og ti i høyden, og en dreielås med øye for hengelås på hver dør', cap: 'Skap med 30 små rom', pos: '50% 40%' } },
+    { vis: { id: 'mobilskab-fern-32', alt: 'Mobilhotell i grønnbeiset furukryssfiner med 32 rom og hengelåser i en skolekorridor', cap: '32 rom med hengelås' } },
+  ]}
+  afsnit={[
+    { h2: 'Hver telefon har sin egen plass', p: [
+      'I et mobilhotell ligger ikke telefonene sammen i en kasse. Hver telefon har sitt eget rom, og ingen er i tvil om hvem den tilhører. Rommene kan gjøres større hvis det også skal være plass til lommebok og nøkler.',
+      'Antall rom bestemmer dere selv. Et skap med 20 rom kan passe på et personalrom, mens 40 rom kan holde til et helt trinn på en mindre skole. I 3D-verktøyet vårt kan dere prøve dere frem og se prisen.',
+    ] },
+    { h2: 'Mobilhotell i klasserommet', p: [
+      'Elevene legger fra seg telefonen på vei inn og låser døren til sitt eget rom. Når skoledagen er slutt, låser de opp selv og tar telefonen med seg. Har elevene egen hengelås eller kode, trenger læreren verken å passe på nøkler eller dele ut telefoner.',
+      'Skal flere klasser ha mobilhotell, tegner vi et skap til hver klasse etter antall elever.',
+    ] },
+    { h2: 'Mobilskap på arbeidsplassen', p: [
+      'På en arbeidsplass kan mobilskapet henge på personalrommet, med et eget rom med lås til hver ansatt. Skal PC-en og vesken også låses inn, trengs det større rom. Da passer [lockers](/no/), der et rom på 35 × 45 cm har plass til begge deler. Til arbeidsklær bygger vi [personalskap](/no/omkledningsskap/).',
+    ] },
+    { h2: 'Hengelås, nøkkellås eller kodelås', p: [
+      'Standardutgaven har en dreielås med øye for hengelås, så døren åpnes og låses på samme sted. Hver bruker tar med sin egen hengelås. Dørene kan også få nøkkellås eller kodelås. Med kodelås er det ingen nøkler å holde styr på.',
+    ] },
+    { h2: 'I samme kryssfiner som elevskapene', p: [
+      'Mobilhotellet bygges i oljet furukryssfiner eller bjørkekryssfiner, og dørene kan beises i en egen farge. Slik kan det passe sammen med elevskapene og resten av innredningen i lokalet.',
+      'Til Mørkhøj Skole i Københavnsområdet leverer vi 342 lockers i kryssfiner med kodelås og skohyller, sammen med Ason A/S og Rønnow Arkitekter.',
+    ] },
+  ]}
+  pris={{
+    intro: 'Mobilhoteller prises per rom, det vil si én dør med én lås. Tabellen viser fra-priser for skap med standardhengsler. De to siste radene er skap med større rom, hvis mer enn telefonen skal låses inn.',
+    raekker: [
+      { t: 'Mobilhotell med 30 rom i furukryssfiner, beslag for hengelås', maal: '26 × 16 cm', p: P.phone },
+      { t: '12 elevskap i furukryssfiner med nøkkellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: '16 rom til kontor i bjørkekryssfiner med kodelås', maal: '35 × 45 cm', p: P.office },
+    ],
+    efter: 'Vil dere ha nøkkellås eller kodelås på mobilhotellet, bytter dere lås i 3D-verktøyet og ser den nye prisen der.',
+  }}
+  vis={[
+    { id: 'mobil-lockers', alt: 'Mobilhotell i lys furukryssfiner med 30 små rom ved døren til et klasserom', cap: '30 rom ved klasserommet' },
+    { id: 'mobilskab-hvid-laererrum', alt: 'Lyst mobilskap i furukryssfiner med 20 rom og nøkkellås på et personalrom', cap: '20 rom med nøkkellås' },
+    { id: 'mobilskab-charcoal-40', alt: 'Mobilhotell med 40 rom og mørkegrå dører i en skolekorridor', cap: '40 rom med mørkegrå dører' },
+  ]}
+  faq={[
+    { q: 'Hvem lager mobilhoteller og mobilskap i tre?', a: 'Nem Inventar ApS, et dansk snekkerfirma, bygger mobilhoteller i furukryssfiner og bjørkekryssfiner i egen produksjon, med et låsbart rom til hver telefon. Dere kan endre antall rom, farge og lås i [3D-verktøyet](https://designer.neminventar.dk/designer?p=locker&lang=en) vårt, eller skrive til tilbud@neminventar.dk med antall telefoner.' },
+    { q: 'Hva koster et mobilhotell med 30 rom?', a: `Et mobilhotell med 30 rom i furukryssfiner og beslag for hengelås koster fra ${perRom(P.phone)}. Prisen er uten mva., frakt, toll og montering. Trenger dere enklere skap i standardmål, er stål ofte billigere.` },
+    { q: 'Hvor stort må et rom til en mobiltelefon være?', a: 'Rommene i standardutgaven er 26 cm brede, 16 cm høye og 28 cm dype, så det er plass til en telefon og en lader. Skal det også være plass til lommebok og nøkler, kan dere gjøre rommene større i 3D-verktøyet.' },
+    { q: 'Kan mobilhotellet få kodelås?', a: 'Ja. Dørene kan få kodelås eller nøkkellås i stedet for beslaget til hengelås. Med kodelås låser brukeren med en kode, og det er ingen nøkler å dele ut eller miste.' },
+    { q: 'Hvor bør mobilhotellet henge?', a: 'På en skole passer det ved døren til klasserommet, så elevene legger fra seg telefonen når de kommer inn. Skapet har ingen sokkel og festes til veggen.' },
+  ]}
+  alternates={[{ hreflang: 'da', sti: 'mobilskab/' }, ...(en ? [{ hreflang: 'en', sti: en }] : [])]}
+/>

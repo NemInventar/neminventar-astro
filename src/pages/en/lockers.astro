@@ -21,7 +21,7 @@ import { getWebLandingPages } from '../../lib/supabase';
 import { guidesFor, guidePath } from '../../lib/guides-i18n';
 import EKS from '../../data/designer-eksempler.json';
 import { LOCKERPRIS, EUR_KURS } from '../../lib/lockerpriser';
-import { SV_AF_DA } from '../../lib/svensk';
+import { nordiskeAf } from '../../lib/lockersider';
 import { landingEnSti, LANDING_EN, GUIDE_NAVN } from '../../lib/engelsk';
 
 const base = import.meta.env.BASE_URL;
@@ -182,7 +182,7 @@ const jsonLd = [
   alternates={[
     { hreflang: 'da', href: abs('lockers/') },
     { hreflang: 'en', href: url },
-    { hreflang: 'sv', href: abs(SV_AF_DA.lockers) },
+    ...nordiskeAf('lockers').map((n) => ({ hreflang: n.lang, href: abs(n.path) })),
   ]}>
   <header class="hero2"><div class="wrap hero2-grid">
     <div class="hero2-head">
