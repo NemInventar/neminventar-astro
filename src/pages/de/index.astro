@@ -21,12 +21,24 @@ const billeder = [
   { src: '/billeder/designer-eksempler/moerkegroenne-laager-skohylde.jpg', alt: 'Schließfächer mit dunkelgrünen Türen über einem offenen Schuhregal in einem Schulflur', cap: 'Offenes Schuhregal darunter' },
   { src: '/billeder/designer-eksempler/elevskabe-paa-baenk-blaa.jpg', alt: 'Schließfächer mit blauen Türen auf einer Sitzbank mit offenen Schuhfächern', cap: 'Blaue Türen auf einer Sitzbank' },
 ];
+// Samme svar vises på siden og går ud som FAQPage.
+type Led = { t: string; href?: string };
+const FAQ: { q: string; a: Led[] }[] = [
+  { q: 'Wer baut Spinde aus Holz mit Sitzbank für Schulen?', a: [{ t: 'Das machen wir bei Nem Inventar, einem dänischen Hersteller mit eigener Fertigung. Wir bauen Schließfächer, Sitzbank und Schuhfächer als ein Möbel nach Maß, aus geöltem Kiefern- oder Birkensperrholz. In der Nähe der Duschen bauen wir aus Kompaktlaminat. Schicken Sie uns die Zeichnungen, dann sagen wir Ihnen, was wir liefern können.' }] },
+  { q: 'Holzspinde oder Stahlspinde für eine Schule, was ist besser?', a: [{ t: 'Stahlspinde passen, wenn die Schule fertige Module in festen Maßen zu einem niedrigen Preis pro Fach möchte, und Stahl hält Stöße gut aus. Holzspinde passen, wenn die Schließfächer die Wand ausfüllen, mit Sitzbank und Schuhregal ein Möbel bilden oder in einem Flur stehen sollen, in dem der Lärm stört. Ein Kratzer in geöltem Sperrholz lässt sich vor Ort schleifen und nachölen.' }] },
+  { q: 'Kann eine Schule oder ein Verein auf Rechnung bestellen?', a: [{ t: 'Ja. Wir verkaufen an Schulen, Kommunen, Vereine und Unternehmen. Sie erhalten ein Angebot, geben die Zeichnung frei und bezahlen per Rechnung. Zahlungsplan und Zahlungsfrist stehen im Angebot, auch wenn ein Teil bei der Bestellung fällig ist.' }] },
+];
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'de',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.map((l) => l.t).join('') } })),
+}];
 ---
 <Base
   lang="de"
   title="Spind mit Sitzbank für Schulen und Sporthallen | Nem Inventar"
   description="Spinde mit Sitzbank und Schuhregal aus Sperrholz, nach Maß gebaut als Schulgarderobe oder Umkleideschrank für Schulen, Sporthallen und Schwimmbäder. Von wenigen Spinden bis zu mehreren hundert."
   image={new URL(cdn(billeder[0].src), site).href}
+  jsonLd={jsonLd}
   alternates={[
     { hreflang: 'de', href: new URL(base + 'de/', site).href },
     { hreflang: 'en', href: new URL(base + 'en/lockers-with-bench/', site).href },
@@ -96,6 +108,14 @@ const billeder = [
         <p class="lede">Montage in Deutschland können wir derzeit nicht anbieten. Wir liefern die Möbel, und für die Montage holen Sie bitte ein Angebot bei einem Betrieb vor Ort ein. Schicken Sie uns die Zeichnungen, dann sagen wir Ihnen, was wir liefern können.</p>
         <p class="lede">Mehr zu Materialien, Akustik und Preisen in unseren <a href={`${base}de/ratgeber/`} style="color:var(--ink);text-decoration:underline">Ratgebern</a>.</p>
       </div>
+    </div>
+  </div></section>
+
+  <section class="sec lp-faq" style="padding-top:0"><div class="wrap">
+    <span class="label">Fragen und Antworten</span>
+    <h2>Was Schulen <em>uns fragen.</em></h2>
+    <div class="faq-list rv">
+      {FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a.map((l) => (l.href ? <a href={l.href}>{l.t}</a> : l.t))}</p></details>)}
     </div>
   </div></section>
 
