@@ -27,9 +27,10 @@ test('samme tekst på alle visualiseringer, på fire sprog, og aldrig "AI-illust
     en: 'Visualisation · may differ from what is delivered',
     de: 'Visualisierung · kann vom Gelieferten abweichen',
     sv: 'Visualisering · kan avvika från det levererade',
+    nb: 'Visualisering · kan avvike fra det leverte',
   });
-  assert.deepEqual(AI_KORT, { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung', sv: 'Visualisering' });
-  for (const s of ['da', 'en', 'de', 'sv']) assert.ok(AI_MAERKE[s].startsWith(AI_KORT[s] + ' · '), s);
+  assert.deepEqual(AI_KORT, { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung', sv: 'Visualisering', nb: 'Visualisering' });
+  for (const s of ['da', 'en', 'de', 'sv', 'nb']) assert.ok(AI_MAERKE[s].startsWith(AI_KORT[s] + ' · '), s);
   // tilgængeligt navn og lysboksens tekst = den samme tekst
   assert.match(cat, /export const AI_TITEL = AI_MAERKE;/);
   assert.match(cat, /AI_TITEL\.en\s*\n?\s*:\s*kind === 'foto' \? 'Foto fra leverancen'/);

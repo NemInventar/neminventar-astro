@@ -6,11 +6,11 @@ import { funktionFetch } from '../lib/api';
 // et lead; edge-funktionen moede-booking finder de ledige tider (Joachim og Milot, kl. 9-21 alle dage, 7 datoer frem,
 // tidligst 3 timer frem) og lægger mødet i kalenderen hos den ledige. Kan tiderne ikke hentes, vises boksen slet ikke:
 // takketeksten over den står alene, som før.
-type Lang = 'da' | 'en' | 'de' | 'sv';
+type Lang = 'da' | 'en' | 'de' | 'sv' | 'nb';
 type Dag = { dato: string; tider: { start: string; tid: string }[] };
 type Fase = 'henter' | 'vaelg' | 'booker' | 'booket' | 'skjult';
 
-const LOCALE: Record<Lang, string> = { da: 'da-DK', en: 'en-GB', de: 'de-DE', sv: 'sv-SE' };
+const LOCALE: Record<Lang, string> = { da: 'da-DK', en: 'en-GB', de: 'de-DE', sv: 'sv-SE', nb: 'nb-NO' };
 const TXT = {
   da: {
     h: 'Book 15 minutter på Teams', p: 'Så gennemgår vi projektet sammen og aftaler, hvad der skal ske. Vælg et tidspunkt.', tz: '',
@@ -48,6 +48,15 @@ const TXT = {
     fejl: 'Mötet kunde inte bokas. Ring +45 42 42 26 84.', optaget: 'Tiden har precis blivit bokad. Välj en annan.',
     dageAria: 'Välj dag', tiderAria: 'Välj tid',
   },
+  nb: {
+    h: 'Book 15 minutter på Teams', p: 'Da går vi gjennom prosjektet sammen og blir enige om neste steg. Møtet holdes på dansk eller engelsk. Velg et tidspunkt.', tz: '',
+    henter: 'Henter ledige tider…', idag: 'I dag', imorgen: 'I morgen', idagL: 'i dag', imorgenL: 'i morgen', booker: 'Booker…',
+    book: (dag: string, tid: string) => `Book ${dag} kl. ${tid}`,
+    booket: (dag: string, tid: string, hos: string) => `Møtet er booket ${dag} kl. ${tid} med ${hos}.`,
+    invitation: (email: string) => `Invitasjonen med lenken til Teams er sendt til ${email}.`,
+    fejl: 'Møtet kunne ikke bookes. Ring +45 42 42 26 84.', optaget: 'Tidspunktet ble nettopp opptatt. Velg et annet.',
+    dageAria: 'Velg dag', tiderAria: 'Velg tidspunkt',
+  },
 };
 
 // Datoen i dansk tid (funktionen regner i Europe/Copenhagen), uanset hvor besøgeren sidder.
@@ -58,7 +67,7 @@ const kortDag = (dato: string, lang: Lang) =>
 const langDag = (dato: string, lang: Lang) =>
   new Intl.DateTimeFormat(LOCALE[lang], { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(somDato(dato));
 // Dansk skriver klokkeslæt med punktum (14.00)
-const visTid = (tid: string, lang: Lang) => (lang === 'da' || lang === 'sv' ? tid.replace(':', '.') : tid);
+const visTid = (tid: string, lang: Lang) => (lang === 'da' || lang === 'sv' || lang === 'nb' ? tid.replace(':', '.') : tid);
 
 async function kald(body: Record<string, unknown>): Promise<{ status: number; data: any }> {
   const { res } = await funktionFetch('moede-booking', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

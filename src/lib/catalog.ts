@@ -106,9 +106,10 @@ export const AI_MAERKE = {
   en: 'Visualisation · may differ from what is delivered',
   de: 'Visualisierung · kann vom Gelieferten abweichen',
   sv: 'Visualisering · kan avvika från det levererade',
+  nb: 'Visualisering · kan avvike fra det leverte',
 } as const;
 export const AI_TITEL = AI_MAERKE;
-export const AI_KORT = { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung', sv: 'Visualisering' } as const;
+export const AI_KORT = { da: 'Visualisering', en: 'Visualisation', de: 'Visualisierung', sv: 'Visualisering', nb: 'Visualisering' } as const;
 export const erAi = (kind: string | null | undefined) => !['foto', 'eksempelfoto', 'tegning', 'video'].includes(kind ?? '');
 // Et billede med tekst brændt ind (designerens -maerket-filer) vises som sin rene kopi (src/data/rene-billeder.json), så der kun
 // står ét mærke på billedet, og det er sitets eget med den fælles tekst.

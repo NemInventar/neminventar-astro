@@ -15,6 +15,7 @@ test('sproget findes på siden: samme side på det andet sprog', () => {
 test('siden findes ikke på sproget: sprogets forside', () => {
   assert.equal(sprogLink('/', 'de', par), '/de/');
   assert.equal(sprogLink('/', 'sv', par), '/sv/');
+  assert.equal(sprogLink('/', 'nb', par), '/no/');
   assert.equal(sprogLink('/', 'en', []), '/en/');
   assert.equal(sprogLink('/', 'da'), '/');
 });

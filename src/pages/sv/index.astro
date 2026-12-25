@@ -1,10 +1,11 @@
 ---
-// Svensk forside = lockers. Modstykke til /lockers/ og /en/lockers/. Skabelon og regler: components/sider/SvenskSida.astro.
-import SvenskSida from '../../components/sider/SvenskSida.astro';
+// Svensk forside = lockers. Modstykke til /lockers/ og /en/lockers/. Skabelon og regler: components/sider/Lockerside.astro.
+import Lockerside from '../../components/sider/Lockerside.astro';
 import { morkhoj } from '../../lib/catalog';
 import { LOCKERPRIS as P } from '../../lib/lockerpriser';
 ---
-<SvenskSida
+<Lockerside
+  lang="sv"
   sti="sv/"
   brod="Lockers"
   title="Lockers och skåp i trä efter mått | Nem Inventar"
@@ -57,7 +58,7 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
     { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Röda lockers i plywood med perforerade dörrar och kodlås över öppna skohyllor', cap: 'Perforerade dörrar med kodlås' },
     { src: morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg'), alt: 'Röda lockers bredvid dörren till ett klassrum', cap: 'Skåp vid klassrumsdörren', pos: '40% 55%' },
     { src: '/billeder/sundby/03_omklaedning-med-vaegbaenke-og-lockerskab.jpg', alt: 'Omklädningsrum med väggbänkar i trä och ett skåp med låsbara fack', cap: 'Väggbänkar och skåp i ett omklädningsrum' },
-    { src: '/billeder/mobil-lockers/mobil-lockers-krydsfiner-foto.jpg', alt: 'Skåp i plywood med 30 små fack, varje dörr med vridlås och ögla för hänglås', cap: '30 små fack till telefoner', pos: '50% 40%' },
+    { src: '/billeder/mobil-lockers/mobil-lockers-krydsfiner-foto.jpg', alt: 'Skåp i plywood med 30 små fack, varje dörr med vridlås och ögla för hänglås', cap: 'Skåp med 30 små fack', pos: '50% 40%' },
   ]}
   fotoNote="Skåp och bänkar är från oss. Golv, kakel och väggar är gjorda av andra."
   vis={[

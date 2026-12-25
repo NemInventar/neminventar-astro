@@ -81,10 +81,14 @@ const KILDE_SV: Record<string, string> = {
   'Google': 'Google', 'ChatGPT eller anden AI': 'ChatGPT eller annan AI', 'Anbefaling': 'Rekommendation',
   'LinkedIn': 'LinkedIn', 'Vi har arbejdet sammen før': 'Vi har arbetat ihop tidigare', 'Andet': 'Annat',
 };
+const KILDE_NB: Record<string, string> = {
+  'Google': 'Google', 'ChatGPT eller anden AI': 'ChatGPT eller annen KI', 'Anbefaling': 'Anbefaling',
+  'LinkedIn': 'LinkedIn', 'Vi har arbejdet sammen før': 'Vi har jobbet sammen før', 'Andet': 'Annet',
+};
 // Sporet fra adressen (?spor=skitse|udbud, fra "Send mål" og "Send udbud" i ContactCta, 04-12-2026): en kort overskrift og
 // én hjælpelinje over felterne. Vises kun, når sporet kommer fra adressen — forsidens SendPanel har sine egne faner.
 type UrlSpor = 'skitse' | 'udbud';
-const SPORTXT: Record<'da' | 'en' | 'de' | 'sv', Record<UrlSpor, { h: string; p: string }>> = {
+const SPORTXT: Record<'da' | 'en' | 'de' | 'sv' | 'nb', Record<UrlSpor, { h: string; p: string }>> = {
   da: {
     skitse: { h: 'Send mål eller en skitse', p: 'Skriv mål, antal og materiale. Et foto af rummet eller en skitse kan vedhæftes herunder.' },
     udbud: { h: 'Send tegninger eller udbud', p: 'Vedhæft tegninger, beskrivelse og tilbudsliste herunder. Ligger udbuddet i Dalux eller iBinder, så skriv linket i beskeden, eller inviter tilbud@neminventar.dk.' },
@@ -100,6 +104,10 @@ const SPORTXT: Record<'da' | 'en' | 'de' | 'sv', Record<UrlSpor, { h: string; p:
   sv: {
     skitse: { h: 'Skicka mått eller en skiss', p: 'Skriv mått, antal och material. Du kan bifoga ett foto av lokalen eller en skiss nedan.' },
     udbud: { h: 'Skicka ritningar eller förfrågningsunderlag', p: 'Bifoga ritningar, beskrivning och mängdförteckning nedan, eller klistra in länken till projektplattformen i meddelandet.' },
+  },
+  nb: {
+    skitse: { h: 'Send mål eller en skisse', p: 'Skriv mål, antall og materiale. Du kan legge ved et bilde av lokalet eller en skisse nedenfor.' },
+    udbud: { h: 'Send tegninger eller anbudsgrunnlag', p: 'Legg ved tegninger, beskrivelse og mengdeoversikt nedenfor, eller lim inn lenken til prosjektplattformen i meldingen.' },
   },
 };
 const TXT = {
@@ -118,7 +126,7 @@ const TXT = {
     phBiz: 'Beskriv kort jeres projekt og behov. Tegninger, beskrivelse eller tilbudsliste kan vedhæftes herunder.',
     filesPriv: 'Fotos, skitser eller tegninger (valgfrit)', filesBiz: 'Tegninger, beskrivelse eller tilbudsliste (valgfrit)',
     dzAria: 'Vælg filer, eller træk dem hertil', dz1: 'Træk filer hertil', dz2: 'eller klik for at vælge',
-    dzSmall: `PDF, DWG, DXF, IFC, billeder, Excel, Word, ZIP · højst ${MAX_FILES} filer à ${MAX_MB} MB`,
+    dzSmall: `PDF, DWG, DXF, IFC, billeder, Excel, Word, ZIP · højst ${MAX_FILES} filer på ${MAX_MB} MB hver`,
     filesAria: 'Valgte filer', remove: 'Fjern', kilde: 'Hvor fandt I os?', optional: '(valgfrit)', choose: 'Vælg',
     fileFail: (n: string) => `${n} kunne ikke sendes. Prøv igen — eller send filerne i en mail til tilbud@neminventar.dk.`,
     sidste: 'Sidste trin', tilbage: 'Tilbage', videre: 'Videre', needSvar: 'Vælg et svar for at gå videre.',
@@ -251,6 +259,43 @@ const TXT = {
     levetider: { under_5: 'Under 5 år', '5_10': '5–10 år', '10_20': '10–20 år', over_20: 'Över 20 år' },
     qKontakt: 'Vem ska vi svara?', needMsg: 'Beskriv kort vad ni behöver.',
   },
+  nb: {
+    badEmail: 'Skriv inn en gyldig e-postadresse.', needPriv: 'Fyll inn navn og en melding.', needBiz: 'Fyll inn navn, virksomhet og en melding.',
+    fail: 'Noe gikk galt da meldingen skulle sendes. Prøv igjen, eller send en e-post til tilbud@neminventar.dk.',
+    thanks: (n: number) => `Takk, meldingen${n ? ` og ${n} ${n === 1 ? 'fil' : 'filer'}` : ''} er sendt.`,
+    thanksP: 'Vi svarer så snart vi kan, på dansk eller engelsk. Haster det, ring +45 42 42 26 84.',
+    sendingFile: (i: number, n: number, pct: number) => `Sender fil ${i} av ${n} · ${pct} %`, sending: 'Sender…',
+    send: (n: number) => (n ? `Send melding og ${n} ${n === 1 ? 'fil' : 'filer'}` : 'Send melding'),
+    typeAria: 'Virksomhet eller privatperson?', biz: 'Virksomhet', priv: 'Privat',
+    privNej: 'Vi bygger innredning til bedrifter, offentlige virksomheter og boligprosjekter og tar ikke oppdrag for privatpersoner.',
+    name: 'Navn *', phone: 'Telefon', company: 'Virksomhet / skole *', email: 'E-post *',
+    msgPriv: 'Hva vil du ha bygget?', msgBiz: 'Hva skal bygges?',
+    phPriv: 'For eksempel et skap til gangen, med målene på veggen. Du kan legge ved et bilde av rommet nedenfor.',
+    phBiz: 'Beskriv prosjektet kort: type bygg, antall skap, sted og tidsplan. Du kan legge ved tegninger, beskrivelse eller mengdeoversikt nedenfor.',
+    filesPriv: 'Bilder, skisser eller tegninger (valgfritt)', filesBiz: 'Tegninger, beskrivelse eller mengdeoversikt (valgfritt)',
+    dzAria: 'Velg filer, eller dra dem hit', dz1: 'Dra filer hit', dz2: 'eller klikk for å velge',
+    dzSmall: `PDF, DWG, DXF, IFC, bilder, Excel, Word, ZIP · høyst ${MAX_FILES} filer à ${MAX_MB} MB`,
+    filesAria: 'Valgte filer', remove: 'Fjern', kilde: 'Hvordan fant dere oss?', optional: '(valgfritt)', choose: 'Velg',
+    fileFail: (n: string) => `${n} kunne ikke sendes. Prøv igjen, eller send filene på e-post til tilbud@neminventar.dk.`,
+    sidste: 'Siste steg', tilbage: 'Tilbake', videre: 'Neste', needSvar: 'Velg et svar for å gå videre.',
+    filSenere: 'Har du dem ikke for hånden? Send dem etterpå til tilbud@neminventar.dk.',
+    qRolle: 'Hvilken rolle har du i prosjektet?',
+    roller: { entreprenoer: 'Entreprenør', bygherre: 'Byggherre', arkitekt: 'Arkitekt / rådgiver', andet: 'Annet' },
+    qFase: 'Hva gjelder det?',
+    faser: {
+      projektering: ['Prosjektering', 'Det trengs en budsjettpris'], udbud: ['Anbud', 'Det skal leveres et tilbud'],
+      udfoerelse: ['Pågående byggeprosjekt', 'Kontrakten er på plass, og innredningen skal bestilles'], drift: ['Eksisterende bygg', 'Ny innredning til et bygg i drift'],
+    },
+    qVindueBiz: 'Når skal innredningen være på plass?', hVindueBiz: 'Kvartalet innredningen skal monteres i. Et anslag er nok.',
+    qVinduePriv: 'Når skal det være ferdig?', hVinduePriv: 'Et anslag er nok.',
+    mdr: ['jan.–mars', 'april–juni', 'juli–sep.', 'okt.–des.'], senere: 'Senere', efter: 'Etter', vedIkke: 'Vet ikke ennå',
+    qBudgetBiz: 'Hva er budsjettet for innredningen?', qBudgetPriv: 'Hva er budsjettet ditt?',
+    budgetter: { under_100: 'Under 100 000 DKK', '100_500': '100 000–500 000 DKK', '500_1000': '500 000–1 million DKK', over_1000: 'Over 1 million DKK' },
+    qLevetidBiz: 'Hvor lenge skal innredningen vare?', qLevetidPriv: 'Hvor lenge skal det vare?',
+    hLevetid: 'Svaret avgjør hvilket materiale vi foreslår. Et anslag er nok.',
+    levetider: { under_5: 'Under 5 år', '5_10': '5–10 år', '10_20': '10–20 år', over_20: 'Over 20 år' },
+    qKontakt: 'Hvem skal vi svare?', needMsg: 'Beskriv kort hva dere trenger.',
+  },
 };
 
 // Formularen i sider (v14 08-12-2026, v15 09-12-2026). Joachim 08-12: "det skal laves sådan at man svarer på lidt af gangen".
@@ -304,9 +349,9 @@ function Valg({ q, hint, valg, valgt, tre, onPick, disabled }: { q: string; hint
   );
 }
 
-export default function ContactForm({ spor, besked = '', konfiguration, lang = 'da' }: { spor?: Spor; besked?: string; konfiguration?: Record<string, string>; lang?: 'da' | 'en' | 'de' | 'sv' }) {
+export default function ContactForm({ spor, besked = '', konfiguration, lang = 'da' }: { spor?: Spor; besked?: string; konfiguration?: Record<string, string>; lang?: 'da' | 'en' | 'de' | 'sv' | 'nb' }) {
   const T = TXT[lang];
-  const en = lang !== 'da';   // engelsk, tysk og svensk deler de faste valg (ingen danske pladsholdere, fast fejltekst)
+  const en = lang !== 'da';   // engelsk, tysk, svensk og norsk deler de faste valg (ingen danske pladsholdere, fast fejltekst)
   const [form, setForm] = useState({ name: '', company: '', phone: '', email: '', message: '', hp: '' });
   const [urlVariant, setUrlVariant] = useState<Record<string, string> | null>(null);
   const konf = konfiguration ?? urlVariant;
@@ -355,7 +400,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     const us = spor ? null : q.get('spor');
     if (us === 'skitse' || us === 'udbud') setUrlSpor(us);
     if (besked) setForm((f) => ({ ...f, message: `${besked}\n\n` }));
-    else if (emne) setForm((f) => (f.message ? f : { ...f, message: `${lang === 'sv' ? 'Ang.' : lang === 'de' ? 'Betreff:' : en ? 'Re:' : 'Vedr.'} ${emne}\n\n` }));
+    else if (emne) setForm((f) => (f.message ? f : { ...f, message: `${lang === 'sv' ? 'Ang.' : lang === 'nb' ? 'Ang.' : lang === 'de' ? 'Betreff:' : en ? 'Re:' : 'Vedr.'} ${emne}\n\n` }));
     setUrlVariant(variantFraUrl(location.search));
     // Erhverv er altid forvalgt (11-12-2026, Joachim: "Bare luk for private. Det er aftalen") — også fra en side med et privat emne
   }, [besked, en, spor]);
@@ -428,10 +473,10 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     const errs: string[] = [];
     for (const f of Array.from(list)) {
       if (next.some((x) => x.name === f.name && x.size === f.size)) continue;
-      if (!EXT.includes(extOf(f.name))) { errs.push(lang === 'sv' ? `${f.name}: filtypen kan inte skickas här` : lang === 'de' ? `${f.name}: dieser Dateityp kann hier nicht gesendet werden` : en ? `${f.name}: this file type cannot be sent here` : `${f.name}: den filtype kan ikke sendes her`); continue; }
-      if (f.size > MAX_MB * 1024 * 1024) { errs.push(lang === 'sv' ? `${f.name}: större än ${MAX_MB} MB` : `${f.name}: over ${MAX_MB} MB`); continue; }
-      if (f.size === 0) { errs.push(lang === 'sv' ? `${f.name}: filen är tom` : lang === 'de' ? `${f.name}: die Datei ist leer` : en ? `${f.name}: the file is empty` : `${f.name}: filen er tom`); continue; }
-      if (next.length >= MAX_FILES) { errs.push(lang === 'sv' ? `Högst ${MAX_FILES} filer åt gången` : lang === 'de' ? `Höchstens ${MAX_FILES} Dateien auf einmal` : en ? `Up to ${MAX_FILES} files at a time` : `Højst ${MAX_FILES} filer ad gangen`); break; }
+      if (!EXT.includes(extOf(f.name))) { errs.push(lang === 'sv' ? `${f.name}: filtypen kan inte skickas här` : lang === 'nb' ? `${f.name}: filtypen kan ikke sendes her` : lang === 'de' ? `${f.name}: dieser Dateityp kann hier nicht gesendet werden` : en ? `${f.name}: this file type cannot be sent here` : `${f.name}: den filtype kan ikke sendes her`); continue; }
+      if (f.size > MAX_MB * 1024 * 1024) { errs.push(lang === 'sv' ? `${f.name}: större än ${MAX_MB} MB` : lang === 'nb' ? `${f.name}: større enn ${MAX_MB} MB` : `${f.name}: over ${MAX_MB} MB`); continue; }
+      if (f.size === 0) { errs.push(lang === 'sv' ? `${f.name}: filen är tom` : lang === 'nb' ? `${f.name}: filen er tom` : lang === 'de' ? `${f.name}: die Datei ist leer` : en ? `${f.name}: the file is empty` : `${f.name}: filen er tom`); continue; }
+      if (next.length >= MAX_FILES) { errs.push(lang === 'sv' ? `Högst ${MAX_FILES} filer åt gången` : lang === 'nb' ? `Høyst ${MAX_FILES} filer om gangen` : lang === 'de' ? `Höchstens ${MAX_FILES} Dateien auf einmal` : en ? `Up to ${MAX_FILES} files at a time` : `Højst ${MAX_FILES} filer ad gangen`); break; }
       next.push(f);
     }
     setFiles(next);
@@ -507,7 +552,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
       setStatus('error');
       const msg = err instanceof Error ? err.message : '';
       // Funktionens egne fejltekster er på dansk; på engelsk vises filfejlen eller en fast tekst.
-      setErrMsg(msg && !/^upload /.test(msg) && (!en || /could not be sent|konnte nicht gesendet|kunde inte skickas/.test(msg)) ? msg : T.fail);
+      setErrMsg(msg && !/^upload /.test(msg) && (!en || /could not be sent|konnte nicht gesendet|kunde inte skickas|kunne ikke sendes/.test(msg)) ? msg : T.fail);
       if (filFejl) { flyttet.current = true; setTrin('projekt'); }
     }
   }
@@ -679,7 +724,7 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
         <label htmlFor="cf-kilde">{T.kilde} <span className="valgfrit">{T.optional}</span></label>
         <select id="cf-kilde" name="kilde" value={kilde} onChange={(e) => setKilde(e.target.value)} disabled={sending}>
           <option value="">{T.choose}</option>
-          {KILDE_SVAR.map((k) => <option key={k} value={k}>{lang === 'sv' ? KILDE_SV[k] ?? k : lang === 'de' ? KILDE_DE[k] ?? k : en ? KILDE_EN[k] ?? k : k}</option>)}
+          {KILDE_SVAR.map((k) => <option key={k} value={k}>{lang === 'sv' ? KILDE_SV[k] ?? k : lang === 'nb' ? KILDE_NB[k] ?? k : lang === 'de' ? KILDE_DE[k] ?? k : en ? KILDE_EN[k] ?? k : k}</option>)}
         </select>
       </div>
       <button type="submit" className="btn btn-primary" disabled={sending}>
@@ -691,6 +736,10 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
       {lang === 'sv' ? (
       <p className="callback-note">
         Dina uppgifter och filer lagras hos vårt personuppgiftsbiträde och används bara för att svara dig. Läs vår <a href={`${import.meta.env.BASE_URL}en/privacy/`} hrefLang="en">integritetspolicy (på engelska)</a>.
+      </p>
+      ) : lang === 'nb' ? (
+      <p className="callback-note">
+        Opplysningene og filene dine lagres hos databehandleren vår og brukes bare til å svare deg. Les <a href={`${import.meta.env.BASE_URL}en/privacy/`} hrefLang="en">personvernerklæringen (på engelsk)</a>.
       </p>
       ) : lang === 'de' ? (
       <p className="callback-note">
