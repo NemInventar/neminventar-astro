@@ -2,7 +2,6 @@
  "alle": {"kilde": "6d50015", "hvid": 0.6, "median": 0.55, "hl": 1.2, "skygge": 0.25, "kontrast": 1.05, "maet": 0.9, "stoej": 3, "s": 0.35},
  "grupper": {"morkhoj": {"maet": 0.88}, "sundby": {"maet": 0.84}},
  "billeder": {
-  "morkhoj/01_garderobe-lockere-og-baenk-med-skorum-roed.jpg": {"cyan": 0.3},
   "morkhoj/02_klasserum-hoejskabe-vindueskarm-og-baenk-blaa.jpg": {},
   "morkhoj/03_klasserum-tavlevaeg-og-opslagstavler.jpg": {},
   "morkhoj/04_faellesareal-tekoekken-og-gennemgang.jpg": {},
