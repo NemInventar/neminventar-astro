@@ -101,6 +101,16 @@ export function emneGruppe(slug: string): 'inventar' | 'materialer' | 'arbejdsfo
   return EMNE_MATERIALER.includes(slug) ? 'materialer' : EMNE_ARBEJDSFORM.includes(slug) ? 'arbejdsform' : 'inventar';
 }
 
+// Emnesiden bag en lockertype (25-12-2026): Google viste produktsiden på "lockers" (nr. 28) og ikke /lockers/. Produktsiden
+// har derfor emnesiden i brødkrummen og et link under overskriften. Nøglen er typens slug, værdien landingssidens danske slug.
+export const TYPE_EMNE: Record<string, { emne: string; da: [string, string]; en: [string, string] }> = {
+  'lockers-krydsfiner': { emne: 'lockers', da: ['Lockers', 'Se priser, mål og låse på vores lockers'], en: ['Lockers', 'See prices, sizes and locks for our lockers'] },
+  'lockers-med-baenke': { emne: 'lockers', da: ['Lockers', 'Se priser, mål og låse på vores lockers'], en: ['Lockers', 'See prices, sizes and locks for our lockers'] },
+  'lockerskab-omklaedning': { emne: 'omklaedningsskabe', da: ['Omklædningsskabe', 'Se priser, mål og låse på vores omklædningsskabe'], en: ['Changing room lockers', 'See prices, sizes and locks for our changing room lockers'] },
+  'lockerskab-ventilerede-laager': { emne: 'omklaedningsskabe', da: ['Omklædningsskabe', 'Se priser, mål og låse på vores omklædningsskabe'], en: ['Changing room lockers', 'See prices, sizes and locks for our changing room lockers'] },
+  'mobil-lockers-krydsfiner': { emne: 'mobilskab', da: ['Mobilskabe', 'Se pris, mål og låse på vores mobilskabe til skoler'], en: ['Phone lockers', 'See the price, sizes and locks for our phone lockers for schools'] },
+};
+
 // Bevisbjælken: ét tal fra hver af fire forskellige sager.
 export const BEVIS_SAGER = ['morkhoj-skole', 'bolholmen-stenlose', 'idraetspark-koebenhavn', 'daginstitution-vinge'];
 // Projekter-afsnittet: sager af forskellig art (skole · boliger · idræt · skole). Her nævnes Mørkhøj ved navn. Den fjerde er

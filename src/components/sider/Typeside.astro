@@ -15,7 +15,7 @@ import { chipLabels } from '../../lib/labels';
 import { famOf, famNavn, productImage, typeBillede, fotoTag, isPhoto, AI_TITEL, AI_MAERKE, AI_KORT } from '../../lib/catalog';
 import AiMaerke from '../../components/AiMaerke.astro';
 import ArkitektPakke from '../ArkitektPakke.astro';
-import { DESIGNER_AF, designerLink } from '../../lib/forside';
+import { DESIGNER_AF, TYPE_EMNE, designerLink } from '../../lib/forside';
 import { varianterAf, prisHref } from '../../lib/varianter';
 import { side, designerSprog } from '../../lib/stier';
 import { typePaaEngelsk, produkterPaaEngelsk, sagerPaaEngelsk, landingPaaEngelsk, kuloerNavn, typeHref, sagHref, landingHref, harTypeEn } from '../../lib/engelsk';
@@ -105,6 +105,9 @@ const pHref = (v: { slug: string; navn: string; kuloer?: string; label?: string 
 
 // Landingssider, der nævner typen, og projekterne de peger på (data, ikke gæt)
 const relLanding = landing.filter((l) => (l.product_slugs ?? []).includes(product.slug));
+// Emnesiden, typen hører under (lib/forside TYPE_EMNE): i brødkrummen og som link under overskriften
+const emne = TYPE_EMNE[daProduct.slug] ?? null;
+const emneHref = emne && `${base}${landingHref(lang, emne.emne)}`;
 const caseSlugs = [...new Set(relLanding.flatMap((l) => l.case_slugs ?? []))];
 const relCases = caseSlugs.map((s) => cases.find((c) => c.slug === s)).filter((c): c is WebCase => !!c).slice(0, 3);
 // Andre typer: samme familie først, derefter resten
@@ -155,7 +158,8 @@ const jsonLd = [{
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Nem Inventar', item: new URL(base + side(lang, 'forside'), site).href },
     { '@type': 'ListItem', position: 2, name: T.breadcrumb, item: new URL(base + side(lang, 'inventar'), site).href },
-    { '@type': 'ListItem', position: 3, name: product.name, item: en ? produktUrl : new URL(`${base}produkter/${product.slug}`, site).href },
+    ...(emne ? [{ '@type': 'ListItem', position: 3, name: emne[lang][0], item: new URL(emneHref!.replace(/\/?$/, '/'), site).href }] : []),
+    { '@type': 'ListItem', position: emne ? 4 : 3, name: product.name, item: en ? produktUrl : new URL(`${base}produkter/${product.slug}`, site).href },
   ],
 }, {
   '@context': 'https://schema.org',
@@ -167,7 +171,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
 ---
 <Base lang={lang} title={product.seo_title} description={product.seo_description} image={mainImg ? cdn(mainImg, 1200) : undefined} jsonLd={jsonLd} alternates={alternates} foraeldet={foraeldet}>
   <section class="pd"><div class="wrap">
-    <div class="crumbrow"><a href={`${base}${side(lang, 'inventar')}`} class="crumb">{T.back}</a></div>
+    <div class="crumbrow"><a href={`${base}${side(lang, 'inventar')}`} class="crumb">{T.back}</a>{emne && <a href={emneHref} class="crumb"><span aria-hidden="true">/</span>{emne[lang][0]}</a>}</div>
     <div class="pd-grid">
       <div class="gallery" id="galleri">
         {mainImg && (
@@ -199,6 +203,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         <span class="kicker">{famNavn(fam, lang)}</span>
         <h1>{product.name}</h1>
         {product.hero_tagline && <p class="lead">{product.hero_tagline}</p>}
+        {emne && <p class="pd-emne"><a href={emneHref}>{emne[lang][1]} →</a></p>}
         {/* Tre faner som hos Montana: beskrivelse, specifikationer og ressourcer (beskrivelsestekst, IFC, guides), så
             ressourcerne står ved produktet på første skærm. Uden JavaScript står de tre under hinanden (fanebjælken er skjult). */}
         <div class="pd-faner" id="faner">
@@ -288,6 +293,8 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
     .btn-designer{border-color:var(--ink)}
     .btn-designer:hover{background:var(--ink);color:var(--paper)}
     @media (max-width:600px){.btn-designer{line-height:1.25;text-align:left}}
+    .pd-emne{margin-top:14px;font-size:16px}
+    .pd-emne a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     .pd-faner{margin-top:22px}
     .pd-fanebar{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
     .pd-fanebar[hidden]{display:none}

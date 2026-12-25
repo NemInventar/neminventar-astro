@@ -1,0 +1,45 @@
+---
+// Sidens prisafsnit lige efter toppen (EMNE_FOERST i Landingsside.astro): overskriften, tabellen først og forklaringen under.
+// Har tabellen tre kolonner med tekst i de to første, samles de i én celle, så prisen kan ses på telefonen uden at rulle.
+type Seg = { t: string; href?: string; da?: boolean };
+type Tabel = { hoved: string[]; rk: string[][] } | null;
+interface Props { h: string; afsnit: string[]; segs: (s: string) => Seg[]; tabel: (s: string) => Tabel; label: string; side?: string }
+const { h, afsnit, segs, tabel, label, side } = Astro.props;
+const i = afsnit.findIndex((a) => tabel(a));
+const t = tabel(afsnit[i])!;
+const PRIS = /\d\s*kr\.|DKK/;
+const saml = t.hoved.length === 3 && t.rk.every((r) => !PRIS.test(r[1].replace(/\bfra [\d.]+ kr\.|\bfrom DKK [\d,]+/g, '')));
+const hoved = saml ? [t.hoved[0], t.hoved[2]] : t.hoved;
+const rk = t.rk.map((r) => (saml ? { navn: r[0], under: r[1], tal: [r[2]] } : { navn: r[0], under: undefined, tal: r.slice(1) }));
+const resten = afsnit.filter((_, j) => j !== i);
+---
+<div class="lp-priser" id="priser">
+  <span class="label">{label}</span>
+  <h2>{h}</h2>
+  <div class="lp-tabel pt"><table>
+    <thead><tr>{hoved.map((c) => <th>{c}</th>)}</tr></thead>
+    <tbody>{rk.map((r) => (
+      <tr>
+        <td>{segs(r.navn).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}{r.under && <span class="pt-under">{r.under}</span>}</td>
+        {r.tal.map((c) => <td class="pt-tal">{segs(c).map((g) => (g.href ? <a href={g.href} data-geks="pristabel" data-produkt="locker" data-side={side}>{g.t}</a> : g.t))}</td>)}
+      </tr>
+    ))}</tbody>
+  </table></div>
+  <div class="prose lp-prose">
+    {resten.map((p) => <p>{segs(p).map((g) => (g.href ? <a href={g.href} hreflang={g.da ? 'da' : undefined}>{g.t}</a> : g.t))}</p>)}
+  </div>
+</div>
+<style>
+  .lp-priser{margin-top:56px;scroll-margin-top:90px}
+  @media(max-width:680px){.lp-priser{margin-top:40px}}
+  .lp-priser h2{font-size:clamp(28px,3vw,42px);margin-top:6px}
+  .pt{max-width:860px;overflow-x:visible}
+  .pt table{font-size:16px}
+  .pt td{white-space:normal;vertical-align:top;padding:12px 14px;line-height:1.45}
+  .pt th{padding:10px 14px}
+  .pt .pt-under{display:block;color:var(--muted);font-size:14.5px}
+  .pt td.pt-tal{white-space:nowrap;font-weight:600}
+  @media(max-width:680px){.pt table{font-size:15px}.pt td,.pt th{padding:10px 9px}.pt td:first-child,.pt th:first-child{padding-left:14px}.pt td:last-child,.pt th:last-child{padding-right:14px}.pt th{font-size:14px;hyphens:auto}}
+  .pt a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+  .lp-priser .lp-prose{margin-top:0;max-width:860px}
+</style>
