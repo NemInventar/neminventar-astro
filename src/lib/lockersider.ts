@@ -18,7 +18,7 @@ export const LOCKERSIDER = {
       { sti: 'sv/omkladningsskap/', navn: 'Omklädningsskåp', fod: 'Omklädningsskåp', da: 'omklaedningsskabe', tekst: 'Omklädningsskåp och personalskåp till idrottshallar, simhallar, gym och arbetsplatser, i trä och i kompaktlaminat nära duscharna.' },
       { sti: 'sv/skolskap/', navn: 'Skolskåp', fod: 'Skolskåp och elevskåp', tekst: 'Skolskåp och elevskåp i trä efter mått, med bänk, skohylla och kodlås.' },
       { sti: 'sv/kontorsskap/', navn: 'Kontorsskåp', fod: 'Kontorsskåp och personalskåp', da: 'lockers-til-kontor', tekst: 'Kontorsskåp och personalskåp med kodlås till kontor med flexibla arbetsplatser.' },
-      { sti: 'sv/vad-kostar-lockers/', navn: 'Priser', fod: 'Vad kostar lockers?', da: 'hvad-koster-lockers', tekst: 'Vad lockers, elevskåp, omklädningsskåp och personalskåp i trä kostar per fack, och vad material, lås, storlek och bänk betyder för priset.' },
+      { sti: 'sv/vad-kostar-lockers/', navn: 'Priser', fod: 'Vad kostar lockers?', da: 'hvad-koster-lockers', tekst: 'Vad lockers, elevskåp, omklädningsskåp och personalskåp i trä och kompaktlaminat kostar per fack, och vad material, lås, storlek och bänk betyder för priset.' },
     ] as Side[],
     nav: { send: 'Skicka förfrågan', menu: 'Meny', ring: 'Ring oss på' },
     fod: {
@@ -69,7 +69,7 @@ export const LOCKERSIDER = {
       { sti: 'no/', navn: 'Lockers', fod: 'Lockers og låsbare skap', da: 'lockers', tekst: 'Lockers og låsbare skap etter mål i furukryssfiner, bjørkekryssfiner og kompaktlaminat til skoler, idrettshaller og kontorer, med pris per rom.' },
       { sti: 'no/omkledningsskap/', navn: 'Omkledningsskap', fod: 'Omkledningsskap og garderobeskap', da: 'omklaedningsskabe', tekst: 'Omkledningsskap, garderobeskap og personalskap til idrettshaller, svømmehaller, treningssentre og arbeidsplasser, i tre og i kompaktlaminat nær dusjene.' },
       { sti: 'no/mobilhotell/', navn: 'Mobilhotell', fod: 'Mobilhotell og mobilskap', da: 'mobilskab', tekst: 'Mobilhotell og mobilskap i tre etter mål til skoler og arbeidsplasser, med ett låsbart rom til hver telefon.' },
-      { sti: 'no/hva-koster-lockers/', navn: 'Priser', fod: 'Hva koster lockers?', da: 'hvad-koster-lockers', tekst: 'Hva lockers, elevskap, garderobeskap og personalskap i tre koster per rom, og hva materiale, lås, størrelse og benk betyr for prisen.' },
+      { sti: 'no/hva-koster-lockers/', navn: 'Priser', fod: 'Hva koster lockers?', da: 'hvad-koster-lockers', tekst: 'Hva lockers, elevskap, omkledningsskap og personalskap i tre og kompaktlaminat koster per rom, og hva materiale, lås, størrelse og benk betyr for prisen.' },
     ] as Side[],
     nav: { send: 'Send forespørsel', menu: 'Meny', ring: 'Ring oss på' },
     fod: {
