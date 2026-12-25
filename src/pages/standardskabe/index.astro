@@ -1,6 +1,6 @@
 ---
 // Oversigten over standardskabene: ét kort pr. størrelse. Hvert andet kort vises i en farve, så man ser udvalget; farverne vælges
-// på skabets egen side, og prisen er den billigste farves.
+// på skabets egen side, og prisen er den billigste farves. Siden svarer på "skab med lås" og "skabe med lås" (590 søgninger/md.).
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
@@ -9,19 +9,30 @@ const base = import.meta.env.BASE_URL;
 const hoved = SKABE.filter((s) => hovedside(s).id === s.id);
 const vist = (t: number, n: number) => { const f = farverAf(hoved.filter((s) => s.type === TYPER[t].id)[n]); return f[n % 2 ? 1 + ((t + (n >> 1)) % (f.length - 1)) : 0]; };
 const flest = Math.max(...SKABE.map((s) => s.rum));
-const lavest = Math.min(...SKABE.map((s) => s.inkl));
 const site = Astro.site!;
+const fra = (type: string, rum: number) => { const v = SKABE.filter((s) => s.type === type && s.rum === rum); return `${kr(Math.min(...v.map((s) => s.inkl)))} kr. inkl. moms (${kr(Math.min(...v.map((s) => s.ex)))} kr. plus moms)`; };
+type Led = { t: string; sti?: string };
+const FAQ: { q: string; a: Led[] }[] = [
+  { q: 'Hvilken lås har skabene?', a: [{ t: 'Nøglelås på hvert rum. Vil du hellere have kodelås eller beslag til hængelås, så åbn skabet i designeren fra skabets egen side, og skift låsen. Prisen følger med.' }] },
+  { q: 'Hvad koster et skab med lås i træ?', a: [{ t: `Et garderobeskab med ét højt rum koster fra ${fra('garderobeskab', 1)}. Et elevskab med 4 rum koster fra ${fra('elevskab', 4)}, og med 16 rum koster det fra ${fra('elevskab', 16)}. Prisen pr. rum falder altså, når skabet bliver større. Leveringen står på hvert skab.` }] },
+  { q: 'Kan skabene stå i et omklædningsrum?', a: [{ t: 'Ja, i den tørre del. Sportslockers har huller i lågerne, så vådt tøj får luft. Tæt på bruserne bygger vi ' }, { t: 'omklædningsskabe i kompaktlaminat', sti: 'omklaedningsskabe/' }, { t: ', som ikke suger vand.' }] },
+  { q: 'Kan en skole eller en virksomhed købe skabene?', a: [{ t: 'Ja. Tryk på Få et tilbud ved skabet, og skriv antal og adresse. Vi svarer med pris på skabene, leveringen og montagen, hvis I vil have dem sat op.' }] },
+  { q: 'Hvornår kan skabene leveres?', a: [{ t: 'Skabene bygges på bestilling i vores egenproduktion. Datoen, hvor vi forventer at sende dit skab, står på skabets egen side.' }] },
+];
 const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Standardskabe i træ med fast pris', url: new URL(`${base}standardskabe/`, site).href,
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Skabe med lås i træ til fast pris', url: new URL(`${base}standardskabe/`, site).href,
   mainEntity: { '@type': 'ItemList', numberOfItems: hoved.length, itemListElement: hoved.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.titel, url: new URL(base + sti(s), site).href })) },
+}, {
+  '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: 'da',
+  mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.map((l) => l.t).join('') } })),
 }];
 ---
-<Base title="Standardskabe i træ med fast pris | Nem Inventar" description={`Sportslockers med huller, garderobe-, omklædnings- og elevskabe i olieret fyrrekrydsfiner i faste mål, fra ét til ${flest} rum og i seks farver. Fra ${kr(lavest)} kr. inkl. moms. Se pris og mål på hvert skab.`} jsonLd={jsonLd}>
+<Base title="Skabe med lås i træ til fast pris | Nem Inventar" description={`Skabe med lås i olieret fyrrekrydsfiner til skole, omklædning og personale. Fra ét til ${flest} rum og i seks farver. Se mål og pris på hvert skab.`} jsonLd={jsonLd}>
   <section class="sec"><div class="wrap">
     <div class="sec-head"><div>
       <span class="label">Standardskabe</span>
-      <h1>Standardskabe i træ <em>med fast pris.</em></h1>
-      <p class="lede">Fyrrekrydsfiner med olie, nøglelås og fræset greb. Vælg antal rum og farve, og se prisen med det samme. Indeliggende låger koster det samme som udenpåliggende.</p>
+      <h1>Skabe med lås i træ <em>til fast pris.</em></h1>
+      <p class="lede">Her er skabe med lås til skole, hal og arbejdsplads. Hvert rum har sin egen låge med nøglelås og fræset greb. Skabene er i olieret fyrrekrydsfiner, så en ridse kan slibes ned og olieres på stedet. Vælg antal rum og farve, og se prisen med det samme. Indeliggende låger koster det samme som udenpåliggende.</p>
       <nav class="ss-hop" aria-label="Typer">{TYPER.map((t) => <a href={`#${t.id}`}>{t.flertal}</a>)}</nav>
     </div></div>
     {TYPER.map((t, ti) => (
@@ -34,7 +45,19 @@ const jsonLd = [{
             <p class="ss-kr"><strong>Fra {kr(Math.min(...farverAf(s).map((x) => x.inkl)))} kr.</strong> inkl. moms</p>
           </a>))}</div>
       </section>))}
-    <p class="ss-type">Skal skabene fylde en hel væg eller have andre mål? Se <a href={`${base}lockers/`}>lockers efter mål</a>.</p>
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap ss-tekst">
+    <h2>Hvilket skab med lås <em>passer til jer?</em></h2>
+    <p>Til elever passer et skab med fire rum over hinanden. Hvert rum er 28 cm bredt og 43 cm højt indvendigt og har plads til bøger, computer og taske. Personaleskabe har tre rum over hinanden, så der også er plads til en trøje.</p>
+    <p>Hvor folk skifter tøj, er et omklædningsskab med to rum over hinanden et godt valg, for så deler to personer den samme bredde. Bliver tøjet vådt, så vælg en sportslocker med huller i lågerne. Et garderobeskab har ét rum i fuld højde til den, der har skabet for sig selv.</p>
+    <p>Skal skabene fylde væggen ud eller stå omkring en søjle, bygger vi dem som <a href={`${base}lockers/`}>lockers på mål</a>.</p>
+  </div></section>
+  <section class="sec lp-faq" style="padding-top:0"><div class="wrap">
+    <span class="label">Spørgsmål og svar</span>
+    <h2>Det bliver vi <em>tit spurgt om.</em></h2>
+    <div class="faq-list">
+      {FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a.map((l) => (l.sti ? <a href={base + l.sti}>{l.t}</a> : l.t))}</p></details>)}
+    </div>
   </div></section>
   <ContactCta subject="Standardskabe" lang="da" />
   <style>
@@ -45,6 +68,7 @@ const jsonLd = [{
     .ss-kort{display:block;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;padding-bottom:14px}
     .ss-kort:hover{border-color:var(--warm-soft)}.ss-kort img{display:block;width:100%;height:auto}
     .ss-kort h3{font-size:19px;margin:10px 14px 2px}.ss-kort p{margin:0 14px;font-size:14px;color:var(--muted)}.ss-kort .ss-kr{margin-top:8px;font-size:15px}.ss-kr strong{color:var(--ink)}
+    .ss-tekst p{max-width:68ch;margin:0 0 14px}.ss-tekst h2{margin-bottom:14px}.ss-tekst a,.faq-list a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     @media (max-width:900px){.ss-grid{grid-template-columns:1fr 1fr;gap:12px}}
   </style>
 </Base>
