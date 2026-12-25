@@ -1,29 +1,29 @@
 ---
 // Engelsk side om lockers med bænk til skoler og haller (backlog e2c66652). Skrevet efter forespørgslen fra en skole på
-// Sylt 25-10-2026 (lockers med bænk på engelsk til en dansk side). Fotos fra Mørkhøj; tal og navne kun fra casen.
+// Sylt 25-10-2026 (lockers med bænk på engelsk til en dansk side). Billederne er visualiseringer (lib/foto.ts); tal og navne kun fra casen.
 // Intet dansk modstykke 1:1 (lockers + garderober er to sider på dansk); hreflang kun til den tyske udgave (/de/).
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
-import { morkhoj } from '../../lib/catalog';
+import AiMaerke from '../../components/AiMaerke.astro';
 import { DESIGNER_URL } from '../../lib/forside';
 const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.html'}?p=locker&lang=en`;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
-const photos = [
-  { f: '26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg', alt: 'Red plywood lockers over a bench and open shoe shelves at Mørkhøj School', cap: 'Lockers, bench and shoe shelves as one unit', pos: '50% 58%' },
-  { f: '20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg', alt: 'Red lockers with perforated doors and code locks above shoe shelves', cap: 'Perforated doors with code locks', pos: '50% 50%' },
-  { f: '21_baenk-blaa-krydsfiner-med-hynder-og-roede-lockere.jpg', alt: 'Blue plywood bench with cushions in front of red lockers', cap: 'Bench with cushions in front of the lockers', pos: '50% 55%' },
-  { f: '30_lockere-roede-i-hjoerne-med-skohylder.jpg', alt: 'Red lockers fitted around a corner with shoe shelves below', cap: 'Fitted around a corner', pos: '50% 55%' },
-  { f: '35_detalje-haengsel-og-perforering-roed-laage.jpg', alt: 'Close-up of the hinge and perforation on a red locker door', cap: 'Hinge and perforation', pos: '50% 50%' },
-  { f: '33_lockere-roede-ved-doer-til-klasserum.jpg', alt: 'Red lockers next to the door to a classroom at Mørkhøj School', cap: 'Lockers by the classroom door', pos: '40% 55%' },
+const billeder = [
+  { src: '/billeder/designer-eksempler/groenne-laager-skobaenk.jpg', alt: 'Lockers with dark green ventilated doors above a bench with open shoe compartments', cap: 'Lockers, bench and shoe compartments as one unit' },
+  { src: '/billeder/designer-eksempler/roede-huller-skorum.jpg', alt: 'Plywood lockers with red perforated doors above open shoe compartments', cap: 'Perforated doors above shoe compartments' },
+  { src: '/billeder/designer-eksempler/blaa-skolegang-baenk-imellem.jpg', alt: 'Blue lockers in a school corridor with a cushioned bench between two units', cap: 'Bench between the lockers' },
+  { src: '/billeder/designer-eksempler/skolegang-fem-farver.jpg', alt: 'Plywood lockers with doors in five colours above an open bench', cap: 'Doors in five colours' },
+  { src: '/billeder/designer-eksempler/moerkegroenne-laager-skohylde.jpg', alt: 'Lockers with dark green doors above an open shoe shelf in a school corridor', cap: 'Open shoe shelf below' },
+  { src: '/billeder/designer-eksempler/elevskabe-paa-baenk-blaa.jpg', alt: 'Lockers with blue doors on a bench with open shoe compartments', cap: 'Blue doors on a bench' },
 ];
 ---
 <Base
   lang="en"
   title="School lockers with bench and changing room lockers | Nem Inventar"
   description="School lockers and changing room lockers in plywood, built together with a locker bench and open shoe shelves, made to measure for schools, sports halls and swimming pools."
-  image={new URL(cdn(morkhoj(photos[0].f)), site).href}
+  image={new URL(cdn(billeder[0].src), site).href}
   alternates={[
     { hreflang: 'en', href: new URL(base + 'en/lockers-with-bench/', site).href },
     { hreflang: 'de', href: new URL(base + 'de/', site).href },
@@ -38,14 +38,14 @@ const photos = [
       <a href={designer} class="btn btn-ghost" title="The designer shows the price for delivery in Denmark.">Build your lockers in 3D</a>
       <a href={`${base}en/products/`} class="btn btn-ghost">See all types</a>
     </div>
-    <div class="duo" aria-label="Photos from the delivery to Mørkhøj School">
+    <div class="duo" aria-label="Examples of lockers with a bench">
       <div class="slot a">
-        <img class="is-on" src={cdn(morkhoj(photos[0].f))} alt={photos[0].alt} style={`--pos:${photos[0].pos}`} fetchpriority="high" />
-        <span class="img-tag"><b>Photo</b>{photos[0].cap}</span>
+        <img class="is-on" src={cdn(billeder[0].src)} alt={billeder[0].alt} fetchpriority="high" />
+        <AiMaerke lang="en" />
       </div>
       <div class="slot b">
-        <img class="is-on" src={cdn(morkhoj(photos[1].f))} alt={photos[1].alt} style={`--pos:${photos[1].pos}`} fetchpriority="high" />
-        <span class="img-tag"><b>Photo</b>{photos[1].cap}</span>
+        <img class="is-on" src={cdn(billeder[1].src)} alt={billeder[1].alt} fetchpriority="high" />
+        <AiMaerke lang="en" />
       </div>
     </div>
     <p class="hero2-sub">In a school cloakroom or a changing room, everyone arrives at once. When the locker, the bench and the shoe rack are built as one unit, each pupil has a place for the bag, the jacket and the shoes, and somewhere to sit while changing. The floor under the bench stays open, so it can be cleaned every day.</p>
@@ -78,11 +78,11 @@ const photos = [
 
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="cd-gallery rv" style="grid-template-columns:repeat(3,1fr)">
-      {photos.map((p) => (
-        <figure class="gfig" style="cursor:default"><img src={cdn(morkhoj(p.f), 800)} alt={p.alt} loading="lazy" style={`object-position:${p.pos}`} /><figcaption class="img-tag"><b>Photo</b>{p.cap}</figcaption></figure>
+      {billeder.map((p) => (
+        <figure class="gfig" style="cursor:default"><img src={cdn(p.src, 800)} alt={p.alt} loading="lazy" /><AiMaerke lang="en" /><figcaption class="img-tag">{p.cap}</figcaption></figure>
       ))}
     </div>
-    <p class="cd-note rv">Photos from the delivery to Mørkhøj School. We built the furniture; floors, lamps and walls are by others.</p>
+    <p class="cd-note rv">Visualisations from our 3D designer. Each one can be priced as shown or changed to your room.</p>
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap">

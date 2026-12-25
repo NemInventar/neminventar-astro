@@ -1,0 +1,25 @@
+{
+ "alle": {"kilde": "6d50015", "hvid": 0.6, "median": 0.55, "hl": 1.2, "skygge": 0.25, "kontrast": 1.05, "maet": 0.9, "stoej": 3, "s": 0.35},
+ "grupper": {"morkhoj": {"maet": 0.88}, "sundby": {"maet": 0.84}},
+ "billeder": {
+  "morkhoj/01_garderobe-lockere-og-baenk-med-skorum-roed.jpg": {"cyan": 0.3},
+  "morkhoj/02_klasserum-hoejskabe-vindueskarm-og-baenk-blaa.jpg": {},
+  "morkhoj/03_klasserum-tavlevaeg-og-opslagstavler.jpg": {},
+  "morkhoj/04_faellesareal-tekoekken-og-gennemgang.jpg": {},
+  "morkhoj/05_baenke-og-nicher-i-faellesareal.jpg": {"hvid": 0.4},
+  "morkhoj/06_niche-polstret-bordeaux-med-borde.jpg": {"hvid": 0.0, "median": 0.52},
+  "morkhoj/07_nicher-polstret-blaa-med-halvrunde-borde.jpg": {"hvid": 0.4},
+  "morkhoj/08_tekoekken-blaa-fronter-med-staalbordplade.jpg": {"snit": [0, 0, 1, 0.9]},
+  "sundby/01_omklaedning-slaabaenk-vaegbaenke-og-vaskebord.jpg": {},
+  "sundby/02_slaabaenk-i-fyr-og-vaegbaenke.jpg": {},
+  "sundby/03_omklaedning-med-vaegbaenke-og-lockerskab.jpg": {"maks": 9},
+  "sundby/04_vaegbaenke-hele-vejen-rundt.jpg": {},
+  "sundby/05_vaskebord-kompaktlaminat-stel-i-fyr.jpg": {},
+  "sundby/06_vaskebord-kompaktlaminat-lys-plade.jpg": {},
+  "sundby/07_slaabaenk-planker-i-massiv-fyr.jpg": {},
+  "sundby/08_lockerskab-krydsfiner-og-vaegbaenk.jpg": {},
+  "morkhoj/20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg": {"hvid": 0.2, "median": 0.5, "skygge": 0.35, "maet": 0.95, "stoej": 0, "s": 0.2, "maks": 6},
+  "morkhoj/26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg": {"hvid": 0.2, "median": 0.5, "skygge": 0.35, "maet": 0.95, "stoej": 0, "s": 0.2, "maks": 6},
+  "morkhoj/34_niche-med-ryghynde-og-stikkontakt.jpg": {"hvid": 0.2, "median": 0.5, "skygge": 0.35, "maet": 0.95, "stoej": 0, "s": 0.2, "maks": 6}
+ }
+}

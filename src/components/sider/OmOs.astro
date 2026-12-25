@@ -10,7 +10,8 @@ import ProjectCard from '../ProjectCard.astro';
 import ContactCta from '../ContactCta.astro';
 import { getWebCases } from '../../lib/supabase';
 import { cdn } from '../../lib/img';
-import { morkhoj, PHOTO_PROJECT_SLUG } from '../../lib/catalog';
+import AiMaerke from '../AiMaerke.astro';
+import { PHOTO_PROJECT_SLUG } from '../../lib/catalog';
 import { TEAM } from '../../lib/team';
 import { side } from '../../lib/stier';
 import { sagerPaaEngelsk, sagHref, HOLD_EN } from '../../lib/engelsk';
@@ -64,8 +65,8 @@ const T = en ? {
   label: 'About us', h1: ['We draw it.', 'We build it', 'ourselves.'],
   lede: 'Nem Inventar is a joinery firm that makes fixed furniture for schools, institutions, sports halls and businesses. From 3D model to finished furniture, everything happens with us, with no middlemen.',
   send: 'Send measurements or a tender', samarbejde: 'How we work together', kaedeAria: 'What happens in our own production', kaede: 'In our own production',
-  seProj: (navn: string) => `See the project ${navn}`, fotoAlt: 'Red-brown lockers with a bench and shoe racks by the door to a classroom',
-  fotoTekst: 'Lockers with a bench and shoe racks outside a classroom. Drawn by us, built in our own production.',
+  seProj: (navn: string) => `See the project ${navn}`, fotoAlt: 'Lockers with red-brown perforated doors above an open shoe shelf in a school corridor',
+  fotoTekst: 'Lockers for a school corridor, modelled in 3D before they are built.',
   tlLabel: 'From quote to handover', tlH: ['We have our own', 'production.'],
   tlLede: 'We cut, oil, assemble and pack the furniture ourselves. We do not order it from others, so we answer for the drawing, the quality and the schedule. This is how you notice it, from the quote to the years after handover.',
   kanI: 'What you can do', ssLabel: 'What it looks like', ssH: ['From screen to', 'building site.'], ssLede: 'Four steps we handle ourselves, from the model you approve to the furniture on site.',
@@ -82,8 +83,8 @@ const T = en ? {
   label: 'Om os', h1: ['Vi tegner det.', 'Vi bygger det', 'selv.'],
   lede: 'Nem Inventar er et snedkerfirma, der laver fast inventar til skoler, institutioner, idrætshaller og erhverv. Fra 3D-model til færdigt møbel sker det hele hos os — uden mellemled.',
   send: 'Send mål eller udbud', samarbejde: 'Sådan arbejder vi sammen', kaedeAria: 'Det, der sker hos os selv', kaede: 'Hos os selv',
-  seProj: (navn: string) => `Se projektet ${navn}`, fotoAlt: 'Rødbrune lockers med bænk og skohylder ved døren til et klasserum',
-  fotoTekst: 'Lockers med bænk og skohylder ved et klasserum. Tegnet af os, bygget i vores egen produktion.',
+  seProj: (navn: string) => `Se projektet ${navn}`, fotoAlt: 'Lockers med rødbrune, perforerede låger over en åben skohylde i en skolegang',
+  fotoTekst: 'Lockers til en skolegang, tegnet i 3D, før de bygges.',
   tlLabel: 'Fra tilbud til aflevering', tlH: ['Vi har vores egen', 'produktion.'],
   tlLede: 'Vi skærer, olierer, samler og pakker inventaret selv. Vi bestiller det ikke hos andre, og derfor svarer vi for tegningen, kvaliteten og tidsplanen. Sådan mærker I det, fra tilbuddet til årene efter afleveringen.',
   kanI: 'Det kan I', ssLabel: 'Sådan ser det ud', ssH: ['Fra skærm til', 'byggeplads.'], ssLede: 'Fire trin, vi selv står for — fra modellen, I godkender, til møblet på pladsen.',
@@ -124,9 +125,10 @@ const alternates = [
   <!-- ============ FOTOBÅND ============ -->
   <section class="photo-band"><div class="wrap">
     <figure class="rv">
-      <a class="img" href={`${base}${sagHref(lang, reference?.slug ?? PHOTO_PROJECT_SLUG)}`} aria-label={T.seProj(refNavn)}>
-        <img src={cdn(morkhoj('33_lockere-roede-ved-doer-til-klasserum.jpg'))} alt={T.fotoAlt} fetchpriority="high" decoding="async" />
-      </a>
+      <div class="img">
+        <img src={cdn('/billeder/designer-eksempler/roedbrune-laager-skohylde.jpg')} alt={T.fotoAlt} fetchpriority="high" decoding="async" />
+        <AiMaerke lang={lang} />
+      </div>
       <figcaption>{T.fotoTekst}</figcaption>
     </figure>
   </div></section>
@@ -238,7 +240,7 @@ const alternates = [
     .photo-band{padding:36px 0 0}
     .photo-band figure{margin:0}
     /* lavt bånd (Milot 04-10: fotoet var for stort — man kunne ikke se, hvad der gemte sig længere nede) */
-    .photo-band .img{display:block;aspect-ratio:21/8;max-height:380px;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
+    .photo-band .img{display:block;position:relative;aspect-ratio:21/8;max-height:380px;border-radius:var(--radius);overflow:hidden;background:var(--soft)}
     .photo-band img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
     .photo-band .img:hover img{transform:scale(1.03)}
     .photo-band figcaption{margin-top:10px;font-size:14px;color:var(--muted)}

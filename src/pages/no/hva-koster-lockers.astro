@@ -4,7 +4,6 @@
 // lockers i tre per rom" uden at nævne os. Siden svarer på det. Alle tal kommer fra lib/lockerpriser.ts, aldrig i hånden.
 // Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { morkhoj } from '../../lib/catalog';
 import { landingEnSti } from '../../lib/engelsk';
 import { LOCKERPRIS as P, LOCKERVAEG as V, iNok, type LockerPris } from '../../lib/lockerpriser';
 const en = landingEnSti('hvad-koster-lockers');
@@ -28,8 +27,8 @@ const BUILD = 'https://vbn.aau.dk/ws/portalfiles/portal/465276076/BUILD_Levetids
   ]}
   fakta={['Pris per rom', 'Uten mva., frakt, toll og montering', 'Furukryssfiner, bjørkekryssfiner eller kompaktlaminat', 'Nøkkellås, hengelås eller kodelås', 'Klikk på en pris for å åpne skapet i 3D']}
   top={[
-    { vis: { id: 'lockers', alt: 'Lockers med tolv rom i furukryssfiner med blå dører og nøkkellås i en skolekorridor', cap: 'Tolv rom med blå dører' } },
-    { foto: { src: morkhoj('20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg'), alt: 'Røde elevskap i kryssfiner med hull i dørene og kodelås over åpne skohyller', cap: 'Elevskap med kodelås' } },
+    { id: 'lockers', alt: 'Lockers med tolv rom i furukryssfiner med blå dører og nøkkellås i en skolekorridor', cap: 'Tolv rom med blå dører' },
+    { id: 'roede-huller-skorum', alt: 'Elevskap med røde dører med luftehull over åpne skohyller', cap: 'Elevskap med skohyller' },
   ]}
   pris={{
     forst: true,

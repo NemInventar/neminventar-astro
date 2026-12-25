@@ -8,25 +8,25 @@ import Base from '../../layouts/Base.astro';
 import ContactForm from '../../components/ContactForm.tsx';
 import { PHONE, PHONE_TEL } from '../../lib/contact';
 import { cdn } from '../../lib/img';
-import { morkhoj } from '../../lib/catalog';
+import AiMaerke from '../../components/AiMaerke.astro';
 import { DESIGNER_URL } from '../../lib/forside';
 const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.html'}?p=locker&lang=en`;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
-const photos = [
-  { f: '26_garderobe-lockere-roede-med-baenk-og-skohylder.jpg', alt: 'Rote Schließfächer aus Sperrholz über einer Sitzbank und offenen Schuhfächern in der Mørkhøj-Schule', cap: 'Schließfächer, Sitzbank und Schuhfächer als ein Möbel', pos: '50% 58%' },
-  { f: '20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg', alt: 'Rote Schließfächer mit gelochten Türen und Zahlenschlössern über Schuhfächern', cap: 'Gelochte Türen mit Zahlenschlössern', pos: '50% 50%' },
-  { f: '21_baenk-blaa-krydsfiner-med-hynder-og-roede-lockere.jpg', alt: 'Blaue Sitzbank aus Sperrholz mit Kissen vor roten Schließfächern', cap: 'Sitzbank mit Kissen vor den Schließfächern', pos: '50% 55%' },
-  { f: '30_lockere-roede-i-hjoerne-med-skohylder.jpg', alt: 'Rote Schließfächer über Eck mit Schuhfächern darunter', cap: 'Über Eck eingebaut', pos: '50% 55%' },
-  { f: '35_detalje-haengsel-og-perforering-roed-laage.jpg', alt: 'Nahaufnahme von Scharnier und Lochung einer roten Schließfachtür', cap: 'Scharnier und Lochung', pos: '50% 50%' },
-  { f: '33_lockere-roede-ved-doer-til-klasserum.jpg', alt: 'Rote Schließfächer neben der Tür zu einem Klassenzimmer in der Mørkhøj-Schule', cap: 'Schließfächer an der Klassenzimmertür', pos: '40% 55%' },
+const billeder = [
+  { src: '/billeder/designer-eksempler/groenne-laager-skobaenk.jpg', alt: 'Schließfächer mit dunkelgrünen gelochten Türen über einer Sitzbank mit offenen Schuhfächern', cap: 'Schließfächer, Sitzbank und Schuhfächer als ein Möbel' },
+  { src: '/billeder/designer-eksempler/roede-huller-skorum.jpg', alt: 'Schließfächer aus Sperrholz mit roten gelochten Türen über offenen Schuhfächern', cap: 'Gelochte Türen über Schuhfächern' },
+  { src: '/billeder/designer-eksempler/blaa-skolegang-baenk-imellem.jpg', alt: 'Blaue Schließfächer in einem Schulflur mit gepolsterter Sitzbank zwischen zwei Schränken', cap: 'Sitzbank zwischen den Schließfächern' },
+  { src: '/billeder/designer-eksempler/skolegang-fem-farver.jpg', alt: 'Schließfächer aus Sperrholz mit Türen in fünf Farben über einer offenen Sitzbank', cap: 'Türen in fünf Farben' },
+  { src: '/billeder/designer-eksempler/moerkegroenne-laager-skohylde.jpg', alt: 'Schließfächer mit dunkelgrünen Türen über einem offenen Schuhregal in einem Schulflur', cap: 'Offenes Schuhregal darunter' },
+  { src: '/billeder/designer-eksempler/elevskabe-paa-baenk-blaa.jpg', alt: 'Schließfächer mit blauen Türen auf einer Sitzbank mit offenen Schuhfächern', cap: 'Blaue Türen auf einer Sitzbank' },
 ];
 ---
 <Base
   lang="de"
   title="Spind mit Sitzbank für Schulen und Sporthallen | Nem Inventar"
   description="Spinde mit Sitzbank und Schuhregal aus Sperrholz, nach Maß gebaut als Schulgarderobe oder Umkleideschrank für Schulen, Sporthallen und Schwimmbäder. Von wenigen Spinden bis zu mehreren hundert."
-  image={new URL(cdn(morkhoj(photos[0].f)), site).href}
+  image={new URL(cdn(billeder[0].src), site).href}
   alternates={[
     { hreflang: 'de', href: new URL(base + 'de/', site).href },
     { hreflang: 'en', href: new URL(base + 'en/lockers-with-bench/', site).href },
@@ -41,14 +41,14 @@ const photos = [
       <a href={designer} class="btn btn-ghost" title="Der Konfigurator ist auf Englisch und zeigt Preise für Lieferung in Dänemark.">Spinde in 3D zusammenstellen (auf Englisch)</a>
       <a href={`tel:${PHONE_TEL}`} class="btn btn-ghost">{PHONE}</a>
     </div>
-    <div class="duo" aria-label="Fotos von der Lieferung an die Mørkhøj-Schule">
+    <div class="duo" aria-label="Beispiele für Schließfächer mit Sitzbank">
       <div class="slot a">
-        <img class="is-on" src={cdn(morkhoj(photos[0].f))} alt={photos[0].alt} style={`--pos:${photos[0].pos}`} fetchpriority="high" />
-        <span class="img-tag"><b>Foto</b>{photos[0].cap}</span>
+        <img class="is-on" src={cdn(billeder[0].src)} alt={billeder[0].alt} fetchpriority="high" />
+        <AiMaerke lang="de" />
       </div>
       <div class="slot b">
-        <img class="is-on" src={cdn(morkhoj(photos[1].f))} alt={photos[1].alt} style={`--pos:${photos[1].pos}`} fetchpriority="high" />
-        <span class="img-tag"><b>Foto</b>{photos[1].cap}</span>
+        <img class="is-on" src={cdn(billeder[1].src)} alt={billeder[1].alt} fetchpriority="high" />
+        <AiMaerke lang="de" />
       </div>
     </div>
     <p class="hero2-sub">In der Garderobe einer Schule oder im Umkleideraum kommen alle gleichzeitig. Wenn Schließfach, Sitzbank und Schuhregal als ein Möbel gebaut sind, hat jedes Kind einen Platz für Tasche, Jacke und Schuhe und kann sich beim Umziehen setzen. Unter der Sitzbank bleibt der Boden frei und lässt sich täglich reinigen. Nem Inventar ist ein dänischer Hersteller von Festeinbauten mit Sitz in Kopenhagen und eigener Fertigung.</p>
@@ -81,11 +81,11 @@ const photos = [
 
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="cd-gallery rv" style="grid-template-columns:repeat(3,1fr)">
-      {photos.map((p) => (
-        <figure class="gfig" style="cursor:default"><img src={cdn(morkhoj(p.f), 800)} alt={p.alt} loading="lazy" style={`object-position:${p.pos}`} /><figcaption class="img-tag"><b>Foto</b>{p.cap}</figcaption></figure>
+      {billeder.map((p) => (
+        <figure class="gfig" style="cursor:default"><img src={cdn(p.src, 800)} alt={p.alt} loading="lazy" /><AiMaerke lang="de" /><figcaption class="img-tag">{p.cap}</figcaption></figure>
       ))}
     </div>
-    <p class="cd-note rv">Fotos von der Lieferung an die Mørkhøj-Schule. Die Möbel sind von uns, Böden, Leuchten und Wände von anderen.</p>
+    <p class="cd-note rv">Visualisierungen aus unserem 3D-Konfigurator. Jede Ausführung lässt sich an Ihren Raum anpassen.</p>
   </div></section>
 
   <section class="sec" style="padding-top:0"><div class="wrap">

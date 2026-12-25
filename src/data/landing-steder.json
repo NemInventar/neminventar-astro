@@ -9,7 +9,7 @@
       { "slug": "lockers-til-hotel-spa-og-fitness", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794177347805.jpg", "da": "Omklædning og personaleskabe", "en": "Changing rooms and staff lockers" },
       { "slug": "inventar-til-idraetshaller", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794167501212.jpg", "da": "Omklædning ved hallen", "en": "Changing rooms at the sports hall" },
       { "slug": "inventar-til-daginstitutioner", "kind": "visualisering", "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794203051144.jpg", "da": "Garderober i børnehøjde", "en": "Cloakrooms at children's height" },
-      { "slug": "lockers-til-arkitekter", "kind": "foto", "src": "/billeder/morkhoj/20_lockere-roede-perforerede-laager-kodelaase-og-skohylder.jpg", "da": "Til arkitekter og entreprenører", "en": "For architects and contractors" }
+      { "slug": "lockers-til-arkitekter", "kind": "visualisering", "src": "/billeder/designer-eksempler/roede-huller-skorum.jpg", "da": "Til arkitekter og entreprenører", "en": "For architects and contractors" }
     ]
   }
 }

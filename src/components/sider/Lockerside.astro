@@ -19,7 +19,6 @@ import type { LockerPris } from '../../lib/lockerpriser';
 import { LOCKERSIDER } from '../../lib/lockersider';
 import EKS from '../../data/designer-eksempler.json';
 
-type Foto = { src: string; alt: string; cap: string; pos?: string };
 type Vis = { id: string; alt: string; cap: string };
 type PrisRaekke = { t: string; maal: string; p: LockerPris };
 interface Props {
@@ -30,10 +29,9 @@ interface Props {
   label: string; h1: [string, string]; // [tekst, det fremhævede sidste ord]
   intro: string[];
   fakta: string[];
-  top: ({ foto: Foto } | { vis: Vis })[]; // de to billeder øverst
+  top: Vis[]; // de to billeder øverst
   afsnit: { h2: string; p: string[]; raekker?: PrisRaekke[]; efter?: string[] }[]; // raekker = en pristabel efter teksten, efter = tekst under den
   pris: { intro: string; raekker: PrisRaekke[]; efter?: string; forst?: boolean }; // forst = tabellen før afsnittene (prissiden)
-  fotos?: Foto[]; fotoNote?: string;
   vis: Vis[];
   faq: { q: string; a: string }[];
   serviceType: string;
@@ -54,7 +52,7 @@ const visBillede = (v: Vis) => {
   if (!e) throw new Error(`Lockerside ${P.sti}: eksemplet ${v.id} findes ikke i designer-eksempler.json`);
   return { ...v, src: `/billeder/designer-eksempler/${v.id}.jpg`, href: DESIGNER_URL ? `${eksempelLink(fraEksempel(e))}&lang=en` : null };
 };
-const top = P.top.map((t) => ('foto' in t ? { ai: false, src: t.foto.src, alt: t.foto.alt, cap: t.foto.cap, pos: t.foto.pos ?? '50% 50%' } : { ai: true, src: visBillede(t.vis).src, alt: t.vis.alt, cap: t.vis.cap, pos: '50% 50%' }));
+const top = P.top.map(visBillede);
 const visuals = P.vis.map(visBillede);
 
 // Links i teksten: [tekst](https://…) eller [tekst](/sti). Samme tekst går ud som FAQPage.
@@ -120,8 +118,8 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
     <div class="duo" aria-label={T.eksempel}>
       {top.map((t, i) => (
         <div class={`slot ${i ? 'b' : 'a'}`}>
-          <img class="is-on" src={cdn(t.src)} alt={t.alt} style={`--pos:${t.pos}`} fetchpriority="high" />
-          {t.ai ? <AiMaerke lang={P.lang} /> : <span class="img-tag"><b>Foto</b>{t.cap}</span>}
+          <img class="is-on" src={cdn(t.src)} alt={t.alt} fetchpriority="high" />
+          <AiMaerke lang={P.lang} />
         </div>
       ))}
     </div>
@@ -157,21 +155,6 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
       </aside>
     </div>
   </div></section>
-
-  {P.fotos && P.fotos.length > 0 && (
-    <section class="sec" style="padding-top:0"><div class="wrap">
-      <div class="sec-head rv"><div>
-        <span class="label">{T.fotoL}</span>
-        <h2>{T.fotoH[0]} <em>{T.fotoH[1]}</em></h2>
-      </div></div>
-      <div class="cd-gallery rv ls-foton">
-        {P.fotos.map((p) => (
-          <figure class="gfig" style="cursor:default"><img src={cdn(p.src, 800)} alt={p.alt} loading="lazy" decoding="async" style={`object-position:${p.pos ?? '50% 50%'}`} /><figcaption class="img-tag"><b>Foto</b>{p.cap}</figcaption></figure>
-        ))}
-      </div>
-      {P.fotoNote && <p class="cd-note rv">{P.fotoNote}</p>}
-    </div></section>
-  )}
 
   <section class="sec" style="padding-top:0"><div class="wrap">
     <div class="sec-head rv"><div>
@@ -230,8 +213,6 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
   <style>
     .ls-svar{flex-basis:100%;margin:0;font-size:14.5px;color:var(--muted);text-align:right}
     @media(max-width:1020px){.ls-svar{text-align:left}}
-    .ls-foton{grid-template-columns:repeat(4,1fr)}
-    @media(max-width:1020px){.ls-foton{grid-template-columns:1fr 1fr}}
     .lp-tabel a,.lp-prose a,.hero2-sub a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     .lp-tabel td:first-child{white-space:normal}
     @media(max-width:600px){.lp-tabel th,.lp-tabel td{padding:10px 7px;font-size:12.5px;white-space:normal}.lp-tabel th:first-child,.lp-tabel td:first-child{padding-left:12px}.lp-tabel td:nth-child(n+2){white-space:nowrap}}
