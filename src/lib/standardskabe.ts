@@ -32,7 +32,13 @@ export const hovedside = (s: Skab) => farverAf(s)[0];
 
 /** Google viser kun bestillingsvarer, når den forventede afsendelsesdato står både i filen og på siden, og de skal være ens. Begge
  *  regnes ved build (hver nat): i dag + 80 dage, den lange ende af vores 60-80 dage fra ordre (som ContactCta). */
-export const AFSENDES = new Date(Date.now() + 80 * 864e5);
+export const BYGGES_DAGE = { min: 60, max: 80 };
+export const AFSENDES = new Date(Date.now() + BYGGES_DAGE.max * 864e5);
+/** Fra terminalen til kunden. Fragtmanden sender en sms dagen før, og deres prisliste nævner ingen dage, så 5 er vores eget skøn. */
+export const TRANSPORT_DAGE = { min: 1, max: 5 };
+const dage = (d: { min: number; max: number }) => ({ '@type': 'QuantitativeValue', minValue: d.min, maxValue: d.max, unitCode: 'DAY' });
+/** Leveringstiden til Google (Offer.shippingDetails.deliveryTime): dage fra ordre til afsendelse og dage undervejs. */
+export const leveringstid = { '@type': 'ShippingDeliveryTime', handlingTime: dage(BYGGES_DAGE), transitTime: dage(TRANSPORT_DAGE) };
 export const afsendesTekst = AFSENDES.toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Copenhagen' });
 export const afsendesIso = AFSENDES.toLocaleDateString('sv-SE', { timeZone: 'Europe/Copenhagen' });
 /** Datoen, som Google vil have den, med dansk tid: +0100 om vinteren og +0200 om sommeren. */

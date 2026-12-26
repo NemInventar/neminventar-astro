@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
-import { SKABE, afsendesIso, afsendesTekst, billede, billederAf, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
+import { SKABE, afsendesIso, afsendesTekst, billede, billederAf, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, leveringstid, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props as { s: Skab };
@@ -30,8 +30,9 @@ const jsonLd = [{
   width: { '@type': 'QuantitativeValue', value: s.maal.b, unitCode: 'CMT' }, height: { '@type': 'QuantitativeValue', value: s.maal.h, unitCode: 'CMT' }, depth: { '@type': 'QuantitativeValue', value: s.maal.d, unitCode: 'CMT' },
   offers: { '@type': 'Offer', url, price: s.inkl, priceCurrency: 'DKK', availability: 'https://schema.org/BackOrder', availabilityStarts: afsendesIso, itemCondition: 'https://schema.org/NewCondition',
     priceSpecification: { '@type': 'UnitPriceSpecification', price: s.inkl, priceCurrency: 'DKK', valueAddedTaxIncluded: true },
-    shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: s.lev, currency: 'DKK' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'DK' } },
-    hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'DK', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 14, returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' },
+    shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: s.lev, currency: 'DKK' }, shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'DK' }, deliveryTime: leveringstid },
+    // ReturnByMail er Googles ord for en vare, der sendes retur med fragt. Vi henter skabet mod betaling (handelsbetingelserne, punkt 8).
+    hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'DK', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 14, returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' },
     seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: new URL(base, site).href } },
 }, {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

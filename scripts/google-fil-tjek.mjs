@@ -17,6 +17,10 @@ export function tjekRaekke(r, html, findes) {
   const lev = r.shipping.split(':').at(-1).split(' ');
   if (Number(lev[0]) !== o.shippingDetails.shippingRate.value || lev[1] !== valuta || r.shipping.split(':')[0] !== o.shippingDetails.shippingDestination.addressCountry) f.push(`levering ${r.shipping}`);
   if (!/^\d{4}-\d\d-\d\dT12:00\+0[12]00$/.test(r.availability_date) || r.availability_date.slice(0, 10) !== o.availabilityStarts || !html.includes(`datetime="${o.availabilityStarts}"`)) f.push(`dato ${r.availability_date}`);
+  // Search Console 26-12-2026: felterne om leveringstid og returnering manglede på siden
+  const tid = o.shippingDetails.deliveryTime;
+  for (const k of ['handlingTime', 'transitTime']) if (!(tid?.[k]?.minValue <= tid?.[k]?.maxValue) || tid[k].unitCode !== 'DAY') f.push(`leveringstid ${k}`);
+  if (!o.hasMerchantReturnPolicy?.returnMethod) f.push('returnMethod');
   if (r.link !== o.url || ld.sku !== r.id || ld.color !== r.color || !r.title.startsWith(ld.name)) f.push('link, varenummer, farve eller titel');
   const kan = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   if (r.canonical_link && kan !== r.canonical_link) f.push(`canonical ${kan}`);

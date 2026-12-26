@@ -141,7 +141,7 @@ const jsonLd = [{
       price: pris.inkl,
       priceCurrency: 'DKK',
       priceSpecification: { '@type': 'UnitPriceSpecification', price: pris.inkl, priceCurrency: 'DKK', valueAddedTaxIncluded: true },
-      availability: 'https://schema.org/MadeToOrder',
+      availability: 'https://schema.org/BackOrder', // bygges på bestilling, som standardskabene. Google kender ikke MadeToOrder (Search Console 26-12-2026)
       itemCondition: 'https://schema.org/NewCondition',
       seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: new URL(base, site).href },
     },
