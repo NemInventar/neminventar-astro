@@ -32,14 +32,14 @@ const en = lang === 'en';
 const H = overskrift;
 const eksempelLink = (e: (typeof EKS)[number]) => designerSprog(eksempelLinkDa(fraEksempel(e)), lang);   // lockers: den udgave, fra-prisen gælder
 const NAVN: Record<string, string> = en
-  ? { hoejskab: 'Tall cabinet', baenk: 'Bench', locker: 'Lockers', akustik: 'Acoustics' }
-  : { hoejskab: 'Højskab', baenk: 'Bænk', locker: 'Lockers', akustik: 'Akustik' };
+  ? { hoejskab: 'Tall cabinet', locker: 'Lockers', akustik: 'Acoustics' }
+  : { hoejskab: 'Højskab', locker: 'Lockers', akustik: 'Akustik' };
 // filterknapperne: produkt-id → knaptekst og ankeret i adressen
 const FILTRE: { p: string; titel: string; anker: string }[] = en ? [
-  { p: 'hoejskab', titel: 'Tall cabinets', anker: 'tall-cabinets' }, { p: 'baenk', titel: 'Benches', anker: 'benches' },
+  { p: 'hoejskab', titel: 'Tall cabinets', anker: 'tall-cabinets' },
   { p: 'locker', titel: 'Lockers', anker: 'lockers' }, { p: 'akustik', titel: 'Acoustics', anker: 'acoustics' },
 ] : [
-  { p: 'hoejskab', titel: 'Højskabe', anker: 'hoejskabe' }, { p: 'baenk', titel: 'Bænke', anker: 'baenke' },
+  { p: 'hoejskab', titel: 'Højskabe', anker: 'hoejskabe' },
   { p: 'locker', titel: 'Lockers', anker: 'lockers' }, { p: 'akustik', titel: 'Akustik', anker: 'akustik' },
 ];
 const T = en
