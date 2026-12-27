@@ -23,7 +23,7 @@ export default defineConfig({
   // lokaleBilleder: Supabase-billederne hentes ned i dist/_b efter build, så alt kundevendt kommer fra neminventar.dk
   // (firmafiltre vurderer hvert domæne for sig). Se src/integrations/lokale-billeder.mjs.
   // skraastreg: interne links får afsluttende skråstreg, så GitHub Pages ikke skal omdirigere (Search Console 08-10-2026).
-  integrations: [react(), sitemap({ filter: (side) => !FARVESIDER.has(side) }), lokaleBilleder(), skraastreg()],
+  integrations: [react(), sitemap({ filter: (side) => !FARVESIDER.has(side) && !side.endsWith('/standardskabe/bestil/') }), lokaleBilleder(), skraastreg()],
 
   // Typer, der er taget af sitet (Joachim 06-10-2026: ikke noget vi laver), peger videre til det nærmeste.
   // Listen står i src/lib/omdirigeringer.mjs, så links i landingssidernes tekster også kan gå direkte til den nye side.

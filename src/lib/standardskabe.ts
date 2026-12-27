@@ -1,7 +1,7 @@
 // Standardskabene (src/data/standardskabe.json, skrives af scripts/standardskabe.mjs): små skabe med faste mål, hver med sin
 // egen side, pris og foto. Joachim 23-12-2026: produkter til Googles produktbjælke.
 import DATA from '../data/standardskabe.json';
-import { eksempelLink } from './forside';
+import { eksempelLink, kod } from './forside';
 
 export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean; indeliggende?: boolean };
 export const SKABE = DATA.skabe as Skab[];
@@ -17,8 +17,12 @@ export const rumBillede = (s: Skab) => `/billeder/standardskabe-rum/${s.id}.webp
 export const aabentBillede = (s: Skab) => (s.farve === 'Natur' ? `/billeder/standardskabe-rum/${s.id}-aaben.webp` : null);
 export const billederAf = (s: Skab) => [billede(s), rumBillede(s), aabentBillede(s)].filter((x) => x !== null);
 export const sti = (s: { id: string }) => `standardskabe/${s.id}/`;
-/** Købsknappen: designeren åbner med skabet, prisen inkl. moms og "Bestil og betal" (private må købe lockers, ni-apps P.bestil.privat). */
-export const koeb = (s: Skab) => `${eksempelLink({ produkt: 'locker', st: s.st })}&kunde=privat`;
+/** Købsknappen: direkte til adresse og betaling (pages/standardskabe/bestil/), uden om designeren. */
+export const koeb = (s: Skab) => `standardskabe/bestil/?skab=${s.id}`;
+/** Skabet som designerens kode (permalinkets t), som ordren og prisen regnes af. */
+export const tilstand = (s: Skab) => kod(s.st);
+/** Til den, der vil ændre skabet: designeren åbner med det og med prisen inkl. moms. */
+export const tilpas = (s: Skab) => `${eksempelLink({ produkt: 'locker', st: s.st })}&kunde=privat`;
 /** Samme skab i de andre farver (også skabet selv), og samme type og farve i de andre størrelser. */
 export const farverAf = (s: Skab) => SKABE.filter((x) => x.gruppe === s.gruppe);
 export const stoerrelserAf = (s: Skab) => SKABE.filter((x) => x.type === s.type && x.farve === s.farve);

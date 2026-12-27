@@ -3,6 +3,7 @@
 // på skabets egen side, og prisen er den billigste farves. Siden svarer på "skab med lås" og "skabe med lås" (590 søgninger/md.).
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import Kurvlink from '../../components/Kurvlink.astro';
 import { cdn } from '../../lib/img';
 import { SKABE, TYPER, billede, farverAf, hovedside, kr, sti } from '../../lib/standardskabe';
 const base = import.meta.env.BASE_URL;
@@ -34,7 +35,7 @@ const jsonLd = [{
       <h1>Skabe med lås i træ <em>til fast pris.</em></h1>
       <p class="lede">Her er skabe med lås til skole, hal og arbejdsplads. Hvert rum har sin egen låge med nøglelås og fræset greb. Skabene er i olieret fyrrekrydsfiner, så en ridse kan slibes ned og olieres på stedet. Vælg antal rum og farve, og se prisen med det samme. Indeliggende låger koster det samme som udenpåliggende.</p>
       <nav class="ss-hop" aria-label="Typer">{TYPER.map((t) => <a href={`#${t.id}`}>{t.flertal}</a>)}</nav>
-    </div></div>
+    </div><Kurvlink /></div>
     {TYPER.map((t, ti) => (
       <section class="ss-type" id={t.id}>
         <h2>{t.flertal}</h2><p>{t.brug}</p>
