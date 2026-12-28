@@ -13,6 +13,9 @@
 //     tom linje ordrens valg ("Levering: …", "Pris i designeren: …"). Den er designerens egen og den rigtige; konfigurationen
 //     er designerens rå tilstand med rester fra andre produkter (en bænk har h: 210), så den bruges kun, hvis teksten mangler.
 
+import { erPlywood, fraSide } from './lead.ts';
+import { MAX_FILE_MB, MAX_FILES, type FilFejl, type FilKode } from './vedhaeft.ts';
+
 export type Fil = { name: string; size: number; path: string; url?: string };
 export type Udtraek = { tekst: string; afkortet: boolean };
 export type Pris = { inkl: number; ex: number; link?: string | null };
@@ -38,6 +41,7 @@ export type MailInput = {
   variant?: VariantInfo | null;
   udtraek?: Record<string, Udtraek>;     // pr. fil-sti
   historik?: Tidligere[] | null;         // null = kunne ikke slås op · undefined = ikke slået op
+  manglende?: FilFejl[];                 // v20: filerne, der ikke kom med, og hvorfor (kun engelske henvendelser)
 };
 
 // ---------- små hjælpere ----------
@@ -311,6 +315,7 @@ export function resumeAf(i: MailInput): string {
   const tf = kunde.find((f) => !erBillede(f) && i.udtraek?.[f.path]);
   if (tf) s.push(`${tf.name} begynder: ${citat(i.udtraek![tf.path].tekst)}.`);
   if (spec?.engelsk) s.push('Skrev fra den engelske designer, så svar på engelsk.');
+  else if (erPlywood(i.side)) s.push('Skrev fra den engelske side plywoodlockers.com, så svar på engelsk.');
   s.push(KILDE[i.kanal] ?? `Kom fra ${i.kanal}.`);
   return s.join(' ');
 }
@@ -328,6 +333,40 @@ export function emnelinje(i: MailInput): string {
   const n = i.files.filter((f) => !erRender(f, i.spor)).length;
   const s = `Web-henvendelse: ${i.name}${firma}${hvad ? ` · ${hvad}` : ''}${n ? ` · ${n} ${n === 1 ? 'fil' : 'filer'}` : ''}${i.leadId ? ` [CRM ${String(i.leadId).slice(0, 8)}]` : ''}`;
   return s.replace(/[\r\n]+/g, ' ').slice(0, 250);
+}
+
+const FIL_GRUND: Record<FilKode, string> = {
+  type: 'filtypen tager vi ikke', empty: 'tom fil', too_large: `over ${MAX_FILE_MB} MB`, too_many: `flere end ${MAX_FILES} filer`, not_received: 'nåede ikke frem',
+};
+
+// ---------- v20: kvitteringen til den, der har skrevet på engelsk ----------
+// Den danske kvittering står i index.ts. Her loves kun et svar inden for én arbejdsdag, som siden også lover: ingen garanti, ingen
+// montage og ingen leveringstid. Linjeskift er <br>, fordi Outlook ignorerer pre-wrap.
+export function kvitteringEngelsk(i: { name: string; message: string; side: string; permalink: string; filer: number; manglende: FilFejl[] }): { subject: string; html: string } {
+  // "Dr. Anna Weber" og "Weber, Anna" bliver ikke til "Hello Dr.,"
+  const foerste = i.name.trim().split(/\s+/)[0];
+  const navn = /[.,]$/.test(foerste) ? i.name.trim() : foerste;
+  const mangler = i.manglende.map((f) => f.name);
+  const p = [
+    `Hello ${esc(navn)},`,
+    `Thank you for writing to us${erPlywood(i.side) ? ' on plywoodlockers.com' : ''}. We have your message. Joachim or Milot replies in English within one working day.`,
+    i.permalink ? `<a href="${esc(i.permalink)}">See your design in the 3D designer</a>` : '',
+  ];
+  const q = [
+    i.filer ? `We have received ${i.filer} ${i.filer === 1 ? 'file' : 'files'}.` : '',
+    mangler.length ? `We did not receive ${esc(mangler.join(', '))}. Please reply to this email with a ZIP file or a link.` : '',
+    'If you have something to add, reply to this email. If it is urgent, call <a href="tel:+4542422684">+45 42 42 26 84</a>.',
+    'Kind regards<br>Nem Inventar',
+  ];
+  const afsnit = (x: string[]) => x.filter(Boolean).map((t) => `<p>${t}</p>`).join('');
+  return {
+    subject: 'We have your message',
+    html: `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` + afsnit(p) +
+      `<p style="margin:16px 0 6px;color:#6b6253">This is what you wrote</p>` +
+      `<div style="border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${tekstHtml(i.message)}</div>` + afsnit(q) +
+      `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · tilbud@neminventar.dk</p>` +
+      `</div>`,
+  };
 }
 
 // ---------- HTML ----------
@@ -441,15 +480,15 @@ export function bygMail(i: MailInput): { subject: string; html: string } {
     ...(i.kvalifikation ? [['Kvalificering', `<strong>${esc(i.kvalifikation)}</strong>`] as [string, string]] : []),
     // v17: beregnerens link til designeren (designerens eget link står allerede i afsnittet om det byggede)
     ...(i.permalink && i.spor !== 'designer' ? [['Designeren', link(i.permalink, 'Åbn i designeren')] as [string, string]] : []),
-    ...(i.side ? [['Sendt fra', `neminventar.dk${esc(i.side)}`] as [string, string]] : []),
-    ...(i.landingsside && i.landingsside !== i.side ? [['Landingsside', `neminventar.dk${esc(i.landingsside)}`] as [string, string]] : []),
+    ...(i.side ? [['Sendt fra', esc(fraSide(i.side))] as [string, string]] : []),
+    ...(i.landingsside && i.landingsside !== i.side ? [['Landingsside', esc(fraSide(i.landingsside))] as [string, string]] : []),
     ['Spor', esc(i.spor)],
     ['Lead i CRM', i.leadId ? `${esc(String(i.leadId).slice(0, 8))}${i.leadNote ? ` (${esc(i.leadNote)})` : ''} · på Joachims huskeliste` : esc(i.leadNote || '—')],
     ...(i.rowId ? [['Henvendelse', esc(String(i.rowId).slice(0, 8))] as [string, string]] : []),
   ];
 
   const tabtFiler = i.valgteFiler > i.files.length
-    ? `<p style="margin:12px 0 0;color:${C.rod};font-size:13px">Afsenderen valgte ${i.valgteFiler} fil(er), men ${i.valgteFiler - i.files.length} nåede ikke frem til Storage. Spørg efter dem på mail.</p>`
+    ? `<p style="margin:12px 0 0;color:${C.rod};font-size:13px">Afsenderen valgte ${i.valgteFiler} fil(er), men ${i.valgteFiler - i.files.length} nåede ikke frem til Storage. Spørg efter dem på mail.${i.manglende?.length ? ` Ikke modtaget: ${esc(i.manglende.map((f) => `${f.name} (${FIL_GRUND[f.code]})`).join(', '))}.` : ''}</p>`
     : '';
 
   const html = `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.45;color:${C.tekst};max-width:680px">` +

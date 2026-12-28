@@ -65,16 +65,25 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //   v18: Michael har henvendelserne (CALLBACK_OWNER). De ligger fælles: mailen går til TO, og /henvendelser/ viser alle sager
 //     med den ansvarlige. Tager en anden sagen der, flytter fn_henvendelse_tag både leadet og opgaven.
 //   v19 (27-12-2026, Joachim: "sæt henvendelser på mig"): Joachim har henvendelserne. Michael får dem ikke længere på mail eller Teams.
+//   v20 (28-12-2026): den engelske side plywoodlockers.com (ni-apps scripts/plywoodlockers) må sende. Den kendes på side =
+//     "plywoodlockers.com/…" (erPlywood i lead.ts), og sproget på lang = "en". Danske henvendelser er uændrede, tegn for tegn
+//     (index.test.ts.snapshot er optaget på v19).
+//     - Kvitteringen er på engelsk ved lang "en" eller fra plywoodlockers.com (kvitteringEngelsk i mail.ts). Lead, huskeliste,
+//       Teams og mailen til os er på dansk som altid, men siger plywoodlockers.com, og mailen beder om et svar på engelsk.
+//     - upload-urls svarer med file_errors: [{ index, name, code }] for hver fil, vi ikke kan tage (koderne står i vedhaeft.ts).
+//       På engelsk stopper en fil aldrig beskeden: den, der mangler, står i svaret, i kvitteringen og i mailen til os.
+//     - Fra plywoodlockers.com tæller links til vores egne sider ikke som spam, og hele beskeden står på leadet.
+//     - Loggen får kun fejlens kode og tekst (fejlTekst i lead.ts), aldrig kundens navn, telefon eller mail.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
 // Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + vedhaeft.ts).
 // Denne fil er kilden.
-import { BUDGET, byggLead, erMistaenkelig, kanalFraHost, kvalTekst, mapKanal, rensKvalifikation, vindueTiming } from "./lead.ts";
-import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
-import { MAX_FIL_BYTES, TEKST_EXT, tekstAf } from "./vedhaeft.ts";
+import { BUDGET, byggLead, erMistaenkelig, erPlywood, fejlTekst, fraSide, kanalFraHost, kvalTekst, mapKanal, MAX_BESKED, MAX_BESKED_PLYWOOD, rensKvalifikation, vindueTiming } from "./lead.ts";
+import { bygMail, historikAf, kvitteringEngelsk, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
+import { ALLOWED_EXT, extAf, filerMedBesked, MAX_FIL_BYTES, MAX_FILE_MB, MAX_FILES, stiRegel, TEKST_EXT, tekstAf, tjekFiler, UPLOAD_ID, type FilFejl } from "./vedhaeft.ts";
 
-const VERSION = 19;
+const VERSION = 20;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
@@ -96,19 +105,12 @@ const CALLBACK_OWNER = "js@neminventar.dk"; // den ansvarlige for nye henvendels
 
 const BUCKET = "web-henvendelser";
 const TABLE = "web_henvendelser_2026_10_04";
-const MAX_FILES = 10;
-const MAX_FILE_MB = 50;
 const LINK_DAYS = 30;
-// Det, en entreprenør eller arkitekt sender: tegninger (pdf/dwg/dxf/ifc/rvt/skp/step), pakker, fotos, regneark, tekst.
-const ALLOWED_EXT = new Set([
-  "pdf", "dwg", "dxf", "ifc", "rvt", "skp", "step", "stp", "zip", "7z", "rar",
-  "jpg", "jpeg", "png", "heic", "heif", "webp", "gif",
-  "doc", "docx", "xls", "xlsx", "csv", "txt", "pptx", "odt", "ods",
-]);
 
 const ALLOWED_ORIGINS = new Set([
   "https://neminventar.dk",
   "https://www.neminventar.dk",
+  "https://plywoodlockers.com", // v20
   "http://localhost:4321",
   "http://127.0.0.1:4321",
   // designeren (v7/v8): offentlig og intern (intern sender kun dry_run) + lokal server under udvikling
@@ -137,6 +139,11 @@ function esc(s: string) {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+// v20: al logning går herigennem, så kundens navn, telefon og mail ikke havner i loggen
+const log = (hvor: string, e?: unknown) => console.error(hvor, e === undefined ? "" : fejlTekst(e));
+// Graph gentager modtagerens adresse i sin fejltekst, så kun koden tages med ("ErrorInvalidRecipients")
+const fejlKode = (svar: string) => svar.match(/"(?:code|error)"\s*:\s*"([\w.]+)"/)?.[1] ?? "";
+
 function admin() {
   return createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 }
@@ -155,7 +162,7 @@ async function getGraphToken(): Promise<string> {
       scope: "https://graph.microsoft.com/.default",
     }),
   });
-  if (!resp.ok) throw new Error(`Graph token failed: ${resp.status} ${await resp.text()}`);
+  if (!resp.ok) throw new Error(`Graph token failed: ${resp.status} ${fejlKode(await resp.text())}`);
   const data = await resp.json();
   cachedToken = { token: data.access_token, expiresAt: Date.now() + data.expires_in * 1000 };
   return data.access_token;
@@ -176,7 +183,7 @@ async function sendMail(to: string[], subject: string, html: string, replyTo?: s
       saveToSentItems: false,
     }),
   });
-  if (!resp.ok) throw new Error(`Graph sendMail: ${resp.status} ${await resp.text()}`);
+  if (!resp.ok) throw new Error(`Graph sendMail: ${resp.status} ${fejlKode(await resp.text())}`);
 }
 
 // normPhone (danske numre uden landekode) bor i mail.ts, så historikken og opkaldenes dedup sammenligner ens.
@@ -186,8 +193,6 @@ function todayCopenhagen(): string {
 }
 
 // ---------- filer ----------
-const extOf = (n: string) => (String(n).match(/\.([A-Za-z0-9]{1,8})$/)?.[1] ?? "").toLowerCase();
-
 // Storage-nøgler tåler kun ASCII: æøå m.fl. omskrives, resten der ikke er bogstav/tal/._()- bliver _.
 // Det oprindelige navn gemmes ved siden af og vises i mailen.
 function safeName(n: string, i: number): string {
@@ -208,10 +213,19 @@ const fmtSize = (n: number) =>
 // Trin 1: signerede upload-adresser. Validerer antal, filtype og størrelse — selve indholdet lægger browseren
 // direkte i bucketen (PUT til signedUrl). Mappen er <åååå-mm>/<upload_id>/, så trin 2 kan tjekke, at stierne hører sammen.
 async function handleUploadUrls(body: any, json: Record<string, string>): Promise<Response> {
-  const bad = (msg: string) => new Response(JSON.stringify({ error: msg }), { status: 400, headers: json });
   const list = Array.isArray(body?.files) ? body.files : [];
+  // v20: alle filer tjekkes, før der laves adresser. error er teksten til de danske formularer (den første fejl), file_errors er
+  // én kode pr. fil til siden, der selv skriver teksten ved feltet.
+  const fejl = tjekFiler(list);
+  const bad = (msg: string) => new Response(JSON.stringify({ error: msg, file_errors: fejl }), { status: 400, headers: json });
   if (!list.length) return bad("Vælg mindst én fil.");
   if (list.length > MAX_FILES) return bad(`Højst ${MAX_FILES} filer ad gangen.`);
+  if (fejl.length) {
+    const { name, code } = fejl[0];
+    if (code === "type") return bad(`Filtypen .${extAf(name) || "?"} kan vi ikke modtage her (${name}). Send den i en mail til tilbud@neminventar.dk.`);
+    if (code === "empty") return bad(`${name} er tom.`);
+    return bad(`${name} er for stor — højst ${MAX_FILE_MB} MB pr. fil.`);
+  }
 
   const id = crypto.randomUUID();
   const folder = `${todayCopenhagen().slice(0, 7)}/${id}`;
@@ -220,14 +234,10 @@ async function handleUploadUrls(body: any, json: Record<string, string>): Promis
   for (let i = 0; i < list.length; i++) {
     const name = String(list[i]?.name ?? "").slice(0, 200);
     const size = Number(list[i]?.size ?? 0);
-    const ext = extOf(name);
-    if (!ALLOWED_EXT.has(ext)) return bad(`Filtypen .${ext || "?"} kan vi ikke modtage her (${name}). Send den i en mail til tilbud@neminventar.dk.`);
-    if (!(size > 0)) return bad(`${name} er tom.`);
-    if (size > MAX_FILE_MB * 1024 * 1024) return bad(`${name} er for stor — højst ${MAX_FILE_MB} MB pr. fil.`);
     const path = `${folder}/${safeName(name, i)}`;
     const { data, error } = await sb.storage.from(BUCKET).createSignedUploadUrl(path);
     if (error || !data) {
-      console.error("contact-form upload-urls: createSignedUploadUrl fejlede", error);
+      log("contact-form upload-urls: createSignedUploadUrl fejlede", error);
       return new Response(JSON.stringify({ error: "Kunne ikke gøre klar til upload. Prøv igen, eller send filerne i en mail til tilbud@neminventar.dk." }), { status: 500, headers: json });
     }
     out.push({ name, size, path: data.path, url: data.signedUrl, token: data.token });
@@ -251,7 +261,7 @@ async function gemHoneypot(body: any): Promise<void> {
       notes: `honeypot: skjult felt = "${t(body?.website || body?.hp, 100)}" · intet lead, ingen mail`,
     });
   } catch (e) {
-    console.error("contact-form: honeypot-log fejlede", e);
+    log("contact-form: honeypot-log fejlede", e);
   }
 }
 
@@ -269,7 +279,7 @@ async function teamsTilOs(dealId: string, title: string, lines: string[]): Promi
   const sb = admin();
   const { data: s } = await sb.from("api_secrets").select("api_key").eq("service_name", "teams_post_key").eq("environment", "PROD").limit(1).single();
   if (!s?.api_key) {
-    console.error("contact-form: teams_post_key mangler");
+    log("contact-form: teams_post_key mangler");
     return [...NOTIFY];
   }
   const alle = [...lines, `<${HENVENDELSE_URL}?id=${dealId}|Udfyld det, der mangler, og tag sagen>`];
@@ -287,19 +297,19 @@ async function teamsTilOs(dealId: string, title: string, lines: string[]): Promi
       deal_id: dealId, to_email: chat ? `chat:${chat}` : (modtager as { to_email: string }).to_email, chat,
       conversation_id: j.conversation_id, message_id: j.message_id, title: titel, lines: alle,
     });
-    if (error) console.error("contact-form: teams-besked sendt, men ikke gemt", modtager, error);
+    if (error) log("contact-form: teams-besked sendt, men ikke gemt", error);
   };
 
   try {
     await send({ chat: TEAMS_CHAT });
     return [];
   } catch (e) {
-    console.error("contact-form: gruppechatten fejlede, sender 1:1 i stedet", e);
+    log("contact-form: gruppechatten fejlede, sender 1:1 i stedet", e);
   }
   const fejl: string[] = [];
   await Promise.all(NOTIFY.map(async (to) => {
     try { await send({ to_email: to }); } catch (e) {
-      console.error("contact-form: teams til", to, "fejlede", e);
+      log(`contact-form: teams til ${to} fejlede`, e);   // to = en af os (NOTIFY)
       fejl.push(to);
     }
   }));
@@ -332,7 +342,7 @@ async function hentVarianter(): Promise<unknown> {
 // Teksten fra højst 3 docx/odt/txt/csv-filer (de første 1.500 tegn hver), nøgle = fil-stien
 async function hentUdtraek(files: { name: string; size: number; path: string }[]): Promise<Record<string, Udtraek>> {
   const ud: Record<string, Udtraek> = {};
-  const valgte = files.filter((f) => TEKST_EXT.has(extOf(f.name)) && f.size > 0 && f.size <= MAX_FIL_BYTES).slice(0, 3);
+  const valgte = files.filter((f) => TEKST_EXT.has(extAf(f.name)) && f.size > 0 && f.size <= MAX_FIL_BYTES).slice(0, 3);
   if (!valgte.length) return ud;
   const sb = admin();
   await Promise.all(valgte.map(async (f) => {
@@ -342,7 +352,7 @@ async function hentUdtraek(files: { name: string; size: number; path: string }[]
       const t = await tekstAf(f.name, new Uint8Array(await data.arrayBuffer()));
       if (t) ud[f.path] = t;
     } catch (e) {
-      console.error("contact-form: tekst fra fil fejlede", f.path, e);
+      log(`contact-form: tekst fra fil fejlede (.${extAf(f.name)} i ${f.path.split("/").slice(0, 2).join("/")})`, e);
     }
   }));
   return ud;
@@ -420,7 +430,7 @@ async function handleCallback(body: any, json: Record<string, string>): Promise<
     tags: ["hjemmeside", "opkald"],
   }).select("id").single();
   if (derr || !deal) {
-    console.error("contact-form opkald: crm insert fejlede", derr);
+    log("contact-form opkald: crm insert fejlede", derr);
     return new Response(JSON.stringify({ error: "Kunne ikke gemme din forespørgsel." }), { status: 500, headers: json });
   }
   const id8 = String(deal.id).slice(0, 8);
@@ -434,7 +444,7 @@ async function handleCallback(body: any, json: Record<string, string>): Promise<
     tags: ["huskeliste", "opgave", "opkald", "hjemmeside"],
     due_date: todayCopenhagen(),
   });
-  if (terr) console.error("contact-form opkald: huskeliste fejlede", terr);
+  if (terr) log("contact-form opkald: huskeliste fejlede", terr);
 
   const notes: string[] = [];
   try {
@@ -452,7 +462,7 @@ async function handleCallback(body: any, json: Record<string, string>): Promise<
       `</div>`;
     await sendMail(TO, `Ring tilbage: ${who} · ${phone}`, html);
   } catch (e) {
-    console.error("contact-form opkald: mail fejlede", e);
+    log("contact-form opkald: mail fejlede", e);
     notes.push("mail");
   }
 
@@ -463,7 +473,7 @@ async function handleCallback(body: any, json: Record<string, string>): Promise<
     ]);
     if (fejl.length) notes.push("teams");
   } catch (e) {
-    console.error("contact-form opkald: teams fejlede", e);
+    log("contact-form opkald: teams fejlede", e);
     notes.push("teams");
   }
 
@@ -498,8 +508,11 @@ Deno.serve(async (req: Request) => {
   const company = String(body?.company ?? "").trim().slice(0, 200);
   const email = String(body?.email ?? "").trim().slice(0, 200);
   const phone = String(body?.phone ?? "").trim().slice(0, 80);
-  const message = String(body?.message ?? "").trim().slice(0, 5000);
   const side = String(body?.side ?? "").trim().slice(0, 200);
+  // v20: plywood = sendt fra den engelske side · engelsk = afsenderen skal have svar på engelsk (også fra designeren med lang "en")
+  const plywood = erPlywood(side);
+  const engelsk = plywood || body?.lang === "en";
+  const message = String(body?.message ?? "").trim().slice(0, plywood ? MAX_BESKED_PLYWOOD : MAX_BESKED);
   // v6: kilden. Alt er valgfrit — et v5-kald uden felterne giver spor 'besked' og kanal 'Ukendt'.
   const spor = SPOR.has(body?.spor) ? String(body.spor) : "besked";
   const kildeSvar = String(body?.kilde_svar ?? "").trim().slice(0, 60);
@@ -521,42 +534,58 @@ Deno.serve(async (req: Request) => {
   }
 
   // Vedhæftede filer (trin 2): stierne skal høre til dette upload_id, og filerne skal faktisk ligge i bucketen.
+  // v20: på engelsk stopper en fil aldrig beskeden. Dem, der ikke kom med, samles i filFejl.
   const uploadId = String(body?.upload_id ?? "").trim();
-  const rawFiles = Array.isArray(body?.files) ? body.files.slice(0, MAX_FILES) : [];
+  const valgte: any[] = Array.isArray(body?.files) ? body.files : [];
+  const rawFiles = engelsk ? valgte : valgte.slice(0, MAX_FILES);
   let files: { name: string; size: number; path: string; url?: string }[] = [];
+  let filFejl: FilFejl[] = [];
   let folder = "";
-  if (rawFiles.length) {
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(uploadId)) {
+  if (engelsk) {
+    const m = filerMedBesked(rawFiles, uploadId);
+    files = m.filer;
+    filFejl = m.fejl;
+  } else if (rawFiles.length) {
+    if (!UPLOAD_ID.test(uploadId)) {
       return new Response(JSON.stringify({ error: "Ugyldig upload — prøv at vælge filerne igen." }), { status: 400, headers: json });
     }
-    const folderRe = new RegExp(`^\\d{4}-\\d{2}/${uploadId}/[^/]+$`);
+    const folderRe = stiRegel(uploadId);
     for (const f of rawFiles) {
       const path = String(f?.path ?? "");
       if (!folderRe.test(path)) return new Response(JSON.stringify({ error: "Ugyldig fil-sti." }), { status: 400, headers: json });
       files.push({ name: String(f?.name ?? path.split("/").pop()).slice(0, 200), size: Number(f?.size ?? 0), path });
     }
+  }
+  if (files.length) {
     folder = files[0].path.split("/").slice(0, 2).join("/");
     try {
       const sb = admin();
       const { data: objs } = await sb.storage.from(BUCKET).list(folder, { limit: 100 });
       const present = new Set((objs ?? []).map((o: any) => `${folder}/${o.name}`));
+      if (engelsk) {
+        for (const f of files) if (!present.has(f.path)) filFejl.push({ index: valgte.findIndex((x) => x?.path === f.path), name: f.name, code: "not_received" });
+        filFejl.sort((a, b) => a.index - b.index);
+      }
       files = files.filter((f) => present.has(f.path));
       if (files.length) {
         const { data: signed } = await sb.storage.from(BUCKET).createSignedUrls(files.map((f) => f.path), 60 * 60 * 24 * LINK_DAYS);
         (signed ?? []).forEach((s: any, i: number) => { if (s?.signedUrl) files[i].url = s.signedUrl; });
       }
     } catch (e) {
-      console.error("contact-form: fil-opslag fejlede", e);
+      log("contact-form: fil-opslag fejlede", e);
     }
   }
 
   // Lead i CRM (v6). Artefaktet er leadet; mailen og huskelisten peger derhen. Best effort: fejler det, sendes
   // mailen stadig med en note. Mistænkelige beskeder (for hurtigt udfyldt, mange links) får ingen lead.
   const leadRow = byggLead({ name, company, email, phone, message, side, spor, kanal, landingsside, referrer_host: referrerHost, filer: files.length, permalink, kval });
-  const mistanke = erMistaenkelig({ ms, message });
+  const mistanke = erMistaenkelig({ ms, message, side });
+  const kvitteringEn = engelsk ? kvitteringEngelsk({ name, message, side, permalink, filer: files.length, manglende: filFejl }) : null;
   if (dryRun) {
-    return new Response(JSON.stringify({ success: true, dry_run: true, version: VERSION, kanal, spor, mistanke, kvalifikation: kval, lead: mistanke ? null : leadRow }), { headers: json });
+    // v20: på engelsk også kvitteringen og filerne, så de kan ses, uden at en mail sendes
+    return new Response(JSON.stringify({ success: true, dry_run: true, version: VERSION, kanal, spor, mistanke, kvalifikation: kval, lead: mistanke ? null : leadRow, ...(engelsk ? { file_errors: filFejl, receipt: kvitteringEn } : {}) }), { headers: json });
   }
+  const sted = plywood ? "plywoodlockers.com" : "neminventar.dk";
   let leadId: string | null = null;
   let leadNote = "";
   let tagetAf: string | null = null; // v12: hvem har allerede den henvendelse, beskeden føjes til
@@ -572,7 +601,7 @@ Deno.serve(async (req: Request) => {
         .order("created_at", { ascending: false }).limit(1);
       if (prev?.length) {
         leadId = prev[0].id;
-        const desc = `${prev[0].description ?? ""}\n\n— Ny henvendelse ${todayCopenhagen()} —\n${leadRow.description}`.slice(0, 8000);
+        const desc = `${prev[0].description ?? ""}\n\n— Ny henvendelse ${todayCopenhagen()} —\n${leadRow.description}`.slice(0, plywood ? 40000 : 8000);   // v20: slutningen er kundens egne ord
         // v14: et nyt byggevindue erstatter det gamle på leadet; uden svar røres timing ikke
         const opd: Record<string, unknown> = { description: desc };
         const timing = vindueTiming(kval?.byggevindue);
@@ -596,15 +625,15 @@ Deno.serve(async (req: Request) => {
             author: "hjemmeside",
             audience: CALLBACK_OWNER,
             topic: `Svar web-henvendelse: ${company && company !== "Privatkunde" ? company : name}`,
-            content: `Henvendelse fra neminventar.dk (${kanal}, spor ${spor}). Lead i CRM: ${leadId}. Svar inden for én arbejdsdag, og luk med done_note.`,
+            content: `Henvendelse fra ${sted} (${kanal}, spor ${spor}). Lead i CRM: ${leadId}. Svar inden for én arbejdsdag, og luk med done_note.`,
             tags: ["huskeliste", "opgave", "hjemmeside"],
             due_date: todayCopenhagen(),
           });
-          if (terr) console.error("contact-form: huskeliste fejlede", terr);
+          if (terr) log("contact-form: huskeliste fejlede", terr);
         }
       }
     } catch (e) {
-      console.error("contact-form: lead fejlede", e);
+      log("contact-form: lead fejlede", e);
       leadNote = "Lead: fejlede";
     }
   }
@@ -616,7 +645,7 @@ Deno.serve(async (req: Request) => {
       const who = company && company !== "Privatkunde" ? `${name} · ${company}` : name;
       const kendt = leadNote === "føjet til eksisterende lead";
       const hvorfra = [
-        `${SPOR_NAVN[spor] ?? "Formularen"} på neminventar.dk${teamsTekst(side, 80) || "/"}`,
+        `${SPOR_NAVN[spor] ?? "Formularen"} på ${fraSide(teamsTekst(side, 80) || "/")}`,
         kanal !== "Ukendt" ? `kilde ${kanal}` : "",
         files.length ? `${files.length} ${files.length === 1 ? "fil" : "filer"}` : "",
       ].filter(Boolean).join(" · ");
@@ -627,7 +656,7 @@ Deno.serve(async (req: Request) => {
         ...(tagetAf ? [`✋ ${NAVN[tagetAf] ?? tagetAf.split("@")[0]} har sagen`] : []),
       ]);
     } catch (e) {
-      console.error("contact-form: teams fejlede", e);
+      log("contact-form: teams fejlede", e);
     }
   }
 
@@ -639,7 +668,7 @@ Deno.serve(async (req: Request) => {
     const { data: row, error } = await admin().from(TABLE).insert({
       moede_token: moedeToken,
       kind: "besked", name, company: company || null, email, phone: phone || null, message, side: side || null,
-      upload_id: rawFiles.length ? uploadId : null,
+      upload_id: (engelsk ? files.length : rawFiles.length) ? uploadId : null,   // kolonnen er uuid: på engelsk er kun et godt id tjekket
       files: files.map((f) => ({ name: f.name, size: f.size, path: f.path })),
       spor, kilde_svar: kildeSvar || null, referrer_host: referrerHost || null, landingsside: landingsside || null,
       utm, konfiguration, permalink: permalink || null, lead_kanal: kanal, crm_deal_id: leadId, kvalifikation: kval,
@@ -648,7 +677,7 @@ Deno.serve(async (req: Request) => {
     if (error) throw error;
     rowId = row?.id ?? null;
   } catch (e) {
-    console.error("contact-form: insert i web_henvendelser fejlede", e);
+    log("contact-form: insert i web_henvendelser fejlede", e);
   }
 
   const filesHtml = files.length
@@ -661,15 +690,15 @@ Deno.serve(async (req: Request) => {
 
   // v9-mailen: reserven, hvis v10 fejler (uændret)
   const htmlV9 = `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E">` +
-    `<h2 style="margin:0 0 16px">Ny henvendelse fra neminventar.dk</h2>` +
+    `<h2 style="margin:0 0 16px">Ny henvendelse fra ${sted}</h2>` +
     `<table style="border-collapse:collapse">` +
     `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Navn</td><td><strong>${esc(name)}</strong></td></tr>` +
     `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Virksomhed</td><td>${esc(company) || "—"}</td></tr>` +
     `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">E-mail</td><td><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>` +
     `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Telefon</td><td>${esc(phone) || "—"}</td></tr>` +
-    (side ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Sendt fra</td><td>neminventar.dk${esc(side)}</td></tr>` : "") +
+    (side ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Sendt fra</td><td>${esc(fraSide(side))}</td></tr>` : "") +
     `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Kilde</td><td><strong>${esc(kanal)}</strong>${kildeSvar ? ` · svar: ${esc(kildeSvar)}` : ""}${referrerHost ? ` · kom fra ${esc(referrerHost)}` : ""}</td></tr>` +
-    (landingsside && landingsside !== side ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Landingsside</td><td>neminventar.dk${esc(landingsside)}</td></tr>` : "") +
+    (landingsside && landingsside !== side ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Landingsside</td><td>${esc(fraSide(landingsside))}</td></tr>` : "") +
     (spor !== "besked" ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Spor</td><td>${esc(spor)}</td></tr>` : "") +
     (permalink ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Konfiguration</td><td><a href="${esc(permalink)}">Åbn i designeren</a></td></tr>` : "") +
     (kvalLinje ? `<tr><td style="padding:4px 12px 4px 0;color:#6b6253">Kvalificering</td><td><strong>${esc(kvalLinje)}</strong></td></tr>` : "") +
@@ -693,7 +722,7 @@ Deno.serve(async (req: Request) => {
       files.length ? medFrist(hentUdtraek(files), 6000) : Promise.resolve({} as Record<string, Udtraek>),
       medFrist(hentHistorik(email, phone), 4000),
     ]);
-    for (const r of [vj, ud, hist]) if (r.status === "rejected") console.error("contact-form v10: data til mailen fejlede", r.reason);
+    for (const r of [vj, ud, hist]) if (r.status === "rejected") log("contact-form v10: data til mailen fejlede", r.reason);
     let historik: Tidligere[] | null = null;
     if (hist.status === "fulfilled") {
       historik = historikAf({ ...hist.value, email, phone, rowId, leadId, nytLead: !!leadId && leadNote !== "føjet til eksisterende lead" });
@@ -705,11 +734,12 @@ Deno.serve(async (req: Request) => {
       variant: vj.status === "fulfilled" && vj.value ? variantInfo(vj.value, konfiguration) : null,
       udtraek: ud.status === "fulfilled" ? ud.value : {},
       historik,
+      ...(engelsk ? { manglende: filFejl } : {}),
     });
     subject = m.subject;
     html = m.html;
   } catch (e) {
-    console.error("contact-form v10: mailen kunne ikke bygges, sender v9-mailen", e);
+    log("contact-form v10: mailen kunne ikke bygges, sender v9-mailen", e);
   }
 
   try {
@@ -718,7 +748,7 @@ Deno.serve(async (req: Request) => {
     } catch (e) {
       // Afviser Graph v10-mailen, prøves v9-mailen én gang
       if (html === htmlV9) throw e;
-      console.error("contact-form v10: mailen blev afvist, sender v9-mailen", e);
+      log("contact-form v10: mailen blev afvist, sender v9-mailen", e);
       await sendMail(TO, subjectV9, htmlV9, email);
     }
     if (rowId) await admin().from(TABLE).update({ mail_sent: true }).eq("id", rowId);
@@ -748,14 +778,15 @@ Deno.serve(async (req: Request) => {
           `<p>Mvh<br>Nem Inventar</p>` +
           `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
           `</div>`;
-        await sendMail([email], erOverslag ? "Dit overslag fra Nem Inventar" : "Vi har fået din henvendelse", kopi, FROM);
+        if (kvitteringEn && !erOverslag) await sendMail([email], kvitteringEn.subject, kvitteringEn.html, FROM); // v20
+        else await sendMail([email], erOverslag ? "Dit overslag fra Nem Inventar" : "Vi har fået din henvendelse", kopi, FROM);
       } catch (e) {
-        console.error("contact-form: kopi til afsender fejlede", e);
+        log("contact-form: kopi til afsender fejlede", e);
       }
     }
-    return new Response(JSON.stringify({ success: true, files: files.length, ...(rowId && moedeToken ? { moede: moedeToken } : {}) }), { headers: json });
+    return new Response(JSON.stringify({ success: true, files: files.length, ...(engelsk ? { file_errors: filFejl } : {}), ...(rowId && moedeToken ? { moede: moedeToken } : {}) }), { headers: json });
   } catch (e) {
-    console.error("contact-form error:", e);
+    log("contact-form error:", e);
     return new Response(JSON.stringify({ error: "Kunne ikke sende beskeden." }), { status: 500, headers: json });
   }
 });

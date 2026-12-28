@@ -27,6 +27,19 @@ export function mapKanal(kildeSvar: string, referrerHost: string): string {
   return SVAR[String(kildeSvar ?? '').trim()] ?? kanalFraHost(referrerHost);
 }
 
+// v20: det, en fejl må skrive i loggen. Kundens navn, telefon og mail må ikke stå der, og de gemmer sig i databasens `details`
+// ("Failing row contains (…)"), i adressen på et kald (ilike.%mail%), i filnavne og i citater. Tilbage er koden og selve fejlen.
+export function fejlTekst(e: unknown): string {
+  const o = (e && typeof e === 'object' ? e : { message: e }) as Record<string, unknown>;
+  const besked = String(o.message ?? '')
+    .replace(/(\b(?:relation|constraint|column|table|function|schema)\s+)?"[^"]*"/g, (m, foer) => (foer ? m : '"…"'))
+    .replace(/\?[^\s)]*/g, '?…')
+    .replace(/\d{4}-\d{2}\/[0-9a-f-]{36}\/.*/g, '[fil]')
+    .replace(/[^\s<>'(]+(?:@|%40)[^\s<>')]+/g, '[mail]')
+    .replace(/\+?\d[\d\s().%-]{5,}\d/g, '[tal]');
+  return [o.name === 'Error' ? '' : o.name, o.code, o.status ?? o.statusCode, besked.slice(0, 300)].filter(Boolean).join(' · ');
+}
+
 // v14 (08-12-2026, Joachim: "estimeret byggevindue og så bare sig Q1 osv · om det er til licitation eller et [direkte
 // tilbud] · hvad din rolle er — entreprenør, bygherre, arkitekt, andet"): formularen spørger ét trin ad gangen. Svarene
 // kommer som kvalifikation {rolle, fase, byggevindue, budget}; kun kendte værdier bruges, alt andet droppes stille.
@@ -89,6 +102,17 @@ export function kvalTekst(k: Kvalifikation | null | undefined): string {
   ].filter(Boolean).join(' · ');
 }
 
+// v20: den engelske side plywoodlockers.com (ni-apps scripts/plywoodlockers) sender side = "plywoodlockers.com/contact/", altså
+// med domænet. Siderne på neminventar.dk sender kun stien ("/kontakt/").
+export const erPlywood = (side: unknown) => /^plywoodlockers\.com(?=[/?#]|$)/.test(String(side ?? ''));
+// Siden med domænet foran, som den står på leadet, i mailen og i Teams
+export const fraSide = (side: string) => (erPlywood(side) ? side : `neminventar.dk${side}`);
+
+// Så meget af beskeden læser vi, og så meget står på leadet. plywoodlockers.com sender op til otte tegnede vægge med kundens egne
+// ord til sidst, så dér skæres intet (formularen tager 4.500 tegn og sætter land og montage foran). Dansk er som før v20.
+export const MAX_BESKED = 5000, MAX_BESKED_PLYWOOD = 10000;
+const MAX_PAA_LEAD = 1500;
+
 export type LeadInput = {
   name: string; company: string; email: string; phone: string; message: string; side: string;
   spor: string; kanal: string; landingsside: string; referrer_host: string; filer: number; permalink?: string;
@@ -109,12 +133,12 @@ export function byggLead(i: LeadInput) {
     primary_contact_phone: i.phone || null,
     contact_info: [i.name, i.company, i.email, i.phone].filter(Boolean).join(' · '),
     description: [
-      i.message.slice(0, 1500),
+      i.message.slice(0, erPlywood(i.side) ? MAX_BESKED_PLYWOOD : MAX_PAA_LEAD),
       '',
       `Spor: ${i.spor}${i.filer ? ` · ${i.filer} fil(er)` : ''}`,
       kval ? `Kvalificering: ${kval}` : '',
-      i.side ? `Sendt fra: neminventar.dk${i.side}` : '',
-      i.landingsside ? `Landingsside: neminventar.dk${i.landingsside}` : '',
+      i.side ? `Sendt fra: ${fraSide(i.side)}` : '',
+      i.landingsside ? `Landingsside: ${fraSide(i.landingsside)}` : '',
       i.referrer_host ? `Kom fra: ${i.referrer_host}` : '',
       i.permalink ? `Konfiguration: ${i.permalink}` : '',
     ].filter((x, n) => x !== '' || n === 1).join('\n'),
@@ -128,8 +152,13 @@ export function byggLead(i: LeadInput) {
 // Uden Turnstile: udfyldt på under 3 sekunder eller 6+ links i beskeden → mailen sendes, men intet lead.
 // ms mangler i gamle v5-kald → ikke mistænkt. Grænsen var 3 links indtil v9: en entreprenør, der indsætter links til
 // Dalux, iBinder og Byggefakta, er tre links og en rigtig kunde (Fable 07-10-2026).
+// v20: på plywoodlockers.com er hver tegnet væg ét link til siden selv eller til designeren, og man kan gemme otte. Vores egne
+// adresser tæller derfor ikke med, når beskeden er sendt derfra (ni-apps.pages.dev er udkastet bag login). Kun selve adressen
+// fjernes, så et fremmed link gemt bag vores ("https://plywoodlockers.com/?u=https://…") stadig tælles.
 export const MAX_LINKS = 6;
-export function erMistaenkelig(x: { ms?: number; message: string }): boolean {
+const EGNE_LINKS = /https:\/\/(?:designer\.neminventar\.dk|(?:www\.)?plywoodlockers\.com|ni-apps\.pages\.dev)(?=[/?#\s]|$)/g;
+export function erMistaenkelig(x: { ms?: number; message: string; side?: string }): boolean {
   if (typeof x.ms === 'number' && x.ms < 3000) return true;
-  return (String(x.message).match(/https?:\/\//g) ?? []).length >= MAX_LINKS;
+  const tekst = erPlywood(x.side) ? String(x.message).replace(EGNE_LINKS, '') : String(x.message);
+  return (tekst.match(/https?:\/\//g) ?? []).length >= MAX_LINKS;
 }

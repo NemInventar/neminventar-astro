@@ -177,3 +177,180 @@ for (const [navn, files] of AFVISTE) {
     t.assert.snapshot({ status, error: svar.error });
   });
 }
+
+// ---------- v20: den engelske side plywoodlockers.com ----------
+const PLYWOOD = 'https://plywoodlockers.com';
+const ENGELSK = {
+  kind: 'besked', lang: 'en', name: 'Anna Weber', email: 'anna@example.com', message: 'Country: Germany\n\n48 lockers for a <school> corridor.\nThe wall is 6 m wide.',
+  side: 'plywoodlockers.com/contact/', spor: 'besked', referrer_host: 'www.google.de', ms: 42000,
+};
+// Kvitteringen som læseren ser den: et afsnit pr. linje
+const somTekst = (html: string) => html.replace(/<br>|<\/p>|<\/div>/g, '\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim().split('\n').map((l) => l.trim()).filter(Boolean);
+const LOEFTER = /warrant|guarant|install|deliver|week|garanti|montage|levering/i;
+
+test('v20: kvitteringen er på engelsk, ord for ord, og lover kun et svar', async () => {
+  const { status, headers, mails, svar } = await kald(ENGELSK, {}, PLYWOOD);
+  assert.equal(status, 200);
+  assert.equal(headers['access-control-allow-origin'], PLYWOOD);
+  assert.deepEqual([svar.success, svar.files, svar.file_errors], [true, 0, []]);
+  assert.equal(mails.length, 2);
+  assert.deepEqual([mails[1].til, mails[1].emne], [['anna@example.com'], 'We have your message']);
+  assert.deepEqual(somTekst(mails[1].html), [
+    'Hello Anna,',
+    'Thank you for writing to us on plywoodlockers.com. We have your message. Joachim or Milot replies in English within one working day.',
+    'This is what you wrote',
+    'Country: Germany', '48 lockers for a <school> corridor.', 'The wall is 6 m wide.',
+    'If you have something to add, reply to this email. If it is urgent, call +45 42 42 26 84.',
+    'Kind regards', 'Nem Inventar',
+    'Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · tilbud@neminventar.dk',
+  ]);
+  assert.doesNotMatch(mails[1].html, LOEFTER);
+  assert.doesNotMatch(mails[1].html, /<school>|Hej|Mvh|København/);
+});
+
+test('v20: lead, huskeliste, Teams og mailen til os siger plywoodlockers.com og er ellers på dansk', async () => {
+  const { mails, indsat, net, db } = await kald(ENGELSK, {}, PLYWOOD);
+  const [lead] = indsat('crm_deals'), [opgave] = indsat('team_memory');
+  assert.equal(lead.title, 'Web: Anna Weber');            // virksomhed er ikke et krav: private må også skrive
+  assert.equal(lead.source_channel, 'Hjemmeside: formular');
+  assert.match(lead.description, /^Sendt fra: plywoodlockers\.com\/contact\/$/m);
+  assert.match(opgave.content, /^Henvendelse fra plywoodlockers\.com \(Google, spor besked\)\. Lead i CRM: /);
+  const teams = net.find((n) => n.url.endsWith('/post-teams'))!.body;
+  assert.equal(teams.title, 'Ny henvendelse: Anna Weber');
+  assert.equal(teams.lines[0], 'Formularen på plywoodlockers.com/contact/ · kilde Google');
+  assert.deepEqual(mails[0].til, ['tilbud@neminventar.dk', 'js@neminventar.dk', 'kontakt@neminventar.dk']);
+  assert.match(mails[0].emne, /^Web-henvendelse: Anna Weber/);
+  assert.match(mails[0].html, /Sendt fra<\/td><td[^>]*>plywoodlockers\.com\/contact\/</);
+  assert.match(mails[0].html, /Skrev fra den engelske side plywoodlockers\.com, så svar på engelsk\./);
+  assert.doesNotMatch(JSON.stringify([db, mails[0], teams]), /neminventar\.dkplywood|fra neminventar\.dk|på neminventar\.dk/);
+  // reserven, når Graph afviser den første mail
+  const v9 = (await kald(ENGELSK, { mailFejl: 1 }, PLYWOOD)).mails[1].html;
+  assert.match(v9, /Ny henvendelse fra plywoodlockers\.com<.*Sendt fra<\/td><td>plywoodlockers\.com\/contact\/</s);
+});
+
+test('v20: designeren med lang "en" får den engelske kvittering, og alt hos os er som uden lang', async () => {
+  const body = { ...BASIS, side: '', landingsside: '', spor: 'designer', message: `Sprog: engelsk (designeren på engelsk) — svar på engelsk\n\n${DESIGNER}`, permalink: LINK };
+  const uden = await kald(body), en = await kald({ ...body, lang: 'en' });
+  assert.equal(uden.mails[1].emne, 'Vi har fået din henvendelse');
+  assert.equal(en.mails[1].emne, 'We have your message');
+  assert.match(en.mails[1].html, /Thank you for writing to us\. We have.*<a href="https:\/\/designer[^"]+">See your design in the 3D designer<\/a>/);
+  assert.deepEqual(en.mails[0], uden.mails[0]);
+  assert.deepEqual(en.db, uden.db);
+});
+
+test('v20: et andet sprog fra neminventar.dk er uændret, og overslaget fra beregneren er det samme', async () => {
+  for (const x of [{ ...BASIS, lang: 'da' }, { ...BASIS, lang: 'de' }]) assert.deepEqual((await kald(x)).net, (await kald(BASIS)).net);
+  const o = { ...BASIS, spor: 'beregner', message: 'Overslag fra lockerberegneren' };
+  assert.equal((await kald({ ...o, lang: 'en' })).mails[1].emne, 'Dit overslag fra Nem Inventar');
+});
+
+test('v20: kun plywoodlockers.com selv er den engelske side', async () => {
+  for (const side of ['plywoodlockers.com.evil.ru/', '/plywoodlockers.com/', 'xplywoodlockers.com/']) {
+    const { mails, svar } = await kald({ ...ENGELSK, lang: undefined, side });
+    assert.equal(mails[1].emne, 'Vi har fået din henvendelse', side);
+    assert.equal(svar.file_errors, undefined);
+  }
+  assert.equal((await kald(ENGELSK, {}, 'https://plywoodlockers.com.evil.ru')).headers['access-control-allow-origin'], 'https://neminventar.dk');
+});
+
+// Otte gemte væg, som tegneværktøjet skriver dem (ni-apps scripts/plywoodlockers/tool.js, words() og list()), og kundens ord til sidst
+const VAEG = (adresse: string) => (_: unknown, i: number) => `${i + 1}. ${24 + i} lockers for a school corridor, 3.64 m wide, 1.61 m high and 40 cm deep. Doors: blue. Price on the site: €9,458, excl. VAT, delivery and installation.\n${adresse}`;
+const KORT = `${PLYWOOD}/?room=school&people=48&doors=blue&width=3.7#draw`;
+const LANG = `https://designer.neminventar.dk/designer.html?lang=en&fra=plywood&p=locker&t=${'eyJzb2VqbGVyIjoxNi'.repeat(16)}`;
+const SIDSTE = 'My own line: can you also make the benches?';
+
+for (const [navn, adresse] of [['korte adresser', KORT], ['lange adresser til designeren', LANG], ['udkastet bag login', KORT.replace(PLYWOOD, 'https://ni-apps.pages.dev/forslag/plywoodlockers')]]) {
+  test(`v20: otte gemte vægge og en linje selv er ikke spam, og den sidste linje er med (${navn})`, async () => {
+    const message = `Country: Germany\n\n${Array.from({ length: 8 }, VAEG(adresse)).join('\n\n')}\n\n${SIDSTE}`;
+    const toer = await kald({ ...ENGELSK, message, dry_run: true }, {}, PLYWOOD);
+    assert.equal(toer.svar.mistanke, false);
+    assert.ok(toer.svar.lead.description.includes(SIDSTE));
+    assert.equal(toer.svar.receipt.subject, 'We have your message');
+    assert.deepEqual([toer.db.length, toer.net.length], [0, 0]);
+    const { indsat, mails } = await kald({ ...ENGELSK, message }, {}, PLYWOOD);
+    assert.ok(indsat('crm_deals')[0].description.startsWith(message));
+    assert.equal(indsat('web_henvendelser')[0].message, message);
+    assert.equal(mails.length, 2);
+    for (const m of mails) assert.ok(m.html.includes(SIDSTE));
+  });
+}
+
+test('v20: en lang besked skæres ikke, heller ikke når den føjes til et lead med en lang besked', async () => {
+  const message = `Country: Germany\nInstallation: Our contractor or our own people\n\n${'We need lockers for the hall. '.repeat(200)}\n${SIDSTE}`;
+  assert.ok(message.length > 6000);
+  assert.ok((await kald({ ...ENGELSK, message }, {}, PLYWOOD)).indsat('crm_deals')[0].description.includes(SIDSTE));
+  const { db } = await kald({ ...ENGELSK, message }, { tidligere: [{ id: LEAD, description: 'x'.repeat(6000), claimed_by: null }] }, PLYWOOD);
+  const rettet = db.find((o) => o.kald[0]?.[0] === 'update' && o.tabel.startsWith('crm'))!.kald[0][1][0] as any;
+  assert.ok(rettet.description.includes(SIDSTE));
+});
+
+test('v20: spam fra den engelske side stoppes stadig: intet lead, ingen Teams og ingen kvittering', async () => {
+  const seks = 'se http://a.ru http://b.ru https://c.ru http://d.ru http://e.ru http://f.ru';   // det gamle eksempel fra lead.test.ts
+  for (const x of [{ message: seks }, { message: `${KORT}\n${seks}` }, { ms: 1200 }]) {
+    const { indsat, net, mails } = await kald({ ...ENGELSK, ...x }, {}, PLYWOOD);
+    assert.equal(indsat('crm_deals').length, 0);
+    assert.equal(net.filter((n) => n.url.endsWith('/post-teams')).length, 0);
+    assert.deepEqual(mails.map((m) => m.til.length), [3]);   // kun mailen til os selv, som før
+  }
+});
+
+// ---------- v20: filerne ----------
+const koder = (svar: any) => svar.file_errors.map((f: any) => [f.index, f.name, f.code]);
+const upload = (files: unknown[]) => kald({ action: 'upload-urls', lang: 'en', files }, {}, PLYWOOD);
+
+test('v20: hver fil, vi ikke kan tage, har sin egen kode, og intet er lagt klar', async () => {
+  const elleve = await upload(Array.from({ length: 11 }, (_, i) => ({ name: `${i + 1}.pdf`, size: 10 })));
+  assert.deepEqual([elleve.status, koder(elleve.svar)], [400, [[10, '11.pdf', 'too_many']]]);
+  assert.deepEqual(koder((await upload([{ name: 'plan.pdf', size: 10 }, { name: 'model.ifc', size: 60 * MB }])).svar), [[1, 'model.ifc', 'too_large']]);
+  assert.deepEqual(koder((await upload([{ name: 'LV.x83', size: 10 }])).svar), [[0, 'LV.x83', 'type']]);
+  assert.deepEqual(koder((await upload([{ name: 'empty.pdf', size: 0 }])).svar), [[0, 'empty.pdf', 'empty']]);
+  // alt på én gang: når de to dårlige er væk, er der plads til de ni andre
+  const blandet = await upload([{ name: 'LV.x83', size: 10 }, { name: 'model.ifc', size: 60 * MB }, ...Array.from({ length: 9 }, (_, i) => ({ name: `${i}.pdf`, size: 10 }))]);
+  assert.deepEqual(koder(blandet.svar), [[0, 'LV.x83', 'type'], [1, 'model.ifc', 'too_large']]);
+  assert.equal(blandet.storage.length, 0);
+  const gode = await upload([{ name: 'plan.pdf', size: 50 * MB }, { name: 'LV.zip', size: 10 }]);
+  assert.deepEqual([gode.status, gode.svar.files.length, gode.svar.file_errors], [200, 2, undefined]);
+});
+
+test('v20: en fil, der ikke kom med, stopper ikke beskeden og står i svaret, kvitteringen og mailen til os', async () => {
+  const files = [fil('plan.pdf'), { name: 'LV.x83', size: 10, code: 'type' }, { name: 'model.ifc', size: 60 * MB, code: 'too_large' }, fil('photo.jpg'), { name: 'a.pdf', size: 1, path: '2026-12/andres/a.pdf' }];
+  const { status, svar, mails, indsat } = await kald({ ...ENGELSK, upload_id: UPLOAD, files }, { spand: { 'plan.pdf': '' } }, PLYWOOD);
+  assert.deepEqual([status, svar.success, svar.files], [200, true, 1]);
+  assert.deepEqual(koder(svar), [[1, 'LV.x83', 'type'], [2, 'model.ifc', 'too_large'], [3, 'photo.jpg', 'not_received'], [4, 'a.pdf', 'not_received']]);
+  const kvit = somTekst(mails[1].html);
+  assert.ok(kvit.includes('We have received 1 file.'));
+  assert.ok(kvit.includes('We did not receive LV.x83, model.ifc, photo.jpg, a.pdf. Please reply to this email with a ZIP file or a link.'));
+  assert.match(mails[0].html, /valgte 5 fil\(er\), men 4 nåede ikke frem til Storage\. Spørg efter dem på mail\. Ikke modtaget: LV\.x83 \(filtypen tager vi ikke\), model\.ifc \(over 50 MB\), photo\.jpg \(nåede ikke frem\), a\.pdf \(nåede ikke frem\)\./);
+  assert.deepEqual(indsat('web_henvendelser')[0].files.map((f: any) => f.name), ['plan.pdf']);
+});
+
+test('v20: et ugyldigt upload_id og en kode, vi ikke kender, taber heller ikke beskeden', async () => {
+  const { status, svar, mails, indsat } = await kald({ ...ENGELSK, upload_id: 'x', files: [fil('plan.pdf'), { name: '<b>x</b>.pdf', code: '<script>' }] }, {}, PLYWOOD);
+  assert.deepEqual([status, koder(svar)], [200, [[0, 'plan.pdf', 'not_received'], [1, '<b>x</b>.pdf', 'not_received']]]);
+  assert.equal(indsat('web_henvendelser')[0].upload_id, null);
+  for (const m of mails) assert.doesNotMatch(m.html, /<b>x<\/b>|<script>/);
+});
+
+// ---------- v20: loggen ----------
+test('v20: kundens navn, telefon og mail står aldrig i loggen, uanset hvad der fejler', async () => {
+  const kunde = { name: 'Mette Hansen', email: 'mette@example.dk', phone: '+45 60 00 00 01' };
+  const raekke = { name: 'PostgrestError', code: '23514', message: 'new row for relation "crm_deals_2026_04_12" violates check constraint "lead_kanal_check"', details: `Failing row contains (${kunde.name}, ${kunde.email}, ${kunde.phone}).`, hint: null };
+  const adresse = new TypeError(`error sending request for url (https://db.test/rest/v1/crm?contact_info=ilike.%25mette%40example.dk%25&p=%256%250%250)`);
+  const lager = new Error(`Invalid key: ${MAPPE}/01_Mette Hansen 60000001.pdf`);
+  const vaerdi = { message: `invalid input syntax for type uuid: "Mette Hansen"`, code: '22P02' };
+  const fejl = [() => raekke, () => adresse, () => vaerdi, (h: string) => (h.startsWith('storage') ? lager : null)];
+  const besked = { ...BASIS, upload_id: UPLOAD, files: [fil('Mette Hansen.txt')] };
+  let linjer: string[] = [];
+  for (const body of [besked, { ...besked, side: 'plywoodlockers.com/contact/', lang: 'en' }, { kind: 'opkald', ...kunde }, { ...BASIS, hp: 'x' }, { action: 'upload-urls', files: [{ name: 'Mette Hansen.pdf', size: 1 }] }]) {
+    for (const f of fejl) linjer = linjer.concat((await kald(body, { fejl: f, spand: { 'Mette Hansen.txt': 'x' } })).log);
+    // hver tabel for sig, så også de sidste trin nås · og Graph, der gentager modtagerens adresse
+    for (const t of ['crm', 'team_memory', 'web_henvendelser', 'henvendelse_teams']) linjer = linjer.concat((await kald(body, { fejl: (h) => (h.startsWith(`db ${t}`) && h.endsWith('insert') ? raekke : null) })).log);
+    linjer = linjer.concat((await kald(body, { mailFejl: 9 })).log);
+  }
+  assert.ok(linjer.length > 30, `kun ${linjer.length} linjer`);
+  const alt = linjer.join('\n');
+  assert.doesNotMatch(alt, /mette|hansen|example\.dk|60 00 00 01|60000001|%256/i);
+  // og fejlen kan stadig findes
+  assert.match(alt, /lead fejlede PostgrestError · 23514 · new row for relation "crm_deals_2026_04_12" violates check constraint "lead_kanal_check"/);
+  assert.match(alt, /Graph sendMail: 400 ErrorInvalidRecipients/);
+});

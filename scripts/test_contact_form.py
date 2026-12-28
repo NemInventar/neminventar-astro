@@ -12,6 +12,7 @@ Kalder den deployede funktion med origin https://neminventar.dk og tjekker:
   - honeypot (website og hp) → success uden noget
   - tre links til udbudsmateriale → ingen mistanke (v9: grænsen er 6)
   - et v5-kald uden de nye felter → kanal Ukendt, ingen mistanke (bagudkompatibelt)
+  - plywoodlockers.com (v20): engelsk kvittering, otte gemte vægge er ikke spam, og leadet siger, hvor det kom fra
 """
 import json, re, sys, urllib.request
 from pathlib import Path
@@ -74,6 +75,15 @@ tjek("tre links → ingen mistanke, lead", d.get("mistanke") is False and d.get(
 
 d = post({k: v for k, v in BASE.items()})
 tjek("v5-kald uden nye felter → Ukendt, ingen mistanke", d.get("kanal") == "Ukendt" and d.get("mistanke") is False and d.get("spor") == "besked", d)
+
+# v20: den engelske side plywoodlockers.com
+EN = {**BASE, "lang": "en", "ms": 9000, "side": "plywoodlockers.com/contact/"}
+d = post({**EN, "message": "\n\n".join(["24 lockers\nhttps://plywoodlockers.com/?room=school&people=24&doors=blue#draw"] * 8) + "\n\nMy own line"})
+tjek("engelsk: otte vægge → ingen mistanke, sidste linje på leadet", d.get("mistanke") is False and "My own line" in (d.get("lead") or {}).get("description", ""), d)
+tjek("engelsk: kvitteringen er på engelsk", (d.get("receipt") or {}).get("subject") == "We have your message", d.get("receipt"))
+tjek("engelsk: leadet siger plywoodlockers.com", "Sendt fra: plywoodlockers.com/contact/" in (d.get("lead") or {}).get("description", ""), d.get("lead"))
+d = post({**BASE, "ms": 9000})
+tjek("dansk: intet nyt i svaret", "receipt" not in d and "file_errors" not in d, d)
 
 print(f"\n{ok}/{ok + fejl} ok")
 sys.exit(1 if fejl else 0)
