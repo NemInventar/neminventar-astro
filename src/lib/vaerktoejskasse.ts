@@ -27,8 +27,8 @@ const GRUPPER: { id: string; da: string; en: string; rk: Raekke[] }[] = [
     id: 'tegn', da: 'Tegn og vis', en: 'Draw and present',
     rk: [
       { id: 'designer', href: (lang) => designerSprog(DESIGNER, lang),
-        da: { t: 'Vores 3D-designer', d: 'Tegn lockers, skabe, bænke og nicher på mål, og se prisen plus moms, mens du tegner.' },
-        en: { t: 'Our 3D designer', d: 'Draw lockers, cabinets, benches and niches to measure, and see the price plus VAT as you draw.' } },
+        da: { t: 'Vores 3D-designer', d: 'Tegn lockers, skabe og nicher på mål, og se prisen plus moms, mens du tegner.' },
+        en: { t: 'Our 3D designer', d: 'Draw lockers, cabinets and niches to measure, and see the price plus VAT as you draw.' } },
       { id: 'projekter', href: (lang, base) => `${base}${side(lang, 'projekter')}`,
         da: { t: 'Projekter', d: 'Sager, vi har tegnet, bygget og monteret, med fotos fra leverancen.' },
         en: { t: 'Projects', d: 'Projects we have drawn, built and installed, with photos from the delivery.' } },

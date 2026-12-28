@@ -29,22 +29,22 @@ const site = Astro.site!;
 const antal = en ? EKS.filter((e) => EKSEMPEL_EN[e.id]).length : EKS.length;
 const T = en ? {
   title: 'Design lockers and cabinets in 3D with prices | Nem Inventar',
-  description: `${antal} examples of cabinets, benches, lockers and acoustic panels from our designer. Open an example, change the size and material, and send it to us.`,
+  description: `${antal} examples of cabinets, lockers and acoustic panels from our designer. Open an example, change the size and material, and send it to us.`,
   label: 'Design it yourself', h1: ['Start from an example.', 'Change the rest yourself.'],
   lede: 'The examples below are built in our designer. Open an example, change the size, material and layout, and send it to us. You get a quote and a drawing to your measurements.',
   prisnote: 'Lockers show a from price: the same wall, wood and colour with standard fittings. You choose other handles, hinges and locks in the designer. The other examples show the price for exactly that version. Prices are plus VAT, for delivery in Denmark. You choose delivery and installation in the designer\'s basket.',
   ny: { label: 'New in the designer', h2: ['See it in a room', 'with daylight'], lede: 'The designer now shows the furniture in a room with a wooden floor and sun through the window. Turn it, change the size or the colour, and save the picture for your colleagues. You can also write what you want in the field at the top, and the designer sets it up.', maerke: '3D visualisation', aabn: 'Open this one' },
   forfra: 'Would you rather start from scratch?',
-  navn: { hoejskab: 'Tall cabinet', baenk: 'Bench', locker: 'Lockers', akustik: 'Acoustics' } as Record<string, string>,
+  navn: { hoejskab: 'Tall cabinet', locker: 'Lockers', akustik: 'Acoustics' } as Record<string, string>,
 } : {
-  title: 'Tegn skabe, lockers og bænke i 3D med pris | Nem Inventar',
-  description: `${antal} eksempler på skabe, bænke, lockers og akustikpaneler fra vores designer. Åbn et eksempel, ret mål og materiale, og send det til os.`,
+  title: 'Tegn lockers og skabe i 3D med pris | Nem Inventar',
+  description: `${antal} eksempler på skabe, lockers og akustikpaneler fra vores designer. Åbn et eksempel, ret mål og materiale, og send det til os.`,
   label: 'Design det selv', h1: ['Start fra et eksempel.', 'Ret resten selv.'],
   lede: 'Eksemplerne herunder er bygget i vores designer. Åbn et eksempel, ret mål, materiale og indretning, og send det til os. Du får tilbud og tegning på dine mål.',
   prisnote: 'Lockers står med en fra-pris: samme væg, træ og farve med standardbeslag. Andre greb, hængsler og låse vælger du i designeren. De andre eksempler står med prisen på netop den udgave, plus moms. Levering og montage vælger du i designerens kurv.',
   ny: { label: 'Nyt i designeren', h2: ['Se møblet i et lokale', 'med dagslys'], lede: 'Designeren viser nu møblet i et lokale med trægulv og sol gennem vinduet. Drej det, skift mål eller farve, og gem billedet til kollegerne. Du kan også skrive, hvad du vil have, i feltet øverst. Så sætter designeren det op.', maerke: '3D-visualisering', aabn: 'Åbn den her' },
   forfra: 'Vil du hellere starte forfra?',
-  navn: { hoejskab: 'Højskab', baenk: 'Bænk', locker: 'Lockers', akustik: 'Akustik' } as Record<string, string>,
+  navn: { hoejskab: 'Højskab', locker: 'Lockers', akustik: 'Akustik' } as Record<string, string>,
 };
 // "Få en pris på et design": visualiseringerne fra produktets landingssider (landing_web images), i sidernes rækkefølge og
 // uden dubletter. Et billede, der allerede er et eksempel (images[].eks eller eksemplets "kilde"), står ovenfor med pris.

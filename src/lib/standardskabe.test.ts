@@ -34,11 +34,14 @@ test('et større skab koster aldrig mindre, og klar olie er den billigste farve 
   }
 });
 
-test('indeliggende låger koster det samme som udenpåliggende, også i levering', () => {
+// Udenpåliggende låger dækker korpuskanterne og er lidt større (Milot 27-12-2026), så de vejer mere, og leveringen er nogle kroner dyrere
+test('indeliggende låger koster det samme som udenpåliggende, og leveringen er højst 10 kr. billigere', () => {
   const inde = S.filter((s) => s.st.placering === 'inde');
   assert.equal(inde.length, 96);
   for (const s of inde) {
     const ude = S.find((x) => x.id === s.id.replace('-inde-', '-')) as typeof s & { lev: number };
-    assert.deepEqual([s.inkl, (s as typeof ude).lev], [ude?.inkl, ude?.lev], s.id);
+    assert.equal(s.inkl, ude?.inkl, s.id);
+    const forskel = ude.lev - (s as typeof ude).lev;
+    assert.ok(forskel >= 0 && forskel <= 10, `${s.id} ${forskel}`);
   }
 });

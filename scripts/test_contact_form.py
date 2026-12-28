@@ -59,7 +59,7 @@ for extra, want in CASES:
 
 d = post({**BASE, "ms": 9000, "spor": "udbud"})
 lead = d.get("lead") or {}
-tjek("lead-række: stage/created_by/assigned_to/source", (lead.get("pipeline_stage"), lead.get("created_by"), lead.get("assigned_to"), lead.get("source_channel")) == ("lead", "claude_auto", "michael", "Hjemmeside: formular"), lead)
+tjek("lead-række: stage/created_by/assigned_to/source", (lead.get("pipeline_stage"), lead.get("created_by"), lead.get("assigned_to"), lead.get("source_channel")) == ("lead", "claude_auto", "joachim", "Hjemmeside: formular"), lead)
 tjek("spor udbud følger med", d.get("spor") == "udbud" and "udbud" in lead.get("tags", []), d.get("spor"))
 
 d = post({**BASE, "ms": 800})
