@@ -77,6 +77,7 @@ const T = en ? {
   alleProj: 'All projects, architects and contractors →',
   ref1: 'A whole building is one way in: tender, bill of quantities, material approvals and part deliveries that follow the site schedule. The other way is smaller: we also make the single bench or shelf unit.',
   ref2: 'Both are drawn in 3D and built in our own production, with the same colours, the same documentation and the same contact all the way.',
+  ref3: ' is our name for the plywood lockers and wardrobes we sell outside Denmark.',
 } : {
   title: 'Om os — Nem Inventar',
   description: 'Vi bygger fast inventar i vores egenproduktion efter egne 3D-tegninger på jeres mål. Fra samme model kommer visualiseringer, prøveemner og reservedele.',
@@ -95,6 +96,7 @@ const T = en ? {
   alleProj: 'Alle projekter, arkitekter og entreprenører →',
   ref1: 'Et helt byggeri er den ene vej ind: udbud, tilbudsliste, materialegodkendelser og delleverancer, der følger byggepladsens tidsplan. Den anden vej er mindre: vi laver også den enkelte bænk eller reol.',
   ref2: 'Begge dele tegnes i 3D og bygges i vores egen produktion — med samme farver, samme dokumentation og samme kontakt hele vejen.',
+  ref3: '',
 };
 const alternates = [
   { hreflang: 'da', href: new URL(base + 'om-os/', site).href },
@@ -217,6 +219,7 @@ const alternates = [
       <div class="ref-text">
         <p>{T.ref1}</p>
         <p>{T.ref2}</p>
+        {T.ref3 && <p><a href="https://stateofply.com/">State of Ply</a>{T.ref3}</p>}
       </div>
       {reference && <ProjectCard c={reference} lang={lang} />}
     </div>
@@ -263,6 +266,7 @@ const alternates = [
     .tl-card p{font-size:14.5px;color:var(--muted);line-height:1.6;margin:0}
     /* ---- referencer ---- */
     .ref-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px;align-items:start;margin-top:28px}
+    .ref-text a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
     .ref-text p{font-size:16.5px;color:var(--muted);line-height:1.7;max-width:48ch;margin:0 0 14px}
     @media(max-width:880px){
       .about-top{padding:40px 0 24px}
