@@ -4,19 +4,17 @@
 // Intet af filmen hentes, før nogen trykker afspil (preload="none"). VideoObject gør, at Google kan vise filmen.
 import FILM from '../data/film.json';
 import { cdn } from '../lib/img';
-interface Props { film: keyof typeof FILM; lang?: 'da' | 'en'; mork?: boolean; bred?: boolean }
-const { film, lang = 'da', mork = false, bred: iBredde = false } = Astro.props;
+interface Props { film: keyof typeof FILM; lang?: 'da' | 'en'; mork?: boolean }
+const { film, lang = 'da', mork = false } = Astro.props;
 const f = FILM[film];
 const t = f[lang];
-// bred på siden (<FilmFelt bred>) vælger filBred, når filmen findes i begge formater
-const filBred = iBredde && 'filBred' in f ? f.filBred : undefined;
-const bred = !!filBred || ('bred' in f && f.bred);
-const fil = `${filBred || f.fil}-${lang}`;
+const bred = 'bred' in f && f.bred;
+const fil = `${f.fil}-${lang}`;
 const abs = (p: string) => new URL(p, Astro.site!).href;
 const knap = lang === 'en' ? { href: `${import.meta.env.BASE_URL}en/design-it-yourself/`, t: 'Build a locker and see the price' } : { href: `${import.meta.env.BASE_URL}design-det-selv/`, t: 'Byg et skab, og se prisen' };
 const ld = {
   '@context': 'https://schema.org', '@type': 'VideoObject', name: t.seo, description: t.tekst.join(' '), inLanguage: lang,
-  thumbnailUrl: abs(`${fil}.jpg`), contentUrl: abs(`${fil}.mp4`), uploadDate: `${filBred && 'datoBred' in f ? f.datoBred : f.dato}T12:00:00+01:00`, duration: `PT${f.sekunder}S`,
+  thumbnailUrl: abs(`${fil}.jpg`), contentUrl: abs(`${fil}.mp4`), uploadDate: `${f.dato}T12:00:00+01:00`, duration: `PT${f.sekunder}S`,
   publisher: { '@id': abs('/') + '#virksomhed' },
 };
 ---
