@@ -65,14 +65,14 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //   v18: Michael har henvendelserne (CALLBACK_OWNER). De ligger fælles: mailen går til TO, og /henvendelser/ viser alle sager
 //     med den ansvarlige. Tager en anden sagen der, flytter fn_henvendelse_tag både leadet og opgaven.
 //   v19 (27-12-2026, Joachim: "sæt henvendelser på mig"): Joachim har henvendelserne. Michael får dem ikke længere på mail eller Teams.
-//   v20 (28-12-2026): den engelske side plywoodlockers.com (ni-apps scripts/plywoodlockers) må sende. Den kendes på side =
-//     "plywoodlockers.com/…" (erPlywood i lead.ts), og sproget på lang = "en". Danske henvendelser er uændrede, tegn for tegn
+//   v20 (28-12-2026): den engelske side stateofply.com (ni-apps scripts/plywoodlockers) må sende. Den kendes på side =
+//     "stateofply.com/…" (erPlywood i lead.ts), og sproget på lang = "en". Danske henvendelser er uændrede, tegn for tegn
 //     (index.test.ts.snapshot er optaget på v19).
-//     - Kvitteringen er på engelsk ved lang "en" eller fra plywoodlockers.com (kvitteringEngelsk i mail.ts). Lead, huskeliste,
-//       Teams og mailen til os er på dansk som altid, men siger plywoodlockers.com, og mailen beder om et svar på engelsk.
+//     - Kvitteringen er på engelsk ved lang "en" eller fra stateofply.com (kvitteringEngelsk i mail.ts). Lead, huskeliste,
+//       Teams og mailen til os er på dansk som altid, men siger stateofply.com, og mailen beder om et svar på engelsk.
 //     - upload-urls svarer med file_errors: [{ index, name, code }] for hver fil, vi ikke kan tage (koderne står i vedhaeft.ts).
 //       På engelsk stopper en fil aldrig beskeden: den, der mangler, står i svaret, i kvitteringen og i mailen til os.
-//     - Fra plywoodlockers.com tæller links til vores egne sider ikke som spam, og hele beskeden står på leadet.
+//     - Fra stateofply.com tæller links til vores egne sider ikke som spam, og hele beskeden står på leadet.
 //     - Loggen får kun fejlens kode og tekst (fejlTekst i lead.ts), aldrig kundens navn, telefon eller mail.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
@@ -110,7 +110,7 @@ const LINK_DAYS = 30;
 const ALLOWED_ORIGINS = new Set([
   "https://neminventar.dk",
   "https://www.neminventar.dk",
-  "https://plywoodlockers.com", // v20
+  "https://stateofply.com", // v20
   "http://localhost:4321",
   "http://127.0.0.1:4321",
   // designeren (v7/v8): offentlig og intern (intern sender kun dry_run) + lokal server under udvikling
@@ -585,7 +585,7 @@ Deno.serve(async (req: Request) => {
     // v20: på engelsk også kvitteringen og filerne, så de kan ses, uden at en mail sendes
     return new Response(JSON.stringify({ success: true, dry_run: true, version: VERSION, kanal, spor, mistanke, kvalifikation: kval, lead: mistanke ? null : leadRow, ...(engelsk ? { file_errors: filFejl, receipt: kvitteringEn } : {}) }), { headers: json });
   }
-  const sted = plywood ? "plywoodlockers.com" : "neminventar.dk";
+  const sted = plywood ? "stateofply.com" : "neminventar.dk";
   let leadId: string | null = null;
   let leadNote = "";
   let tagetAf: string | null = null; // v12: hvem har allerede den henvendelse, beskeden føjes til

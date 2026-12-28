@@ -61,9 +61,9 @@ test('mistanke: for hurtig udfyldning eller mange links', () => {
   assert.equal(erMistaenkelig({ ms: undefined, message: 'gammelt v5-kald' }), false);
 });
 
-test('v20 mistanke: vores egne links tæller ikke fra plywoodlockers.com, alt andet stoppes som før', () => {
-  const side = 'plywoodlockers.com/contact/', seks = 'se http://a.ru http://b.ru https://c.ru http://d.ru http://e.ru http://f.ru';
-  const egne = 'https://plywoodlockers.com/?room=gym#draw https://designer.neminventar.dk/designer.html?t=x '.repeat(4);
+test('v20 mistanke: vores egne links tæller ikke fra stateofply.com, alt andet stoppes som før', () => {
+  const side = 'stateofply.com/contact/', seks = 'se http://a.ru http://b.ru https://c.ru http://d.ru http://e.ru http://f.ru';
+  const egne = 'https://stateofply.com/?room=gym#draw https://designer.neminventar.dk/designer.html?t=x '.repeat(4);
   assert.equal(erMistaenkelig({ ms: 9000, message: egne, side }), false);
   assert.equal(erMistaenkelig({ ms: 9000, message: egne, side: '/kontakt/' }), true);   // neminventar.dk er uændret
   assert.equal(erMistaenkelig({ ms: 9000, message: egne }), true);
@@ -71,7 +71,7 @@ test('v20 mistanke: vores egne links tæller ikke fra plywoodlockers.com, alt an
   assert.equal(erMistaenkelig({ ms: 9000, message: seks, side }), true);
   assert.equal(erMistaenkelig({ ms: 9000, message: egne + seks, side }), true);
   // fremmede links, der ligner vores eller gemmer sig bag dem
-  for (const x of ['https://plywoodlockers.com.evil.ru/', 'https://plywoodlockers.com@evil.ru/', 'http://plywoodlockers.com/', 'https://plywoodlockers.com/?u=https://evil.ru/'])
+  for (const x of ['https://stateofply.com.evil.ru/', 'https://stateofply.com@evil.ru/', 'http://stateofply.com/', 'https://stateofply.com/?u=https://evil.ru/'])
     assert.equal(erMistaenkelig({ ms: 9000, message: `${x} `.repeat(6), side }), true, x);
 });
 

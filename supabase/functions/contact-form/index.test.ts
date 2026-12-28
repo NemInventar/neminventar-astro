@@ -178,11 +178,11 @@ for (const [navn, files] of AFVISTE) {
   });
 }
 
-// ---------- v20: den engelske side plywoodlockers.com ----------
-const PLYWOOD = 'https://plywoodlockers.com';
+// ---------- v20: den engelske side stateofply.com ----------
+const PLYWOOD = 'https://stateofply.com';
 const ENGELSK = {
   kind: 'besked', lang: 'en', name: 'Anna Weber', email: 'anna@example.com', message: 'Country: Germany\n\n48 lockers for a <school> corridor.\nThe wall is 6 m wide.',
-  side: 'plywoodlockers.com/contact/', spor: 'besked', referrer_host: 'www.google.de', ms: 42000,
+  side: 'stateofply.com/contact/', spor: 'besked', referrer_host: 'www.google.de', ms: 42000,
 };
 // Kvitteringen som læseren ser den: et afsnit pr. linje
 const somTekst = (html: string) => html.replace(/<br>|<\/p>|<\/div>/g, '\n').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim().split('\n').map((l) => l.trim()).filter(Boolean);
@@ -197,7 +197,7 @@ test('v20: kvitteringen er på engelsk, ord for ord, og lover kun et svar', asyn
   assert.deepEqual([mails[1].til, mails[1].emne], [['anna@example.com'], 'We have your message']);
   assert.deepEqual(somTekst(mails[1].html), [
     'Hello Anna,',
-    'Thank you for writing to us on plywoodlockers.com. We have your message. Joachim or Milot replies in English within one working day.',
+    'Thank you for writing to us on stateofply.com. We have your message. Joachim or Milot replies in English within one working day.',
     'This is what you wrote',
     'Country: Germany', '48 lockers for a <school> corridor.', 'The wall is 6 m wide.',
     'If you have something to add, reply to this email. If it is urgent, call +45 42 42 26 84.',
@@ -208,24 +208,24 @@ test('v20: kvitteringen er på engelsk, ord for ord, og lover kun et svar', asyn
   assert.doesNotMatch(mails[1].html, /<school>|Hej|Mvh|København/);
 });
 
-test('v20: lead, huskeliste, Teams og mailen til os siger plywoodlockers.com og er ellers på dansk', async () => {
+test('v20: lead, huskeliste, Teams og mailen til os siger stateofply.com og er ellers på dansk', async () => {
   const { mails, indsat, net, db } = await kald(ENGELSK, {}, PLYWOOD);
   const [lead] = indsat('crm_deals'), [opgave] = indsat('team_memory');
   assert.equal(lead.title, 'Web: Anna Weber');            // virksomhed er ikke et krav: private må også skrive
   assert.equal(lead.source_channel, 'Hjemmeside: formular');
-  assert.match(lead.description, /^Sendt fra: plywoodlockers\.com\/contact\/$/m);
-  assert.match(opgave.content, /^Henvendelse fra plywoodlockers\.com \(Google, spor besked\)\. Lead i CRM: /);
+  assert.match(lead.description, /^Sendt fra: stateofply\.com\/contact\/$/m);
+  assert.match(opgave.content, /^Henvendelse fra stateofply\.com \(Google, spor besked\)\. Lead i CRM: /);
   const teams = net.find((n) => n.url.endsWith('/post-teams'))!.body;
   assert.equal(teams.title, 'Ny henvendelse: Anna Weber');
-  assert.equal(teams.lines[0], 'Formularen på plywoodlockers.com/contact/ · kilde Google');
+  assert.equal(teams.lines[0], 'Formularen på stateofply.com/contact/ · kilde Google');
   assert.deepEqual(mails[0].til, ['tilbud@neminventar.dk', 'js@neminventar.dk', 'kontakt@neminventar.dk']);
   assert.match(mails[0].emne, /^Web-henvendelse: Anna Weber/);
-  assert.match(mails[0].html, /Sendt fra<\/td><td[^>]*>plywoodlockers\.com\/contact\/</);
-  assert.match(mails[0].html, /Skrev fra den engelske side plywoodlockers\.com, så svar på engelsk\./);
+  assert.match(mails[0].html, /Sendt fra<\/td><td[^>]*>stateofply\.com\/contact\/</);
+  assert.match(mails[0].html, /Skrev fra den engelske side stateofply\.com, så svar på engelsk\./);
   assert.doesNotMatch(JSON.stringify([db, mails[0], teams]), /neminventar\.dkplywood|fra neminventar\.dk|på neminventar\.dk/);
   // reserven, når Graph afviser den første mail
   const v9 = (await kald(ENGELSK, { mailFejl: 1 }, PLYWOOD)).mails[1].html;
-  assert.match(v9, /Ny henvendelse fra plywoodlockers\.com<.*Sendt fra<\/td><td>plywoodlockers\.com\/contact\/</s);
+  assert.match(v9, /Ny henvendelse fra stateofply\.com<.*Sendt fra<\/td><td>stateofply\.com\/contact\/</s);
 });
 
 test('v20: designeren med lang "en" får den engelske kvittering, og alt hos os er som uden lang', async () => {
@@ -244,13 +244,13 @@ test('v20: et andet sprog fra neminventar.dk er uændret, og overslaget fra bere
   assert.equal((await kald({ ...o, lang: 'en' })).mails[1].emne, 'Dit overslag fra Nem Inventar');
 });
 
-test('v20: kun plywoodlockers.com selv er den engelske side', async () => {
-  for (const side of ['plywoodlockers.com.evil.ru/', '/plywoodlockers.com/', 'xplywoodlockers.com/']) {
+test('v20: kun stateofply.com selv er den engelske side', async () => {
+  for (const side of ['stateofply.com.evil.ru/', '/stateofply.com/', 'xstateofply.com/']) {
     const { mails, svar } = await kald({ ...ENGELSK, lang: undefined, side });
     assert.equal(mails[1].emne, 'Vi har fået din henvendelse', side);
     assert.equal(svar.file_errors, undefined);
   }
-  assert.equal((await kald(ENGELSK, {}, 'https://plywoodlockers.com.evil.ru')).headers['access-control-allow-origin'], 'https://neminventar.dk');
+  assert.equal((await kald(ENGELSK, {}, 'https://stateofply.com.evil.ru')).headers['access-control-allow-origin'], 'https://neminventar.dk');
 });
 
 // Otte gemte væg, som tegneværktøjet skriver dem (ni-apps scripts/plywoodlockers/tool.js, words() og list()), og kundens ord til sidst
@@ -341,7 +341,7 @@ test('v20: kundens navn, telefon og mail står aldrig i loggen, uanset hvad der 
   const fejl = [() => raekke, () => adresse, () => vaerdi, (h: string) => (h.startsWith('storage') ? lager : null)];
   const besked = { ...BASIS, upload_id: UPLOAD, files: [fil('Mette Hansen.txt')] };
   let linjer: string[] = [];
-  for (const body of [besked, { ...besked, side: 'plywoodlockers.com/contact/', lang: 'en' }, { kind: 'opkald', ...kunde }, { ...BASIS, hp: 'x' }, { action: 'upload-urls', files: [{ name: 'Mette Hansen.pdf', size: 1 }] }]) {
+  for (const body of [besked, { ...besked, side: 'stateofply.com/contact/', lang: 'en' }, { kind: 'opkald', ...kunde }, { ...BASIS, hp: 'x' }, { action: 'upload-urls', files: [{ name: 'Mette Hansen.pdf', size: 1 }] }]) {
     for (const f of fejl) linjer = linjer.concat((await kald(body, { fejl: f, spand: { 'Mette Hansen.txt': 'x' } })).log);
     // hver tabel for sig, så også de sidste trin nås · og Graph, der gentager modtagerens adresse
     for (const t of ['crm', 'team_memory', 'web_henvendelser', 'henvendelse_teams']) linjer = linjer.concat((await kald(body, { fejl: (h) => (h.startsWith(`db ${t}`) && h.endsWith('insert') ? raekke : null) })).log);

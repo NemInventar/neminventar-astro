@@ -315,7 +315,7 @@ export function resumeAf(i: MailInput): string {
   const tf = kunde.find((f) => !erBillede(f) && i.udtraek?.[f.path]);
   if (tf) s.push(`${tf.name} begynder: ${citat(i.udtraek![tf.path].tekst)}.`);
   if (spec?.engelsk) s.push('Skrev fra den engelske designer, så svar på engelsk.');
-  else if (erPlywood(i.side)) s.push('Skrev fra den engelske side plywoodlockers.com, så svar på engelsk.');
+  else if (erPlywood(i.side)) s.push('Skrev fra den engelske side stateofply.com, så svar på engelsk.');
   s.push(KILDE[i.kanal] ?? `Kom fra ${i.kanal}.`);
   return s.join(' ');
 }
@@ -349,7 +349,7 @@ export function kvitteringEngelsk(i: { name: string; message: string; side: stri
   const mangler = i.manglende.map((f) => f.name);
   const p = [
     `Hello ${esc(navn)},`,
-    `Thank you for writing to us${erPlywood(i.side) ? ' on plywoodlockers.com' : ''}. We have your message. Joachim or Milot replies in English within one working day.`,
+    `Thank you for writing to us${erPlywood(i.side) ? ' on stateofply.com' : ''}. We have your message. Joachim or Milot replies in English within one working day.`,
     i.permalink ? `<a href="${esc(i.permalink)}">See your design in the 3D designer</a>` : '',
   ];
   const q = [

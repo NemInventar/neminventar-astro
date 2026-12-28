@@ -102,13 +102,13 @@ export function kvalTekst(k: Kvalifikation | null | undefined): string {
   ].filter(Boolean).join(' · ');
 }
 
-// v20: den engelske side plywoodlockers.com (ni-apps scripts/plywoodlockers) sender side = "plywoodlockers.com/contact/", altså
+// v20: den engelske side stateofply.com (ni-apps scripts/plywoodlockers) sender side = "stateofply.com/contact/", altså
 // med domænet. Siderne på neminventar.dk sender kun stien ("/kontakt/").
-export const erPlywood = (side: unknown) => /^plywoodlockers\.com(?=[/?#]|$)/.test(String(side ?? ''));
+export const erPlywood = (side: unknown) => /^stateofply\.com(?=[/?#]|$)/.test(String(side ?? ''));
 // Siden med domænet foran, som den står på leadet, i mailen og i Teams
 export const fraSide = (side: string) => (erPlywood(side) ? side : `neminventar.dk${side}`);
 
-// Så meget af beskeden læser vi, og så meget står på leadet. plywoodlockers.com sender op til otte tegnede vægge med kundens egne
+// Så meget af beskeden læser vi, og så meget står på leadet. stateofply.com sender op til otte tegnede vægge med kundens egne
 // ord til sidst, så dér skæres intet (formularen tager 4.500 tegn og sætter land og montage foran). Dansk er som før v20.
 export const MAX_BESKED = 5000, MAX_BESKED_PLYWOOD = 10000;
 const MAX_PAA_LEAD = 1500;
@@ -152,11 +152,11 @@ export function byggLead(i: LeadInput) {
 // Uden Turnstile: udfyldt på under 3 sekunder eller 6+ links i beskeden → mailen sendes, men intet lead.
 // ms mangler i gamle v5-kald → ikke mistænkt. Grænsen var 3 links indtil v9: en entreprenør, der indsætter links til
 // Dalux, iBinder og Byggefakta, er tre links og en rigtig kunde (Fable 07-10-2026).
-// v20: på plywoodlockers.com er hver tegnet væg ét link til siden selv eller til designeren, og man kan gemme otte. Vores egne
+// v20: på stateofply.com er hver tegnet væg ét link til siden selv eller til designeren, og man kan gemme otte. Vores egne
 // adresser tæller derfor ikke med, når beskeden er sendt derfra (ni-apps.pages.dev er udkastet bag login). Kun selve adressen
-// fjernes, så et fremmed link gemt bag vores ("https://plywoodlockers.com/?u=https://…") stadig tælles.
+// fjernes, så et fremmed link gemt bag vores ("https://stateofply.com/?u=https://…") stadig tælles.
 export const MAX_LINKS = 6;
-const EGNE_LINKS = /https:\/\/(?:designer\.neminventar\.dk|(?:www\.)?plywoodlockers\.com|ni-apps\.pages\.dev)(?=[/?#\s]|$)/g;
+const EGNE_LINKS = /https:\/\/(?:designer\.neminventar\.dk|(?:www\.)?stateofply\.com|ni-apps\.pages\.dev)(?=[/?#\s]|$)/g;
 export function erMistaenkelig(x: { ms?: number; message: string; side?: string }): boolean {
   if (typeof x.ms === 'number' && x.ms < 3000) return true;
   const tekst = erPlywood(x.side) ? String(x.message).replace(EGNE_LINKS, '') : String(x.message);
