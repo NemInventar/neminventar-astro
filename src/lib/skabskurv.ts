@@ -80,7 +80,7 @@ export function ordreKrop(o: { kurv: Linje[]; skabe: Record<string, KortSkab>; v
 /** Serverens svar på et afvist køb som tekst til kunden. */
 export function svarTekst(status: number, error?: string): string {
   if (status === 409) return 'Prisen er ændret, siden du åbnede siden. Se den nye pris, og tryk igen.';
-  if (status === 403 && error === 'robot') return 'Vi kunne ikke bekræfte, at du er et menneske. Sæt kryds i boksen over knappen, hvis den står der, og tryk igen.';
+  if (status === 403 && error === 'robot') return 'Vi kunne ikke bekræfte, at du er et menneske. Tryk igen, og sæt kryds i boksen over knappen, hvis den står der. Hjælper det ikke, så skriv til os på tilbud@neminventar.dk.';
   if (status === 429) return 'Der er startet mange bestillinger fra din forbindelse i dag. Skriv til os på tilbud@neminventar.dk.';
   if (status === 503) return 'Betalingen er ikke åben lige nu. Skriv til os på tilbud@neminventar.dk, så hjælper vi dig.';
   if (status === 400 && error === 'email') return FEJL.email;

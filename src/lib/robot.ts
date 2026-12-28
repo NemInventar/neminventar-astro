@@ -5,8 +5,10 @@ type Ts = { render: (el: HTMLElement, o: Record<string, unknown>) => string; res
 const vindue = () => window as unknown as { turnstile?: Ts; __niTs?: () => void };
 
 /** tokenAf(): null = kontrollen er slået fra, '' = intet svar i tide, ellers tokenet (gælder ét kald). */
-export function lavKontrol(boks: HTMLElement) {
-  let idP: Promise<string | null> | null = null, token = '', klik = false;
+/** vedKlik(ja): Cloudflare beder om et klik (boksen er rullet frem), eller klikket er givet. */
+export function lavKontrol(boks: HTMLElement, vedKlik: (ja: boolean) => void = () => {}) {
+  let idP: Promise<string | null> | null = null, token = '', klik = false, venter = false;
+  const frem = () => boks.scrollIntoView({ block: 'center', behavior: 'smooth' });
   const klar = () => (idP ??= (async () => {
     const d = await fetch(ORDRE_API).then((r) => r.json()).catch(() => null);
     const sitekey = typeof d?.turnstile === 'string' ? d.turnstile : '';
@@ -18,15 +20,18 @@ export function lavKontrol(boks: HTMLElement) {
       document.head.appendChild(s);
     });
     return vindue().turnstile?.render(boks, { sitekey, appearance: 'interaction-only', language: 'da',
-      callback: (t: string) => { token = t; klik = false; }, 'expired-callback': () => { token = ''; }, 'error-callback': () => { token = ''; },
-      'before-interactive-callback': () => { klik = true; } }) ?? null;
+      callback: (t: string) => { token = t; if (klik) { klik = false; vedKlik(false); } }, 'expired-callback': () => { token = ''; }, 'error-callback': () => { token = ''; },
+      'before-interactive-callback': () => { klik = true; vedKlik(true); if (venter) frem(); } }) ?? null;
   })().catch(() => null));
   async function tokenAf(): Promise<string | null> {
     const id = await klar();
     if (id == null) return null;
     const start = Date.now();
-    if (klik && !token) boks.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    while (!token && Date.now() - start < (klik ? 120_000 : 10_000)) await new Promise((r) => setTimeout(r, 200));
+    venter = true;
+    if (klik && !token) frem();
+    // En langsom telefon kan være længe om det. Kontrollen er startet, da siden åbnede, så de fleste venter slet ikke.
+    while (!token && Date.now() - start < (klik ? 120_000 : 30_000)) await new Promise((r) => setTimeout(r, 200));
+    venter = false;
     const t = token; token = '';
     try { vindue().turnstile?.reset(id); } catch { /* valgfri */ }
     return t;
