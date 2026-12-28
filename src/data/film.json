@@ -38,5 +38,26 @@
       "alt": "Film: lockers and wardrobes in a school, a sports hall, a hotel, a cloakroom and an office.",
       "seo": "Lockers and wardrobes for schools, sports halls, hotels and offices"
     }
+  },
+  "gang": {
+    "fil": "/video/gang-i-gangen",
+    "bred": true,
+    "sekunder": 20,
+    "dato": "2026-12-28",
+    "sider": [],
+    "da": {
+      "label": "Film · 20 sekunder",
+      "titel": ["Gang i", "gangen."],
+      "tekst": ["En gang er et sted, man går igennem. Med en bænk og lidt kulør bliver det et sted, man sætter sig. Vi bygger bænken og lågerne som ét møbel, på mål til rummet."],
+      "alt": "Film: en tom gang får en væg af skabe i krydsfiner med bænk. Lågerne bliver bejdset i flere kulører, og folk sætter sig og snakker.",
+      "seo": "Gang i gangen: skabe i krydsfiner med bænk og farvede låger"
+    },
+    "en": {
+      "label": "Film · 20 seconds",
+      "titel": ["Lockers that", "open people up."],
+      "tekst": ["A corridor is a place people walk through. Give it a bench and some colour, and they sit down. We build both as one piece, made to measure."],
+      "alt": "Film: an empty corridor gets a wall of plywood lockers with a bench. The doors are stained in several colours, and people sit down and talk.",
+      "seo": "Plywood lockers with a bench and coloured doors"
+    }
   }
 }

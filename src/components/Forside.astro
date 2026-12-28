@@ -121,6 +121,9 @@ const itemList = {
     <div class="pgrid three rv">{projekter.map((c) => <ProjectCard c={c} compact lang={lang} />)}</div>
   </div></section>
 
+  <!-- 2c · FILM: Gang i gangen. Kun på dansk, til filmen findes på engelsk i Nem Inventars navn -->
+  {!en && <FilmFelt film="gang" lang={lang} />}
+
   <!-- 3 · INSPIRATION -->
   <section class="sec" id="inventar"><div class="wrap">
     <div class="sec-head rv">
