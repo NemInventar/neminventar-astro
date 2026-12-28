@@ -16,6 +16,16 @@ export function googleKlik(search: string): { klik_type: string; klik_id: string
 /** Vores egne browsere (neminventar.dk/ikke-mig/) tæller ikke med, heller ikke her. */
 const ikkeMig = () => { try { return localStorage.getItem('plausible_ignore') === 'true'; } catch { return false; } };
 
+/** "Lagt i kurv" på et standardskab: lagt i kurven eller købt direkte. pris = varens pris inkl. moms; der sendes uden moms, som designeren. */
+export async function meldKurv(search: string, inkl: number, intern: boolean = ikkeMig(), send: typeof funktionFetch = funktionFetch): Promise<void> {
+  const klik = googleKlik(search);
+  if (!klik || intern) return;
+  try {
+    await send('google-konvertering', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, keepalive: true,
+      body: JSON.stringify({ navn: 'Lagt i kurv', ...klik, produkt: 'locker', pris: Math.round(inkl / 1.25) }) });
+  } catch { /* målingen er valgfri */ }
+}
+
 /** Kaldes, når opkaldet ER bestilt. Fejler meldingen, mærker kunden det ikke. */
 export async function meldOpkald(search: string, intern: boolean = ikkeMig(), send: typeof funktionFetch = funktionFetch): Promise<void> {
   const klik = googleKlik(search);

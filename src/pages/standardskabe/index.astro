@@ -3,6 +3,7 @@
 // på skabets egen side, og prisen er den billigste farves. Siden svarer på "skab med lås" og "skabe med lås" (590 søgninger/md.).
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import Kurvlink from '../../components/Kurvlink.astro';
 import { cdn } from '../../lib/img';
 import { SKABE, TYPER, billede, farverAf, hovedside, kr, sti } from '../../lib/standardskabe';
 const base = import.meta.env.BASE_URL;
@@ -16,7 +17,7 @@ const FAQ: { q: string; a: Led[] }[] = [
   { q: 'Hvilken lås har skabene?', a: [{ t: 'Nøglelås på hvert rum. Vil du hellere have kodelås eller beslag til hængelås, så åbn skabet i designeren fra skabets egen side, og skift låsen. Prisen følger med.' }] },
   { q: 'Hvad koster et skab med lås i træ?', a: [{ t: `Et garderobeskab med ét højt rum koster fra ${fra('garderobeskab', 1)}. Et elevskab med 4 rum koster fra ${fra('elevskab', 4)}, og med 16 rum koster det fra ${fra('elevskab', 16)}. Prisen pr. rum falder altså, når skabet bliver større. Leveringen står på hvert skab.` }] },
   { q: 'Kan skabene stå i et omklædningsrum?', a: [{ t: 'Ja, i den tørre del. Sportslockers har huller i lågerne, så vådt tøj får luft. Tæt på bruserne bygger vi ' }, { t: 'omklædningsskabe i kompaktlaminat', sti: 'omklaedningsskabe/' }, { t: ', som ikke suger vand.' }] },
-  { q: 'Kan en skole, en forening eller en virksomhed købe skabene på faktura?', a: [{ t: 'Ja. Tryk på Få et tilbud ved skabet, og skriv antal og adresse. Vi svarer med pris på skabene, leveringen og montagen, hvis I vil have dem sat op. I betaler mod faktura, og betalingsplanen og fristen står i tilbuddet.' }] },
+  { q: 'Kan en skole, en forening eller en virksomhed købe skabene på faktura?', a: [{ t: 'Ja. I kan betale med det samme med kort eller MobilePay: tryk på Køb, og skriv CVR-nummeret. Vil I betale mod faktura, så tryk på få et tilbud ved skabet, og skriv antal og adresse. Vi svarer med pris på skabene, leveringen og montagen, hvis I vil have dem sat op. I betaler mod faktura, og betalingsplanen og fristen står i tilbuddet.' }] },
   { q: 'Hvornår kan skabene leveres?', a: [{ t: 'Skabene bygges på bestilling i vores egenproduktion. Datoen, hvor vi forventer at sende dit skab, står på skabets egen side.' }] },
 ];
 const jsonLd = [{
@@ -34,7 +35,7 @@ const jsonLd = [{
       <h1>Skabe med lås i træ <em>til fast pris.</em></h1>
       <p class="lede">Her er skabe med lås til skole, hal og arbejdsplads. Hvert rum har sin egen låge med nøglelås og fræset greb. Skabene er i olieret fyrrekrydsfiner, så en ridse kan slibes ned og olieres på stedet. Vælg antal rum og farve, og se prisen med det samme. Indeliggende låger koster det samme som udenpåliggende.</p>
       <nav class="ss-hop" aria-label="Typer">{TYPER.map((t) => <a href={`#${t.id}`}>{t.flertal}</a>)}</nav>
-    </div></div>
+    </div><Kurvlink /></div>
     {TYPER.map((t, ti) => (
       <section class="ss-type" id={t.id}>
         <h2>{t.flertal}</h2><p>{t.brug}</p>

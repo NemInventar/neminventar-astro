@@ -1,0 +1,18 @@
+---
+// "Kurv · 2" på standardskabenes sider. Vises kun, når der ligger noget i kurven.
+const base = import.meta.env.BASE_URL;
+---
+<a class="kurvlink" data-kurvlink href={`${base}standardskabe/bestil/`} hidden>Kurv · <span data-kurvantal></span></a>
+<style>
+  .kurvlink{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:9px 16px;font-size:14.5px;font-weight:600;white-space:nowrap}
+  .kurvlink:hover{border-color:var(--ink)}.kurvlink[hidden]{display:none}
+</style>
+<script>
+  import { iAlt, laesKurv } from '../lib/skabskurv';
+  const vis = () => {
+    let n = 0; try { n = iAlt(laesKurv(localStorage)); } catch { /* lageret er lukket */ }
+    document.querySelectorAll<HTMLElement>('[data-kurvlink]').forEach((a) => { a.hidden = !n; a.querySelector('[data-kurvantal]')!.textContent = String(n); });
+  };
+  vis();
+  window.addEventListener('pageshow', vis); window.addEventListener('storage', vis); document.addEventListener('ni-kurv', vis);
+</script>

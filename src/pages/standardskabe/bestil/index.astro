@@ -1,0 +1,240 @@
+---
+// Bestil og betal for standardskabene på én side: varen, leveringen, adressen og totalen. ?skab=<id> er "Køb" på skabets side; uden
+// er det kurven. Herfra går kunden til Stripe og kommer tilbage hertil (?ordre=…). Regler og tekster: src/lib/skabskurv.ts.
+import Base from '../../../layouts/Base.astro';
+import { DESIGNER_URL } from '../../../lib/forside';
+import { afsendesTekst } from '../../../lib/standardskabe';
+import { accept } from '../../../lib/skabskurv';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Bestil og betal | Nem Inventar" description="Bestil et standardskab: skriv adressen, vælg levering, og betal med kort eller MobilePay.">
+  <meta slot="tidlig" name="robots" content="noindex" />
+  <section class="bs"><div class="wrap" id="bs" data-base={base} data-designer={DESIGNER_URL}>
+    <a href={`${base}standardskabe/`} class="crumb" id="bsTilbage">← Standardskabe</a>
+    <h1 id="bsTitel" tabindex="-1">Bestil og betal</h1>
+    <noscript><p>Siden kræver JavaScript. Skriv til <a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a>, så hjælper vi dig.</p></noscript>
+    <p id="bsStatus" role="status">Henter prisen …</p>
+    <form id="bsForm" class="bs-grid" novalidate hidden>
+      <div class="bs-boks bs-ordre">
+        <h2>Din ordre</h2>
+        <ul id="bsVarer"></ul>
+        <fieldset id="bsLev"><legend>Levering</legend><div id="bsLevValg"></div></fieldset>
+        <table><tbody id="bsSum"></tbody></table>
+        <p class="bs-lille">Skabene bygges på bestilling. Bestiller du i dag, forventer vi at sende omkring {afsendesTekst}.</p>
+      </div>
+      <div class="bs-boks bs-felter">
+        <fieldset class="bs-hel bs-kunde"><legend>Hvem køber?</legend>
+          <label><input type="radio" name="kunde" value="privat" checked />Privat</label>
+          <label><input type="radio" name="kunde" value="erhverv" />Virksomhed</label>
+        </fieldset>
+        <div class="bs-hel bs-firma" id="bsFirma" hidden>
+          <label class="bs-hel">Virksomhed<input name="firma" autocomplete="organization" maxlength="120" /></label>
+          <label>CVR-nummer<input name="cvr" inputmode="numeric" maxlength="14" /></label>
+          <label>Reference (valgfri)<input name="ref" maxlength="60" /></label>
+          <p class="bs-hel bs-lille">I betaler nu og får en faktura med moms. Har I ikke et dansk CVR-nummer, eller skal skabene ud af Danmark, så <a href={`${base}kontakt/`}>få et tilbud</a>.</p>
+        </div>
+        <h2>Hvor skal det leveres?</h2>
+        <label class="bs-hel"><span id="bsNavn">Navn</span><input name="navn" autocomplete="name" maxlength="100" /></label>
+        <label>Telefon<input name="telefon" type="tel" autocomplete="tel" maxlength="20" /></label>
+        <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" /></label>
+        <label class="bs-hel">Vej og nummer<input name="gade" autocomplete="street-address" maxlength="120" /></label>
+        <label>Postnr.<input name="postnr" inputmode="numeric" autocomplete="postal-code" maxlength="4" /></label>
+        <label>By<input name="by" autocomplete="address-level2" maxlength="60" /></label>
+        <details class="bs-hel"><summary>Skriv en besked til os</summary><textarea name="besked" rows="2" maxlength="1000" aria-label="Besked til os" placeholder="Fx etage, adgang eller ønsket uge"></textarea></details>
+        <p class="bs-hel bs-fragt" id="bsFragt" role="status" hidden></p>
+        <label class="bs-hel bs-kryds"><input type="checkbox" name="accept" /><span id="bsAccept">{accept}</span></label>
+        <input class="bs-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="bs-hel" id="bsTs"></div>
+        <p class="bs-hel bs-fejl" id="bsFejl" role="alert" hidden></p>
+        <button class="btn btn-primary bs-hel" id="bsBetal" type="submit">Gå til betaling</button>
+        <p class="bs-hel bs-lille">Du betaler hele beløbet nu med kort eller MobilePay hos Stripe. Vi ser aldrig dit kortnummer. Læs <a href={`${base}handelsbetingelser/`} target="_blank" rel="noopener">handelsbetingelserne</a> med reglerne for <a href={`${base}fortryd/`} target="_blank" rel="noopener">fortrydelse</a> og <a href={`${base}privatlivspolitik/`} target="_blank" rel="noopener">privatlivspolitikken</a>.</p>
+      </div>
+    </form>
+  </div></section>
+  <style is:global>
+    .bs{padding:34px 0 80px}.bs h1{font-size:clamp(28px,3vw,40px);margin:12px 0 22px;outline:none}.bs h2{font-size:21px;margin:0 0 16px}
+    .bs-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.bs-grid[hidden]{display:none}
+    .bs-boks{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:24px 26px;min-width:0}
+    .bs-ordre ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px}
+    .bs-ordre li{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center}.bs-ordre li img{width:76px;height:76px;border:1px solid var(--line);border-radius:10px}
+    .bs-ordre li b{display:block;font-size:16px;line-height:1.35}
+    .bs-antal{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:15px}
+    .bs-antal button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;min-width:40px;height:40px;font:inherit;cursor:pointer}.bs-antal button:hover{border-color:var(--ink)}
+    .bs-antal output{min-width:32px;text-align:center;font-weight:600}.bs-antal .bs-fjern{border:0;text-decoration:underline;color:var(--muted);padding:0 10px}
+    .bs fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}.bs legend{font-weight:600;margin-bottom:8px;padding:0}
+    .bs-valg{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+    .bs-valg:has(input:checked){border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}.bs-valg input{margin:3px 0 0;width:18px;height:18px;accent-color:var(--ink)}
+    .bs-valg small{display:block;color:var(--muted);font-size:14px}.bs-valg>span:last-child{white-space:nowrap}
+    .bs table{width:100%;border-collapse:collapse}.bs td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}.bs td:last-child{text-align:right;white-space:nowrap;padding-left:14px}
+    .bs tr:last-child td{font-weight:700;font-size:19px}.bs tr:last-child small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+    .bs-lille{font-size:14px;color:var(--muted);margin:14px 0 0}.bs-lille a{color:inherit;text-decoration:underline}
+    .bs-felter{display:grid;grid-template-columns:1fr 1fr;gap:14px}.bs-felter h2,.bs-hel{grid-column:1/-1}.bs-felter h2{margin:0}.bs-felter p{margin:0}
+    .bs-felter>label:not(.bs-kryds){display:block;font-weight:600;font-size:15px;min-width:0}
+    .bs-felter input:not([type=checkbox]),.bs-felter textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
+    .bs-felter [aria-invalid=true]{border-color:#A3261B!important;outline-color:#A3261B}
+    .bs-kunde{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0!important}
+    .bs-kunde label{display:flex;min-width:0;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;cursor:pointer}
+    .bs-kunde label:has(input:checked){border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+    .bs-felter .bs-kunde input{display:inline-block;width:18px;height:18px;margin:0;padding:0;accent-color:var(--ink)}
+    .bs-firma{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.bs-firma[hidden]{display:none}.bs-firma label{display:block;font-weight:600;font-size:15px;min-width:0}
+    .bs-felter summary{cursor:pointer;color:var(--muted);font-size:15px}
+    .bs-kryds{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:15px;cursor:pointer}.bs-kryds input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+    .bs-fejl{color:#A3261B}.bs-fragt{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}.bs-fragt[hidden],.bs-fejl[hidden]{display:none}
+    .bs-hp{position:absolute!important;left:-9999px;width:1px!important;height:1px}#bsTs:empty{display:none}
+    #bsBetal{justify-content:center;width:100%;border:0;font-family:inherit;font-size:17px;padding:15px 20px;cursor:pointer}#bsBetal:disabled{opacity:.5;cursor:not-allowed}
+    @media (max-width:900px){.bs{padding-top:22px}.bs-grid{grid-template-columns:minmax(0,1fr)}.bs-boks{padding:18px 16px}}
+  </style>
+  <script>
+    import { FEJL, ORDRE_API, accept, acceptErhverv, fejlI, gemKurv, kundeFra, laesKurv, ordreKrop, returAf, saetAntal, stedUdenFastland, svarTekst, varerTil, type KortSkab, type Levering, type Linje, type Pris } from '../../../lib/skabskurv';
+    import { lavKontrol } from '../../../lib/robot';
+    import { meldKurv } from '../../../lib/klikmaal';
+
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+    const rod = $('bs'), base = rod.dataset.base!, form = $<HTMLFormElement>('bsForm'), status = $('bsStatus'), knap = $<HTMLButtonElement>('bsBetal');
+    const spor = (n: string, props: Record<string, string>) => { try { (window as unknown as { plausible?: (n: string, o: object) => void }).plausible?.(n, { props }); } catch { /* valgfri */ } };
+    const kr = (n: number) => `${n.toLocaleString('da-DK', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })} kr.`;
+    const el = (tag: string, tekst = '', klasse = '') => { const e = document.createElement(tag); if (tekst) e.textContent = tekst; if (klasse) e.className = klasse; return e; };
+    const send = (krop: unknown) => fetch(ORDRE_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(krop) });
+    const TILBUD = `${base}kontakt/`;
+
+    const direkte = new URLSearchParams(location.search).get('skab');   // "Køb": kun dette skab, kurven røres ikke
+    let kurv: Linje[] = [], skabe: Record<string, KortSkab> = {}, pris: Pris | null = null, trin = 'kantsten', nr = 0, sender = false;
+    let klikMangler = false;
+    const kontrol = lavKontrol($('bsTs'), (ja) => { klikMangler = ja; visKnap(); });
+    const kundeNu = () => ((form.elements.namedItem('kunde') as RadioNodeList).value === 'erhverv' ? 'erhverv' : 'privat');
+    // Virksomhed: felter til navn og CVR, linjerne uden moms og momsen for sig. Beløbet, der betales, er det samme.
+    const visKunde = () => {
+      const e = kundeNu() === 'erhverv';
+      $('bsFirma').hidden = !e; $('bsNavn').textContent = e ? 'Kontaktperson' : 'Navn'; $('bsAccept').textContent = e ? acceptErhverv : accept;
+      fejl(''); if (pris) visPris();
+    };
+    const valgt = (): Levering | undefined => pris?.levering.find((l) => l.trin === trin) ?? pris?.levering[0];
+    const melding = (t: string, tilbud = false) => {
+      status.hidden = !t; status.textContent = t;
+      if (tilbud) { const a = el('a', 'Få et tilbud') as HTMLAnchorElement; a.href = TILBUD; status.append(' ', a); }
+    };
+    const fejl = (t: string) => { $('bsFejl').textContent = t; $('bsFejl').hidden = !t; };
+    const sted = () => stedUdenFastland((form.elements.namedItem('postnr') as HTMLInputElement).value, pris?.uden_fastland ?? []);
+    const visKnap = () => {
+      const s = sted(), f = $('bsFragt');
+      f.hidden = !s; f.textContent = '';
+      if (s) { f.append(`Til ${s} har vi ingen fast fragtpris, så her regner vi fragten til dig. `); const a = el('a', 'Få et tilbud') as HTMLAnchorElement; a.href = TILBUD; f.append(a); }
+      knap.disabled = sender || !pris || !!s;
+      knap.textContent = sender ? (klikMangler ? 'Sæt kryds i boksen herover' : 'Et øjeblik …') : 'Gå til betaling';
+    };
+
+    function visVarer() {
+      $('bsVarer').replaceChildren(...kurv.map((l) => {
+        const li = el('li'), img = el('img') as HTMLImageElement, d = el('div'), a = el('div', '', 'bs-antal'), t = skabe[l.id].titel;
+        img.src = `${base}billeder/standardskabe/${l.id}.jpg`; img.alt = ''; img.width = img.height = 76;
+        const b = (tekst: string, navn: string, antal: number, klasse = '') => { const x = el('button', tekst, klasse) as HTMLButtonElement; x.type = 'button'; x.setAttribute('aria-label', `${navn}: ${t}`); x.addEventListener('click', () => ret(l.id, antal)); return x; };
+        const minus = b('−', 'Én færre', l.antal - 1); minus.disabled = l.antal < 2;
+        a.append(minus, el('output', String(l.antal)), b('+', 'Én mere', l.antal + 1));
+        if (!direkte) a.append(b('Fjern', 'Fjern', 0, 'bs-fjern'));
+        d.append(el('b', t), a); li.append(img, d); return li;
+      }));
+    }
+    const vist = (oere: number) => (kundeNu() === 'erhverv' ? Math.round(oere / 1.25) : oere) / 100;
+    function visPris() {
+      const v = valgt();
+      if (!pris || !v) return;
+      trin = v.trin;
+      $('bsLevValg').replaceChildren(...pris.levering.map((l) => {
+        const lab = el('label', '', 'bs-valg'), i = el('input') as HTMLInputElement, m = el('span');
+        i.type = 'radio'; i.name = 'levering'; i.value = l.trin; i.checked = l.trin === trin;
+        m.append(el('b', l.titel), el('small', l.tekst));
+        // leveringens egen linje er den sidste (varerne kommer først), i hele ører som på betalingen
+        lab.append(i, m, el('span', kr(vist(l.linjer[l.linjer.length - 1].oere)))); return lab;
+      }));
+      visSum();
+    }
+    function visSum() {
+      const v = valgt()!;
+      const raekke = (a: string, b: string) => { const r = el('tr'); r.append(el('td', a), el('td', b)); return r; };
+      const moms = kr(Math.round((v.inkl - v.ex) * 100) / 100), e = kundeNu() === 'erhverv';
+      const tot = raekke('I alt inkl. moms', kr(v.inkl)); if (!e) tot.firstElementChild!.append(el('small', `Heraf moms ${moms}`));
+      $('bsSum').replaceChildren(...v.linjer.map((l) => raekke(l.navn, kr(vist(l.oere)))), ...(e ? [raekke('I alt uden moms', kr(Math.round(v.ex * 100) / 100)), raekke('Moms 25 %', moms)] : []), tot);
+      visKnap();
+    }
+    async function hentPris(): Promise<boolean> {
+      const min = ++nr; pris = null; visKnap();
+      try {
+        const r = await send({ handling: 'pris', produkt: 'locker', varer: varerTil(kurv, skabe) }), d = await r.json().catch(() => null);
+        if (min !== nr) return false;                                // et nyere tryk på + eller − har overhalet dette svar
+        if (!r.ok || !d?.ok || !d.levering?.length) throw new Error(`${r.status} ${d?.error}`);
+        pris = d; melding(''); form.hidden = false; visPris(); return true;
+      } catch (e) {
+        if (min !== nr) return false;
+        console.error(e); form.hidden = true;
+        melding('Vi kan ikke hente prisen lige nu. Genindlæs siden, eller skriv til os.', true); return false;
+      }
+    }
+    function ret(id: string, antal: number) {
+      kurv = saetAntal(kurv, id, antal);
+      if (!direkte) { try { gemKurv(localStorage, kurv); } catch { /* lageret er lukket */ } }
+      if (!kurv.length) { form.hidden = true; tom(); return; }
+      visVarer(); hentPris();
+    }
+    const tom = () => { $('bsTitel').textContent = 'Din kurv er tom'; melding(''); status.hidden = false; const a = el('a', 'Se standardskabene') as HTMLAnchorElement; a.href = `${base}standardskabe/`; status.replaceChildren(a); };
+
+    form.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.name === 'levering') { trin = i.value; visSum(); } if (i.name === 'kunde') visKunde(); });
+    (form.elements.namedItem('kunde') as RadioNodeList).value = kundeFra(location.search); visKunde();
+    form.addEventListener('input', (e) => { const i = e.target as HTMLInputElement; if (i.hasAttribute('aria-invalid')) { i.removeAttribute('aria-invalid'); fejl(''); } if (i.name === 'postnr') visKnap(); });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sender || !pris) return;
+      const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, String(x)]));
+      const f = fejlI(v, v.accept === 'on', kundeNu());
+      if (f) { const i = form.elements.namedItem(f) as HTMLInputElement; i.setAttribute('aria-invalid', 'true'); fejl(FEJL[f]); i.focus(); return; }
+      fejl(''); sender = true; visKnap();
+      try {
+        const token = await kontrol.tokenAf();
+        if (token === '') { fejl(svarTekst(403, 'robot')); return; }
+        let referrer = ''; try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) referrer = h; } catch { /* ingen */ }
+        const r = await send(ordreKrop({ kunde: kundeNu(), kurv, skabe, v, levering: valgt()!, href: location.href, referrer, turnstile: token ?? '',
+          permalink: `${rod.dataset.designer}?p=locker&t=${skabe[kurv[0].id].t}&kunde=${kundeNu()}` }));
+        const d = await r.json().catch(() => null);
+        if (!r.ok || !d?.ok) { fejl(svarTekst(r.status, d?.error)); if (r.status === 409) await hentPris(); return; }
+        if (typeof d.url !== 'string' || !d.url.startsWith('https://checkout.stripe.com/')) { fejl(svarTekst(500)); return; }
+        spor('Bestilling startet', { produkt: 'locker', side: 'standardskabe' });
+        location.href = d.url;
+      } catch (err) { console.error(err); fejl(svarTekst(500)); } finally { sender = false; visKnap(); }
+    });
+
+    // Tilbage fra betalingen: spørg serveren, til den er meldt (webhooken kan være nogle sekunder om det)
+    async function tak({ ordre, n }: { ordre: string; n: string }) {
+      $('bsTitel').textContent = 'Tak for din bestilling'; melding('Vi venter på besked fra betalingen …');
+      for (let i = 0; i < 30; i++) {
+        const d = await fetch(`${ORDRE_API}?ordre=${ordre}&n=${n}`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+        if (d?.status === 'betalt') {
+          melding(`Betalingen er modtaget. Ordre ${d.ref}, ${kr(d.inkl)} inkl. moms. Du får en ordrebekræftelse på mail, og vi vender tilbage med leveringsugen inden for én arbejdsdag.`);
+          let talt = false; try { talt = sessionStorage.getItem(`ordre-${ordre}`) === '1'; sessionStorage.setItem(`ordre-${ordre}`, '1'); } catch { /* valgfri */ }
+          if (!talt) { spor('Ordre betalt', { produkt: 'locker', side: 'standardskabe' }); if (!direkte) { try { gemKurv(localStorage, []); } catch { /* lageret er lukket */ } } }
+          return;
+        }
+        if (['udloebet', 'fejlede', 'annulleret'].includes(d?.status)) { $('bsTitel').textContent = 'Betalingen blev ikke gennemført'; melding('Du er ikke blevet trukket. Du kan bestille igen fra skabets side.'); return; }
+        await new Promise((ok) => setTimeout(ok, 2000));
+      }
+      melding('Vi har ikke fået besked om betalingen endnu. Får du ikke en ordrebekræftelse på mail inden for en time, så skriv til os på tilbud@neminventar.dk.');
+    }
+
+    (async () => {
+      const retur = returAf(location.search);
+      if (retur) { await tak(retur); return; }
+      try { skabe = await fetch(`${base}standardskabe/bestil/skabe.json`).then((r) => r.json()); } catch { melding('Siden kunne ikke hentes. Prøv igen.'); return; }
+      if (direkte) kurv = Object.hasOwn(skabe, direkte) ? [{ id: direkte, antal: 1 }] : [];
+      else { try { kurv = laesKurv(localStorage).filter((l) => Object.hasOwn(skabe, l.id)); } catch { kurv = []; } }
+      if (!kurv.length) { tom(); return; }
+      if (direkte) {
+        ($('bsTilbage') as HTMLAnchorElement).href = `${base}standardskabe/${direkte}/`; $('bsTilbage').textContent = '← Tilbage til skabet';
+        // Målet "Lagt i kurv" i Google Ads tælles også, når kunden trykker Køb og springer kurven over
+        meldKurv(location.search, skabe[direkte].inkl);
+      }
+      visVarer();
+      // Robotkontrollen begynder med det samme: med autofyld er kunden fremme ved betalingen på få sekunder
+      if (await hentPris()) kontrol.klar();
+    })();
+    // Fortryder kunden på betalingssiden og går tilbage i browseren, skal knappen virke igen
+    window.addEventListener('pageshow', (e) => { if (e.persisted) { sender = false; visKnap(); } });
+  </script>
+</Base>

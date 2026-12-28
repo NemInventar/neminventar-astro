@@ -297,18 +297,6 @@ const materiale: MatDel[] = !skabelon ? [] : (page.materiale_tekst ?? '').split(
 });
 const matH2 = materiale.find((d) => d.h2)?.h2;
 const matDele = materiale.filter((d) => !d.h2);
-// Boksen i toppen: overslaget i designeren og ressourcerne på sidens første produkttype.
-// "Hurtigt overslag?" åbner noget, siden handler om: sidens første eksempel, ellers "overslag" i src/data/landing-top.json
-// (id på et eksempel, en adresse i designeren eller "ingen", når designeren ikke kan bygge det). Har siden ingen af delene,
-// går rækken til alle eksemplerne med pris, aldrig til designerens startvisning (den viser lockers, uanset hvad siden handler om).
-// Et eksempel uden pris i designeren (bænkene) lover heller ingen pris i rækken.
-const topValg = (TOP as Record<string, { overslag?: string }>)[daPage.slug]?.overslag;
-const overslagEks = eks0 ?? EKS.find((e) => e.id === topValg);
-const overslag: { href: string; b: string; s: string; id?: string; produkt?: string } | null = !DESIGNER_URL || (!overslagEks && topValg === 'ingen') ? null
-  : overslagEks ? { href: eLink(overslagEks), b: S.aabn3d, s: !eksempelPrisTekst(overslagEks.id, lang) ? S.send3dS : ['locker', 'akustik'].includes(overslagEks.produkt) ? S.aabn3dS : S.ret3dS, id: overslagEks.id, produkt: overslagEks.produkt }
-  : topValg?.startsWith('https://') ? { href: designerSprog(topValg, lang), b: S.aabn3d, s: S.ret3dS }
-  : { href: `${base}${side(lang, 'designDetSelv')}`, b: S.eksempler, s: S.eksemplerS };
-const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].slug)}#ressourcer` : null;
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
 // Knappen og eksemplets pris under hovedbilledet følger med, når man skifter billede.
@@ -320,6 +308,21 @@ const eksAf = (im?: { src: string; eks?: string | null }) => {
   return e ? { id: e.id, produkt: e.produkt, href: eLink(e), pris: prisTekst(e.id) } : null;
 };
 const heroEks = eksAf(hero);
+// Boksen i toppen: overslaget i designeren og ressourcerne på sidens første produkttype.
+// "Hurtigt overslag?" åbner noget, siden handler om: sidens første eksempel, ellers "overslag" i src/data/landing-top.json
+// (id på et eksempel, en adresse i designeren eller "ingen", når designeren ikke kan bygge det). Har siden ingen af delene,
+// går rækken til alle eksemplerne med pris, aldrig til designerens startvisning (den viser lockers, uanset hvad siden handler om).
+// Et eksempel uden pris i designeren (bænkene) lover heller ingen pris i rækken.
+// "billedet": rækken åbner den locker, hovedbilledet viser, og følger med, når man vælger et andet billede (Milot 28-12-2026 om
+// /lockers-til-kontor/ og /lockers/). Annoncebilleder åbner deres egen udgave; et billede uden link i designeren beholder det første billedes.
+const topValg = (TOP as Record<string, { overslag?: string }>)[daPage.slug]?.overslag;
+const foelgBilledet = topValg === 'billedet' && !!heroEks;
+const overslagEks = foelgBilledet ? EKS.find((e) => e.id === heroEks!.id) : eks0 ?? EKS.find((e) => e.id === topValg);
+const overslag: { href: string; b: string; s: string; id?: string; produkt?: string } | null = !DESIGNER_URL || (!overslagEks && topValg === 'ingen') ? null
+  : overslagEks ? { href: eLink(overslagEks), b: S.aabn3d, s: !eksempelPrisTekst(overslagEks.id, lang) ? S.send3dS : ['locker', 'akustik'].includes(overslagEks.produkt) ? S.aabn3dS : S.ret3dS, id: overslagEks.id, produkt: overslagEks.produkt }
+  : topValg?.startsWith('https://') ? { href: designerSprog(topValg, lang), b: S.aabn3d, s: S.ret3dS }
+  : { href: `${base}${side(lang, 'designDetSelv')}`, b: S.eksempler, s: S.eksemplerS };
+const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].slug)}#ressourcer` : null;
 // Under indledningen: én diskret linje med en aktuel sag (src/data/landing-top.json) og sidens pris (fraLinje, regnes længere nede).
 // På engelsk kun med en engelsk linje (tekst_en) og en sag, der findes på engelsk.
 const topCaseDa = skabelon ? (TOP as Record<string, { case?: { tekst: string; tekst_en?: string; sag: string } }>)[daPage.slug]?.case : undefined;
@@ -556,7 +559,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               {en ? <CallbackForm client:load lang="en" raekke={S.opkald} /> : <CallbackForm client:load raekke={S.opkald} />}
               <a href="tel:+4542422684"><b>{S.ring}</b><span>+45 42 42 26 84 →</span></a>
               {overslag && <div class="lp-ref-h">{S.overslag}</div>}
-              {overslag && <a href={overslag.href} data-eks={overslag.id} data-produkt={overslag.produkt} data-side={sideNavn}><b>{overslag.b}</b><span>{overslag.s}</span></a>}
+              {overslag && <a href={overslag.href} id={foelgBilledet ? 'lp-overslag' : undefined} data-eks={overslag.id} data-produkt={overslag.produkt} data-side={sideNavn}><b>{overslag.b}</b><span>{overslag.s}</span></a>}
               {ressourcerHref && <div class="lp-ref-h">{S.viden}</div>}
               {ressourcerHref && <a href={ressourcerHref}><b>{S.ressourcer}</b><span>{S.ressourcerS}</span></a>}
             </div>
@@ -824,6 +827,9 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     const pris = document.getElementById('main-pris');
     const soejle = document.getElementById('main-soejle');
     const eksKnap = document.getElementById('main-eks') as HTMLAnchorElement | null;
+    // "Åbn vores 3D-designer" i boksen, når den følger billedet (landing-top.json "billedet")
+    const boks = document.getElementById('lp-overslag') as HTMLAnchorElement | null;
+    const boksFoerst = boks && { href: boks.href, eks: boks.dataset.eks, produkt: boks.dataset.produkt };
     const thumbs = Array.from(document.querySelectorAll<HTMLButtonElement>('.lp-thumbs .thumb'));
     thumbs.forEach((t) => t.addEventListener('click', () => {
       const d = t.dataset;
@@ -852,6 +858,11 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       if (eksKnap) {
         eksKnap.hidden = !d.eks;
         if (d.eks) { eksKnap.href = d.eks; eksKnap.dataset.geks = d.eksId ?? ''; eksKnap.dataset.produkt = d.eksProdukt ?? ''; }
+      }
+      if (boks && boksFoerst) {
+        const v = d.href ? { href: d.href, eks: 'annoncebillede', produkt: boksFoerst.produkt }
+          : d.eks ? { href: d.eks, eks: d.eksId, produkt: d.eksProdukt } : boksFoerst;
+        boks.href = v.href; boks.dataset.eks = v.eks ?? ''; boks.dataset.produkt = v.produkt ?? '';
       }
       thumbs.forEach((x) => { x.classList.toggle('active', x === t); x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
     }));
