@@ -9,6 +9,18 @@ export const ORDRE_API = 'https://guhbrpektblabndqttgp.supabase.co/functions/v1/
 /** = BESTIL_VERSION i ni-apps core/bestil.js: teksten ved krydset er den samme som i designeren. Ret begge steder. */
 export const VILKAAR_VERSION = '2026-10-24-1';
 export const accept = 'Jeg har tjekket det, jeg bestiller, og ved, at jeg har 14 dages fortrydelsesret fra levering.';
+/** Køb som virksomhed: navn og CVR til fakturaen, ingen fortrydelsesret. Prisen og momsen er den samme, for vi leverer kun i Danmark. */
+export const VILKAAR_ERHVERV = '2026-12-28-erhverv-1';
+export const acceptErhverv = 'Jeg har tjekket det, jeg bestiller, og må købe for virksomheden. Der er ingen fortrydelsesret, når en virksomhed køber.';
+export type Kunde = 'privat' | 'erhverv';
+/** Annoncerne til erhverv (utm_campaign=erhverv-…) åbner med Virksomhed valgt. Alle andre med Privat. */
+export const kundeFra = (search: string): Kunde => (/^erhverv/i.test(new URLSearchParams(search).get('utm_campaign') || '') ? 'erhverv' : 'privat');
+export const cvrTal = (s: string) => s.trim().replace(/^DK/i, '').replace(/\s/g, '');
+/** 8 cifre med kontrolciffer (modulus 11), samme regel som serverens cvrOk. */
+export function cvrOk(s: string): boolean {
+  const c = cvrTal(s);
+  return /^[1-9]\d{7}$/.test(c) && [2, 7, 6, 5, 4, 3, 2, 1].reduce((n, v, i) => n + v * Number(c[i]), 0) % 11 === 0;
+}
 export const KURV = 'ni-skabskurv-v1';
 export const MAX_ANTAL = 50, MAX_VARER = 10;
 
@@ -45,14 +57,17 @@ export function stedUdenFastland(postnr: string, liste: Pris['uden_fastland']): 
   return liste.find(([fra, til]) => n >= fra && n <= til)?.[2] ?? null;
 }
 
-export type Felt = 'navn' | 'telefon' | 'email' | 'gade' | 'postnr' | 'by' | 'accept';
+export type Felt = 'firma' | 'cvr' | 'navn' | 'telefon' | 'email' | 'gade' | 'postnr' | 'by' | 'accept';
 export const FEJL: Record<Felt, string> = {
+  firma: 'Skriv virksomhedens navn.', cvr: 'CVR-nummeret passer ikke. Det er 8 tal. Tjek det, og prøv igen.',
   navn: 'Skriv dit navn.', telefon: 'Skriv et telefonnummer med mindst 8 tal.', email: 'Skriv en gyldig e-mailadresse.', gade: 'Skriv vej og husnummer.',
   postnr: 'Skriv et postnummer med 4 tal.', by: 'Skriv byen.', accept: 'Sæt kryds, før du går til betaling.',
 };
 /** Første felt, der mangler eller er forkert (samme krav som serverens kundeinfoAf), eller null. */
-export function fejlI(v: Record<string, string>, kryds: boolean): Felt | null {
+export function fejlI(v: Record<string, string>, kryds: boolean, kunde: Kunde = 'privat'): Felt | null {
   const t = (k: string) => (v[k] ?? '').trim();
+  if (kunde === 'erhverv' && t('firma').length < 2) return 'firma';
+  if (kunde === 'erhverv' && !cvrOk(t('cvr'))) return 'cvr';
   if (t('navn').length < 2) return 'navn';
   if (!/^\+?[0-9 ]{8,20}$/.test(t('telefon'))) return 'telefon';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(t('email'))) return 'email';
@@ -64,14 +79,16 @@ export function fejlI(v: Record<string, string>, kryds: boolean): Felt | null {
 
 export const varerTil = (k: Linje[], skabe: Record<string, KortSkab>) => k.map((l) => ({ t: skabe[l.id].t, antal: l.antal }));
 /** Kroppen til bestillingen. Beløbet er kun et tjek: serveren regner selv og afviser, hvis det ikke er det, kunden så. */
-export function ordreKrop(o: { kurv: Linje[]; skabe: Record<string, KortSkab>; v: Record<string, string>; levering: Levering; permalink: string; href: string; referrer: string; turnstile: string }) {
+export function ordreKrop(o: { kurv: Linje[]; skabe: Record<string, KortSkab>; v: Record<string, string>; levering: Levering; permalink: string; href: string; referrer: string; turnstile: string; kunde?: Kunde }) {
+  const erhverv = o.kunde === 'erhverv';
   const t = (k: string) => (o.v[k] ?? '').trim();
   const u = new URL(o.href), utm = kildeParametre(u.searchParams);
   for (const k of ['ordre', 'n']) u.searchParams.delete(k);
   u.hash = '';
   return {
-    handling: 'checkout', produkt: 'locker', kilde: 'offentlig', kunde: 'privat', varer: varerTil(o.kurv, o.skabe),
-    tilvalg: { form: o.levering.form, lev: o.levering.trin }, forventet_inkl: o.levering.inkl, vilkaar_version: VILKAAR_VERSION,
+    handling: 'checkout', produkt: 'locker', kilde: 'offentlig', kunde: erhverv ? 'erhverv' : 'privat', varer: varerTil(o.kurv, o.skabe),
+    ...(erhverv ? { firma: { navn: t('firma'), cvr: cvrTal(t('cvr')), ref: t('ref') } } : {}),
+    tilvalg: { form: o.levering.form, lev: o.levering.trin }, forventet_inkl: o.levering.inkl, vilkaar_version: erhverv ? VILKAAR_ERHVERV : VILKAAR_VERSION,
     kundeinfo: { navn: t('navn'), telefon: t('telefon'), email: t('email'), adresse: { gade: t('gade'), postnr: t('postnr'), by: t('by') }, besked: t('besked'), accept: true },
     permalink: o.permalink, retur: u.href, utm: Object.keys(utm).length ? utm : null, referrer_host: o.referrer, website: o.v.website ?? '',
     ...(o.turnstile ? { turnstile: o.turnstile } : {}),
@@ -84,6 +101,7 @@ export function svarTekst(status: number, error?: string): string {
   if (status === 429) return 'Der er startet mange bestillinger fra din forbindelse i dag. Skriv til os på tilbud@neminventar.dk.';
   if (status === 503) return 'Betalingen er ikke åben lige nu. Skriv til os på tilbud@neminventar.dk, så hjælper vi dig.';
   if (status === 400 && error === 'email') return FEJL.email;
+  if (status === 400 && error === 'firma') return 'Tjek virksomhedens navn og CVR-nummer.';
   if (status === 400 && error === 'kundeinfo') return 'Tjek navn, telefon, e-mail og adresse.';
   if (status === 400 && (error === 'loft_beloeb' || error === 'antal' || error === 'varer')) return 'Ordren er større, end vi tager imod her på siden. Få et tilbud i stedet.';
   if (status === 400 && error === 'fragt') return 'Vi har ingen fast fragtpris til dit postnummer. Få et tilbud, så regner vi fragten med.';

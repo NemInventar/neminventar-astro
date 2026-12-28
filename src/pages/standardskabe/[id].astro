@@ -72,8 +72,8 @@ const jsonLd = [{
           <button class="btn btn-ghost" type="button" id="laeg" data-id={s.id} data-inkl={s.inkl}>Læg i kurv</button>
         </div>
         <p class="ss-lagt" id="lagt" role="status" hidden><span></span> <a href={`${base}standardskabe/bestil/`}>Gå til kurven</a></p>
-        <p class="ss-lev ss-betal">Betal med kort eller MobilePay. 14 dages <a href={`${base}handelsbetingelser/`}>fortrydelsesret</a>.</p>
-        <p class="ss-firma"><strong>Køber du for en skole, forening eller virksomhed?</strong> <a href={`${base}${kontaktMedEmne('da', s.titel)}`}>Få et tilbud</a>, og betal på faktura.</p>
+        <p class="ss-lev ss-betal">Betal med kort eller MobilePay. Private har 14 dages <a href={`${base}handelsbetingelser/`}>fortrydelsesret</a>.</p>
+        <p class="ss-firma"><strong>Køber du for en skole, forening eller virksomhed?</strong> Tryk på Køb, og skriv CVR-nummeret. Vil I hellere betale på faktura, så <a href={`${base}${kontaktMedEmne('da', s.titel)}`}>få et tilbud</a>.</p>
         <dl class="ss-spec">{spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <p class="ss-lev">Vil du have andre mål, birk, krog eller kodelås? <a href={tilpas(s)} data-eks={s.id} data-produkt="locker" data-side="standardskabe">Åbn skabet i designeren</a>, og ret det. Prisen følger med. Skabe i dine egne mål har ingen fortrydelsesret.</p>
       </div>

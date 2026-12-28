@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { KURV, MAX_VARER, fejlI, gemKurv, iAlt, laegI, laesKurv, ordreKrop, returAf, saetAntal, stedUdenFastland, svarTekst } from './skabskurv.ts';
+import { KURV, MAX_VARER, fejlI, gemKurv, iAlt, kundeFra, laegI, laesKurv, ordreKrop, returAf, saetAntal, stedUdenFastland, svarTekst } from './skabskurv.ts';
 import { meldKurv } from './klikmaal.ts';
 
 const lager = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) }; };
@@ -33,6 +33,17 @@ test('bestillingen bærer annoncens kilde og vender tilbage til samme side', () 
   assert.equal(b.retur, 'https://neminventar.dk/standardskabe/bestil/?skab=a&utm_source=google_ads&utm_term=NI-a&gclid=Cj0abc123456');
   assert.deepEqual(b.varer, [{ t: 'kode', antal: 2 }]); assert.deepEqual(b.tilvalg, { form: 'samlet', lev: 'kantsten' });
   assert.equal(b.forventet_inkl, 15627.5); assert.equal(b.kunde, 'privat'); assert.equal(b.kundeinfo.accept, true); assert.equal(b.turnstile, 'tok');
+});
+
+test('køb som virksomhed: navn og gyldigt CVR kræves, følger med, og annoncerne til erhverv åbner med Virksomhed', () => {
+  const E = { ...V, firma: 'Prøve ApS', cvr: 'DK 45 08 54 73', ref: 'R-1' };
+  assert.equal(fejlI(E, true, 'erhverv'), null); assert.equal(fejlI({ ...E, firma: '' }, true, 'erhverv'), 'firma');
+  for (const cvr of ['', '4508547', '45085474', 'DE136695976']) assert.equal(fejlI({ ...E, cvr }, true, 'erhverv'), 'cvr', cvr);
+  const o = { kurv: [{ id: 'a', antal: 1 }], skabe: { a: { titel: 'A', inkl: 1, lev: 1, t: 'kode' } }, v: E, levering: LEV, permalink: '', href: 'https://neminventar.dk/standardskabe/bestil/?skab=a', referrer: '', turnstile: '' };
+  const b = ordreKrop({ ...o, kunde: 'erhverv' }), p = ordreKrop(o);
+  assert.equal(b.kunde, 'erhverv'); assert.deepEqual(b.firma, { navn: 'Prøve ApS', cvr: '45085473', ref: 'R-1' }); assert.equal(b.forventet_inkl, p.forventet_inkl);
+  assert.equal(p.kunde, 'privat'); assert.ok(!('firma' in p)); assert.notEqual(b.vilkaar_version, p.vilkaar_version);
+  assert.equal(kundeFra('?utm_campaign=erhverv-shopping'), 'erhverv'); assert.equal(kundeFra('?utm_campaign=andet'), 'privat'); assert.equal(kundeFra(''), 'privat');
 });
 
 test('øer uden fast fragtpris, svar fra serveren og vejen tilbage fra betalingen', () => {
