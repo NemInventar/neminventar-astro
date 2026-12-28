@@ -1,6 +1,8 @@
 {
   "slidt": {
     "fil": "/video/slidt-er-ikke-slut",
+    "filBred": "/video/slidt-er-ikke-slut-bred",
+    "datoBred": "2026-12-28",
     "sekunder": 19,
     "dato": "2026-12-24",
     "sider": ["lockers", "skabe-i-krydsfiner", "krydsfiner-inventar", "krydsfiner-mdf-eller-spaanplade", "inventar-til-skoler", "inventar-til-svanemaerket-byggeri", "inventar-ved-renovering", "inventar-til-arkitekter"],
