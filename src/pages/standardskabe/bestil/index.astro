@@ -23,8 +23,18 @@ const base = import.meta.env.BASE_URL;
         <p class="bs-lille">Skabene bygges på bestilling. Bestiller du i dag, forventer vi at sende omkring {afsendesTekst}.</p>
       </div>
       <div class="bs-boks bs-felter">
+        <fieldset class="bs-hel bs-kunde"><legend>Hvem køber?</legend>
+          <label><input type="radio" name="kunde" value="privat" checked />Privat</label>
+          <label><input type="radio" name="kunde" value="erhverv" />Virksomhed</label>
+        </fieldset>
+        <div class="bs-hel bs-firma" id="bsFirma" hidden>
+          <label class="bs-hel">Virksomhed<input name="firma" autocomplete="organization" maxlength="120" /></label>
+          <label>CVR-nummer<input name="cvr" inputmode="numeric" maxlength="14" /></label>
+          <label>Reference (valgfri)<input name="ref" maxlength="60" /></label>
+          <p class="bs-hel bs-lille">I betaler nu og får en faktura med moms. Har I ikke et dansk CVR-nummer, eller skal skabene ud af Danmark, så <a href={`${base}kontakt/`}>få et tilbud</a>.</p>
+        </div>
         <h2>Hvor skal det leveres?</h2>
-        <label class="bs-hel">Navn<input name="navn" autocomplete="name" maxlength="100" /></label>
+        <label class="bs-hel"><span id="bsNavn">Navn</span><input name="navn" autocomplete="name" maxlength="100" /></label>
         <label>Telefon<input name="telefon" type="tel" autocomplete="tel" maxlength="20" /></label>
         <label>E-mail<input name="email" type="email" autocomplete="email" maxlength="200" /></label>
         <label class="bs-hel">Vej og nummer<input name="gade" autocomplete="street-address" maxlength="120" /></label>
@@ -32,7 +42,7 @@ const base = import.meta.env.BASE_URL;
         <label>By<input name="by" autocomplete="address-level2" maxlength="60" /></label>
         <details class="bs-hel"><summary>Skriv en besked til os</summary><textarea name="besked" rows="2" maxlength="1000" aria-label="Besked til os" placeholder="Fx etage, adgang eller ønsket uge"></textarea></details>
         <p class="bs-hel bs-fragt" id="bsFragt" role="status" hidden></p>
-        <label class="bs-hel bs-kryds"><input type="checkbox" name="accept" /><span>{accept}</span></label>
+        <label class="bs-hel bs-kryds"><input type="checkbox" name="accept" /><span id="bsAccept">{accept}</span></label>
         <input class="bs-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="bs-hel" id="bsTs"></div>
         <p class="bs-hel bs-fejl" id="bsFejl" role="alert" hidden></p>
@@ -62,6 +72,11 @@ const base = import.meta.env.BASE_URL;
     .bs-felter>label:not(.bs-kryds){display:block;font-weight:600;font-size:15px;min-width:0}
     .bs-felter input:not([type=checkbox]),.bs-felter textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;font-weight:400;background:#fff;color:var(--ink)}
     .bs-felter [aria-invalid=true]{border-color:#A3261B!important;outline-color:#A3261B}
+    .bs-kunde{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0!important}
+    .bs-kunde label{display:flex;min-width:0;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px;cursor:pointer}
+    .bs-kunde label:has(input:checked){border-color:var(--warm);box-shadow:0 0 0 1px var(--warm)}
+    .bs-felter .bs-kunde input{display:inline-block;width:18px;height:18px;margin:0;padding:0;accent-color:var(--ink)}
+    .bs-firma{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}.bs-firma[hidden]{display:none}.bs-firma label{display:block;font-weight:600;font-size:15px;min-width:0}
     .bs-felter summary{cursor:pointer;color:var(--muted);font-size:15px}
     .bs-kryds{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:15px;cursor:pointer}.bs-kryds input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
     .bs-fejl{color:#A3261B}.bs-fragt{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px}.bs-fragt[hidden],.bs-fejl[hidden]{display:none}
@@ -70,7 +85,7 @@ const base = import.meta.env.BASE_URL;
     @media (max-width:900px){.bs{padding-top:22px}.bs-grid{grid-template-columns:minmax(0,1fr)}.bs-boks{padding:18px 16px}}
   </style>
   <script>
-    import { FEJL, ORDRE_API, fejlI, gemKurv, laesKurv, ordreKrop, returAf, saetAntal, stedUdenFastland, svarTekst, varerTil, type KortSkab, type Levering, type Linje, type Pris } from '../../../lib/skabskurv';
+    import { FEJL, ORDRE_API, accept, acceptErhverv, fejlI, gemKurv, kundeFra, laesKurv, ordreKrop, returAf, saetAntal, stedUdenFastland, svarTekst, varerTil, type KortSkab, type Levering, type Linje, type Pris } from '../../../lib/skabskurv';
     import { lavKontrol } from '../../../lib/robot';
     import { meldKurv } from '../../../lib/klikmaal';
 
@@ -86,6 +101,13 @@ const base = import.meta.env.BASE_URL;
     let kurv: Linje[] = [], skabe: Record<string, KortSkab> = {}, pris: Pris | null = null, trin = 'kantsten', nr = 0, sender = false;
     let klikMangler = false;
     const kontrol = lavKontrol($('bsTs'), (ja) => { klikMangler = ja; visKnap(); });
+    const kundeNu = () => ((form.elements.namedItem('kunde') as RadioNodeList).value === 'erhverv' ? 'erhverv' : 'privat');
+    // Virksomhed: felter til navn og CVR, linjerne uden moms og momsen for sig. Beløbet, der betales, er det samme.
+    const visKunde = () => {
+      const e = kundeNu() === 'erhverv';
+      $('bsFirma').hidden = !e; $('bsNavn').textContent = e ? 'Kontaktperson' : 'Navn'; $('bsAccept').textContent = e ? acceptErhverv : accept;
+      fejl(''); if (pris) visPris();
+    };
     const valgt = (): Levering | undefined => pris?.levering.find((l) => l.trin === trin) ?? pris?.levering[0];
     const melding = (t: string, tilbud = false) => {
       status.hidden = !t; status.textContent = t;
@@ -112,6 +134,7 @@ const base = import.meta.env.BASE_URL;
         d.append(el('b', t), a); li.append(img, d); return li;
       }));
     }
+    const vist = (oere: number) => (kundeNu() === 'erhverv' ? Math.round(oere / 1.25) : oere) / 100;
     function visPris() {
       const v = valgt();
       if (!pris || !v) return;
@@ -121,15 +144,16 @@ const base = import.meta.env.BASE_URL;
         i.type = 'radio'; i.name = 'levering'; i.value = l.trin; i.checked = l.trin === trin;
         m.append(el('b', l.titel), el('small', l.tekst));
         // leveringens egen linje er den sidste (varerne kommer først), i hele ører som på betalingen
-        lab.append(i, m, el('span', kr(l.linjer[l.linjer.length - 1].oere / 100))); return lab;
+        lab.append(i, m, el('span', kr(vist(l.linjer[l.linjer.length - 1].oere)))); return lab;
       }));
       visSum();
     }
     function visSum() {
       const v = valgt()!;
       const raekke = (a: string, b: string) => { const r = el('tr'); r.append(el('td', a), el('td', b)); return r; };
-      const tot = raekke('I alt inkl. moms', kr(v.inkl)); tot.firstElementChild!.append(el('small', `Heraf moms ${kr(Math.round((v.inkl - v.ex) * 100) / 100)}`));
-      $('bsSum').replaceChildren(...v.linjer.map((l) => raekke(l.navn, kr(l.oere / 100))), tot);
+      const moms = kr(Math.round((v.inkl - v.ex) * 100) / 100), e = kundeNu() === 'erhverv';
+      const tot = raekke('I alt inkl. moms', kr(v.inkl)); if (!e) tot.firstElementChild!.append(el('small', `Heraf moms ${moms}`));
+      $('bsSum').replaceChildren(...v.linjer.map((l) => raekke(l.navn, kr(vist(l.oere)))), ...(e ? [raekke('I alt uden moms', kr(Math.round(v.ex * 100) / 100)), raekke('Moms 25 %', moms)] : []), tot);
       visKnap();
     }
     async function hentPris(): Promise<boolean> {
@@ -153,21 +177,22 @@ const base = import.meta.env.BASE_URL;
     }
     const tom = () => { $('bsTitel').textContent = 'Din kurv er tom'; melding(''); status.hidden = false; const a = el('a', 'Se standardskabene') as HTMLAnchorElement; a.href = `${base}standardskabe/`; status.replaceChildren(a); };
 
-    form.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.name === 'levering') { trin = i.value; visSum(); } });
-    form.addEventListener('input', (e) => { const i = e.target as HTMLInputElement; i.removeAttribute('aria-invalid'); if (i.name === 'postnr') visKnap(); });
+    form.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.name === 'levering') { trin = i.value; visSum(); } if (i.name === 'kunde') visKunde(); });
+    (form.elements.namedItem('kunde') as RadioNodeList).value = kundeFra(location.search); visKunde();
+    form.addEventListener('input', (e) => { const i = e.target as HTMLInputElement; if (i.hasAttribute('aria-invalid')) { i.removeAttribute('aria-invalid'); fejl(''); } if (i.name === 'postnr') visKnap(); });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (sender || !pris) return;
       const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, String(x)]));
-      const f = fejlI(v, v.accept === 'on');
+      const f = fejlI(v, v.accept === 'on', kundeNu());
       if (f) { const i = form.elements.namedItem(f) as HTMLInputElement; i.setAttribute('aria-invalid', 'true'); fejl(FEJL[f]); i.focus(); return; }
       fejl(''); sender = true; visKnap();
       try {
         const token = await kontrol.tokenAf();
         if (token === '') { fejl(svarTekst(403, 'robot')); return; }
         let referrer = ''; try { const h = new URL(document.referrer).hostname; if (h !== location.hostname) referrer = h; } catch { /* ingen */ }
-        const r = await send(ordreKrop({ kurv, skabe, v, levering: valgt()!, href: location.href, referrer, turnstile: token ?? '',
-          permalink: `${rod.dataset.designer}?p=locker&t=${skabe[kurv[0].id].t}&kunde=privat` }));
+        const r = await send(ordreKrop({ kunde: kundeNu(), kurv, skabe, v, levering: valgt()!, href: location.href, referrer, turnstile: token ?? '',
+          permalink: `${rod.dataset.designer}?p=locker&t=${skabe[kurv[0].id].t}&kunde=${kundeNu()}` }));
         const d = await r.json().catch(() => null);
         if (!r.ok || !d?.ok) { fejl(svarTekst(r.status, d?.error)); if (r.status === 409) await hentPris(); return; }
         if (typeof d.url !== 'string' || !d.url.startsWith('https://checkout.stripe.com/')) { fejl(svarTekst(500)); return; }
