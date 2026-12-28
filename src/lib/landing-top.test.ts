@@ -9,17 +9,24 @@ const TOP = JSON.parse(las('../data/landing-top.json')) as Record<string, { over
 const EKS = JSON.parse(las('../data/designer-eksempler.json')) as { id: string }[];
 const side = las('../components/sider/Landingsside.astro');
 
-test('"overslag" er et eksempel, der findes, en adresse i designeren med et produkt, eller "ingen"', () => {
+test('"overslag" er et eksempel, der findes, en adresse i designeren med et produkt, eller "ingen" eller "billedet"', () => {
   const valg = Object.entries(TOP).filter(([, v]) => v.overslag);
   assert.ok(valg.length >= 6);
   for (const [slug, { overslag }] of valg) {
-    if (overslag === 'ingen') continue;
+    if (overslag === 'ingen' || overslag === 'billedet') continue;
     if (overslag!.startsWith('https://')) {
       const u = new URL(overslag!);
       assert.equal(u.host, 'designer.neminventar.dk', slug);
       assert.ok(u.searchParams.get('p'), `${slug}: uden produkt åbner designeren startvisningen`);
     } else assert.ok(EKS.some((e) => e.id === overslag), `${slug}: eksemplet ${overslag} findes ikke`);
   }
+});
+
+test('kontorlockerne: boksen åbner den locker, hovedbilledet viser, og følger med, når man vælger et andet billede', () => {
+  assert.equal(TOP['lockers-til-kontor'].overslag, 'billedet');
+  assert.match(side, /const overslagEks = foelgBilledet \? EKS\.find\(\(e\) => e\.id === heroEks!\.id\) : eks0/);
+  assert.match(side, /id=\{foelgBilledet \? 'lp-overslag' : undefined\}/);
+  assert.match(side, /boks\.href = v\.href/);
 });
 
 test('uden eksempel og uden "overslag" går rækken til eksemplerne med pris', () => {
