@@ -3,9 +3,10 @@
 // mål, farver og størrelser. Prisen på siden, i Product/Offer og i Google-filen er samme tal fra samme datafil.
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import Kurvlink from '../../components/Kurvlink.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
-import { SKABE, afsendesIso, afsendesTekst, billede, billederAf, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, leveringstid, maalTekst, sti, stoerrelserAf, type Skab } from '../../lib/standardskabe';
+import { SKABE, afsendesIso, afsendesTekst, billede, billederAf, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, leveringstid, maalTekst, sti, stoerrelserAf, tilpas, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props as { s: Skab };
@@ -43,7 +44,7 @@ const jsonLd = [{
 ---
 <Base title={s.titel} description={beskrivelse} image={foto} jsonLd={jsonLd} canonicalSti={sti(hovedside(s))}>
   <section class="pd"><div class="wrap">
-    <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a></div>
+    <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a><Kurvlink /></div>
     <div class="pd-grid">
       <div class="ss-fotos" tabindex="0" role="group" aria-label="Billeder af skabet">
       <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={s.titel} fetchpriority="high" /><figcaption>3D-visualisering i skabets rigtige mål. Årerne i træet varierer fra skab til skab.</figcaption></figure>
@@ -67,17 +68,38 @@ const jsonLd = [{
           {laagerAf(s).map((x) => <a href={`${base}${sti(x)}`} class="ss-str" aria-current={x.id === s.id ? 'true' : undefined}>{x.indeliggende ? 'Indeliggende' : 'Udenpåliggende'}<small>{x.indeliggende ? 'Inde i rammen' : 'Foran skabet'}</small></a>)}
         </div></div>}
         <div class="detail-cta">
-          <a class="btn btn-primary" href={koeb(s)} data-eks={s.id} data-produkt="locker" data-side="standardskabe">Køb <span class="arr">→</span></a>
-          <a class="btn btn-ghost" href={`${base}${kontaktMedEmne('da', s.titel)}`}>Få et tilbud</a>
+          <a class="btn btn-primary" href={base + koeb(s)}>Køb <span class="arr">→</span></a>
+          <button class="btn btn-ghost" type="button" id="laeg" data-id={s.id} data-inkl={s.inkl}>Læg i kurv</button>
         </div>
-        <p class="ss-lev ss-betal">Betal med kort eller MobilePay. 14 dages <a href={`${base}handelsbetingelser/`}>fortrydelsesret</a>. Køber du for en virksomhed, så få et tilbud.</p>
+        <p class="ss-lagt" id="lagt" role="status" hidden><span></span> <a href={`${base}standardskabe/bestil/`}>Gå til kurven</a></p>
+        <p class="ss-lev ss-betal">Betal med kort eller MobilePay. 14 dages <a href={`${base}handelsbetingelser/`}>fortrydelsesret</a>.</p>
+        <p class="ss-firma"><strong>Køber du for en skole, forening eller virksomhed?</strong> <a href={`${base}${kontaktMedEmne('da', s.titel)}`}>Få et tilbud</a>, og betal på faktura.</p>
         <dl class="ss-spec">{spec.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <p class="ss-lev">Vil du have andre mål, birk, krog eller kodelås? <a href={koeb(s)}>Åbn skabet i designeren</a>, og ret det. Prisen følger med. Skabe i dine egne mål har ingen fortrydelsesret.</p>
+        <p class="ss-lev">Vil du have andre mål, birk, krog eller kodelås? <a href={tilpas(s)} data-eks={s.id} data-produkt="locker" data-side="standardskabe">Åbn skabet i designeren</a>, og ret det. Prisen følger med. Skabe i dine egne mål har ingen fortrydelsesret.</p>
       </div>
     </div>
   </div></section>
   <ContactCta subject={s.titel} lang="da" />
+  <script>
+    import { gemKurv, laegI, laesKurv } from '../../lib/skabskurv';
+    import { meldKurv } from '../../lib/klikmaal';
+    const knap = document.getElementById('laeg') as HTMLButtonElement, lagt = document.getElementById('lagt')!, tekst = lagt.querySelector('span')!;
+    knap.addEventListener('click', () => {
+      let ok = false, fuld = false;
+      try { const k = laegI(laesKurv(localStorage), knap.dataset.id!); fuld = !k; ok = !!k && gemKurv(localStorage, k); } catch { /* lageret er lukket */ }
+      tekst.textContent = ok ? 'Skabet ligger i kurven.' : fuld ? 'Der er ikke plads til flere i kurven.' : 'Din browser kan ikke gemme en kurv. Tryk på Køb i stedet.';
+      lagt.querySelector('a')!.hidden = !ok && !fuld; lagt.hidden = false;
+      if (!ok) return;
+      document.dispatchEvent(new Event('ni-kurv'));
+      try { (window as unknown as { plausible?: (n: string, o: object) => void }).plausible?.('Lagt i kurv', { props: { produkt: 'locker', side: 'standardskabe', pris: String(Math.round(Number(knap.dataset.inkl) / 1.25)) } }); } catch { /* valgfri */ }
+      meldKurv(location.search, Number(knap.dataset.inkl));
+    });
+  </script>
   <style>
+    .ss-lagt{margin:14px 0 0;font-weight:600}.ss-lagt[hidden]{display:none}.ss-lagt a,.ss-firma a{color:inherit;text-decoration:underline}
+    .ss-firma{border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px 16px;font-size:15px;margin:0 0 18px}
+    .crumbrow{display:flex;justify-content:space-between;align-items:center;gap:14px}
+    button.btn{font-family:inherit;cursor:pointer}
     .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
     .ss-lev a{color:inherit;text-decoration:underline}
     .ss-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start;min-width:0}.ss-fotos .ss-foto:first-child,.ss-fotos .ss-foto:nth-child(2):last-child{grid-column:1/-1}
