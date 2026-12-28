@@ -3,6 +3,7 @@
 // den lille zip-læser herunder finder ét dokument og pakker det ud med DecompressionStream('deflate-raw'), som både
 // Deno og Node har. PDF er ikke med: teksten ligger i skrifternes egne tegnkoder og kræver et rigtigt PDF-bibliotek.
 // Fejler noget, giver funktionerne null, og mailen viser kun linket.
+// v20: her bor også reglerne for, hvilke filer vi tager imod (antal, størrelse, type), så de kan testes uden Deno.
 
 export const TEKST_EXT = new Set(['docx', 'odt', 'txt', 'csv']);
 export const MAX_FIL_BYTES = 5 * 1024 * 1024;      // større filer hentes ikke for at blive læst
@@ -10,6 +11,52 @@ export const MAX_TEGN = 1500;                      // så meget tekst står i ma
 const MAX_UDPAKKET = 20 * 1024 * 1024;             // et dokument over 20 MB udpakket er ikke et brev (zip-bombe)
 
 export const extAf = (n: string) => (String(n).match(/\.([A-Za-z0-9]{1,8})$/)?.[1] ?? '').toLowerCase();
+
+// ---------- hvilke filer vi tager imod (v20: én kode pr. fil, som siden kan vise ved feltet) ----------
+export const MAX_FILES = 10;
+export const MAX_FILE_MB = 50;
+// Det, en entreprenør eller arkitekt sender: tegninger (pdf/dwg/dxf/ifc/rvt/skp/step), pakker, fotos, regneark, tekst.
+export const ALLOWED_EXT = new Set([
+  'pdf', 'dwg', 'dxf', 'ifc', 'rvt', 'skp', 'step', 'stp', 'zip', '7z', 'rar',
+  'jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'gif',
+  'doc', 'docx', 'xls', 'xlsx', 'csv', 'txt', 'pptx', 'odt', 'ods',
+]);
+
+// type = filtypen tager vi ikke · empty = 0 bytes · too_large = over 50 MB · too_many = flere end 10 · not_received = nåede ikke frem
+const FIL_KODER = ['type', 'empty', 'too_large', 'too_many', 'not_received'] as const;
+export type FilKode = typeof FIL_KODER[number];
+export type FilFejl = { index: number; name: string; code: FilKode };   // index = filens plads i kundens valg, fra 0
+
+const filNavn = (f: any) => String(f?.name ?? '').slice(0, 200);
+
+// Før upload: alle fejl på én gang. too_many gives kun til filer, der ellers er gode, så den, der fjerner de dårlige, ved, om der er plads.
+export function tjekFiler(valgte: unknown[]): FilFejl[] {
+  const fejl: FilFejl[] = [];
+  let gode = 0;
+  valgte.forEach((f: any, index) => {
+    const name = filNavn(f), size = Number(f?.size ?? 0);
+    const code: FilKode | null = !ALLOWED_EXT.has(extAf(name)) ? 'type' : !(size > 0) ? 'empty'
+      : size > MAX_FILE_MB * 1024 * 1024 ? 'too_large' : ++gode > MAX_FILES ? 'too_many' : null;
+    if (code) fejl.push({ index, name, code });
+  });
+  return fejl;
+}
+
+// Med beskeden: de filer, der hører til dette upload_id, og dem, der ikke gør. En fil uden (gyldig) sti stopper ikke beskeden. Har
+// siden selv en kode til den (fra upload-urls), beholdes koden, så mailen til os kan sige hvorfor.
+export const UPLOAD_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+export const stiRegel = (uploadId: string) => new RegExp(`^\\d{4}-\\d{2}/${uploadId}/[^/]+$`);
+export function filerMedBesked(valgte: unknown[], uploadId: string): { filer: { name: string; size: number; path: string }[]; fejl: FilFejl[] } {
+  const filer: { name: string; size: number; path: string }[] = [], fejl: FilFejl[] = [];
+  const sti = UPLOAD_ID.test(uploadId) ? stiRegel(uploadId) : null;
+  valgte.slice(0, 50).forEach((f: any, index) => {
+    const path = String(f?.path ?? ''), name = filNavn(f) || 'file';
+    const godSti = !!sti?.test(path);
+    if (godSti && filer.length < MAX_FILES) filer.push({ name, size: Number(f?.size ?? 0), path });
+    else fejl.push({ index, name, code: godSti ? 'too_many' : FIL_KODER.find((k) => k === f?.code) ?? 'not_received' });
+  });
+  return { filer, fejl };
+}
 
 const u16 = (b: Uint8Array, o: number) => b[o] | (b[o + 1] << 8);
 const u32 = (b: Uint8Array, o: number) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
