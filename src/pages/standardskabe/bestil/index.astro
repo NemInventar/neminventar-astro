@@ -84,7 +84,8 @@ const base = import.meta.env.BASE_URL;
 
     const direkte = new URLSearchParams(location.search).get('skab');   // "Køb": kun dette skab, kurven røres ikke
     let kurv: Linje[] = [], skabe: Record<string, KortSkab> = {}, pris: Pris | null = null, trin = 'kantsten', nr = 0, sender = false;
-    const kontrol = lavKontrol($('bsTs'));
+    let klikMangler = false;
+    const kontrol = lavKontrol($('bsTs'), (ja) => { klikMangler = ja; visKnap(); });
     const valgt = (): Levering | undefined => pris?.levering.find((l) => l.trin === trin) ?? pris?.levering[0];
     const melding = (t: string, tilbud = false) => {
       status.hidden = !t; status.textContent = t;
@@ -97,7 +98,7 @@ const base = import.meta.env.BASE_URL;
       f.hidden = !s; f.textContent = '';
       if (s) { f.append(`Til ${s} har vi ingen fast fragtpris, så her regner vi fragten til dig. `); const a = el('a', 'Få et tilbud') as HTMLAnchorElement; a.href = TILBUD; f.append(a); }
       knap.disabled = sender || !pris || !!s;
-      knap.textContent = sender ? 'Et øjeblik …' : 'Gå til betaling';
+      knap.textContent = sender ? (klikMangler ? 'Sæt kryds i boksen herover' : 'Et øjeblik …') : 'Gå til betaling';
     };
 
     function visVarer() {
@@ -154,7 +155,6 @@ const base = import.meta.env.BASE_URL;
 
     form.addEventListener('change', (e) => { const i = e.target as HTMLInputElement; if (i.name === 'levering') { trin = i.value; visSum(); } });
     form.addEventListener('input', (e) => { const i = e.target as HTMLInputElement; i.removeAttribute('aria-invalid'); if (i.name === 'postnr') visKnap(); });
-    form.addEventListener('focusin', () => { kontrol.klar(); }, { once: true });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (sender || !pris) return;
@@ -206,7 +206,8 @@ const base = import.meta.env.BASE_URL;
         meldKurv(location.search, skabe[direkte].inkl);
       }
       visVarer();
-      await hentPris();
+      // Robotkontrollen begynder med det samme: med autofyld er kunden fremme ved betalingen på få sekunder
+      if (await hentPris()) kontrol.klar();
     })();
     // Fortryder kunden på betalingssiden og går tilbage i browseren, skal knappen virke igen
     window.addEventListener('pageshow', (e) => { if (e.persisted) { sender = false; visKnap(); } });
