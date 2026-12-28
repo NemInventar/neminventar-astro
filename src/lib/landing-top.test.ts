@@ -22,11 +22,13 @@ test('"overslag" er et eksempel, der findes, en adresse i designeren med et prod
   }
 });
 
-test('kontorlockerne: boksen åbner den locker, hovedbilledet viser, og følger med, når man vælger et andet billede', () => {
-  assert.equal(TOP['lockers-til-kontor'].overslag, 'billedet');
+test('lockers og kontorlockere: boksen åbner den locker, hovedbilledet viser, og følger med, når man vælger et andet billede', () => {
+  for (const slug of ['lockers', 'lockers-til-kontor']) assert.equal(TOP[slug].overslag, 'billedet', slug);
   assert.match(side, /const overslagEks = foelgBilledet \? EKS\.find\(\(e\) => e\.id === heroEks!\.id\) : eks0/);
   assert.match(side, /id=\{foelgBilledet \? 'lp-overslag' : undefined\}/);
   assert.match(side, /boks\.href = v\.href/);
+  // annoncens billeder har deres link i data-href, ikke i data-eks
+  assert.match(side, /const v = d\.href \? \{ href: d\.href, eks: 'annoncebillede'/);
 });
 
 test('uden eksempel og uden "overslag" går rækken til eksemplerne med pris', () => {
