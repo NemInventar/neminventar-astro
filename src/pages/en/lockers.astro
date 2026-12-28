@@ -10,6 +10,7 @@
 // Sagsnavne højst 3 gange i den synlige tekst (scripts/lint-web-copy.py --dist): billedtekster bærer ikke sagsnavnet.
 import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import { leveringstid } from '../../lib/leveringstid';
 import MobilKnap from '../../components/MobilKnap.astro';
 import FilmFelt from '../../components/FilmFelt.astro';
 import AiMaerke from '../../components/AiMaerke.astro';
@@ -189,7 +190,7 @@ const jsonLd = [
     <div class="hero2-cta">
       <a href={contact} class="btn btn-primary">Get a quote <span class="arr">→</span></a>
       <a href={designer} class="btn btn-ghost" title="The designer shows the price for delivery in Denmark.">Build your lockers in 3D</a>
-      <p class="lk-svar">We reply within one working day. Delivery is typically 8–12 weeks from order.</p>
+      <p class="lk-svar">We reply within one working day. {leveringstid('en', true).linje}.</p>
     </div>
     <div class="duo" aria-label="Examples of our lockers">
       {top.map((t, i) => (
@@ -321,7 +322,7 @@ const jsonLd = [
     </div>
   </div></section>
 
-  <ContactCta lang="en" subject="Lockers" />
+  <ContactCta lang="en" subject="Lockers" lockers />
   <MobilKnap href={contact} tekst="Get a quote" gem=".hero2-cta, .guide-cta, #contact, footer" />
 
   <style>

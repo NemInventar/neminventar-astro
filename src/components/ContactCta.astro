@@ -7,8 +7,10 @@
 // `formular` (landingssideskabelonen, 16-12-2026): siden har selv kontaktformularen (#kontaktformular), så blokken har
 // samme overskrift som formularen, og knappen fører op til den i stedet for til /kontakt.
 import { PHONE, PHONE_TEL } from '../lib/contact';
-interface Props { variant?: 'full' | 'short' | 'formular'; subject?: string; lang?: 'da' | 'en' }
-const { variant = 'short', subject, lang = 'da' } = Astro.props;
+import { leveringstid } from '../lib/leveringstid';
+interface Props { variant?: 'full' | 'short' | 'formular'; subject?: string; lang?: 'da' | 'en'; lockers?: boolean }
+const { variant = 'short', subject, lang = 'da', lockers = false } = Astro.props;
+const LEV = leveringstid(lang, lockers);
 const base = import.meta.env.BASE_URL;
 // "Send udbud" og "Send mål" åbner den samme formular på hvert sit spor (?spor=, læses af ContactForm) og lander på
 // formularen (#formular), som på telefon står under kontaktoplysningerne. Emnet følger med som før.
@@ -47,7 +49,7 @@ const maal = medSpor('kontakt', 'skitse');
       <a href={medSpor('en/contact/', 'udbud')} class="btn btn-light">Send drawings or tender documents <span class="arr">→</span></a>
       <a href={`tel:${PHONE_TEL}`} class="btn btn-dark-ghost">{PHONE}</a>
     </div>
-    <p class="cta2-grund rv">We reply within one working day. Delivery is typically 8–12 weeks from order, so send what you have today.</p>
+    <p class="cta2-grund rv">We reply within one working day. {LEV.linje}, so send what you have today.</p>
     <div class="clines rv" data-nosnippet>
       <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
       <span>Nem Inventar ApS · Mågevej 73, st. · 2400 Copenhagen NV · Denmark · VAT DK45085473</span>
@@ -66,7 +68,7 @@ const maal = medSpor('kontakt', 'skitse');
       <a href="#kontaktformular" class="btn btn-light">Til formularen <span class="arr">↑</span></a>
       <a href={`tel:${PHONE_TEL}`} class="btn btn-dark-ghost">{PHONE}</a>
     </div>
-    <p class="cta2-grund rv">Vi besvarer mails inden for en arbejdsdag. Der går typisk 8–12 uger fra ordre til levering.</p>
+    <p class="cta2-grund rv">Vi besvarer mails inden for en arbejdsdag. {LEV.linje}.</p>
     <div class="clines rv" data-nosnippet>
       <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
       <span>Generelle henvendelser: <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a></span>
@@ -92,7 +94,7 @@ const maal = medSpor('kontakt', 'skitse');
         <div class="ccard">
           <span class="kick">Enkelte møbler</span>
           <h3>Send mål og antal</h3>
-          <p>Skriv mål, antal og ønsker til materiale og farve. I får tegning og pris, før noget går i produktion. Typisk 8–12 uger fra ordre til levering.</p>
+          <p>Skriv mål, antal og ønsker til materiale og farve. I får tegning og pris, før noget går i produktion. {LEV.boks} til levering.</p>
           <a href={maal} class="btn btn-dark-ghost">Send mål <span class="arr">→</span></a>
         </div>
       </div>
@@ -103,7 +105,7 @@ const maal = medSpor('kontakt', 'skitse');
       </div>
     )}
     {variant !== 'full' && (
-      <p class="cta2-grund rv">Vi svarer inden for én arbejdsdag. Der går typisk 8–12 uger fra ordre til levering, så send det, I har, i dag.</p>
+      <p class="cta2-grund rv">Vi svarer inden for én arbejdsdag. {LEV.linje}, så send det, I har, i dag.</p>
     )}
     <div class="clines rv" data-nosnippet>
       <a href={`tel:${PHONE_TEL}`} class="tel">{PHONE}</a>

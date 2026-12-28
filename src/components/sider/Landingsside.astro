@@ -13,6 +13,7 @@ import ProductCard from '../ProductCard.astro';
 import ProjectCard from '../ProjectCard.astro';
 import ProcessSteps from '../ProcessSteps.astro';
 import ContactCta from '../ContactCta.astro';
+import { leveringstid, LOCKER_SIDER } from '../../lib/leveringstid';
 import MobilKnap from '../MobilKnap.astro';
 import Lysboks from '../Lysboks.astro';
 import DesignerEksempler from '../DesignerEksempler.astro';
@@ -133,11 +134,13 @@ const T = en ? {
   billeder: 'Billeder', baand: 'Eksempler og inspiration', forrige: 'Forrige', naeste: 'Næste', eksPris: 'plus moms og levering', seAlleLockers: 'Se alle lockers med pris',
 };
 // Skabelonens faste tekster (boksen i toppen, materialeblokken, båndet, formularen på siden).
+const lockerside = LOCKER_SIDER.has(daPage.slug);
+const LEV = leveringstid(en ? 'en' : 'da', lockerside);
 const S = en ? {
   fra: 'From', aktuel: 'Current project:', laes: 'Read about the project',
   klar: 'Ready to talk?', opkald: { titel: 'Book a call', tekst: 'We call you →' }, ring: 'Call',
   formular: 'Get a quote', formularS: 'Send measurements, drawings or a tender. We reply within one working day ↓', knap: 'Get a quote',
-  levering: 'Delivery', leveringS: 'Typically 8–12 weeks from order',
+  levering: 'Delivery', leveringS: LEV.boks,
   overslag: 'A quick budget price?', aabn3d: 'Open our 3D designer', aabn3dS: 'Build it and see the price straight away →', ret3dS: 'Change the size and see the price straight away →', send3dS: 'Change the size and send it to us →',
   eksempler: 'Examples with price and 3D', eksemplerS: 'Pick one and build on it →',
   viden: 'More to read', ressourcer: 'Resources', ressourcerS: 'Specification text, IFC, material guide and maintenance →',
@@ -147,13 +150,13 @@ const S = en ? {
   trin: [
     ['We read the material', 'Measurements, drawings, specifications or the bill of quantities, attached here or as an invitation to the tender in |https://www.dalux.com/| or |https://ibinder.com/en/|. We ask the questions that need answering before the price.'],
     ['Drawing and price', 'You get your solution in 3D and a price you can compare with the tender or the budget. The architect can have the 3D model as IFC.'],
-    ['We build and deliver', 'In our own production, delivered to the site schedule, typically 8–12 weeks from order.'],
+    ['We build and deliver', LEV.trin],
   ],
 } : {
   fra: 'Fra', aktuel: 'Aktuel case:', laes: 'Læs om projektet her',
   klar: 'Klar til at snakke?', opkald: { titel: 'Bestil et opkald', tekst: 'Vi ringer jer op →' }, ring: 'Ring',
   formular: 'Få et tilbud', formularS: 'Send mål, tegninger eller udbud. Vi svarer inden for en arbejdsdag ↓', knap: 'Få et tilbud',
-  levering: 'Levering', leveringS: 'Typisk 8–12 uger fra ordre',
+  levering: 'Levering', leveringS: LEV.boks,
   overslag: 'Hurtigt overslag?', aabn3d: 'Åbn vores 3D-designer', aabn3dS: 'Byg væggen og se prisen med det samme →', ret3dS: 'Ret målene og se prisen med det samme →', send3dS: 'Ret målene, og send den til os →',
   eksempler: 'Eksempler med pris og 3D', eksemplerS: 'Vælg et, og byg videre på det →',
   viden: 'Mere viden', ressourcer: 'Ressourcer', ressourcerS: 'Beskrivelsestekst, IFC, materialeguide og vedligehold →',
@@ -163,7 +166,7 @@ const S = en ? {
   trin: [
     ['Vi læser materialet', 'Mål, tegninger, beskrivelse eller tilbudsliste, vedhæftet her eller som invitation til udbuddet i |https://www.dalux.com/da/| eller |https://ibinder.com/da/|. Vi stiller de spørgsmål, der skal afklares før prisen.'],
     ['Tegning og pris', 'I får jeres løsning i 3D og en pris, I kan holde op mod udbuddet eller budgettet. Arkitekten kan få 3D-modellen som IFC.'],
-    ['Vi bygger og leverer', 'I vores egenproduktion, leveret efter byggepladsens tidsplan, typisk 8–12 uger fra ordre.'],
+    ['Vi bygger og leverer', LEV.trin],
   ],
 };
 const label = (kind: string) => imgLabel(kind, lang);
@@ -806,7 +809,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   )}
 
   {!en && ['lockers', 'omklaedningsskabe', 'omklaedningsskabe-til-fitnesscentre', 'inventar-til-idraetshaller', 'garderobeskab', 'hvad-koster-lockers', 'omklaedning', 'inventar-til-skoler', 'inventar-til-klubhuse-og-foreningshuse', 'lockers-til-kontor'].includes(daPage.slug) && <Standardskabe />}
-  <ContactCta subject={page.nav_label} lang={lang} variant={skabelon ? 'formular' : 'short'} />
+  <ContactCta subject={page.nav_label} lang={lang} lockers={lockerside} variant={skabelon ? 'formular' : 'short'} />
 
   {skabelon && <MobilKnap href="#kontaktformular" tekst={S.knap} gem=".lp-ref, #kontaktformular, #kontakt, #contact, footer" />}
 
