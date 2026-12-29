@@ -356,7 +356,7 @@ export function kvitteringEngelsk(i: { name: string; message: string; side: stri
     i.filer ? `We have received ${i.filer} ${i.filer === 1 ? 'file' : 'files'}.` : '',
     mangler.length ? `We did not receive ${esc(mangler.join(', '))}. Please reply to this email with a ZIP file or a link.` : '',
     'If you have something to add, reply to this email. If it is urgent, call <a href="tel:+4542422684">+45 42 42 26 84</a>.',
-    'Kind regards<br>Nem Inventar',
+    `Kind regards<br>${erPlywood(i.side) ? 'State of Ply by Nem Inventar' : 'Nem Inventar'}`,
   ];
   const afsnit = (x: string[]) => x.filter(Boolean).map((t) => `<p>${t}</p>`).join('');
   return {
@@ -364,7 +364,7 @@ export function kvitteringEngelsk(i: { name: string; message: string; side: stri
     html: `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` + afsnit(p) +
       `<p style="margin:16px 0 6px;color:#6b6253">This is what you wrote</p>` +
       `<div style="border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${tekstHtml(i.message)}</div>` + afsnit(q) +
-      `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · tilbud@neminventar.dk</p>` +
+      `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · ${erPlywood(i.side) ? 'hello@stateofply.com' : 'tilbud@neminventar.dk'}</p>` +
       `</div>`,
   };
 }

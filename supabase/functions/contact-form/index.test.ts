@@ -201,8 +201,8 @@ test('v20: kvitteringen er på engelsk, ord for ord, og lover kun et svar', asyn
     'This is what you wrote',
     'Country: Germany', '48 lockers for a <school> corridor.', 'The wall is 6 m wide.',
     'If you have something to add, reply to this email. If it is urgent, call +45 42 42 26 84.',
-    'Kind regards', 'Nem Inventar',
-    'Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · tilbud@neminventar.dk',
+    'Kind regards', 'State of Ply by Nem Inventar',
+    'Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · hello@stateofply.com',
   ]);
   assert.doesNotMatch(mails[1].html, LOEFTER);
   assert.doesNotMatch(mails[1].html, /<school>|Hej|Mvh|København/);
@@ -292,6 +292,21 @@ test('v20: spam fra den engelske side stoppes stadig: intet lead, ingen Teams og
     assert.equal(net.filter((n) => n.url.endsWith('/post-teams')).length, 0);
     assert.deepEqual(mails.map((m) => m.til.length), [3]);   // kun mailen til os selv, som før
   }
+});
+
+// ---------- v21: hvem kvitteringen kommer fra ----------
+const breve = (net: Verden['net']) => net.filter((n) => n.url.endsWith('/sendMail')).map((n) => [decodeURIComponent(n.url.split('/users/')[1].split('/')[0]), n.body.message.replyTo?.[0]?.emailAddress.address]);
+test('v21: kvitteringen fra den engelske side kommer fra hello@stateofply.com, alt andet fra tilbud@', async () => {
+  assert.deepEqual(breve((await kald(ENGELSK, {}, PLYWOOD)).net), [['tilbud@neminventar.dk', 'anna@example.com'], ['hello@stateofply.com', 'hello@stateofply.com']]);
+  const designer = await kald({ ...BASIS, lang: 'en' });
+  assert.deepEqual(breve(designer.net).map((x) => x[0]), ['tilbud@neminventar.dk', 'tilbud@neminventar.dk']);
+  assert.match(designer.mails[1].html, /Kind regards<br>Nem Inventar<.*Denmark · tilbud@neminventar\.dk</s);
+});
+test('v21: kan hello@ ikke sende, får kunden kvitteringen fra tilbud@, og svaret går stadig til hello@', async () => {
+  const { net, svar, log } = await kald(ENGELSK, { fejl: (h) => (h.includes('hello%40stateofply.com') ? new Error('403') : null) }, PLYWOOD);
+  assert.equal(svar.success, true);
+  assert.deepEqual(breve(net), [['tilbud@neminventar.dk', 'anna@example.com'], ['hello@stateofply.com', 'hello@stateofply.com'], ['tilbud@neminventar.dk', 'hello@stateofply.com']]);
+  assert.equal(log.length, 1);
 });
 
 // ---------- v20: filerne ----------

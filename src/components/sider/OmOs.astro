@@ -102,8 +102,13 @@ const alternates = [
   { hreflang: 'da', href: new URL(base + 'om-os/', site).href },
   { hreflang: 'en', href: new URL(base + 'en/about/', site).href },
 ];
+// Virksomheden og navnet State of Ply hører sammen, også i den strukturerede data. Kun på den engelske side, hvor navnet også står i teksten
+const maerke = lang === 'en' ? [{
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': new URL(base, site).href + '#virksomhed',
+  brand: { '@type': 'Brand', '@id': 'https://stateofply.com/#brand', name: 'State of Ply', alternateName: 'State of Ply by Nem Inventar', url: 'https://stateofply.com/' },
+}] : [];
 ---
-<Base lang={lang} title={T.title} description={T.description} alternates={alternates}>
+<Base lang={lang} title={T.title} description={T.description} alternates={alternates} jsonLd={maerke}>
 
   <!-- ============ TOPPEN (tekst-først, intet der bevæger sig) ============ -->
   <header class="about-top" id="top"><div class="wrap">
