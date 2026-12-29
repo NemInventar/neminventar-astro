@@ -74,6 +74,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //       På engelsk stopper en fil aldrig beskeden: den, der mangler, står i svaret, i kvitteringen og i mailen til os.
 //     - Fra stateofply.com tæller links til vores egne sider ikke som spam, og hele beskeden står på leadet.
 //     - Loggen får kun fejlens kode og tekst (fejlTekst i lead.ts), aldrig kundens navn, telefon eller mail.
+//   v21 (29-12-2026): kvitteringen til den, der skriver fra stateofply.com, kommer fra hello@stateofply.com, som siden selv viser.
+//     Kan Graph ikke sende derfra, sendes den fra tilbud@ som før. Alt andet er uændret.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
@@ -83,7 +85,7 @@ import { BUDGET, byggLead, erMistaenkelig, erPlywood, fejlTekst, fraSide, kanalF
 import { bygMail, historikAf, kvitteringEngelsk, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { ALLOWED_EXT, extAf, filerMedBesked, MAX_FIL_BYTES, MAX_FILE_MB, MAX_FILES, stiRegel, TEKST_EXT, tekstAf, tjekFiler, UPLOAD_ID, type FilFejl } from "./vedhaeft.ts";
 
-const VERSION = 20;
+const VERSION = 21;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
@@ -100,6 +102,7 @@ const CLIENT_ID = Deno.env.get("MS_GRAPH_CLIENT_ID") || "";
 const CLIENT_SECRET = Deno.env.get("MS_GRAPH_CLIENT_SECRET") || "";
 
 const FROM = "tilbud@neminventar.dk";
+const FROM_PLYWOOD = "hello@stateofply.com"; // v21
 const TO = ["tilbud@neminventar.dk", "js@neminventar.dk", "kontakt@neminventar.dk"];
 const CALLBACK_OWNER = "js@neminventar.dk"; // den ansvarlige for nye henvendelser
 
@@ -168,9 +171,9 @@ async function getGraphToken(): Promise<string> {
   return data.access_token;
 }
 
-async function sendMail(to: string[], subject: string, html: string, replyTo?: string) {
+async function sendMail(to: string[], subject: string, html: string, replyTo?: string, from = FROM) {
   const token = await getGraphToken();
-  const resp = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(FROM)}/sendMail`, {
+  const resp = await fetch(`https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/sendMail`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -778,8 +781,17 @@ Deno.serve(async (req: Request) => {
           `<p>Mvh<br>Nem Inventar</p>` +
           `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
           `</div>`;
-        if (kvitteringEn && !erOverslag) await sendMail([email], kvitteringEn.subject, kvitteringEn.html, FROM); // v20
-        else await sendMail([email], erOverslag ? "Dit overslag fra Nem Inventar" : "Vi har fået din henvendelse", kopi, FROM);
+        if (kvitteringEn && !erOverslag) { // v20
+          const { subject: emne, html: brev } = kvitteringEn;
+          const fra = plywood ? FROM_PLYWOOD : FROM; // v21
+          try {
+            await sendMail([email], emne, brev, fra, fra);
+          } catch (e) {
+            if (!plywood) throw e;
+            log("contact-form: kvitteringen kunne ikke sendes fra hello@, sender fra tilbud@", e);
+            await sendMail([email], emne, brev, fra);
+          }
+        } else await sendMail([email], erOverslag ? "Dit overslag fra Nem Inventar" : "Vi har fået din henvendelse", kopi, FROM);
       } catch (e) {
         log("contact-form: kopi til afsender fejlede", e);
       }
