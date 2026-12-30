@@ -381,9 +381,8 @@ const harLaas = baand.some((k) => k.produkt === 'locker' || /[?&]p=locker\b/.tes
 // Knappen viser den væg i galleriet, eller åbner den i designeren, hvis den kun står i båndet. Akustik: annoncens pris pr. m²
 // ("7,2 m² som denne: …", Annoncer/lav_forrest.py), som i forvejen er den billigste udgave.
 const prSoejle = (p?: string) => { const m = p?.match(/^(?:Fra|From) (?:DKK )?([\d.,]+)(?: kr\.)? (?:pr\. søjle|per column) /); return m ? Number(m[1].replace(/[.,]/g, '')) : null; };
-// Står prisen pr. søjle, forklares den samme sted (lib/soejle.ts) for netop den væg, linket åbner. Under prisen i teksten med
-// antal rum og mål; på telefon nævnes den første gang under hovedbilledet, så dér står den også (uden tal, for billedet er
-// en visualisering).
+// Står prisen pr. søjle, forklares den samme sted (lib/soejle.ts) for netop den væg, linket åbner, med antal rum og mål: både
+// under hovedbilledet og under prisen i teksten, for de to priser kan gælde hver sin søjle.
 const soejleAf = (pris?: string, href?: string, antal = true) => (prSoejle(pris) != null && href ? soejleTekst(tilstandAf(href), lang, antal) ?? undefined : undefined);
 const vaegge = !skabelon ? [] : [
   ...raekke.map((im) => ({ pris: im.pris && im.href ? im.pris : eksAf(im)?.pris, href: im.pris && im.href ? im.href : eksAf(im)?.href, thumb: im })),
