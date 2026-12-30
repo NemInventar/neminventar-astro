@@ -392,7 +392,7 @@ const vaegge = !skabelon ? [] : [
 const m2Pris = skabelon ? forrestRen[0]?.pris?.match(/^[\d,]+ m² som denne: (.+)$/)?.[1] : undefined;
 const fraLinje = vaegge[0] ? { tekst: vaegge[0].pris.replace(/^(?:Fra|From) /, ''), soejle: soejleAf(vaegge[0].pris, vaegge[0].href), thumb: vaegge[0].thumb, href: vaegge[0].thumb ? undefined : vaegge[0].href, knap: en ? 'See the lockers and the price' : 'Se skabet og prisen' }
   : m2Pris ? { tekst: m2Pris, soejle: undefined, thumb: forrestRen[0], href: undefined, knap: 'Se væggen og prisen' } : null;
-const heroSoejle = hero?.pris && hero.href ? soejleAf(hero.pris, hero.href, false) : soejleAf(heroEks?.pris, heroEks?.href, false);
+const heroSoejle = hero?.pris && hero.href ? soejleAf(hero.pris, hero.href) : soejleAf(heroEks?.pris, heroEks?.href);
 // Linket fra båndet til Pris og 3D: kun hvor siden viser alt for produktet (lockers fra 15-12-2026).
 const alleHref = eks0?.produkt === 'locker' ? `${base}${en ? 'en/design-it-yourself/' : 'design-det-selv/'}#lockers` : null;
 // 3 kort pr. række, undtagen ved præcis 4 (så 2 × 2, ellers står ét kort alene nederst)
@@ -529,7 +529,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             <p class="lp-pris" id="main-pris" hidden={!((hero.pris && hero.href) || heroEks?.pris)}><span>{hero.pris && hero.href ? hero.pris : heroEks?.pris}</span><a href={hero.href ?? '#'} hidden={!(hero.pris && hero.href)} data-geks="annoncebillede" data-side={sideNavn}>{T.bygTilsvarende}</a></p>
           )}
           {hero && (
-            <p class={`lp-soejle${fraLinje?.soejle ? ' kun-mobil' : ''}`} id="main-soejle" hidden={!heroSoejle}>{heroSoejle}</p>
+            <p class="lp-soejle" id="main-soejle" hidden={!heroSoejle}>{heroSoejle}</p>
           )}
           {hero && (
             <a class="btn btn-ghost lp-eks" id="main-eks" hidden={!heroEks} href={heroEks?.href ?? '#'} data-geks={heroEks?.id ?? ''} data-produkt={heroEks?.produkt} data-side={sideNavn}>{T.bygVidere} <span class="arr">→</span></a>
@@ -541,7 +541,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   data-src={cdn(im.src, 1200)} data-stor={cdn(im.src, 1600)} data-alt={im.alt} data-tag={label(im.kind)} data-ai={erAi(im.kind) ? '1' : undefined}
                   data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined} data-pos={fokus(im.src)}
                   data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
-                  data-soejle={im.pris && im.href ? soejleAf(im.pris, im.href, false) : soejleAf(ex?.pris, ex?.href, false)} data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={egneFoerst && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
+                  data-soejle={im.pris && im.href ? soejleAf(im.pris, im.href) : soejleAf(ex?.pris, ex?.href)} data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={egneFoerst && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
                   <img src={cdn(im.src, 240)} alt="" style={fokusStil(im.src)} width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
@@ -1019,7 +1019,6 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
     .lp-fra{margin:14px 0 0;font-size:17px;color:var(--ink)}
     .lp-fra b{font-weight:600}
     .lp-soejle{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
-    @media(min-width:1021px){.lp-soejle.kun-mobil{display:none}}
     @media(max-width:1020px){.pd .detail-body > .lp-soejle{order:1}}
     .lp-fra button,.lp-fra a{border:0;background:none;padding:0;margin-left:6px;font:inherit;font-size:15px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;cursor:pointer}
     .lp-case{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
