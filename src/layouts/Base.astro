@@ -138,6 +138,8 @@ const ld = [organization, ...(webpage ? [webpage] : []), ...jsonLd];
     window.plausible = window.plausible || function () { (plausible.q = plausible.q || []).push(arguments); }, plausible.init = plausible.init || function (i) { plausible.o = i || {}; };
     plausible.init();
     document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('a[data-tilbud]');
+      if (t) window.plausible('Få et tilbud', { props: { side: location.pathname, sted: t.getAttribute('data-tilbud') } });
       var a = e.target.closest && e.target.closest('a[href^="mailto:"], a[href^="tel:"]');
       if (!a) return;
       var mail = a.getAttribute('href').indexOf('mailto:') === 0;

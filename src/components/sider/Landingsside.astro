@@ -304,7 +304,11 @@ const matDele = materiale.filter((d) => !d.h2);
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
 // Knappen og eksemplets pris under hovedbilledet følger med, når man skifter billede.
 // lockers med fra-pris pr. søjle, andre produkter hele prisen (lib/eksempelpris.ts)
-const prisTekst = (id: string) => eksempelPrisTekst(id, lang);
+// "pris_ord" i src/data/landing-top.json: hvad en pris for en hel væg dækker, når billedet ikke siger det ("21 skabe med låge …: fra …").
+const foran = (ord: string | undefined, pris: string) => (ord ? `${ord}: ${pris[0].toLowerCase()}${pris.slice(1)}` : pris);
+type TopOrd = { fra_ord?: { da: string; en: string }; pris_ord?: Record<string, { da: string; en: string }> };
+const topOrd = (TOP as Record<string, TopOrd>)[daPage.slug];
+const prisTekst = (id: string) => { const p = eksempelPrisTekst(id, lang); return p && foran(topOrd?.pris_ord?.[id]?.[lang], p); };
 const eksAf = (im?: { src: string; eks?: string | null }) => {
   const id = im ? im.eks ?? im.src.match(/\/billeder\/designer-eksempler\/([a-z0-9-]+)\.jpg$/)?.[1] : undefined;
   const e = DESIGNER_URL && id ? EKS.find((x) => x.id === id) : undefined;
@@ -549,14 +553,14 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.kicker && <span class="kicker">{page.kicker}</span>}
           <h1>{page.h1}</h1>
           {page.lead && <p class="lead">{page.lead}</p>}
-          {fraLinje && <p class="lp-fra"><b>{S.fra} {fraLinje.tekst}</b> {fraLinje.href ? <a href={fraLinje.href} data-geks="fra-pris" data-side={sideNavn}>{fraLinje.knap}</a> : <button type="button" id="lp-fra-vis">{fraLinje.knap}</button>}</p>}
+          {fraLinje && <p class="lp-fra"><b>{foran(topOrd?.fra_ord?.[lang], `${S.fra} ${fraLinje.tekst}`)}</b> {fraLinje.href ? <a href={fraLinje.href} data-geks="fra-pris" data-side={sideNavn}>{fraLinje.knap}</a> : <button type="button" id="lp-fra-vis">{fraLinje.knap}</button>}</p>}
           {fraLinje?.soejle && <p class="lp-soejle">{fraLinje.soejle}</p>}
           {topCase && <p class="lp-case"><span>{S.aktuel}</span> {topCase.tekst} <a href={topCase.href}>{S.laes}</a></p>}
           {skabelon ? (
             // Skabelonens boks i stedet for knaprækken og faktaboksen. Først det, de fleste kommer for: send materialet
             // (formularen længere nede på siden) og leveringstiden; så en snak, overslaget og mere viden.
             <div class="lp-ref">
-              <a class="lp-ref-send" href="#kontaktformular"><b>{S.formular}</b><span>{S.formularS}</span></a>
+              <a class="lp-ref-send" href="#kontaktformular" data-tilbud="boksen"><b>{S.formular}</b><span>{S.formularS}</span></a>
               <p class="lp-ref-lev"><b>{S.levering}</b><span>{S.leveringS}</span></p>
               <div class="lp-ref-h">{S.klar}</div>
               {en ? <CallbackForm client:load lang="en" raekke={S.opkald} /> : <CallbackForm client:load raekke={S.opkald} />}
@@ -812,6 +816,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   <ContactCta subject={page.nav_label} lang={lang} lockers={lockerside} variant={skabelon ? 'formular' : 'short'} />
 
   {skabelon && <MobilKnap href="#kontaktformular" tekst={S.knap} gem=".lp-ref, #kontaktformular, #kontakt, #contact, footer" />}
+  {/* prisguiden: den første knap til et tilbud står ellers langt nede på telefon */}
+  {daPage.slug === 'hvad-koster-lockers' && <MobilKnap href={kontaktHref} tekst={S.knap} gem=".guide-cta, #kontakt, #contact, footer" />}
 
   <Lysboks lang={lang} />
 

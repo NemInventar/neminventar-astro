@@ -25,7 +25,7 @@ export default defineConfig({
   // (firmafiltre vurderer hvert domæne for sig). Se src/integrations/lokale-billeder.mjs.
   // skraastreg: interne links får afsluttende skråstreg, så GitHub Pages ikke skal omdirigere (Search Console 08-10-2026).
   // sitemapXml: /sitemap.xml som kopi af /sitemap-index.xml. Står sidst.
-  integrations: [react(), sitemap({ filter: (side) => !FARVESIDER.has(side) && !side.endsWith('/standardskabe/bestil/') }), lokaleBilleder(), skraastreg(), sitemapXml()],
+  integrations: [react(), sitemap({ filter: (side) => !FARVESIDER.has(side) && !side.endsWith('/standardskabe/bestil/') && !side.endsWith('/korpus-privatesi/') }), lokaleBilleder(), skraastreg(), sitemapXml()],
 
   // Typer, der er taget af sitet (Joachim 06-10-2026: ikke noget vi laver), peger videre til det nærmeste.
   // Listen står i src/lib/omdirigeringer.mjs, så links i landingssidernes tekster også kan gå direkte til den nye side.

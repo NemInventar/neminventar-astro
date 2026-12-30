@@ -15,7 +15,19 @@
     }
   },
   "lockers-til-kontor": {
-    "overslag": "billedet"
+    "overslag": "billedet",
+    "pris_ord": {
+      "kontor-skyline-birk": {
+        "da": "21 skabe med låge og fem åbne rum",
+        "en": "21 lockers with doors and five open compartments"
+      }
+    }
+  },
+  "garderober": {
+    "fra_ord": {
+      "da": "Garderobeskabe med låger",
+      "en": "Cloakroom lockers with doors"
+    }
   },
   "skohylder": {
     "overslag": "moerkegroenne-laager-skohylde"
