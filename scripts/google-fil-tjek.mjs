@@ -1,7 +1,7 @@
 // Efter astro build: Google-filen mod de byggede sider, skab for skab. Pris, dato, farve, titel og billeder skal være ens, ellers
 // afviser Google varen. Felternes grænser er fra Googles produktspecifikation.
 //   node scripts/google-fil-tjek.mjs [dist] [standardskabe/google-produkter.tsv]
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -32,6 +32,10 @@ export function tjekRaekke(r, html, findes) {
   for (const d of r['product_detail(section_name:attribute_name:attribute_value)'].split(',')) if (d.split(':').length !== 3 || d.split(':').some((x) => !x)) f.push(`product_detail ${d}`);
   return f;
 }
+// Alle sider: en Product uden offers, review eller aggregateRating er en kritisk fejl hos Google (12 sider i Search Console 29-12-2026)
+export function tomProduct(html) {
+  return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => JSON.parse(m[1])).filter((x) => x['@type'] === 'Product' && !x.offers && !x.review && !x.aggregateRating).map((x) => x.name);
+}
 export function laes(tekst) {
   const [hoved, ...linjer] = tekst.trimEnd().split('\n').map((l) => l.split('\t'));
   return linjer.map((l) => { if (l.length !== hoved.length) throw new Error(`${l[0]}: ${l.length} felter, ikke ${hoved.length}`); return Object.fromEntries(hoved.map((k, i) => [k, l[i]])); });
@@ -40,8 +44,10 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dist = process.argv[2] || 'dist', fil = path.join(dist, process.argv[3] || 'standardskabe/google-produkter.tsv');
   const raekker = laes(readFileSync(fil, 'utf8')), findes = (p) => existsSync(path.join(dist, decodeURIComponent(p)));
   const fejl = raekker.flatMap((r) => tjekRaekke(r, readFileSync(path.join(dist, new URL(r.link).pathname, 'index.html'), 'utf8'), findes).map((x) => `${r.id}: ${x}`));
+  const sider = readdirSync(dist, { recursive: true }).filter((p) => p.endsWith('.html'));
+  for (const p of sider) for (const navn of tomProduct(readFileSync(path.join(dist, p), 'utf8'))) fejl.push(`${p}: Product uden offers (${navn})`);
   if (new Set(raekker.map((r) => r.id)).size !== raekker.length) fejl.push('to rækker har samme id');
   if (new Set(raekker.map((r) => r.title)).size !== raekker.length) fejl.push('to rækker har samme titel');
   if (fejl.length) { console.error(fejl.slice(0, 40).join('\n')); console.error(`${fejl.length} fejl i ${raekker.length} varer`); process.exit(1); }
-  console.log(`Google-filen passer med siderne: ${raekker.length} varer, ${Object.keys(raekker[0]).length} felter`);
+  console.log(`Google-filen passer med siderne: ${raekker.length} varer, ${Object.keys(raekker[0]).length} felter. Ingen Product uden pris på ${sider.length} sider`);
 }
