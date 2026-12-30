@@ -201,7 +201,7 @@ test('v20: kvitteringen er på engelsk, ord for ord, og lover kun et svar', asyn
     'This is what you wrote',
     'Country: Germany', '48 lockers for a <school> corridor.', 'The wall is 6 m wide.',
     'If you have something to add, reply to this email. If it is urgent, call +45 42 42 26 84.',
-    'Kind regards', 'State of Ply by Nem Inventar',
+    'Kind regards', 'State of Ply',
     'Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · hello@stateofply.com',
   ]);
   assert.doesNotMatch(mails[1].html, LOEFTER);
@@ -324,7 +324,7 @@ for (const [lang, emne] of Object.entries(EMNE) as [keyof typeof EMNE, string][]
     assert.deepEqual(breve(x.net)[1], ['hello@stateofply.com', 'hello@stateofply.com']);
     const tekst = somTekst(kunde.html);
     assert.match(tekst[1], SVARER[lang]); assert.match(tekst[1], /stateofply\.com/);
-    assert.match(tekst[0], /Anna/); assert.ok(tekst.includes('State of Ply by Nem Inventar'));
+    assert.match(tekst[0], /Anna/); assert.ok(tekst.includes('State of Ply'));
     assert.ok(tekst.includes('48 lockers for a <school> corridor.'));
     assert.doesNotMatch(tekst.filter((l) => !/lockers/.test(l)).join('\n'), LOEFTE_ALLE);
     if (lang !== 'en') assert.doesNotMatch(kunde.html, /Kind regards|Thank you|Copenhagen NV/);

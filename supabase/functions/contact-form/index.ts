@@ -81,6 +81,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //       side bliver "stateofply.com/<sprog>/", så lead, Teams og mailen til os siger, hvor de kom fra.
 //     - Den engelske designer sendte aldrig lang, så dens gæster fik den danske kvittering. Nu læses beskedens første linje også.
 //     - Mailen til os siger sproget, og hvilket svar siden har lovet. Danske henvendelser fra neminventar.dk er uændrede, tegn for tegn.
+//   v23 (30-12-2026, Joachim: gæsterne bliver forvirrede, når der står Nem Inventar i mailene): kvitteringen til gæster fra State of Ply
+//     er underskrevet "State of Ply". Firmanavnet står kun i linjen med adressen nederst, hvor loven vil have det. Ellers uændret.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
@@ -91,7 +93,7 @@ import { BUDGET, byggLead, erMistaenkelig, erPlywood, fejlTekst, fraSide, kanalF
 import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { ALLOWED_EXT, extAf, filerMedBesked, MAX_FIL_BYTES, MAX_FILE_MB, MAX_FILES, stiRegel, TEKST_EXT, tekstAf, tjekFiler, UPLOAD_ID, type FilFejl } from "./vedhaeft.ts";
 
-const VERSION = 22;
+const VERSION = 23;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.

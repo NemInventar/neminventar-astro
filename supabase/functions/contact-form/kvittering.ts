@@ -113,7 +113,7 @@ export function kvitteringTilGaest(i: { sprog: KvitSprog; name: string; message:
     i.filer ? o.filer(i.filer) : '',
     i.manglende.length ? o.mangler(esc(i.manglende.map((f) => f.name).join(', '))) : '',
     o.tilfoej('<a href="tel:+4542422684">+45 42 42 26 84</a>'),
-    `${o.hilsen}<br>${plywood ? 'State of Ply by Nem Inventar' : 'Nem Inventar'}`,
+    `${o.hilsen}<br>${plywood ? 'State of Ply' : 'Nem Inventar'}`,
   ];
   // Fra designeren: kun gæstens egne ord. Resten af beskeden er skrevet til os (danske linjer og specifikationen), og linket viser væggen
   const spec = designerSpec(i.message), citat = spec ? spec.egneOrd : i.message;
