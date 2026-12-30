@@ -230,8 +230,10 @@ test('v20: lead, huskeliste, Teams og mailen til os siger stateofply.com og er e
 
 test('v20: designeren med lang "en" får den engelske kvittering, og alt hos os er som uden lang', async () => {
   const body = { ...BASIS, side: '', landingsside: '', spor: 'designer', message: `Sprog: engelsk (designeren på engelsk) — svar på engelsk\n\n${DESIGNER}`, permalink: LINK };
+  // v22: den engelske designer sendte aldrig lang, så dens gæster fik den danske kvittering. Beskedens første linje er nok
   const uden = await kald(body), en = await kald({ ...body, lang: 'en' });
-  assert.equal(uden.mails[1].emne, 'Vi har fået din henvendelse');
+  assert.equal(uden.mails[1].emne, 'We have your message');
+  assert.equal((await kald({ ...body, message: DESIGNER })).mails[1].emne, 'Vi har fået din henvendelse');
   assert.equal(en.mails[1].emne, 'We have your message');
   assert.match(en.mails[1].html, /Thank you for writing to us\. We have.*<a href="https:\/\/designer[^"]+">See your design in the 3D designer<\/a>/);
   assert.deepEqual(en.mails[0], uden.mails[0]);
@@ -307,6 +309,42 @@ test('v21: kan hello@ ikke sende, får kunden kvitteringen fra tilbud@, og svare
   assert.equal(svar.success, true);
   assert.deepEqual(breve(net), [['tilbud@neminventar.dk', 'anna@example.com'], ['hello@stateofply.com', 'hello@stateofply.com'], ['tilbud@neminventar.dk', 'hello@stateofply.com']]);
   assert.equal(log.length, 1);
+});
+
+// ---------- v22: kvitteringen på gæstens sprog ----------
+const EMNE = { en: 'We have your message', da: 'Vi har fået jeres besked', de: 'Wir haben Ihre Nachricht erhalten', sv: 'Vi har fått ert meddelande', no: 'Vi har fått meldingen deres', fr: 'Nous avons bien reçu votre message', nl: 'Wij hebben uw bericht ontvangen' };
+const SVARER = { en: /replies in English within one working day/, da: /svarer inden for én arbejdsdag/, de: /innerhalb eines Arbeitstages auf Englisch/, sv: /på danska eller engelska inom en arbetsdag/, no: /innen én arbeidsdag, på dansk eller engelsk/, fr: /en anglais ou en danois sous un jour ouvré/, nl: /binnen één werkdag, in het Engels of Deens/ };
+const LOEFTE_ALLE = /garant|warrant|montage|monter|install|einbau|liefer|levering|leveran|livrais|\buger\b|wochen|veckor|\buker\b|semaines|\bweken\b|kosovo|[!–—]/i;
+for (const [lang, emne] of Object.entries(EMNE) as [keyof typeof EMNE, string][]) {
+  test(`v22: kvitteringen på ${lang}, fra siden og fra designeren`, async () => {
+    const side = `stateofply.com/${lang === 'en' ? '' : `${lang}/`}`;
+    const x = await kald({ ...ENGELSK, lang, side: `${side}kontakt/`, permalink: 'https://designer.neminventar.dk/designer.html?p=locker' }, {}, PLYWOOD);
+    const [os, kunde] = x.mails;
+    assert.equal(kunde.emne, emne);
+    assert.deepEqual(breve(x.net)[1], ['hello@stateofply.com', 'hello@stateofply.com']);
+    const tekst = somTekst(kunde.html);
+    assert.match(tekst[1], SVARER[lang]); assert.match(tekst[1], /stateofply\.com/);
+    assert.match(tekst[0], /Anna/); assert.ok(tekst.includes('State of Ply by Nem Inventar'));
+    assert.ok(tekst.includes('48 lockers for a <school> corridor.'));
+    assert.doesNotMatch(tekst.filter((l) => !/lockers/.test(l)).join('\n'), LOEFTE_ALLE);
+    if (lang !== 'en') assert.doesNotMatch(kunde.html, /Kind regards|Thank you|Copenhagen NV/);
+    assert.match(os.html, /stateofply\.com/);
+    // designeren sender fra og lang, eller kun linket
+    const link = `https://designer.neminventar.dk/designer.html?p=locker&lang=${lang}&fra=plywood&t=abc`;
+    const besked = `Sprog: tysk (x)\n\nBuilding: Aarhus\n\nBygget i designeren (Lockers):\n1. Lockers — Material: Pine\n\nPris i designeren: 10 kr.`;
+    for (const b of [{ fra: 'plywood', lang, permalink: '' }, { permalink: link }]) {
+      const d = await kald({ ...ENGELSK, lang: undefined, side: '', spor: 'designer', message: besked, ...b }, {}, 'https://designer.neminventar.dk');
+      assert.equal(d.mails[1].emne, emne);
+      assert.match(d.indsat('crm_deals')[0].description, new RegExp(`^Sendt fra: ${side.replace('.', '\\.')}$`, 'm'));
+      assert.match(d.mails[1].html, /Building: Aarhus/); assert.doesNotMatch(d.mails[1].html, /Bygget i designeren|Sprog:/);
+      assert.equal(breve(d.net)[1][0], 'hello@stateofply.com');
+    }
+  });
+}
+test('v22: en side, der ikke er vores, bliver ikke State of Ply af feltet fra', async () => {
+  const x = await kald({ ...BASIS, fra: 'plywood', lang: 'de', permalink: 'https://evil.example/?fra=plywood&lang=de' });
+
+  assert.equal(x.mails[1].emne, 'Vi har fået din henvendelse');
 });
 
 // ---------- v20: filerne ----------

@@ -76,16 +76,22 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //     - Loggen får kun fejlens kode og tekst (fejlTekst i lead.ts), aldrig kundens navn, telefon eller mail.
 //   v21 (29-12-2026): kvitteringen til den, der skriver fra stateofply.com, kommer fra hello@stateofply.com, som siden selv viser.
 //     Kan Graph ikke sende derfra, sendes den fra tilbud@ som før. Alt andet er uændret.
+//   v22 (30-12-2026): gæsten får kvitteringen på sit eget sprog (kvittering.ts: dansk, tysk, svensk, norsk, fransk, nederlandsk, engelsk).
+//     - Designerens gæster fra State of Ply kendes på fra = "plywood" (eller linket) og får kvitteringen fra hello@stateofply.com. Deres
+//       side bliver "stateofply.com/<sprog>/", så lead, Teams og mailen til os siger, hvor de kom fra.
+//     - Den engelske designer sendte aldrig lang, så dens gæster fik den danske kvittering. Nu læses beskedens første linje også.
+//     - Mailen til os siger sproget, og hvilket svar siden har lovet. Danske henvendelser fra neminventar.dk er uændrede, tegn for tegn.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
-// Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + vedhaeft.ts).
+// Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + kvittering.ts + vedhaeft.ts).
 // Denne fil er kilden.
+import { gaestAf, kvitteringTilGaest } from "./kvittering.ts";
 import { BUDGET, byggLead, erMistaenkelig, erPlywood, fejlTekst, fraSide, kanalFraHost, kvalTekst, mapKanal, MAX_BESKED, MAX_BESKED_PLYWOOD, rensKvalifikation, vindueTiming } from "./lead.ts";
-import { bygMail, historikAf, kvitteringEngelsk, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
+import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
 import { ALLOWED_EXT, extAf, filerMedBesked, MAX_FIL_BYTES, MAX_FILE_MB, MAX_FILES, stiRegel, TEKST_EXT, tekstAf, tjekFiler, UPLOAD_ID, type FilFejl } from "./vedhaeft.ts";
 
-const VERSION = 21;
+const VERSION = 22;
 const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
@@ -511,10 +517,10 @@ Deno.serve(async (req: Request) => {
   const company = String(body?.company ?? "").trim().slice(0, 200);
   const email = String(body?.email ?? "").trim().slice(0, 200);
   const phone = String(body?.phone ?? "").trim().slice(0, 80);
-  const side = String(body?.side ?? "").trim().slice(0, 200);
-  // v20: plywood = sendt fra den engelske side · engelsk = afsenderen skal have svar på engelsk (også fra designeren med lang "en")
-  const plywood = erPlywood(side);
-  const engelsk = plywood || body?.lang === "en";
+  // v22: gæsten = fra stateofply.com, dens designer eller den engelske designer. sprog = kvitteringens, null = den danske fra neminventar.dk
+  const { side: fuldSide, sprog } = gaestAf(body ?? {});
+  const side = fuldSide.slice(0, 200);
+  const plywood = erPlywood(side), gaest = sprog !== null;
   const message = String(body?.message ?? "").trim().slice(0, plywood ? MAX_BESKED_PLYWOOD : MAX_BESKED);
   // v6: kilden. Alt er valgfrit — et v5-kald uden felterne giver spor 'besked' og kanal 'Ukendt'.
   const spor = SPOR.has(body?.spor) ? String(body.spor) : "besked";
@@ -537,14 +543,14 @@ Deno.serve(async (req: Request) => {
   }
 
   // Vedhæftede filer (trin 2): stierne skal høre til dette upload_id, og filerne skal faktisk ligge i bucketen.
-  // v20: på engelsk stopper en fil aldrig beskeden. Dem, der ikke kom med, samles i filFejl.
+  // v20: hos en gæst stopper en fil aldrig beskeden. Dem, der ikke kom med, samles i filFejl.
   const uploadId = String(body?.upload_id ?? "").trim();
   const valgte: any[] = Array.isArray(body?.files) ? body.files : [];
-  const rawFiles = engelsk ? valgte : valgte.slice(0, MAX_FILES);
+  const rawFiles = gaest ? valgte : valgte.slice(0, MAX_FILES);
   let files: { name: string; size: number; path: string; url?: string }[] = [];
   let filFejl: FilFejl[] = [];
   let folder = "";
-  if (engelsk) {
+  if (gaest) {
     const m = filerMedBesked(rawFiles, uploadId);
     files = m.filer;
     filFejl = m.fejl;
@@ -565,7 +571,7 @@ Deno.serve(async (req: Request) => {
       const sb = admin();
       const { data: objs } = await sb.storage.from(BUCKET).list(folder, { limit: 100 });
       const present = new Set((objs ?? []).map((o: any) => `${folder}/${o.name}`));
-      if (engelsk) {
+      if (gaest) {
         for (const f of files) if (!present.has(f.path)) filFejl.push({ index: valgte.findIndex((x) => x?.path === f.path), name: f.name, code: "not_received" });
         filFejl.sort((a, b) => a.index - b.index);
       }
@@ -583,10 +589,10 @@ Deno.serve(async (req: Request) => {
   // mailen stadig med en note. Mistænkelige beskeder (for hurtigt udfyldt, mange links) får ingen lead.
   const leadRow = byggLead({ name, company, email, phone, message, side, spor, kanal, landingsside, referrer_host: referrerHost, filer: files.length, permalink, kval });
   const mistanke = erMistaenkelig({ ms, message, side });
-  const kvitteringEn = engelsk ? kvitteringEngelsk({ name, message, side, permalink, filer: files.length, manglende: filFejl }) : null;
+  const kvittering = sprog ? kvitteringTilGaest({ sprog, name, message, side, permalink, filer: files.length, manglende: filFejl }) : null;
   if (dryRun) {
-    // v20: på engelsk også kvitteringen og filerne, så de kan ses, uden at en mail sendes
-    return new Response(JSON.stringify({ success: true, dry_run: true, version: VERSION, kanal, spor, mistanke, kvalifikation: kval, lead: mistanke ? null : leadRow, ...(engelsk ? { file_errors: filFejl, receipt: kvitteringEn } : {}) }), { headers: json });
+    // v20: hos en gæst også kvitteringen og filerne, så de kan ses, uden at en mail sendes
+    return new Response(JSON.stringify({ success: true, dry_run: true, version: VERSION, kanal, spor, mistanke, kvalifikation: kval, lead: mistanke ? null : leadRow, ...(gaest ? { file_errors: filFejl, receipt: kvittering } : {}) }), { headers: json });
   }
   const sted = plywood ? "stateofply.com" : "neminventar.dk";
   let leadId: string | null = null;
@@ -671,7 +677,7 @@ Deno.serve(async (req: Request) => {
     const { data: row, error } = await admin().from(TABLE).insert({
       moede_token: moedeToken,
       kind: "besked", name, company: company || null, email, phone: phone || null, message, side: side || null,
-      upload_id: (engelsk ? files.length : rawFiles.length) ? uploadId : null,   // kolonnen er uuid: på engelsk er kun et godt id tjekket
+      upload_id: (gaest ? files.length : rawFiles.length) ? uploadId : null,   // kolonnen er uuid: hos en gæst er kun et godt id tjekket
       files: files.map((f) => ({ name: f.name, size: f.size, path: f.path })),
       spor, kilde_svar: kildeSvar || null, referrer_host: referrerHost || null, landingsside: landingsside || null,
       utm, konfiguration, permalink: permalink || null, lead_kanal: kanal, crm_deal_id: leadId, kvalifikation: kval,
@@ -737,7 +743,7 @@ Deno.serve(async (req: Request) => {
       variant: vj.status === "fulfilled" && vj.value ? variantInfo(vj.value, konfiguration) : null,
       udtraek: ud.status === "fulfilled" ? ud.value : {},
       historik,
-      ...(engelsk ? { manglende: filFejl } : {}),
+      ...(gaest ? { manglende: filFejl, sprog } : {}),
     });
     subject = m.subject;
     html = m.html;
@@ -781,8 +787,8 @@ Deno.serve(async (req: Request) => {
           `<p>Mvh<br>Nem Inventar</p>` +
           `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
           `</div>`;
-        if (kvitteringEn && !erOverslag) { // v20
-          const { subject: emne, html: brev } = kvitteringEn;
+        if (kvittering && !erOverslag) { // v20
+          const { subject: emne, html: brev } = kvittering;
           const fra = plywood ? FROM_PLYWOOD : FROM; // v21
           try {
             await sendMail([email], emne, brev, fra, fra);
@@ -796,7 +802,7 @@ Deno.serve(async (req: Request) => {
         log("contact-form: kopi til afsender fejlede", e);
       }
     }
-    return new Response(JSON.stringify({ success: true, files: files.length, ...(engelsk ? { file_errors: filFejl } : {}), ...(rowId && moedeToken ? { moede: moedeToken } : {}) }), { headers: json });
+    return new Response(JSON.stringify({ success: true, files: files.length, ...(gaest ? { file_errors: filFejl } : {}), ...(rowId && moedeToken ? { moede: moedeToken } : {}) }), { headers: json });
   } catch (e) {
     log("contact-form error:", e);
     return new Response(JSON.stringify({ error: "Kunne ikke sende beskeden." }), { status: 500, headers: json });
