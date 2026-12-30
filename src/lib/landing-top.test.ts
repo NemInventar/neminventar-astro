@@ -4,9 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+type Ord = { da: string; en: string };
 const las = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8');
-const TOP = JSON.parse(las('../data/landing-top.json')) as Record<string, { overslag?: string }>;
-const EKS = JSON.parse(las('../data/designer-eksempler.json')) as { id: string }[];
+const TOP = JSON.parse(las('../data/landing-top.json')) as Record<string, { overslag?: string; fra_ord?: Ord; pris_ord?: Record<string, Ord> }>;
+const EKS = JSON.parse(las('../data/designer-eksempler.json')) as { id: string; tekst: string }[];
 const side = las('../components/sider/Landingsside.astro');
 
 test('"overslag" er et eksempel, der findes, en adresse i designeren med et produkt, eller "ingen" eller "billedet"', () => {
@@ -51,4 +52,14 @@ test('emnet først: pris og emnetekst står før eksemplerne, og materialeblokke
   // produktsiderne peger på en af de samme emnesider (lib/forside TYPE_EMNE)
   const typer = [...las('./forside.ts').matchAll(/emne: '([a-z-]+)', da:/g)].map((m) => m[1]);
   assert.ok(typer.length >= 5 && typer.every((t) => emner.includes(t)));
+});
+
+test('ordene foran en pris findes på begge sprog, og prisen på kontorlockere siger, hvor mange skabe den dækker', () => {
+  const ord = Object.values(TOP).flatMap((v) => [v.fra_ord, ...Object.values(v.pris_ord ?? {})]).filter((x): x is Ord => !!x);
+  assert.ok(ord.length >= 2);
+  for (const o of ord) assert.ok(o.da && o.en && !/\d+ kr|DKK|:/.test(o.da + o.en), JSON.stringify(o));
+  for (const id of Object.values(TOP).flatMap((v) => Object.keys(v.pris_ord ?? {}))) assert.ok(EKS.some((e) => e.id === id), `eksemplet ${id} findes ikke`);
+  // samme antal som eksemplets egen tekst: ændres væggen i designeren, skal ordene med
+  assert.match(EKS.find((e) => e.id === 'kontor-skyline-birk')!.tekst, /21 skabe .*fem rum er åbne/);
+  assert.match(TOP['lockers-til-kontor'].pris_ord!['kontor-skyline-birk'].da, /21 .*fem åbne/);
 });
