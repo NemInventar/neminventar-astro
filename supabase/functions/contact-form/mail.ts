@@ -14,6 +14,7 @@
 //     er designerens rå tilstand med rester fra andre produkter (en bænk har h: 210), så den bruges kun, hvis teksten mangler.
 
 import { erPlywood, fraSide } from './lead.ts';
+import { svarSprog } from './kvittering.ts';
 import { MAX_FILE_MB, MAX_FILES, type FilFejl, type FilKode } from './vedhaeft.ts';
 
 export type Fil = { name: string; size: number; path: string; url?: string };
@@ -41,7 +42,8 @@ export type MailInput = {
   variant?: VariantInfo | null;
   udtraek?: Record<string, Udtraek>;     // pr. fil-sti
   historik?: Tidligere[] | null;         // null = kunne ikke slås op · undefined = ikke slået op
-  manglende?: FilFejl[];                 // v20: filerne, der ikke kom med, og hvorfor (kun engelske henvendelser)
+  manglende?: FilFejl[];                 // v20: filerne, der ikke kom med, og hvorfor (kun gæster, se kvittering.ts)
+  sprog?: string | null;                 // v22: gæstens sprog (gaestAf i kvittering.ts)
 };
 
 // ---------- små hjælpere ----------
@@ -113,7 +115,7 @@ export function designerSpec(message: string): DesignerSpec | null {
   const produkt = linjer[i].trim().match(/^Bygget i designeren \((.*)\):$/)![1];
   let foer = linjer.slice(0, i);
   const engelsk = (foer[0] ?? '').trim().startsWith(SPROG_LINJE);
-  if (engelsk) foer = foer.slice(1);
+  if (/^Sprog: \p{L}+/u.test((foer[0] ?? '').trim())) foer = foer.slice(1);   // v22: også tysk, svensk, norsk, fransk og nederlandsk
   let egneOrd = foer.join('\n').trim();
   if (egneOrd === '(ingen besked)') egneOrd = '';
   const varer: Vare[] = [];
@@ -314,8 +316,8 @@ export function resumeAf(i: MailInput): string {
   // Ønsket står ofte i filen (Lones docx: "Jeg skal bruge 3 garderobeskabe …"), så den første tekstfils første linje med
   const tf = kunde.find((f) => !erBillede(f) && i.udtraek?.[f.path]);
   if (tf) s.push(`${tf.name} begynder: ${citat(i.udtraek![tf.path].tekst)}.`);
-  if (spec?.engelsk) s.push('Skrev fra den engelske designer, så svar på engelsk.');
-  else if (erPlywood(i.side)) s.push('Skrev fra den engelske side stateofply.com, så svar på engelsk.');
+  if (erPlywood(i.side)) s.push(svarSprog(i.sprog));
+  else if (spec?.engelsk) s.push('Skrev fra den engelske designer, så svar på engelsk.');
   s.push(KILDE[i.kanal] ?? `Kom fra ${i.kanal}.`);
   return s.join(' ');
 }
@@ -338,36 +340,6 @@ export function emnelinje(i: MailInput): string {
 const FIL_GRUND: Record<FilKode, string> = {
   type: 'filtypen tager vi ikke', empty: 'tom fil', too_large: `over ${MAX_FILE_MB} MB`, too_many: `flere end ${MAX_FILES} filer`, not_received: 'nåede ikke frem',
 };
-
-// ---------- v20: kvitteringen til den, der har skrevet på engelsk ----------
-// Den danske kvittering står i index.ts. Her loves kun et svar inden for én arbejdsdag, som siden også lover: ingen garanti, ingen
-// montage og ingen leveringstid. Linjeskift er <br>, fordi Outlook ignorerer pre-wrap.
-export function kvitteringEngelsk(i: { name: string; message: string; side: string; permalink: string; filer: number; manglende: FilFejl[] }): { subject: string; html: string } {
-  // "Dr. Anna Weber" og "Weber, Anna" bliver ikke til "Hello Dr.,"
-  const foerste = i.name.trim().split(/\s+/)[0];
-  const navn = /[.,]$/.test(foerste) ? i.name.trim() : foerste;
-  const mangler = i.manglende.map((f) => f.name);
-  const p = [
-    `Hello ${esc(navn)},`,
-    `Thank you for writing to us${erPlywood(i.side) ? ' on stateofply.com' : ''}. We have your message. Joachim or Milot replies in English within one working day.`,
-    i.permalink ? `<a href="${esc(i.permalink)}">See your design in the 3D designer</a>` : '',
-  ];
-  const q = [
-    i.filer ? `We have received ${i.filer} ${i.filer === 1 ? 'file' : 'files'}.` : '',
-    mangler.length ? `We did not receive ${esc(mangler.join(', '))}. Please reply to this email with a ZIP file or a link.` : '',
-    'If you have something to add, reply to this email. If it is urgent, call <a href="tel:+4542422684">+45 42 42 26 84</a>.',
-    `Kind regards<br>${erPlywood(i.side) ? 'State of Ply by Nem Inventar' : 'Nem Inventar'}`,
-  ];
-  const afsnit = (x: string[]) => x.filter(Boolean).map((t) => `<p>${t}</p>`).join('');
-  return {
-    subject: 'We have your message',
-    html: `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;color:#17140E;max-width:620px">` + afsnit(p) +
-      `<p style="margin:16px 0 6px;color:#6b6253">This is what you wrote</p>` +
-      `<div style="border-left:3px solid #C8A86B;padding:8px 14px;background:#faf8f4">${tekstHtml(i.message)}</div>` + afsnit(q) +
-      `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 Copenhagen NV, Denmark · ${erPlywood(i.side) ? 'hello@stateofply.com' : 'tilbud@neminventar.dk'}</p>` +
-      `</div>`,
-  };
-}
 
 // ---------- HTML ----------
 const C = { tekst: '#17140E', graa: '#6b6253', lys: '#9a917f', guld: '#C8A86B', bund: '#faf8f4', rod: '#9B2C2C', kant: '#e5dfd3' };
