@@ -2,7 +2,7 @@
 // (scripts/google-fil-tjek.mjs). Her prøves, at tjekket faktisk finder fejl.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { laes, tjekRaekke } from '../../scripts/google-fil-tjek.mjs';
+import { laes, tjekRaekke, tomProduct } from '../../scripts/google-fil-tjek.mjs';
 
 const dage = (minValue: number, maxValue: number) => ({ minValue, maxValue, unitCode: 'DAY' });
 const leveringstid = { handlingTime: dage(60, 80), transitTime: dage(1, 5) };
@@ -21,4 +21,6 @@ test('Google-tjekket: en række, der passer, og hver slags fejl', () => {
   assert.deepEqual(uden({ shippingDetails: { ...o.shippingDetails, deliveryTime: undefined } }), ['leveringstid handlingTime', 'leveringstid transitTime']);
   assert.deepEqual(uden({ shippingDetails: { ...o.shippingDetails, deliveryTime: { ...leveringstid, transitTime: dage(5, 1) } } }), ['leveringstid transitTime']);
   assert.throws(() => laes('a\tb\n1\t2\t3\n'));
+  assert.deepEqual(tomProduct(side()), []);
+  assert.deepEqual(tomProduct(side({ offers: undefined })), ['Skab']);
 });

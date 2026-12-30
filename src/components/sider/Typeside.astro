@@ -124,7 +124,8 @@ const alternates = harTypeEn(product.slug) ? [
   { hreflang: 'da', href: new URL(`${base}produkter/${product.slug}/`, site).href },
   { hreflang: 'en', href: new URL(base + typeHref('en', product.slug), site).href },
 ] : [];
-const jsonLd = [{
+// Kun en type med en pris er en Product for Google: uden offers, review eller aggregateRating er den en kritisk fejl i Search Console
+const jsonLd = [...(pris ? [{
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: product.name,
@@ -134,19 +135,17 @@ const jsonLd = [{
   category: famNavn(fam, lang),
   material: materials.length ? materials.join(', ') : undefined,
   brand: { '@type': 'Brand', name: 'Nem Inventar' },
-  ...(pris ? {
-    offers: {
-      '@type': 'Offer',
-      url: pris.link,
-      price: pris.inkl,
-      priceCurrency: 'DKK',
-      priceSpecification: { '@type': 'UnitPriceSpecification', price: pris.inkl, priceCurrency: 'DKK', valueAddedTaxIncluded: true },
-      availability: 'https://schema.org/BackOrder', // bygges på bestilling, som standardskabene. Google kender ikke MadeToOrder (Search Console 26-12-2026)
-      itemCondition: 'https://schema.org/NewCondition',
-      seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: new URL(base, site).href },
-    },
-  } : {}),
-}, {
+  offers: {
+    '@type': 'Offer',
+    url: pris.link,
+    price: pris.inkl,
+    priceCurrency: 'DKK',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: pris.inkl, priceCurrency: 'DKK', valueAddedTaxIncluded: true },
+    availability: 'https://schema.org/BackOrder', // bygges på bestilling, som standardskabene. Google kender ikke MadeToOrder (Search Console 26-12-2026)
+    itemCondition: 'https://schema.org/NewCondition',
+    seller: { '@type': 'Organization', name: 'Nem Inventar ApS', url: new URL(base, site).href },
+  },
+}] : []), {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
