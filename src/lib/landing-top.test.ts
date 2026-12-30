@@ -64,7 +64,8 @@ test('ordene foran en pris findes på begge sprog, og prisen på kontorlockere s
   assert.match(TOP['lockers-til-kontor'].pris_ord!['kontor-skyline-birk'].da, /21 .*fem åbne/);
 });
 
-test('klik på "Få et tilbud" tælles', () => {
+test('klik på "Få et tilbud" tælles, og prisguiden har knappen i bunden på telefon', () => {
   assert.match(las('../components/MobilKnap.astro'), /<a href=\{href\}[^>]* data-tilbud="/);
   assert.match(las('../layouts/Base.astro'), /closest\('a\[data-tilbud\]'\)[\s\S]{0,80}window\.plausible\('Få et tilbud'/);
+  assert.match(side, /daPage\.slug === 'hvad-koster-lockers' && <MobilKnap href=\{kontaktHref\}/);
 });

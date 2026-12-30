@@ -816,6 +816,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
   <ContactCta subject={page.nav_label} lang={lang} lockers={lockerside} variant={skabelon ? 'formular' : 'short'} />
 
   {skabelon && <MobilKnap href="#kontaktformular" tekst={S.knap} gem=".lp-ref, #kontaktformular, #kontakt, #contact, footer" />}
+  {/* prisguiden: den første knap til et tilbud står ellers langt nede på telefon */}
+  {daPage.slug === 'hvad-koster-lockers' && <MobilKnap href={kontaktHref} tekst={S.knap} gem=".guide-cta, #kontakt, #contact, footer" />}
 
   <Lysboks lang={lang} />
 
