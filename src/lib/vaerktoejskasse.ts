@@ -10,7 +10,7 @@ export type Vaerktoej = { id: string; t: string; d: string; href: string | null;
 export type Gruppe = { id: string; t: string; rk: Vaerktoej[] };
 
 const DESIGNER = 'https://designer.neminventar.dk/designer';
-// Arket "Til arkitekter" i designeren (?vis=arkitekt): offentligt beder det om e-mailen og sender beskrivelsesteksten og IFC-filen
+// Arket "Til arkitekter" i designeren (?vis=arkitekt): IFC-filen hentes frit (Joachim 30-12-2026), og beskrivelsesteksten sendes på mail
 export const ARKITEKTARK = `${DESIGNER}?p=locker&vis=arkitekt`;
 export const totaloekonomiLink = (p: 'locker' | 'hoejskab' = 'hoejskab') => `https://designer.neminventar.dk/totaloekonomi?p=${p}`;
 const EFTERKLANG = 'https://designer.neminventar.dk/efterklang';
@@ -73,8 +73,8 @@ const GRUPPER: { id: string; da: string; en: string; rk: Raekke[] }[] = [
     id: 'udbud', da: 'Projektér og udbyd', en: 'Design and tender',
     rk: [
       { id: 'beskrivelse', href: (lang) => designerSprog(ARKITEKTARK, lang),
-        da: { t: 'Beskrivelsestekst og IFC-fil', d: 'Tegn i vores 3D-designer, så får du snedkerbeskrivelsen som Word-dokument og IFC-filen til Revit og ArchiCAD på mail.' },
-        en: { t: 'Specification text and IFC file', d: 'Draw in our 3D designer, and you get the joinery specification as a Word document and the IFC file for Revit and ArchiCAD by email.' } },
+        da: { t: 'Beskrivelsestekst og IFC-fil', d: 'Tegn i vores 3D-designer, og hent IFC-filen til Revit og ArchiCAD gratis med det samme. Snedkerbeskrivelsen får du som Word-dokument på mail.' },
+        en: { t: 'Specification text and IFC file', d: 'Draw in our 3D designer and download the IFC file for Revit and ArchiCAD free of charge, at once. You get the joinery specification as a Word document by email.' } },
       { id: 'lockers-udbud', ...lp('lockers-til-arkitekter'),
         da: { t: 'Lockers i udbud', d: 'Beskrivelsestekst, IFC og pris til budgettet for netop de lockers, du har tegnet.' },
         en: { t: 'Lockers in a tender', d: 'Specification text, IFC and a budget price for the lockers you have drawn.' } },
