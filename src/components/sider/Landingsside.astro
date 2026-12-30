@@ -560,7 +560,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             // Skabelonens boks i stedet for knaprækken og faktaboksen. Først det, de fleste kommer for: send materialet
             // (formularen længere nede på siden) og leveringstiden; så en snak, overslaget og mere viden.
             <div class="lp-ref">
-              <a class="lp-ref-send" href="#kontaktformular"><b>{S.formular}</b><span>{S.formularS}</span></a>
+              <a class="lp-ref-send" href="#kontaktformular" data-tilbud="boksen"><b>{S.formular}</b><span>{S.formularS}</span></a>
               <p class="lp-ref-lev"><b>{S.levering}</b><span>{S.leveringS}</span></p>
               <div class="lp-ref-h">{S.klar}</div>
               {en ? <CallbackForm client:load lang="en" raekke={S.opkald} /> : <CallbackForm client:load raekke={S.opkald} />}

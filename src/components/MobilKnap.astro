@@ -7,7 +7,7 @@ interface Props { href: string; tekst: string; gem: string }
 const { href, tekst, gem } = Astro.props;
 ---
 <div class="mobknap" data-gem={gem} hidden>
-  <a href={href} class="btn btn-primary">{tekst} <span class="arr">→</span></a>
+  <a href={href} class="btn btn-primary" data-tilbud="knappen i bunden">{tekst} <span class="arr">→</span></a>
 </div>
 
 <script>

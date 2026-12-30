@@ -38,7 +38,7 @@ test('uden eksempel og uden "overslag" går rækken til eksemplerne med pris', (
 });
 
 test('boksen begynder med vejen til formularen og leveringstiden, og telefonen har knappen i bunden', () => {
-  assert.match(side, /<div class="lp-ref">\s*<a class="lp-ref-send" href="#kontaktformular">[\s\S]{0,200}<p class="lp-ref-lev">/);
+  assert.match(side, /<div class="lp-ref">\s*<a class="lp-ref-send" href="#kontaktformular" data-tilbud="boksen">[\s\S]{0,200}<p class="lp-ref-lev">/);
   assert.match(side, /<MobilKnap href="#kontaktformular"/);
   assert.match(las('../pages/en/lockers.astro'), /<MobilKnap href=\{contact\}/);
 });
@@ -62,4 +62,9 @@ test('ordene foran en pris findes på begge sprog, og prisen på kontorlockere s
   // samme antal som eksemplets egen tekst: ændres væggen i designeren, skal ordene med
   assert.match(EKS.find((e) => e.id === 'kontor-skyline-birk')!.tekst, /21 skabe .*fem rum er åbne/);
   assert.match(TOP['lockers-til-kontor'].pris_ord!['kontor-skyline-birk'].da, /21 .*fem åbne/);
+});
+
+test('klik på "Få et tilbud" tælles', () => {
+  assert.match(las('../components/MobilKnap.astro'), /<a href=\{href\}[^>]* data-tilbud="/);
+  assert.match(las('../layouts/Base.astro'), /closest\('a\[data-tilbud\]'\)[\s\S]{0,80}window\.plausible\('Få et tilbud'/);
 });
