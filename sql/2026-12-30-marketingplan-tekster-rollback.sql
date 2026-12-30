@@ -25,25 +25,23 @@ WHERE slug = 'siddenicher-og-baenke' AND highlights @> $ni$[{"k": "Bænk", "v": 
 
 -- 19. /siddenicher-og-baenke/ · body (planens nr. 21)
 UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$I designeren kan I også bygge [en garderobevæg med bænken mellem to skabe]$ni$, $ni$I vores 3D-designer kan I bygge [en garderobevæg med bænken mellem to skabe]$ni$), updated_at = now()
-WHERE slug = 'siddenicher-og-baenke' AND position($ni$I designeren kan I også bygge [en garderobevæg med bænken mellem to skabe]$ni$ in body) > 0;
+WHERE slug = 'siddenicher-og-baenke' AND strpos(body, $ni$I designeren kan I også bygge [en garderobevæg med bænken mellem to skabe]$ni$) > 0;
 
 -- 18. /siddenicher-og-baenke/ · body (planens nr. 21)
-UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$## Siddepladsen kan bygges$ni$, $ni$En bænk med ryg og knagerække kan bygges som ét element langs væggen. Knagerne sidder i en skinne af stål, der er bygget ind i ryggen, så de ikke kan skrues løs.
-
-## Siddepladsen kan bygges$ni$), updated_at = now()
-WHERE slug = 'siddenicher-og-baenke' AND position($ni$## Siddepladsen kan bygges$ni$ in body) > 0;
+UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$## Siddepladsen kan bygges$ni$, ($ni$En bænk med ryg og knagerække kan bygges som ét element langs væggen. Knagerne sidder i en skinne af stål, der er bygget ind i ryggen, så de ikke kan skrues løs.$ni$ || chr(10) || $ni$$ni$ || chr(10) || $ni$## Siddepladsen kan bygges$ni$)), updated_at = now()
+WHERE slug = 'siddenicher-og-baenke' AND strpos(body, $ni$## Siddepladsen kan bygges$ni$) > 0 AND strpos(body, ($ni$En bænk med ryg og knagerække kan bygges som ét element langs væggen. Knagerne sidder i en skinne af stål, der er bygget ind i ryggen, så de ikke kan skrues løs.$ni$ || chr(10) || $ni$$ni$ || chr(10) || $ni$## Siddepladsen kan bygges$ni$)) = 0;
 
 -- 17. /siddenicher-og-baenke/ · body (planens nr. 21)
 UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$Bænken kan sidde foran lågerne med plads til sko under sædet, eller den kan stå mellem to lockerskabe. Så kan man sætte sig og tage sko på ved sit eget rum. I vores 3D-designer kan I bygge [lockers med bænk](https://designer.neminventar.dk/designer?p=locker&t=eyJzb2trZWwiOiJiYWVuayIsImgiOjYwfQ) og se prisen plus moms. Læs mere om [omklædning](/omklaedning).$ni$, $ni$En bænk i en omklædning får vådt badetøj og tunge tasker. Massiv fyr kan tage det, for træet er det samme hele vejen igennem, så mærker kan slibes væk og olien lægges på igen. I Sundby Idrætspark sætter vi 150 meter bænke i massiv fyr op, bænke langs væggene og fritstående bænke midt i rummene. Læs mere om [omklædning](/omklaedning).$ni$), updated_at = now()
-WHERE slug = 'siddenicher-og-baenke' AND position($ni$Bænken kan sidde foran lågerne med plads til sko under sædet, eller den kan stå mellem to lockerskabe. Så kan man sætte sig og tage sko på ved sit eget rum. I vores 3D-designer kan I bygge [lockers med bænk](https://designer.neminventar.dk/designer?p=locker&t=eyJzb2trZWwiOiJiYWVuayIsImgiOjYwfQ) og se prisen plus moms. Læs mere om [omklædning](/omklaedning).$ni$ in body) > 0;
+WHERE slug = 'siddenicher-og-baenke' AND strpos(body, $ni$Bænken kan sidde foran lågerne med plads til sko under sædet, eller den kan stå mellem to lockerskabe. Så kan man sætte sig og tage sko på ved sit eget rum. I vores 3D-designer kan I bygge [lockers med bænk](https://designer.neminventar.dk/designer?p=locker&t=eyJzb2trZWwiOiJiYWVuayIsImgiOjYwfQ) og se prisen plus moms. Læs mere om [omklædning](/omklaedning).$ni$) > 0;
 
 -- 16. /siddenicher-og-baenke/ · body (planens nr. 21)
 UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$## Bænken bygges sammen med lockerne$ni$, $ni$## Bænke i massivt træ eller krydsfiner$ni$), updated_at = now()
-WHERE slug = 'siddenicher-og-baenke' AND position($ni$## Bænken bygges sammen med lockerne$ni$ in body) > 0;
+WHERE slug = 'siddenicher-og-baenke' AND strpos(body, $ni$## Bænken bygges sammen med lockerne$ni$) > 0;
 
 -- 15. /siddenicher-og-baenke/ · body (planens nr. 21)
 UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$Vi bygger siddenicher som fast inventar til skoler og fællesarealer, og bænke bygger vi sammen med [lockers](/lockers).$ni$, $ni$Vi bygger siddenicher og bænke som fast inventar til skoler og fællesarealer.$ni$), updated_at = now()
-WHERE slug = 'siddenicher-og-baenke' AND position($ni$Vi bygger siddenicher som fast inventar til skoler og fællesarealer, og bænke bygger vi sammen med [lockers](/lockers).$ni$ in body) > 0;
+WHERE slug = 'siddenicher-og-baenke' AND strpos(body, $ni$Vi bygger siddenicher som fast inventar til skoler og fællesarealer, og bænke bygger vi sammen med [lockers](/lockers).$ni$) > 0;
 
 -- 14. /siddenicher-og-baenke/ · lead (planens nr. 21)
 UPDATE landing_web_2026_09_24 SET lead = $ni$En siddeniche giver et sted at sidde lidt for sig selv i et åbent rum, og en bænk i garderoben giver et sted at sidde, mens skoene kommer af.$ni$, updated_at = now()
@@ -79,15 +77,15 @@ WHERE slug = 'lockers-til-arkitekter' AND faq @> $ni$[{"a": "Nem Inventar laver 
 
 -- 6. /lockers-til-arkitekter/ · body (planens nr. 14)
 UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$hvis I vil ændre mål eller lås og få teksten på mail.$ni$, $ni$hvis I vil ændre mål eller lås og hente teksten selv.$ni$), updated_at = now()
-WHERE slug = 'lockers-til-arkitekter' AND position($ni$hvis I vil ændre mål eller lås og få teksten på mail.$ni$ in body) > 0;
+WHERE slug = 'lockers-til-arkitekter' AND strpos(body, $ni$hvis I vil ændre mål eller lås og få teksten på mail.$ni$) > 0;
 
 -- 5. /lockers-til-arkitekter/ · body (planens nr. 14)
 UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$Prisen til budgettet står på arket. Når beskrivelsesteksten er sendt til jer, kan arket også gemmes som PDF og bruges som datablad.$ni$, $ni$Prisen til budgettet står på arket sammen med beskrivelsen, og arket kan gemmes som PDF og bruges som datablad.$ni$), updated_at = now()
-WHERE slug = 'lockers-til-arkitekter' AND position($ni$Prisen til budgettet står på arket. Når beskrivelsesteksten er sendt til jer, kan arket også gemmes som PDF og bruges som datablad.$ni$ in body) > 0;
+WHERE slug = 'lockers-til-arkitekter' AND strpos(body, $ni$Prisen til budgettet står på arket. Når beskrivelsesteksten er sendt til jer, kan arket også gemmes som PDF og bruges som datablad.$ni$) > 0;
 
 -- 4. /lockers-til-arkitekter/ · body (planens nr. 14)
 UPDATE landing_web_2026_09_24 SET body = replace(body, $ni$Under prisen står der "Til arkitekter". Dér henter I IFC-objektet og ser prisen til budgettet, og beskrivelsesteksten får I på mail, alt sammen med de mål og valg, I har foretaget.$ni$, $ni$Under prisen står der "Til arkitekter", og dér henter I beskrivelsestekst, IFC-objekt og pris til budgettet med de mål og valg, I har foretaget.$ni$), updated_at = now()
-WHERE slug = 'lockers-til-arkitekter' AND position($ni$Under prisen står der "Til arkitekter". Dér henter I IFC-objektet og ser prisen til budgettet, og beskrivelsesteksten får I på mail, alt sammen med de mål og valg, I har foretaget.$ni$ in body) > 0;
+WHERE slug = 'lockers-til-arkitekter' AND strpos(body, $ni$Under prisen står der "Til arkitekter". Dér henter I IFC-objektet og ser prisen til budgettet, og beskrivelsesteksten får I på mail, alt sammen med de mål og valg, I har foretaget.$ni$) > 0;
 
 -- 3. /lockers-til-arkitekter/ · seo_description (planens nr. 14)
 UPDATE landing_web_2026_09_24 SET seo_description = $ni$Byg lockers i vores designer, og hent beskrivelsestekst til udbuddet, IFC til Revit og ArchiCAD og pris til budgettet for præcis denne konfiguration.$ni$, updated_at = now()
