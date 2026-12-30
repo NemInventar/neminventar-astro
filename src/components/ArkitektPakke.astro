@@ -9,8 +9,8 @@ const { lang, ifc, designerProdukt } = Astro.props;
 const en = lang === 'en';
 const base = import.meta.env.BASE_URL;
 const T = en
-  ? { h: 'For architects', beskrivelse: 'Specification text and IFC file', besk: 'For the version you have chosen, by email from our 3D designer.', snart: 'Coming soon', dansk: '(in Danish)', alt: 'The whole toolbox for architects' }
-  : { h: 'Til arkitekter', beskrivelse: 'Beskrivelsestekst og IFC-fil', besk: 'Til den udgave, du har valgt, på mail fra vores 3D-designer.', snart: 'Kommer snart', dansk: '', alt: 'Hele værktøjskassen til arkitekter' };
+  ? { h: 'For architects', beskrivelse: 'Specification text and IFC file', besk: 'For the version you have chosen. The IFC file is free and downloads at once in our 3D designer, and the specification text comes by email.', snart: 'Coming soon', dansk: '(in Danish)', alt: 'The whole toolbox for architects' }
+  : { h: 'Til arkitekter', beskrivelse: 'Beskrivelsestekst og IFC-fil', besk: 'Til den udgave, du har valgt. IFC-filen er gratis og hentes med det samme i vores 3D-designer, og beskrivelsesteksten kommer på mail.', snart: 'Kommer snart', dansk: '', alt: 'Hele værktøjskassen til arkitekter' };
 const fra = (id: string) => vaerktoej(lang, base, id);
 const rk = [
   { id: 'beskrivelse', t: T.beskrivelse, d: ifc ? T.besk : '', href: ifc ?? null } as Vaerktoej,
