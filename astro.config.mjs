@@ -6,6 +6,8 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import lokaleBilleder from './src/integrations/lokale-billeder.mjs';
 import standardskabe from './src/data/standardskabe.json' with { type: 'json' };
+import gamleAdresser from './src/integrations/gamle-adresser.mjs';
+import sitemapDatoer from './src/integrations/sitemap-datoer.mjs';
 import skraastreg from './src/integrations/skraastreg.mjs';
 import sitemapXml from './src/integrations/sitemap-xml.mjs';
 import { OMDIRIGERINGER } from './src/lib/omdirigeringer.mjs';
@@ -23,9 +25,11 @@ export default defineConfig({
 
   // lokaleBilleder: Supabase-billederne hentes ned i dist/_b efter build, så alt kundevendt kommer fra neminventar.dk
   // (firmafiltre vurderer hvert domæne for sig). Se src/integrations/lokale-billeder.mjs.
+  // gamleAdresser: js, css og billeder, der har været udgivet, svarer stadig, når et build giver dem et nyt navn.
+  // sitemapDatoer: <lastmod> i sitemappet efter sidens indhold, ikke efter buildet.
   // skraastreg: interne links får afsluttende skråstreg, så GitHub Pages ikke skal omdirigere (Search Console 08-10-2026).
   // sitemapXml: /sitemap.xml som kopi af /sitemap-index.xml. Står sidst.
-  integrations: [react(), sitemap({ filter: (side) => !FARVESIDER.has(side) && !side.endsWith('/standardskabe/bestil/') && !side.endsWith('/korpus-privatesi/') }), lokaleBilleder(), skraastreg(), sitemapXml()],
+  integrations: [react(), sitemap({ filter: (side) => !FARVESIDER.has(side) && !side.endsWith('/standardskabe/bestil/') && !side.endsWith('/korpus-privatesi/') }), lokaleBilleder(), gamleAdresser(), sitemapDatoer(), skraastreg(), sitemapXml()],
 
   // Typer, der er taget af sitet (Joachim 06-10-2026: ikke noget vi laver), peger videre til det nærmeste.
   // Listen står i src/lib/omdirigeringer.mjs, så links i landingssidernes tekster også kan gå direkte til den nye side.

@@ -21,6 +21,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      bygget: ${{ steps.bygget.outputs.bygget }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -68,6 +70,11 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
 
+      # Tidsstemplet på denne udgivelse (src/integrations/sitemap-datoer.mjs), så deploy-jobbet kan se, hvornår den er live
+      - name: Tidsstempel
+        id: bygget
+        run: node -e "console.log('bygget=' + (JSON.parse(require('fs').readFileSync('dist/sitemap-datoer.json')).bygget))" >> "$GITHUB_OUTPUT" || true
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -86,3 +93,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Bing og de andre IndexNow-søgemaskiner får besked om de sider, udgivelsen har ændret. Kun dem, og aldrig en rød udgivelse
+      - name: Checkout (kun scriptet)
+        if: needs.build.outputs.bygget != ''
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/indexnow-aendrede.mjs
+          sparse-checkout-cone-mode: false
+      - name: IndexNow for de ændrede sider
+        if: needs.build.outputs.bygget != ''
+        continue-on-error: true
+        run: node scripts/indexnow-aendrede.mjs "$BYGGET"
+        env:
+          BYGGET: ${{ needs.build.outputs.bygget }}

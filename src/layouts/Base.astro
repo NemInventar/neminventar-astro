@@ -29,9 +29,11 @@ interface Props {
   foraeldet?: string;
   // Siden er en udgave af en anden side (fx samme standardskab i en anden farve): canonical peger på den. Uden skråstreg først.
   canonicalSti?: string;
+  // Dagen, sidens indhold sidst blev rettet (dateModified; sitemappets første lastmod, src/integrations/sitemap-datoer.mjs).
+  aendret?: string;
 }
 
-const { title, description, image, jsonLd = [], lang = 'da', alternates = [], foraeldet, canonicalSti } = Astro.props;
+const { title, description, image, jsonLd = [], lang = 'da', alternates = [], foraeldet, canonicalSti, aendret } = Astro.props;
 const canonical = new URL(canonicalSti ? import.meta.env.BASE_URL + canonicalSti : Astro.url.pathname, Astro.site).href;
 // Altid en fuld adresse: et lokalt billede (/billeder/…) kommer relativt fra cdn(), og og:image og JSON-LD kræver absolut
 const ogImage = new URL(image ?? import.meta.env.BASE_URL + 'og-default.png', Astro.site).href;
@@ -88,6 +90,7 @@ const webpage = image ? {
   inLanguage: lang,
   primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
   image: ogImage,
+  ...(aendret ? { dateModified: aendret } : {}),
 } : null;
 const ld = [organization, ...(webpage ? [webpage] : []), ...jsonLd];
 ---
@@ -101,6 +104,8 @@ const ld = [organization, ...(webpage ? [webpage] : []), ...jsonLd];
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  {/* Søgemaskinerne må vise sidens billeder i stor størrelse. Uden linjen vælger de selv (Bing: blogs.bing.com, april 2020) */}
+  <meta name="robots" content="max-image-preview:large" />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
   {foraeldet && <meta name="ni-engelsk" content={`foraeldet ${foraeldet}`} />}
   <meta name="generator" content={Astro.generator} />

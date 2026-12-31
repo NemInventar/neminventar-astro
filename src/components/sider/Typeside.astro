@@ -169,7 +169,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
       <div class="gallery" id="galleri">
         {mainImg && (
           <figure class="pd-main">
-            <img id="main-img" src={cdn(mainImg, 1200)} srcset={`${cdn(mainImg, 1200)} 1200w, ${cdn(mainImg, 1600)} 1600w`} sizes="(max-width: 1020px) 100vw, 58vw" alt={altAf(v0?.label)} style={v0 ? undefined : `--pos:${pi.pos}`} fetchpriority="high" />
+            <img id="main-img" src={cdn(mainImg, 1600)} srcset={`${cdn(mainImg, 1200)} 1200w, ${cdn(mainImg, 1600)} 1600w`} sizes="(max-width: 1020px) 100vw, 58vw" alt={altAf(v0?.label)} style={v0 ? undefined : `--pos:${pi.pos}`} fetchpriority="high" />
             {(v0 ? isPhoto(v0.img) : pi.foto) ? <span class="ptag" id="main-tag" data-ai-titel={AI_TITEL[lang]} data-ai-maerke={AI_MAERKE[lang]} data-kort={AI_KORT[lang]}>{fotoTag(true, lang)}</span> : <AiMaerke lang={lang} id="main-tag" />}
           </figure>
         )}
