@@ -25,6 +25,16 @@ test('titlen begynder med Lockers og er kort nok til Google', () => {
   }
 });
 
+// Et billede lavet med AI skal have mærket i selve filen, ellers afviser Google varen (IPTC DigitalSourceType)
+test('de seks billeder i et lokale findes og er mærket som AI', () => {
+  const kilde = readFileSync(new URL('./standardskabe.ts', import.meta.url), 'utf8'), ids = [...(kilde.match(/STEMNING = new Set\(\[([^\]]+)\]/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  assert.equal(ids.length, 6);
+  for (const id of ids) {
+    assert.ok(S.some((s) => s.id === id), `${id}: findes ikke længere`);
+    assert.ok(readFileSync(new URL(`../../public/billeder/standardskabe-ai/${id}.jpg`, import.meta.url)).includes('trainedAlgorithmicMedia'), `${id}: mangler AI-mærket`);
+  }
+});
+
 test('prisen er fra-prisen: standardbeslag, og med moms er 25 % oveni', () => {
   for (const s of S) {
     assert.deepEqual([s.st.haengsel, s.st.greb, s.st.laas, s.st.mat], ['standard', 'fraeset', 'noegle', 'kryds'], s.id);

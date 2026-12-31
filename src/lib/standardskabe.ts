@@ -15,7 +15,13 @@ export const billede = (s: Skab) => `/billeder/standardskabe/${s.id}.jpg`;
 export const rumBillede = (s: Skab) => `/billeder/standardskabe-rum/${s.id}.webp`;
 /** Billede nr. 3: lågerne åbne, så man ser rummene. Kun skabene i klar olie, for billedet skal vise netop den vare. */
 export const aabentBillede = (s: Skab) => (s.farve === 'Natur' ? `/billeder/standardskabe-rum/${s.id}-aaben.webp` : null);
-export const billederAf = (s: Skab) => [billede(s), rumBillede(s), aabentBillede(s)].filter((x) => x !== null);
+/** Seks skabe har et billede i et varmt lokale som det første, også hos Google. Skabet i det er vores egen 3D-rendering i de rigtige
+ *  mål; kun rummet og lyset er lavet med AI. Billedet på hvid baggrund følger lige efter, for Google vil have ét af dem pr. vare. */
+export const STEMNING = new Set(['omklaedningsskab-bredt-4-rum-groen', 'omklaedningsskab-bredt-4-rum-fyr', 'omklaedningsskab-8-rum-groen',
+  'sportslocker-baenk-hoej-4-rum-blaa', 'sportslocker-hoej-inde-4-rum-moerkebrun', 'elevskab-16-rum-roedbrun']);
+export const stemningsBillede = (s: Skab) => (STEMNING.has(s.id) ? `/billeder/standardskabe-ai/${s.id}.jpg` : null);
+/** Alle skabets billeder i den rækkefølge, siden og Google-filen viser dem. Det første er hovedbilledet. */
+export const billederAf = (s: Skab) => [stemningsBillede(s), billede(s), rumBillede(s), aabentBillede(s)].filter((x) => x !== null);
 export const sti = (s: { id: string }) => `standardskabe/${s.id}/`;
 /** Købsknappen: direkte til adresse og betaling (pages/standardskabe/bestil/), uden om designeren. */
 export const koeb = (s: Skab) => `standardskabe/bestil/?skab=${s.id}`;
