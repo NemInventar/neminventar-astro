@@ -127,8 +127,10 @@ const ld = [organization, ...(webpage ? [webpage] : []), ...jsonLd];
 
   <!-- Afsnit, der glider ind ved scroll (.rv), er kun skjult når JS kører — crawlere og no-JS ser alt -->
   <script is:inline>document.documentElement.classList.add('js');</script>
-  <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-  <link rel="apple-touch-icon" href={`${base}favicon.svg`} />
+  {/* Google viser PNG eller ICO ved et søgeresultat, ikke SVG. Filerne tegnes af scripts/ikoner.py ud fra favicon.svg */}
+  {[48, 96, 192].map((n) => <link rel="icon" type="image/png" sizes={`${n}x${n}`} href={`${base}favicon-${n}.png`} />)}
+  <link rel="icon" type="image/svg+xml" sizes="any" href={`${base}favicon.svg`} />
+  <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
   <meta name="theme-color" content="#17140E" />
   {ld.map((obj) => <script type="application/ld+json" set:html={JSON.stringify(obj)} />)}
 
