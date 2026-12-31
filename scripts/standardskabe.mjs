@@ -18,7 +18,7 @@ const P = (await hent('produkter/locker/produkt.js')).default, { lavPris } = awa
 const gitter = JSON.parse(readFileSync(path.join(D, 'prisgitter-locker.json'), 'utf8')), salg = k.salg ?? k.web;
 const model = lavPris({ D: gitter, MOMS: k.MOMS, web: salg, salg });
 
-// navn = titlens ord i ental · med = det, der følger efter antal rum · slags = valg i designeren oven på standarden (samme liste som
+// navn = skabets eget navn i ental, sidst i titlen (dét, folk allerede finder siderne på) · slags = valg i designeren oven på standarden (samme liste som
 // STANDARDSKABE i ni-apps produkter/locker/produkt.js, testen dér holder dem ens). Rækkefølgen er oversigtens
 const HUL = 'Hullerne i lågerne giver luft til tøj og sko.', INDE = 'Lågen sidder inde i rammen, plan med skabets forkant.', SKO = 'Foran står en bænk i birk med åbne rum til sko.';
 const TYPER = [
@@ -47,6 +47,16 @@ const FARVER = [
   { id: 'moerkebrun', kulør: 'dark-roast', navn: 'mørkebrune låger', farve: 'Mørkebrun', olie: 'Mørkebrun olie (Dark Roast)' },
   { id: 'hvid', kulør: 'cotton-white', navn: 'hvide låger', farve: 'Hvid', olie: 'Hvid olie (Cotton White)' },
 ];
+// Titlen er sidens overskrift og begyndelsen af titlen hos Google (google-produkter.ts lægger målene til). "Lockers" står først som et
+// ord for sig selv, for ellers viser Google ikke skabene på "lockers": før 01-01-2027 havde ingen af de 372 ordet alene. Med ét rum
+// er det én locker og én låge.
+const titel = (t, f, hel, rum) => {
+  const en = rum === 1, L = en ? 'Locker' : 'Lockers', navn = t.navn.toLowerCase().replace(' med bænk', '');
+  const laager = f.id === 'fyr' ? `${en ? 'låge' : 'låger'} i fyr` : en ? `${f.farve.toLowerCase()} låge` : f.navn;
+  if (hel.placering === 'inde') return `${L} i træ, ${rum} rum, indeliggende ${laager}, ${navn}`;
+  if (hel.sokkel === 'baenk') return `${L} i træ med bænk, ${rum} rum, ${laager}, ${navn}`;
+  return hel.huller === 'ingen' ? `${L} i træ med ${rum} rum, ${laager}, ${navn}` : `${L} i træ, ${rum} rum, ${laager} med huller, ${navn}`;
+};
 const T = 1.8;
 const ud = [];
 for (const t of TYPER) for (const n of t.soejler ?? [1, 2, 3, 4]) for (const f of FARVER) {
@@ -66,8 +76,7 @@ for (const t of TYPER) for (const n of t.soejler ?? [1, 2, 3, 4]) for (const f o
   const mål = (i) => Math.round((Math.max(...dele.map((x) => x.pos[i] + x.str[i] / 2)) - Math.min(...dele.map((x) => x.pos[i] - x.str[i] / 2))) * 100);
   ud.push({
     id: `${t.id}-${rum}-rum-${f.id}`, type: t.id, gruppe: `${t.id}-${rum}-rum`, farve: f.farve, olie: f.olie,
-    titel: (hel.placering === 'inde' ? `${t.navn} i træ, indeliggende ${rum > 1 ? 'låger' : 'låge'}, ${rum} rum, ${f.id === 'fyr' ? 'fyr' : f.farve.toLowerCase()}`
-      : hel.sokkel === 'baenk' ? `${t.navn} i træ, ${rum} rum, ${f.navn}` : `${t.navn} i træ med ${rum} rum${hel.huller === 'ingen' ? '' : ' og huller'}, ${f.navn}`), brug: t.brug,
+    titel: titel(t, f, hel, rum), brug: t.brug,
     rum, soejler: n, raekker, maal: { b: mål(0), h: mål(1), d: mål(2) }, inde: { b: Math.round(b - T), h: Math.round(h - T) },
     ...(hel.huller !== 'ingen' ? { huller: hel.huller } : {}), ...(hel.sokkel === 'baenk' ? { baenk: true } : {}), ...(hel.placering === 'inde' ? { indeliggende: true } : {}),
     ex, inkl: Math.round(ex * k.MOMS), lev, st,

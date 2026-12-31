@@ -16,10 +16,18 @@ test('hvert standardskab har sin egen adresse, titel og sit eget foto', () => {
   }
 });
 
+// "Lockers" skal stå først som et ord for sig selv, ellers viser Google ikke skabene på "lockers". Google klipper en vares titel ved cirka 70
+// tegn, og et søgeresultat ved cirka 65. Kun fyrresiderne er i søgeresultatet; de andre farver peger på dem med canonical.
+test('titlen begynder med Lockers og er kort nok til Google', () => {
+  for (const s of S) {
+    assert.match(s.titel, s.rum === 1 ? /^Locker i træ/ : /^Lockers i træ/, s.id);
+    assert.ok(s.titel.length <= (s.farve === 'Natur' ? 65 : 70), `${s.titel}: ${s.titel.length} tegn er for langt`);
+  }
+});
+
 test('prisen er fra-prisen: standardbeslag, og med moms er 25 % oveni', () => {
   for (const s of S) {
     assert.deepEqual([s.st.haengsel, s.st.greb, s.st.laas, s.st.mat], ['standard', 'fraeset', 'noegle', 'kryds'], s.id);
-    assert.ok(s.titel.length <= 63, `${s.titel}: for lang til søgeresultatet`);
     assert.equal(s.inkl, Math.round(s.ex * 1.25), s.id);
     assert.equal(s.rum, s.soejler * s.raekker, s.id);
   }
