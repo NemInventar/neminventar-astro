@@ -25,13 +25,13 @@
 <body>
 <main>
   <h1>Tæl ikke mine besøg</h1>
-  <p>For Nem Inventars eget hold. Tryk én gang på hver enhed og i hver browser, du bruger (computer, telefon, Chrome, Edge …). Så tæller dine besøg på neminventar.dk ikke med i besøgsstatistikken, også selvom din IP-adresse skifter. Designeren er et andet domæne, så den slås fra med linket, der kommer frem, når du har trykket. Skriver du en mail på @neminventar.dk i designeren, slås den fra af sig selv.</p>
+  <p>For Nem Inventars eget hold. Tryk én gang på hver enhed og i hver browser, du bruger (computer, telefon, Chrome, Edge …). Så tæller dine besøg ikke med på nogen af vores sider: neminventar.dk, stateofply.com og 3D-designeren. Knappen sender dig kort forbi dem alle og tilbage hertil. Skriver du en mail på @neminventar.dk i designeren, slås den fra af sig selv.</p>
   <div class="status" id="status"></div>
   <button id="knap"></button>
   <p style="margin-top:32px;font-size:14px">Valget gemmes i browseren. Rydder du browserdata eller bruger et privat vindue, skal du trykke igen. <a href="/">Til forsiden</a></p>
 </main>
 <script>
-  var KEY = 'plausible_ignore';
+  var KEY = 'plausible_ignore', q = new URLSearchParams(location.search), klar = q.get('klar');
   function laes(){ try { return localStorage.getItem(KEY) === 'true'; } catch (e) { return null; } }
   function vis(){
     var on = laes(), s = document.getElementById('status'), b = document.getElementById('knap');
@@ -41,19 +41,23 @@
       b.style.display = 'none'; return;
     }
     s.className = 'status' + (on ? ' on' : '');
-    // designer.neminventar.dk er et andet domæne med sit eget valg: ?ikke-mig slår det til, ?ikke-mig=0 fra
-    var D = 'https://designer.neminventar.dk/designer.html?ikke-mig';
     s.innerHTML = on
-      ? '<strong>✓ Dine besøg tælles ikke</strong>Gælder denne browser på denne enhed. <a href="' + D + '">Gør det samme i designeren</a> (åbner designeren, og så tælles den heller ikke).'
-      : '<strong>Dine besøg tælles med</strong>Tryk på knappen for at slå det fra i denne browser. <a href="' + D + '=0">Tæl også designeren igen</a>.';
+      ? (klar === '1' ? '<strong>✓ Dine besøg tælles ikke på nogen af siderne</strong>Gælder denne browser på denne enhed: neminventar.dk, stateofply.com og 3D-designeren.'
+        : '<strong>✓ Dine besøg på neminventar.dk tælles ikke</strong>Gælder denne browser på denne enhed. <a href="?alle=1">Slå også tællingen fra på stateofply.com og i 3D-designeren</a>.')
+      : (klar === '0' ? '<strong>Dine besøg tælles med igen på alle siderne</strong>Tryk på knappen for at slå det fra i denne browser.'
+        : '<strong>Dine besøg tælles med</strong>Tryk på knappen for at slå det fra på alle vores sider i denne browser.');
     b.textContent = on ? 'Tæl mine besøg igen' : 'Tæl ikke mine besøg';
     b.className = on ? 'ghost' : '';
   }
-  document.getElementById('knap').addEventListener('click', function(){
-    try { laes() ? localStorage.removeItem(KEY) : localStorage.setItem(KEY, 'true'); } catch (e) {}
-    vis();
-  });
-  vis();
+  // Hvert domæne husker sit eget valg, så turen går rundt: her → stateofply.com/ikke-mig/ → designeren → tilbage med ?klar=1 eller 0.
+  // De to andre stop ligger i ni-apps (scripts/plywoodlockers/byg.mjs og public/prisbog/designer/core/statistik.js)
+  function rundt(fra){
+    try { fra ? localStorage.setItem(KEY, 'true') : localStorage.removeItem(KEY); } catch (e) { vis(); return; }
+    location.replace('https://stateofply.com/ikke-mig/?alle=' + (fra ? 1 : 0));
+  }
+  document.getElementById('knap').addEventListener('click', function(){ rundt(!laes()); });
+  var alle = q.get('alle');
+  if (alle === '1' || alle === '0') rundt(alle === '1'); else vis();
 </script>
 </body>
 </html>
