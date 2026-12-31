@@ -77,7 +77,7 @@ test('smalle billeder: første ord, de mindste "AI" — altid synlig, og aria-la
 test('mærket står på miniaturerne, eksemplerne og kortene på emnesiderne', () => {
   const lp = kilde('../components/sider/Landingsside.astro');
   // miniaturerne under hovedbilledet
-  assert.match(lp, /<img src=\{cdn\(im\.src, 240\)\}[^>]*\/>\s*\{erAi\(im\.kind\) && <AiMaerke lang=\{lang\} \/>\}\s*<\/button>/);
+  assert.match(lp, /<img src=\{cdn\(im\.src, 1600\)\} srcset=\{`\$\{cdn\(im\.src, 240\)\} 1x`\}[^>]*\/>\s*\{erAi\(im\.kind\) && <AiMaerke lang=\{lang\} \/>\}\s*<\/button>/);
   // eksemplerne fra designeren i båndet er visualiseringer
   assert.match(lp, /cta: `\$\{T\.bygVidere\} →`, ai: true, tag: label\('visualisering'\)/);
   // kortene med eksempler (/design-det-selv/ og "Byg den selv")

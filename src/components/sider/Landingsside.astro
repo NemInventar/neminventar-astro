@@ -278,7 +278,7 @@ type StedKort = { slug: string; kind: string; src: string; da: string; en: strin
 type Steder = { da: { label: string; h: string[]; lede: string }; en: { label: string; h: string[]; lede: string }; kort: StedKort[] };
 const stederCfg = (STEDER as unknown as Record<string, Steder | undefined>)[daPage.slug];
 const stedKort = (stederCfg?.kort ?? [])
-  .map((k) => ({ ...k, side: pages.find((p) => p.slug === k.slug) }))
+  .map((k) => { const side = pages.find((p) => p.slug === k.slug); return { ...k, side, alt: side?.images?.find((im) => im.src === k.src)?.alt ?? '' }; })
   .filter((k) => k.side && (!en || landingEnSti(k.slug)));
 const steder = stederCfg && stedKort.length >= 3 ? { ...stederCfg[lang], kort: stedKort } : null;
 const related = pick(pages, page.related_slugs ?? []).filter((r) => !steder?.kort.some((k) => k.slug === r.slug));
@@ -446,7 +446,7 @@ const jsonLd = [
 const foraeldet = en && (page as LandingPaaEngelsk).foraeldet ? `landing/${daPage.slug}` : undefined;
 const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
 ---
-<Base lang={lang} title={page.seo_title} description={page.seo_description} image={hero ? cdn(hero.src, 1200) : undefined} jsonLd={jsonLd} alternates={alternates} foraeldet={foraeldet}>
+<Base lang={lang} title={page.seo_title} description={page.seo_description} image={hero ? cdn(hero.src, 1200) : undefined} jsonLd={jsonLd} alternates={alternates} foraeldet={foraeldet} aendret={en ? undefined : page.updated_at}>
   {isGuide ? (
     <!-- ============ GUIDE: artikel ============ -->
     <section class="guide"><div class="wrap">
@@ -487,7 +487,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   {g.figs.map((im) => (
                     <figure class="rfig" data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={im.caption ?? undefined}>
                       <span class={`rfig-ph${im.kind === 'tegning' ? ' contain' : ''}`}>
-                        <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w, ${cdn(im.src, 1600)} 1600w`} sizes="(max-width: 680px) 50vw, 340px" alt={im.alt} loading="lazy" decoding="async" />
+                        <img src={cdn(im.src, 1600)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w, ${cdn(im.src, 1600)} 1600w`} sizes="(max-width: 680px) 50vw, 340px" alt={im.alt} loading="lazy" decoding="async" />
                         {erAi(im.kind) && <AiMaerke lang={lang} />}
                       </span>
                       {(!erAi(im.kind) || im.caption) && <figcaption><span>{!erAi(im.kind) && <b>{label(im.kind)}</b>}{im.caption}</span></figcaption>}
@@ -517,7 +517,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
         <div class="gallery lp-gal">
           {hero && (
             <figure class="pd-main lp-fig" id="main-fig" data-ai={erAi(hero.kind) ? '1' : undefined} data-lb={cdn(hero.src, 1600)} data-lb-tag={label(hero.kind)} data-lb-cap={hero.caption ?? undefined}>
-              <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1200)} srcset={`${cdn(hero.src, 1200)} 1200w, ${cdn(hero.src, 1600)} 1600w`} sizes="(max-width: 1020px) 100vw, 58vw" alt={hero.alt} style={fokusStil(hero.src)} fetchpriority="high" />
+              <img id="main-img" class={hero.kind === 'tegning' ? 'contain' : undefined} src={cdn(hero.src, 1600)} srcset={`${cdn(hero.src, 1200)} 1200w, ${cdn(hero.src, 1600)} 1600w`} sizes="(max-width: 1020px) 100vw, 58vw" alt={hero.alt} style={fokusStil(hero.src)} fetchpriority="high" />
               {/* Begge mærker står i HTML'en; det valgte billede bestemmer, hvilket der vises (AI-mærket eller Foto/Tegning). */}
               <AiMaerke lang={lang} id="main-ai" />
               <span class="ptag" id="main-tag">{label(hero.kind)}</span>
@@ -542,7 +542,9 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
                   data-cap={im.caption ?? ''} data-contain={im.kind === 'tegning' ? '1' : undefined} data-pos={fokus(im.src)}
                   data-pris={im.pris && im.href ? im.pris : ex?.pris} data-href={im.pris && im.href ? im.href : undefined}
                   data-soejle={im.pris && im.href ? soejleAf(im.pris, im.href, false) : soejleAf(ex?.pris, ex?.href, false)} data-eks={ex?.href} data-eks-id={ex?.id} data-eks-produkt={ex?.produkt} data-forrest={egneFoerst && forrestRen.includes(im) ? '1' : undefined} data-fra={fraLinje?.thumb === im ? '1' : undefined}>
-                  <img src={cdn(im.src, 240)} alt="" style={fokusStil(im.src)} width="120" height="90" loading="lazy" decoding="async" />
+                  {/* Browseren henter 240 px (srcset). src er den store udgave med alt-tekst: ellers står billedet kun som et frimærke
+                      uden tekst for en søgemaskine. Knappens navn er aria-label, så en skærmlæser hører ikke teksten to gange. */}
+                  <img src={cdn(im.src, 1600)} srcset={`${cdn(im.src, 240)} 1x`} alt={im.alt} style={fokusStil(im.src)} width="120" height="90" loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </button>
               ); })}
@@ -610,8 +612,9 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             {baand.map((k) => (
               <figure class="lp-bk">
                 <div class="lp-bk-ph" data-lb={k.stor} data-lb-tag={k.tag} data-lb-cap={k.titel}>
-                  {/* srcset med den store udgave: skarpt på store skærme, og Google Billeder får 1600 px at se (18-12-2026) */}
-                  <img src={k.src} srcset={`${k.src} 600w, ${k.mid} 1000w, ${k.stor} 1600w`} sizes="(max-width: 680px) 78vw, 340px" alt={k.alt} style={fokusStil(k.src)} width="600" height="450" loading="lazy" decoding="async" />
+                  {/* srcset med den store udgave: skarpt på store skærme, og Google Billeder får 1600 px at se (18-12-2026).
+                      src er også 1600 px: browseren vælger i srcset, men en søgemaskine, der kun læser src, får den store */}
+                  <img src={k.stor} srcset={`${k.src} 600w, ${k.mid} 1000w, ${k.stor} 1600w`} sizes="(max-width: 680px) 78vw, 340px" alt={k.alt} style={fokusStil(k.src)} width="600" height="450" loading="lazy" decoding="async" />
                   {k.ai && <AiMaerke lang={lang} />}
                 </div>
                 <figcaption>
@@ -636,7 +639,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           <div class="lp-steder-grid rv">
             {steder.kort.map((k) => (
               <a class="lp-sted" href={`${base}${landingHref(lang, k.slug)}`}>
-                <span class="ph"><img src={cdn(k.src, 800)} alt="" width="800" height="533" loading="lazy" decoding="async" />{erAi(k.kind) && <AiMaerke lang={lang} />}</span>
+                <span class="ph"><img src={cdn(k.src, 800)} alt={k.alt} width="800" height="533" loading="lazy" decoding="async" />{erAi(k.kind) && <AiMaerke lang={lang} />}</span>
                 <span class="lp-sted-t"><strong>{k.side!.nav_label}</strong><span>{en ? k.en : k.da}</span></span>
               </a>
             ))}
@@ -657,7 +660,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             return (
               <figure class="rfig" data-lb={cdn(im.src, 1600)} data-lb-tag={label(im.kind)} data-lb-cap={[im.caption, im.pris].filter(Boolean).join(' · ') || undefined}>
                 <span class={`rfig-ph${im.kind === 'tegning' ? ' contain' : ''}`}>
-                  <img src={cdn(im.src, 800)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w, ${cdn(im.src, 1600)} 1600w`} sizes="(max-width: 680px) 50vw, 420px" alt={im.alt} loading="lazy" decoding="async" />
+                  <img src={cdn(im.src, 1600)} srcset={`${cdn(im.src, 400)} 400w, ${cdn(im.src, 800)} 800w, ${cdn(im.src, 1600)} 1600w`} sizes="(max-width: 680px) 50vw, 420px" alt={im.alt} loading="lazy" decoding="async" />
                   {erAi(im.kind) && <AiMaerke lang={lang} />}
                 </span>
                 <figcaption>
