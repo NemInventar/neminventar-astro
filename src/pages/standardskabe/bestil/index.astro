@@ -3,6 +3,7 @@
 // er det kurven. Herfra går kunden til Stripe og kommer tilbage hertil (?ordre=…). Regler og tekster: src/lib/skabskurv.ts.
 import Base from '../../../layouts/Base.astro';
 import { DESIGNER_URL } from '../../../lib/forside';
+import { standardskabeTid } from '../../../lib/leveringstid';
 import { afsendesTekst } from '../../../lib/standardskabe';
 import { accept } from '../../../lib/skabskurv';
 const base = import.meta.env.BASE_URL;
@@ -20,7 +21,7 @@ const base = import.meta.env.BASE_URL;
         <ul id="bsVarer"></ul>
         <fieldset id="bsLev"><legend>Levering</legend><div id="bsLevValg"></div></fieldset>
         <table><tbody id="bsSum"></tbody></table>
-        <p class="bs-lille">Skabene bygges på bestilling. Bestiller du i dag, forventer vi at sende omkring {afsendesTekst}.</p>
+        <p class="bs-lille">Skabene bygges på bestilling, {standardskabeTid}. Bestiller du i dag, forventer vi at sende omkring {afsendesTekst}.</p>
       </div>
       <div class="bs-boks bs-felter">
         <fieldset class="bs-hel bs-kunde"><legend>Hvem køber?</legend>

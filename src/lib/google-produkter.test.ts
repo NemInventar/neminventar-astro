@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { laes, tjekRaekke, tomProduct } from '../../scripts/google-fil-tjek.mjs';
 
 const dage = (minValue: number, maxValue: number) => ({ minValue, maxValue, unitCode: 'DAY' });
-const leveringstid = { handlingTime: dage(60, 80), transitTime: dage(1, 5) };
+const leveringstid = { handlingTime: dage(14, 42), transitTime: dage(1, 5) };
 
 const r = { id: 'NI-a', title: 'Skab, 32 x 193 cm', description: 'x', link: 'https://x.dk/a/', canonical_link: 'https://x.dk/a/', image_link: 'https://x.dk/1.jpg', additional_image_link: 'https://x.dk/2.webp', availability: 'backorder',
   availability_date: '2027-04-01T12:00+0200', price: '100.00 DKK', shipping: 'DK:::25.50 DKK', brand: 'x', condition: 'new', color: 'Grøn', product_highlight: 'a,b,c,d', 'product_detail(section_name:attribute_name:attribute_value)': 'Mål:Højde:193 cm' };
