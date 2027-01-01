@@ -2,7 +2,7 @@
 // Boksen i toppen af landingssiderne: "Hurtigt overslag?" skal åbne noget, siden handler om, aldrig designerens startvisning.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 type Ord = { da: string; en: string };
 const las = (f: string) => readFileSync(new URL(f, import.meta.url), 'utf8');
@@ -62,6 +62,46 @@ test('ordene foran en pris findes på begge sprog, og prisen på kontorlockere s
   // samme antal som eksemplets egen tekst: ændres væggen i designeren, skal ordene med
   assert.match(EKS.find((e) => e.id === 'kontor-skyline-birk')!.tekst, /21 skabe .*fem rum er åbne/);
   assert.match(TOP['lockers-til-kontor'].pris_ord!['kontor-skyline-birk'].da, /21 .*fem åbne/);
+});
+
+type Foerst = { id: string; src: string; alt: string; alt_en?: string; caption: string; caption_en?: string; pris_ord?: Ord; st: Record<string, unknown> };
+type Side = { overslag?: string; behold_top?: boolean; foerst?: Foerst; efter?: string[]; historie?: { da: string; en?: string } };
+const SIDER = Object.entries(TOP as unknown as Record<string, Side>);
+
+test('sidens første billede: prisen er regnet på netop det skab, billedet viser, og knappen åbner det samme', () => {
+  const FRA = JSON.parse(las('../data/locker-fra-priser.json')) as { foerst: Record<string, { ex: number; vist: number; st: unknown }> };
+  const med = SIDER.filter(([, v]) => v.foerst);
+  assert.deepEqual(med.map(([s]) => s).sort(), ['lockers', 'mobilskab']);
+  assert.deepEqual(Object.keys(FRA.foerst).sort(), med.map(([, v]) => v.foerst!.id).sort(), 'kør scripts/locker_fra_priser.mjs igen');
+  for (const [slug, { foerst: f, overslag }] of med) {
+    const p = FRA.foerst[f!.id];
+    assert.deepEqual(p.st, f!.st, `${slug}: kør scripts/locker_fra_priser.mjs igen`);
+    assert.equal(p.ex, p.vist, slug);
+    assert.equal(p.ex % Number(f!.st.soejler), 0, `${slug}: prisen pr. søjle er ikke et helt tal`);
+    assert.equal(overslag, 'billedet', `${slug}: boksen skal åbne det samme skab som knappen`);
+    assert.ok(f!.alt && f!.caption && f!.pris_ord?.da && !/:|\d+ kr/.test(f!.pris_ord.da), slug);
+    if (f!.src.startsWith('/')) assert.ok(existsSync(new URL(`../../public${f!.src}`, import.meta.url)), f!.src);
+    assert.ok(f!.src.includes('/quote-renders/') || f!.src.startsWith('/billeder/landing/'), `${slug}: mappen skal stå i AI_LOKALE, så filen bliver mærket`);
+  }
+  assert.match(las('../integrations/lokale-billeder.mjs'), /const AI_LOKALE = \[[^\]]*'billeder\/landing'/);
+  assert.match(side, /if \(im && im === foerstBillede\) return foersteEks\(\);/);
+});
+
+test('/lockers/: de grønne først, det lyse lockerskab som nummer to, og et annonceklik skifter ikke billedet', () => {
+  const { foerst: f, efter, behold_top } = (TOP as unknown as Record<string, Side>).lockers;
+  assert.equal(behold_top, true);
+  assert.deepEqual([f!.st.mat, f!.st.placering, (f!.st.farve as { laage: string }).laage, f!.st.greb, f!.st.laas], ['birk', 'mellem', 'fern', 'rund', 'haengelaas']);
+  assert.equal(efter![0], 'designer-eksempler/fyr-omklaedning-baenk.jpg');
+  assert.equal(new Set(efter).size, efter!.length);
+});
+
+test('historien om ordren: tre korte sætninger uden mål, pris, rabat, sted eller kundens navn', () => {
+  const t = (TOP as unknown as Record<string, Side>).lockers.historie!.da;
+  assert.ok(t.split(/\. /).length <= 3 && t.length < 220, t);
+  assert.doesNotMatch(t, /kr\b|\d+\s*(?:cm|mm|m²)|%|rabat|A\/S|ApS|skole|præcis|magen til/i);
+  assert.match(side, /\{historie && <p class="lp-historie">\{historie\}<\/p>\}/);
+  // indledningen er stadig det første afsnit i HTML'en; historien står efter den
+  assert.match(side, /<p class="lead">\{page\.lead\}<\/p>\}\r?\n\s*\{historie/);
 });
 
 test('klik på "Få et tilbud" tælles, og prisguiden har knappen i bunden på telefon', () => {
