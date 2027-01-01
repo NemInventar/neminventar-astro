@@ -2,17 +2,20 @@
 // Ét standardskab: foto på hvid baggrund, pris med moms først (Google viser prisen med moms i Danmark, som på /produkter/),
 // mål, farver og størrelser. Prisen på siden, i Product/Offer og i Google-filen er samme tal fra samme datafil.
 import Base from '../../layouts/Base.astro';
+import AiMaerke from '../../components/AiMaerke.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import Kurvlink from '../../components/Kurvlink.astro';
 import { cdn } from '../../lib/img';
 import { kontaktMedEmne } from '../../lib/stier';
-import { SKABE, afsendesIso, afsendesTekst, billede, billederAf, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, leveringstid, maalTekst, sti, stoerrelserAf, tilpas, type Skab } from '../../lib/standardskabe';
+import { SKABE, afsendesIso, afsendesTekst, billede, billederAf, farverAf, hovedside, hulTekst, koeb, kr, laagerAf, leveringstid, maalTekst, stemningsBillede, sti, stoerrelserAf, tilpas, type Skab } from '../../lib/standardskabe';
 
 export const getStaticPaths = () => SKABE.map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props as { s: Skab };
 const base = import.meta.env.BASE_URL, site = Astro.site!;
 const url = new URL(base + sti(s), site).href;
-const foto = new URL(base + billede(s).slice(1), site).href;
+const billeder = billederAf(s), stemning = stemningsBillede(s), foto = new URL(base + billeder[0].slice(1), site).href;
+// Hvert billede med sin tekst: hvid baggrund = 3D-visualisering i skabets mål, stemning = samme skab i et rum lavet med AI (mærket)
+const altTil = (b: string) => (b === billede(s) ? s.titel : `${s.titel}, ${b.includes('-aaben') ? 'med åbne låger' : 'i et lokale'}`);
 const spec: [string, string][] = [
   ['Mål', `${maalTekst(s)} med ${s.baenk ? 'bænk' : 'sokkel og låge'}`],
   ['Rum', `${s.rum} rum, ${s.rum > 1 ? 'hvert ' : ''}ca. ${s.inde.b} cm bredt og ${s.inde.h} cm højt indvendigt`],
@@ -26,7 +29,7 @@ const spec: [string, string][] = [
 ];
 const beskrivelse = `${s.titel}. ${maalTekst(s)}. ${kr(s.inkl)} kr. inkl. moms. Bygget i egen produktion.`;
 const jsonLd = [{
-  '@context': 'https://schema.org', '@type': 'Product', name: s.titel, sku: `NI-${s.id}`, image: billederAf(s).map((b) => new URL(base + b.slice(1), site).href), url, description: `${s.brug} ${beskrivelse}`,
+  '@context': 'https://schema.org', '@type': 'Product', name: s.titel, sku: `NI-${s.id}`, image: billeder.map((b) => new URL(base + b.slice(1), site).href), url, description: `${s.brug} ${beskrivelse}`,
   material: 'Fyrrekrydsfiner', color: s.farve, brand: { '@type': 'Brand', name: 'Nem Inventar' },
   width: { '@type': 'QuantitativeValue', value: s.maal.b, unitCode: 'CMT' }, height: { '@type': 'QuantitativeValue', value: s.maal.h, unitCode: 'CMT' }, depth: { '@type': 'QuantitativeValue', value: s.maal.d, unitCode: 'CMT' },
   offers: { '@type': 'Offer', url, price: s.inkl, priceCurrency: 'DKK', availability: 'https://schema.org/BackOrder', availabilityStarts: afsendesIso, itemCondition: 'https://schema.org/NewCondition',
@@ -47,8 +50,15 @@ const jsonLd = [{
     <div class="crumbrow"><a href={`${base}standardskabe/`} class="crumb">← Standardskabe</a><Kurvlink /></div>
     <div class="pd-grid">
       <div class="ss-fotos" tabindex="0" role="group" aria-label="Billeder af skabet">
-      <figure class="ss-foto"><img src={cdn(billede(s), 1200)} srcset={`${cdn(billede(s), 600)} 600w, ${cdn(billede(s), 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="1200" alt={s.titel} fetchpriority="high" /><figcaption>3D-visualisering i skabets rigtige mål. Årerne i træet varierer fra skab til skab.</figcaption></figure>
-        {billederAf(s).slice(1).map((b, i) => <figure class="ss-foto"><img src={cdn(b, 1200)} srcset={`${cdn(b, 600)} 600w, ${cdn(b, 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height="800" loading="lazy" alt={`${s.titel}, ${i ? 'med åbne låger' : 'i et lokale'}`} /></figure>)}
+        {billeder.map((b, i) => (
+          <figure class="ss-foto">
+            <div class="ss-b">
+              <img src={cdn(b, 1200)} srcset={`${cdn(b, 600)} 600w, ${cdn(b, 1200)} 1200w`} sizes="(max-width: 1020px) 100vw, 58vw" width="1200" height={b === stemning || b === billede(s) ? 1200 : 800} alt={altTil(b)} loading={i ? 'lazy' : undefined} fetchpriority={i ? undefined : 'high'} />
+              {b === stemning && <AiMaerke />}
+            </div>
+            {b === stemning && <figcaption class="ss-luft">Skabet er vist i sine rigtige mål. Rummet omkring det er lavet med AI.</figcaption>}
+            {b === billede(s) && <figcaption>3D-visualisering i skabets rigtige mål. Årerne i træet varierer fra skab til skab.</figcaption>}
+          </figure>))}
       </div>
       <div class="detail-body">
         <span class="kicker">Standardskab</span>
@@ -102,10 +112,11 @@ const jsonLd = [{
     button.btn{font-family:inherit;cursor:pointer}
     .pd .detail-body h1{font-size:clamp(26px,2.5vw,36px)}
     .ss-lev a{color:inherit;text-decoration:underline}
-    .ss-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start;min-width:0}.ss-fotos .ss-foto:first-child,.ss-fotos .ss-foto:nth-child(2):last-child{grid-column:1/-1}
+    .ss-fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-self:start;min-width:0}.ss-fotos .ss-foto:first-child,.ss-fotos .ss-foto:nth-child(even):last-child{grid-column:1/-1}
     @media (max-width:1020px){.ss-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.ss-fotos .ss-foto{flex:0 0 88%;scroll-snap-align:start}}
     .ss-foto{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;align-self:start}
     .ss-foto figcaption{padding:0 18px 14px;font-size:13px;color:var(--muted)}
+    .ss-foto .ss-luft{padding-top:12px}.ss-b{position:relative}.ss-b :global(.ai-mark){top:auto;bottom:10px;left:10px}
     .ss-foto img{display:block;width:100%;height:auto}
     .ss-pris{font-size:17px;margin:18px 0 4px}.ss-pris strong{font-size:32px;font-family:Archivo,sans-serif}.ss-pris span{color:var(--muted);white-space:nowrap}
     .ss-lev{color:var(--muted);font-size:15px;margin:0 0 18px}
