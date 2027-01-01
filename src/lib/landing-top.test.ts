@@ -65,7 +65,7 @@ test('ordene foran en pris findes på begge sprog, og prisen på kontorlockere s
 });
 
 type Foerst = { id: string; src: string; alt: string; alt_en?: string; caption: string; caption_en?: string; pris_ord?: Ord; st: Record<string, unknown> };
-type Side = { overslag?: string; behold_top?: boolean; foerst?: Foerst; efter?: string[]; historie?: { da: string; en?: string } };
+type Side = { overslag?: string; behold_top?: boolean; foerst?: Foerst; efter?: string[]; };
 const SIDER = Object.entries(TOP as unknown as Record<string, Side>);
 
 test('sidens første billede: prisen er regnet på netop det skab, billedet viser, og knappen åbner det samme', () => {
@@ -93,15 +93,6 @@ test('/lockers/: de grønne først, det lyse lockerskab som nummer to, og et ann
   assert.deepEqual([f!.st.mat, f!.st.placering, (f!.st.farve as { laage: string }).laage, f!.st.greb, f!.st.laas], ['birk', 'mellem', 'fern', 'rund', 'haengelaas']);
   assert.equal(efter![0], 'designer-eksempler/fyr-omklaedning-baenk.jpg');
   assert.equal(new Set(efter).size, efter!.length);
-});
-
-test('historien om ordren: tre korte sætninger uden mål, pris, rabat, sted eller kundens navn', () => {
-  const t = (TOP as unknown as Record<string, Side>).lockers.historie!.da;
-  assert.ok(t.split(/\. /).length <= 3 && t.length < 220, t);
-  assert.doesNotMatch(t, /kr\b|\d+\s*(?:cm|mm|m²)|%|rabat|A\/S|ApS|skole|præcis|magen til/i);
-  assert.match(side, /\{historie && <p class="lp-historie">\{historie\}<\/p>\}/);
-  // indledningen er stadig det første afsnit i HTML'en; historien står efter den
-  assert.match(side, /<p class="lead">\{page\.lead\}<\/p>\}\r?\n\s*\{historie/);
 });
 
 test('klik på "Få et tilbud" tælles, og prisguiden har knappen i bunden på telefon', () => {
