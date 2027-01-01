@@ -39,8 +39,11 @@ for (const liste of Object.values(data('landing-forrest.json'))) {
     annoncer[im.src] = fra(JSON.parse(Buffer.from(u.searchParams.get('t'), 'base64url').toString('utf8')));
   }
 }
+// Sidens første billede (src/data/landing-top.json "foerst"): prisen på netop det skab, billedet viser, uden at skifte beslag.
+const foerst = {};
+for (const { foerst: f } of Object.values(data('landing-top.json'))) if (f) { const ex = pris(f.st); foerst[f.id] = { ex, vist: ex, st: f.st }; }
 writeFileSync(path.join(rod, 'src/data/locker-fra-priser.json'), JSON.stringify({
   gitter: gitter.regnet, note: 'ekskl. moms og levering, hele væggen · vist = prisen på det, billedet viser · st = den udgave, linket åbner (scripts/locker_fra_priser.mjs)',
-  eksempler, annoncer }, null, 1) + '\n');
+  eksempler, annoncer, foerst }, null, 1) + '\n');
 const n = Object.values(eksempler).filter((x) => x.ex < x.vist).length;
-console.log(`${Object.keys(eksempler).length} eksempler (${n} billigere end vist), ${Object.keys(annoncer).length} annoncebilleder`);
+console.log(`${Object.keys(eksempler).length} eksempler (${n} billigere end vist), ${Object.keys(annoncer).length} annoncebilleder, ${Object.keys(foerst).length} første billeder`);

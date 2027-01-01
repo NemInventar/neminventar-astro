@@ -1,9 +1,90 @@
 {
   "lockers": {
     "overslag": "billedet",
+    "behold_top": true,
+    "foerst": {
+      "id": "lockers-groenne",
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344810108.jpg",
+      "alt": "Lockers med grønne bejdsede låger ved siden af en bænk og planter",
+      "caption": "Mørkegrønne låger mellem lyse sider",
+      "pris_ord": {
+        "da": "Skabet uden bænken",
+        "en": "The lockers without the bench"
+      },
+      "st": {
+        "soejler": 6,
+        "raekker": 2,
+        "b": 40,
+        "h": 100,
+        "d": 50,
+        "mat": "birk",
+        "farve": {
+          "birk": "natur",
+          "laage": "fern"
+        },
+        "front": "farve",
+        "placering": "mellem",
+        "sokkel": "med",
+        "haengsel": "standard",
+        "side": "h",
+        "greb": "rund",
+        "laas": "haengelaas"
+      }
+    },
+    "efter": [
+      "designer-eksempler/fyr-omklaedning-baenk.jpg",
+      "1794344827146.jpg",
+      "1794340680591.jpg",
+      "designer-eksempler/charcoal-bag-scenen.jpg",
+      "1796540912864.jpg",
+      "1796469813410.jpg",
+      "1796471461464.jpg"
+    ],
+    "baand_h": {
+      "da": [
+        "Lockers i farver og i",
+        "lyst træ."
+      ],
+      "en": [
+        "Lockers in colours and in",
+        "light wood."
+      ]
+    },
+    "historie": {
+      "da": "I december 2026 så en kunde billedet af de grønne lockers og ringede. Vi ændrede målene, så de passede til væggen, og seks dage senere var ordren på 22 grønne lockers på plads."
+    },
     "case": {
       "tekst": "342 lockers på Mørkhøj Skole sammen med Ason A/S og Rønnow Arkitekter.",
       "sag": "morkhoj-skole"
+    }
+  },
+  "mobilskab": {
+    "overslag": "billedet",
+    "foerst": {
+      "id": "mobilskab-bogreoler",
+      "src": "/billeder/landing/mobilskab-bogreoler.jpg",
+      "alt": "Mobilskab i fyrrekrydsfiner med 30 små rum med hængelås, på gulvet mellem bogreoler på et skolebibliotek",
+      "alt_en": "Phone locker in pine plywood with 30 small compartments with padlocks, on the floor between bookcases in a school library",
+      "caption": "Mobilskab med 30 rum mellem bogreoler",
+      "caption_en": "30 compartments between bookcases",
+      "pris_ord": {
+        "da": "Mobilskabet uden reolerne",
+        "en": "The phone locker without the bookcases"
+      },
+      "st": {
+        "soejler": 5,
+        "raekker": 6,
+        "b": 26,
+        "h": 16,
+        "d": 28,
+        "mat": "kryds",
+        "placering": "mellem",
+        "sokkel": "med",
+        "side": "v",
+        "greb": "rund",
+        "laas": "haengelaas",
+        "haengsel": "standard"
+      }
     }
   },
   "akustikpaneler": {

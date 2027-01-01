@@ -15,6 +15,7 @@ export type EksPris = { foer: string | null; kr: string; efter: string };
 const PRIS = PRISER.priser as Record<string, { ex: number } | undefined>;
 const FRA_EKS = FRA.eksempler as unknown as Record<string, Fra | undefined>;
 const FRA_ANNONCE = FRA.annoncer as unknown as Record<string, Fra | undefined>;
+const FOERST = FRA.foerst as unknown as Record<string, Fra | undefined>;
 
 const krAf = (lang: Lang) => {
   const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : 'da-DK', { maximumFractionDigits: 0 });
@@ -52,8 +53,8 @@ export const fraEksempel = <E extends { id: string; produkt: string; st: unknown
   return f ? { ...e, st: f.st } : e;
 };
 
+const prisOgSt = (f: Fra | undefined, lang: Lang) => (f ? { pris: tekst(fraPris(f, lang)), st: f.st } : null);
 /** Et annoncebillede (landing-forrest.json) af en locker: fra-prisen og den udgave, den gælder. null = ikke en locker. */
-export const annonceFra = (src: string, lang: Lang = 'da') => {
-  const f = FRA_ANNONCE[src];
-  return f ? { pris: tekst(fraPris(f, lang)), st: f.st } : null;
-};
+export const annonceFra = (src: string, lang: Lang = 'da') => prisOgSt(FRA_ANNONCE[src], lang);
+/** Sidens første billede (landing-top.json "foerst"): prisen på netop det skab, billedet viser, og skabet, linket åbner. */
+export const foerstePris = (id: string, lang: Lang = 'da') => prisOgSt(FOERST[id], lang);
