@@ -41,6 +41,13 @@ export function fraPaaSprog(id: string, lang: FraSprog, navn: string): FraPaaSpr
   };
 }
 
+const VIST = { sv: { viser: 'Bilden visar', aabn: 'Öppna i 3D' }, nb: { viser: 'Bildet viser', aabn: 'Åpne i 3D' } } as const;
+/** Linjen under fra-prisen: hvad billedet viser med alle tilvalg, og hvad det koster pr. rum (hele væggen, når rummene ikke er ens). */
+export function vistPaaSprog(navn: string, v: { ex: number; pr: number | null }, lang: 'sv' | 'nb'): { tekst: string; aabn: string } {
+  const T = S[lang], V = VIST[lang], pris = `${(v.pr ?? v.ex).toLocaleString(T.locale)}\u00a0DKK${v.pr == null ? '' : ` ${T.pr}`}`;
+  return { tekst: `${V.viser}: ${navn.replace(/[.\s]+$/, '')}. ${pris} ${T.moms}${T.moms.endsWith('.') ? '' : '.'}`, aabn: V.aabn };
+}
+
 /** Det, ét tilvalg lægger til pr. rum, med det omtrentlige beløb: "660 DKK (ca. 88 EUR)". */
 export function tilvalgPaaSprog(id: string, valg: string, lang: FraSprog): string {
   const T = S[lang], v = fraMedValg(id, valg).ex - fraPris(id).ex;

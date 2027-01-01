@@ -1567,24 +1567,27 @@
   }
  },
  "foerst": {
-  "lockers-blaa": {
-   "ex": 97600,
-   "vist": 97600,
+  "lockers-groenne": {
+   "ex": 56160,
+   "vist": 56160,
    "st": {
-    "soejler": 10,
-    "raekker": 4,
-    "b": 35,
-    "h": 45,
-    "d": 45,
-    "mat": "kryds",
-    "front": "farve",
+    "soejler": 6,
+    "raekker": 2,
+    "b": 40,
+    "h": 100,
+    "d": 50,
+    "mat": "birk",
     "farve": {
-     "kryds": "natur",
-     "laage": "blaa"
+     "birk": "natur",
+     "laage": "fern"
     },
+    "front": "farve",
+    "placering": "mellem",
+    "sokkel": "med",
     "haengsel": "standard",
-    "greb": "fraeset",
-    "laas": "kode"
+    "side": "h",
+    "greb": "rund",
+    "laas": "haengelaas"
    }
   },
   "mobilskab-bogreoler": {
@@ -1603,6 +1606,51 @@
     "greb": "rund",
     "laas": "haengelaas",
     "haengsel": "standard"
+   }
+  },
+  "omklaedningsskabe-roedbrune": {
+   "ex": 72640,
+   "vist": 72640,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 35,
+    "h": 180,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "sokkel": "baenk"
+   }
+  },
+  "garderobeskabe-moerkebrune": {
+   "ex": 71040,
+   "vist": 71040,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 40,
+    "h": 187,
+    "d": 60,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "placering": "mellem",
+    "sokkel": "med",
+    "side": "v",
+    "haengsel": "standard",
+    "greb": "rund",
+    "laas": "haengelaas",
+    "hylder": "en",
+    "krog": "krog"
    }
   }
  }

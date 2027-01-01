@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { beloeb, beskrivelse, fraForProdukt, fraForSide, fraForside, fraMedValg, fraPris, fyldPriser, lockerVaeg, MAKS_BESKRIVELSE, udenPris } from './frapris.ts';
-import { fraPaaSprog } from './frapris-sprog.ts';
+import { fraPaaSprog, vistPaaSprog } from './frapris-sprog.ts';
 import { designerLink, tilstandAf, DESIGNER_AF } from './forside.ts';
 import { LOCKERPRIS, LOCKERVAEG } from './lockerpriser.ts';
 
@@ -105,6 +105,16 @@ test('svensk, norsk og tysk: samme model, samme beløb og samme link som på eng
     assert.ok(a.vilkaar.includes(`${M.modeller[id].n} `), a.vilkaar);
     assert.doesNotMatch(a.pris + a.vilkaar + a.knap + a.seo, /NaN|undefined|\.\./);
   }
+});
+
+test('svensk og norsk: linjen om, hvad billedet viser, står under fra-prisen og følger det billede, telefonen og pc\'en viser', () => {
+  assert.equal(vistPaaSprog('Tolv fack med blå dörrar', { ex: 26880, pr: 2240 }, 'sv').tekst.replace(/\s/g, ' '), 'Bilden visar: Tolv fack med blå dörrar. 2 240 DKK per fack exkl. moms.');
+  assert.equal(vistPaaSprog('Skap i ulik høyde.', { ex: 93380, pr: null }, 'nb').tekst.replace(/\s/g, ' '), 'Bildet viser: Skap i ulik høyde. 93 380 DKK uten mva.');
+  const s = readFileSync(new URL('../components/sider/Lockerside.astro', import.meta.url), 'utf8'), css = readFileSync(new URL('../styles/site.css', import.meta.url), 'utf8');
+  assert.match(s, /<FraPrisen fra=\{fra\} side=\{P\.sti\} \/>\{vist\.map\(/);
+  // samme brudpunkt som .slot.a, der skjuler det store billede på telefon
+  assert.match(css, /@media\(max-width:860px\)\{[^@]*\.slot\.a\{display:none\}/);
+  assert.match(s, /@media\(max-width:860px\)\{\.ls-vist\.a\{display:none\}\.ls-vist\.b\{display:block\}\}/);
 });
 
 test('priskoder i teksterne: samme tal og link som resten af siden, og en ukendt kode stopper buildet', () => {
