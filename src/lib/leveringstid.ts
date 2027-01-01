@@ -33,4 +33,9 @@ const TEKST = {
   },
 } as const;
 
+/** Standardskabene har faste mål og ingen tegning at godkende, så de samme 2–6 uger regnes fra bestillingen. Teksten på siderne,
+ *  afsendelsesdatoen, de strukturerede data og Google-filen kommer herfra (lib/standardskabe.ts). */
+export const STANDARDSKABE_UGER = { min: 2, max: 6 };
+export const standardskabeTid = `typisk på ${STANDARDSKABE_UGER.min}–${STANDARDSKABE_UGER.max} uger`;
+
 export const leveringstid = (lang: 'da' | 'en', lockers = false) => TEKST[lang][lockers ? 'lockers' : 'inventar'];

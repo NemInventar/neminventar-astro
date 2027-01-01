@@ -2,6 +2,7 @@
 // egen side, pris og foto. Joachim 23-12-2026: produkter til Googles produktbjælke.
 import DATA from '../data/standardskabe.json';
 import { eksempelLink, kod } from './forside';
+import { STANDARDSKABE_UGER } from './leveringstid';
 
 export type Skab = (typeof DATA.skabe)[number] & { huller?: string; baenk?: boolean; indeliggende?: boolean };
 export const SKABE = DATA.skabe as Skab[];
@@ -41,8 +42,10 @@ export const laagerAf = (s: Skab) => {
 export const hovedside = (s: Skab) => farverAf(s)[0];
 
 /** Google viser kun bestillingsvarer, når den forventede afsendelsesdato står både i filen og på siden, og de skal være ens. Begge
- *  regnes ved build (hver nat): i dag + 80 dage, den lange ende af vores 60-80 dage fra ordre (som ContactCta). */
-export const BYGGES_DAGE = { min: 60, max: 80 };
+ *  regnes ved build (hver nat): i dag + 6 uger, den lange ende af de 2–6 uger fra bestilling, som siden skriver. */
+/** Kalenderdage. Googles side om Offer.shippingDetails siger kun "number of days" om handlingTime; i Merchant Center er tiden før afsendelse
+ *  arbejdsdage. Kalenderdage passer med datoen på siden, og læser Google dem som arbejdsdage, lover vi for lidt og ikke for meget. */
+export const BYGGES_DAGE = { min: STANDARDSKABE_UGER.min * 7, max: STANDARDSKABE_UGER.max * 7 };
 export const AFSENDES = new Date(Date.now() + BYGGES_DAGE.max * 864e5);
 /** Fra terminalen til kunden. Fragtmanden sender en sms dagen før, og deres prisliste nævner ingen dage, så 5 er vores eget skøn. */
 export const TRANSPORT_DAGE = { min: 1, max: 5 };

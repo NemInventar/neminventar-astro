@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import Kurvlink from '../../components/Kurvlink.astro';
 import { cdn } from '../../lib/img';
+import { standardskabeTid } from '../../lib/leveringstid';
 import { SKABE, TYPER, billede, farverAf, hovedside, kr, sti } from '../../lib/standardskabe';
 const base = import.meta.env.BASE_URL;
 const hoved = SKABE.filter((s) => hovedside(s).id === s.id);
@@ -18,7 +19,7 @@ const FAQ: { q: string; a: Led[] }[] = [
   { q: 'Hvad koster et skab med lås i træ?', a: [{ t: `Et garderobeskab med ét højt rum koster fra ${fra('garderobeskab', 1)}. Et elevskab med 4 rum koster fra ${fra('elevskab', 4)}, og med 16 rum koster det fra ${fra('elevskab', 16)}. Prisen pr. rum falder altså, når skabet bliver større. Leveringen står på hvert skab.` }] },
   { q: 'Kan skabene stå i et omklædningsrum?', a: [{ t: 'Ja, i den tørre del. Sportslockers har huller i lågerne, så vådt tøj får luft. Tæt på bruserne bygger vi ' }, { t: 'omklædningsskabe i kompaktlaminat', sti: 'omklaedningsskabe/' }, { t: ', som ikke suger vand.' }] },
   { q: 'Kan en skole, en forening eller en virksomhed købe skabene på faktura?', a: [{ t: 'Ja. I kan betale med det samme med kort eller MobilePay: tryk på Køb, og skriv CVR-nummeret. Vil I betale mod faktura, så tryk på få et tilbud ved skabet, og skriv antal og adresse. Vi svarer med pris på skabene, leveringen og montagen, hvis I vil have dem sat op. I betaler mod faktura, og betalingsplanen og fristen står i tilbuddet.' }] },
-  { q: 'Hvornår kan skabene leveres?', a: [{ t: 'Skabene bygges på bestilling i vores egenproduktion. Datoen, hvor vi forventer at sende dit skab, står på skabets egen side.' }] },
+  { q: 'Hvornår kan skabene leveres?', a: [{ t: `Skabene bygges på bestilling i vores egenproduktion, ${standardskabeTid}. Datoen, hvor vi forventer at sende dit skab, står på skabets egen side.` }] },
 ];
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Skabe med lås i træ til fast pris', url: new URL(`${base}standardskabe/`, site).href,
@@ -60,7 +61,7 @@ const jsonLd = [{
       {FAQ.map((f) => <details><summary>{f.q}</summary><p>{f.a.map((l) => (l.sti ? <a href={base + l.sti}>{l.t}</a> : l.t))}</p></details>)}
     </div>
   </div></section>
-  <ContactCta subject="Standardskabe" lang="da" />
+  <ContactCta subject="Standardskabe" lang="da" lockers />
   <style>
     .sec-head h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:8px 0 12px}
     .ss-hop{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.ss-hop a{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--ink);background:#fff}.ss-hop a:hover{border-color:var(--warm-soft)}
