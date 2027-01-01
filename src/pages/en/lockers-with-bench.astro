@@ -8,6 +8,11 @@ import { cdn } from '../../lib/img';
 import AiMaerke from '../../components/AiMaerke.astro';
 import { DESIGNER_URL } from '../../lib/forside';
 import { LOCKERVAEG } from '../../lib/lockerpriser';
+import FraPrisen from '../../components/FraPrisen.astro';
+import { beloeb, fraMedValg, fraPris, medPrisForrest } from '../../lib/frapris';
+// Sidens pris: basismodellen uden bænk, og hvad bænken lægger til (samme model som /en/lockers)
+const fra = fraPris('elev', 'en', { da: 'Lockers', en: 'Lockers' });
+const baenk = beloeb(fraMedValg('elev', 'baenk', 'en').ex - fra.ex, 'en');
 const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.html'}?p=locker&lang=en`;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
@@ -20,7 +25,7 @@ const billeder = [
   { src: '/billeder/designer-eksempler/elevskabe-paa-baenk-blaa.jpg', alt: 'Lockers with blue doors on a bench with open shoe compartments', cap: 'Blue doors on a bench' },
 ];
 // Samme svar vises på siden og går ud som FAQPage. Priserne kommer fra lib/lockerpriser.ts.
-const dkk = (x: number) => `${x.toLocaleString('en-GB')} DKK`;
+const dkk = (x: number) => beloeb(x, 'en');
 const V = LOCKERVAEG;
 type Led = { t: string; href?: string };
 const FAQ: { q: string; a: Led[] }[] = [
@@ -37,7 +42,7 @@ const jsonLd = [{
 <Base
   lang="en"
   title="School lockers with bench and changing room lockers | Nem Inventar"
-  description="School lockers and changing room lockers in plywood, built together with a locker bench and open shoe shelves, made to measure for schools, sports halls and swimming pools."
+  description={medPrisForrest(fra.seo, 'Add a bench and shoe shelves for schools and sports halls.')}
   image={new URL(cdn(billeder[0].src), site).href}
   jsonLd={jsonLd}
   alternates={[
@@ -64,7 +69,11 @@ const jsonLd = [{
         <AiMaerke lang="en" />
       </div>
     </div>
-    <p class="hero2-sub">In a school cloakroom or a changing room, everyone arrives at once. When the locker, the bench and the shoe rack are built as one unit, each pupil has a place for the bag, the jacket and the shoes, and somewhere to sit while changing. The floor under the bench stays open, so it can be cleaned every day.</p>
+    <div class="hero2-sub">
+    <div style="margin-bottom:24px"><FraPrisen fra={fra} side="en/lockers-with-bench" />
+      <p style="margin-top:12px;font-size:16px">A bench in front with room for shoes is something you add: {baenk} more per compartment.</p></div>
+    <p>In a school cloakroom or a changing room, everyone arrives at once. When the locker, the bench and the shoe rack are built as one unit, each pupil has a place for the bag, the jacket and the shoes, and somewhere to sit while changing. The floor under the bench stays open, so it can be cleaned every day.</p>
+    </div>
   </div></header>
 
   <section class="sec" id="what"><div class="wrap">

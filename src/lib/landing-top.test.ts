@@ -100,3 +100,19 @@ test('klik på "Få et tilbud" tælles, og prisguiden har knappen i bunden på t
   assert.match(las('../layouts/Base.astro'), /closest\('a\[data-tilbud\]'\)[\s\S]{0,80}window\.plausible\('Få et tilbud'/);
   assert.match(side, /daPage\.slug === 'hvad-koster-lockers' && <MobilKnap href=\{kontaktHref\}/);
 });
+
+test('første billede fra et eksempel, og billeder, der viser en basismodel med ét tilvalg: eksemplet, modellen og tilvalget findes', () => {
+  const M = JSON.parse(las('../data/fra-modeller.json')) as { sider: Record<string, string>; modeller: Record<string, { valg: string[] }> };
+  const V = Object.entries(TOP as unknown as Record<string, { eks_foerst?: string; forrest?: string[]; vist_model?: Record<string, { model: string; valg: string }> }>);
+  const eks = V.filter(([, v]) => v.eks_foerst), vist = V.flatMap(([s, v]) => Object.entries(v.vist_model ?? {}).map(([fil, x]) => ({ s, fil, ...x })));
+  assert.ok(eks.length >= 2 && vist.length >= 2);
+  for (const [s, v] of eks) {
+    assert.ok(M.sider[s], s);
+    assert.ok(EKS.some((e) => e.id === v.eks_foerst), `${s}: ${v.eks_foerst}`);
+    assert.ok(existsSync(new URL(`../../public/billeder/designer-eksempler/${v.eks_foerst}.jpg`, import.meta.url)), `${s}: ${v.eks_foerst}.jpg`);
+  }
+  for (const x of vist) {
+    assert.ok(M.modeller[x.model]?.valg.includes(x.valg), `${x.s}: ${x.model} med ${x.valg}`);
+    assert.ok(V.find(([s]) => s === x.s)![1].forrest?.includes(x.fil), `${x.s}: ${x.fil} er ikke sidens første billede`);
+  }
+});

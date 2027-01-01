@@ -28,6 +28,8 @@ test('lockers står med prisen inkl. moms først, alle andre med plus moms førs
   assert.match(typeside, /const tilPrivate = designerProdukt === 'locker';/);
   assert.match(typeside, /const inklEx: Pris2 \| null = pris && \[\{ kr: beloeb\(pris\.inkl, lang\),[^\n]*'inkl\. moms' \}, \{ kr: beloeb\(pris\.ex, lang\),[^\n]*'ekskl\. moms' \}\];/);
   assert.match(typeside, /tilPrivate \? inklEx : \[inklEx\[1\], inklEx\[0\]\]/);
+  // prisen står lige under navnet, før beskrivelsen
+  assert.ok(typeside.indexOf('id="pris"') > typeside.indexOf('<h1>{product.name}</h1>') && typeside.indexOf('id="pris"') < typeside.indexOf('id="faner"'));
   // pr. rum eller skab først, og under den hele modellens pris i linket, den samme som i Product/Offer
   assert.match(typeside, /<b>\{T\.fra\} \{synligPris\[0\]\.pr\}\{prEnhed\} \{synligPris\[0\]\.moms\}<\/b> <span class="pd-ex">\(\{synligPris\[1\]\.pr\} \{synligPris\[1\]\.moms\}\)<\/span>/);
   assert.match(typeside, /\{synligPris\[0\]\.kr\} \{synligPris\[0\]\.moms\}<\/a> <span class="pd-ex">\(\{synligPris\[1\]\.kr\} \{synligPris\[1\]\.moms\}\)<\/span>/);

@@ -126,7 +126,7 @@
     "overslag": "boernehave-fern-aabne"
   },
   "badevaerelsesmoebler-i-krydsfiner": {
-    "overslag": "https://designer.neminventar.dk/designer?p=badmoebel&materiale=kryds&farve=natur&bredde=80&hoejde=55&dybde=46&skuffer=1&raekker=2"
+    "overslag": "https://designer.neminventar.dk/designer?p=badmoebel&materiale=kryds&farve=natur&bredde=60&hoejde=50&dybde=45&skuffer=1&raekker=2"
   },
   "tekoekkener-og-koekkenoer": {
     "overslag": "ingen"
@@ -134,12 +134,30 @@
   "omklaedningsskabe": {
     "forrest": [
       "1797512840716.jpg"
-    ]
+    ],
+    "vist_model": {
+      "1797512840716.jpg": {
+        "model": "hoej",
+        "valg": "huller-top"
+      }
+    }
   },
   "garderobeskab": {
     "forrest": [
       "1797512840716.jpg"
-    ]
+    ],
+    "vist_model": {
+      "1797512840716.jpg": {
+        "model": "hoej",
+        "valg": "huller-top"
+      }
+    }
+  },
+  "hvad-koster-lockers": {
+    "eks_foerst": "elevskabe"
+  },
+  "lockers-til-arkitekter": {
+    "eks_foerst": "elevskabe"
   },
   "skabe-i-krydsfiner": {
     "forrest": [

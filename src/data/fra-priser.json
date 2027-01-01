@@ -236,13 +236,16 @@
    "valg": {}
   },
   "bad": {
-   "ex": 7840,
-   "inkl": 9800,
+   "ex": 6640,
+   "inkl": 8300,
    "valg": {
-    "valnoed": 7200,
-    "egmassiv": 6800,
-    "birk": 1000,
-    "bred-100": 920
+    "valnoed": 5460,
+    "egmassiv": 5200,
+    "birk": 760,
+    "bejdset": 900,
+    "bred-80": 860,
+    "bred-100": 1720,
+    "kompakt": 4260
    }
   },
   "plocker": {

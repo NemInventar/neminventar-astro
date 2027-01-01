@@ -3,8 +3,9 @@
 // strukturerede data, llms.txt og produktsider siger det samme tal.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { beloeb, beskrivelse, fraForProdukt, fraForSide, fraForside, fraPris, fyldPriser, lockerVaeg, udenPris } from './frapris.ts';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { beloeb, beskrivelse, fraForProdukt, fraForSide, fraForside, fraMedValg, fraPris, fyldPriser, lockerVaeg, MAKS_BESKRIVELSE, udenPris } from './frapris.ts';
+import { fraPaaSprog } from './frapris-sprog.ts';
 import { designerLink, tilstandAf, DESIGNER_AF } from './forside.ts';
 import { LOCKERPRIS, LOCKERVAEG } from './lockerpriser.ts';
 
@@ -69,10 +70,41 @@ test('produktsiden, Product/Offer og designeren har samme pris og samme model', 
 
 test('beskrivelsen begynder med prisen, og de gemte sætninger om pris falder ud', () => {
   const b = beskrivelse('lockers', 'Lockers på mål til skoler. Fra 9.999 kr. pr. rum. Se prisen i designeren. Svar inden for én arbejdsdag.');
-  assert.ok(b.startsWith(fraForSide('lockers')!.kort));
+  assert.ok(b.startsWith(fraForSide('lockers')!.seo));
   assert.ok(b.endsWith('Lockers på mål til skoler. Svar inden for én arbejdsdag.'), b);
   assert.equal(beskrivelse('tekoekkener-og-koekkenoer', 'Uændret. Fra 1 kr.'), 'Uændret. Fra 1 kr.');
   assert.equal(udenPris(null), '');
+  const lang = beskrivelse('lockers', 'Lockers på mål til skoler. ' + 'En meget lang sætning '.repeat(8) + 'slutter her. Kort.');
+  assert.ok(lang.endsWith('Lockers på mål til skoler.') && lang.length <= MAKS_BESKRIVELSE, lang);
+});
+
+test('beskrivelserne på engelsk: prisen forrest, en sætning om siden efter den, og højst 160 tegn', () => {
+  for (const f of ['../data/engelsk/landing.json', '../data/guides-i18n.en.json']) for (const r of JSON.parse(las(f)) as { da_slug: string; seo_description: string }[]) {
+    const fra = fraForSide(r.da_slug, 'en');
+    if (!fra) continue;
+    const b = beskrivelse(r.da_slug, r.seo_description, 'en');
+    assert.ok(b.startsWith(fra.seo) && b.length > fra.seo.length + 10, `${r.da_slug}: ingen sætning efter prisen: ${b}`);
+    assert.ok(b.length <= MAKS_BESKRIVELSE, `${r.da_slug}: ${b.length} tegn`);
+  }
+});
+
+test('et billede af en basismodel med ét tilvalg: prisen er modellen plus tilvalget, og linket åbner den udgave', () => {
+  const v = fraMedValg('hoej', 'huller-top'), m = M.modeller.hoej;
+  assert.equal(Math.round(v.ex * m.n), P.modeller.hoej.ex + P.modeller.hoej.valg['huller-top']);
+  assert.ok(v.tekst.startsWith(beloeb(v.ex)) && v.tekst.endsWith('ved 6 skabe'), v.tekst);
+  assert.notDeepEqual(tilstandAf(v.href), m.st);
+  assert.throws(() => fraMedValg('hoej', 'findesikke'));
+});
+
+test('svensk, norsk og tysk: samme model, samme beløb og samme link som på engelsk', () => {
+  for (const [id, lang] of [['elev', 'sv'], ['taske', 'sv'], ['kontor', 'sv'], ['elev', 'nb'], ['mobil', 'nb'], ['elev', 'de']] as const) {
+    const a = fraPaaSprog(id, lang, 'Lockers'), b = fraPris(id, 'en'), tal = (s: string) => s.replace(/[\s.\u00a0\u202f]/g, '');
+    assert.equal(a.href, b.href);
+    assert.ok(tal(a.pris).includes(`${b.ex}DKK`), a.pris);
+    assert.ok(tal(a.knap).includes(`${b.ialt}DKK`), a.knap);
+    assert.ok(a.vilkaar.includes(`${M.modeller[id].n} `), a.vilkaar);
+    assert.doesNotMatch(a.pris + a.vilkaar + a.knap + a.seo, /NaN|undefined|\.\./);
+  }
 });
 
 test('priskoder i teksterne: samme tal og link som resten af siden, og en ukendt kode stopper buildet', () => {
@@ -89,6 +121,7 @@ test('ingen lockerpris står som et håndtal', () => {
   for (const [id, v] of Object.entries({ ...LOCKERPRIS, ...LOCKERVAEG })) assert.equal(v.dkk, lockerVaeg(id).dkk, id);
   assert.doesNotMatch(las('./lockerpriser.ts'), /dkk: \d/);
   assert.doesNotMatch(las('../pages/llms.txt.ts'), /\d kr\./);
+  for (const l of ['sv', 'no', 'de']) for (const f of readdirSync(new URL(`../pages/${l}/`, import.meta.url)).filter((x) => x.endsWith('.astro'))) assert.doesNotMatch(las(`../pages/${l}/${f}`), /\d[\d .\u00a0]* DKK/, `${l}/${f}: beløb regnes, de skrives ikke`);
 });
 
 test('sidens komponenter: fra-prisen er linjen under det første billede, og tilvalgene står i én tabel', () => {

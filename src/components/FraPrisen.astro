@@ -2,7 +2,7 @@
 // Sidens pris (lib/frapris.ts): fra-prisen på basismodellen med enhed, moms, antal, træ og lås i samme sætning, og knappen, der
 // åbner netop den model i 3D-designeren. Derunder, mindre, hvad billedet viser, og hvad det koster; den linje følger det valgte billede.
 import type { FraPris } from '../lib/frapris';
-interface Props { fra: FraPris; side?: string; vist?: { tekst: string; href?: string }; aabnVist?: string }
+interface Props { fra: Pick<FraPris, 'pris' | 'vilkaar' | 'href' | 'knap' | 'produkt'>; side?: string; vist?: { tekst: string; href?: string }; aabnVist?: string }
 const { fra, side, vist, aabnVist } = Astro.props;
 ---
 <div class="fp" id="fra-pris">

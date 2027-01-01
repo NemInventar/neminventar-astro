@@ -28,7 +28,7 @@ import VaelgTil from '../VaelgTil.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
 import { annonceFra, eksempelPrisTekst, foerstePris, fraEksempel as fraUdgave, vistPris } from '../../lib/eksempelpris';
-import { beloeb, beskrivelse, fraForSide } from '../../lib/frapris';
+import { beloeb, beskrivelse, fraForSide, fraMedValg } from '../../lib/frapris';
 import { DESIGNER_AF, DESIGNER_URL, eksempelLink, tilstandAf } from '../../lib/forside';
 import { soejleTekst } from '../../lib/soejle';
 import { direkteSti } from '../../lib/omdirigeringer.mjs';
@@ -61,8 +61,6 @@ const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
 // Basismodellen, sidens pris begynder med (lib/frapris.ts). Sider uden en (køkkener, nicher, massivt træ) har pris efter tegning.
 const fra = DESIGNER_URL ? fraForSide(daPage.slug, lang) : null;
-// Kortene længere nede regnes i samme enhed som prisen øverst.
-const ENHED = { prRum: fra?.produkt === 'locker' };
 const seoTekst = beskrivelse(daPage.slug, page.seo_description, lang);
 // Filmen til siden (src/data/film.json): en side står højst under én film.
 const film = (Object.keys(FILM) as (keyof typeof FILM)[]).find((k) => (FILM[k].sider as string[]).includes(Astro.props.page.slug));
@@ -216,8 +214,8 @@ const overskrift = (s: string) => (s.startsWith('## ') ? plain(s.slice(3).trim()
 // vist: annoncens egen pris og link, altså netop det, billedet viser
 type Billede = WebImage & { pris?: string; href?: string; vist?: { src: string; pris: string; href: string } };
 const forrest: Billede[] = en ? [] : (((FORREST as unknown as Record<string, Omit<Billede, 'kind'>[]>)[daPage.slug]) ?? [])
-  // lockers: fra-prisen og den udgave, den gælder (Joachim 23-12-2026), i stedet for prisen på det viste
-  .map((f) => { const enkel = f.pris && f.href ? annonceFra(f.src, 'da', ENHED) : null; return { ...f, ...(f.pris && f.href && { vist: { src: f.src, pris: f.pris, href: f.href } }), ...(enkel && { pris: enkel.pris, href: `${eksempelLink({ produkt: 'locker', st: enkel.st })}&kunde=erhverv` }), kind: 'visualisering' } as Billede; });
+  // lockers: fra-prisen og den udgave, den gælder, i stedet for prisen på det viste
+  .map((f) => { const enkel = f.pris && f.href ? annonceFra(f.src, 'da') : null; return { ...f, ...(f.pris && f.href && { vist: { src: f.src, pris: f.pris, href: f.href } }), ...(enkel && { pris: enkel.pris, href: `${eksempelLink({ produkt: 'locker', st: enkel.st })}&kunde=erhverv` }), kind: 'visualisering' } as Billede; });
 // Et inspirationsbillede, der er bygget som eksempel (eksemplets "kilde" = billedets adresse), vises med eksemplets rene
 // kopi (/billeder/designer-eksempler/<id>.jpg), så billedet får eksemplets pris og link. Andre billeder med tekst brændt ind
 // vises som deres rene kopi (renKopi). Siden sætter selv visualiseringsmærket på.
@@ -228,7 +226,7 @@ const rens = (im: Billede): Billede => (RENT.has(im.src) ? { ...im, src: RENT.ge
 // fra tabellen. Prisen: src/data/locker-fra-priser.json (scripts/locker_fra_priser.mjs). På engelsk kun med engelsk alt-tekst.
 type Ord = { da: string; en: string };
 type Foerst = { id: string; src: string; alt: string; alt_en?: string; caption: string; caption_en?: string; pris_ord?: Ord };
-type TopOrd = { foerst?: Foerst; forrest?: string[]; efter?: string[]; baand_h?: { da: string[]; en: string[] }; fra_ord?: Ord; pris_ord?: Record<string, Ord> };
+type TopOrd = { foerst?: Foerst; eks_foerst?: string; vist_model?: Record<string, { model: string; valg: string }>; forrest?: string[]; efter?: string[]; baand_h?: { da: string[]; en: string[] }; fra_ord?: Ord; pris_ord?: Record<string, Ord> };
 const topOrd = (TOP as unknown as Record<string, TopOrd | undefined>)[daPage.slug];
 const foerst = topOrd?.foerst && (!en || topOrd.foerst.alt_en) ? topOrd.foerst : undefined;
 const foerstBillede: Billede | undefined = foerst && rens({ src: foerst.src, alt: en ? foerst.alt_en! : foerst.alt, caption: en ? foerst.caption_en ?? null : foerst.caption, kind: 'visualisering' } as Billede);
@@ -249,11 +247,17 @@ const egne: Billede[] = egneAlle.filter((im) => !forrestSrc.has(im.src));
 // Siden om garderobeskabe uden skabelonen (24-12-2026): omklædninger og personalerum først, ikke annoncens skabe i private hjem.
 const egneFoerst = skabelon || daPage.slug === 'garderobeskab';
 const billederne: Billede[] = egneFoerst ? [...egne, ...forrestRen] : [...forrestRen, ...egne];
+// "eks_foerst" i src/data/landing-top.json: siden begynder med billedet af et eksempel fra designeren (dets id), når sidens egne
+// billeder alle viser et andet træ eller en dyrere udgave end basismodellen. På engelsk kun med engelsk tekst.
+const eksTop = topOrd?.eks_foerst && (!en || EKSEMPEL_EN[topOrd.eks_foerst]) ? EKS.find((e) => e.id === topOrd.eks_foerst) : undefined;
+const eksTitel = eksTop && (en ? (EKSEMPEL_EN[eksTop.id] as { titel?: string } | undefined)?.titel ?? eksTop.titel : eksTop.titel);
+const eksBillede: Billede | undefined = eksTop && ({ src: `/billeder/designer-eksempler/${eksTop.id}.jpg`, alt: eksTitel!, caption: eksTitel!, kind: 'visualisering' } as Billede);
 // "forrest" i src/data/landing-top.json: det billede, siden begynder med (slutningen af adressen; det første, der findes på siden),
 // når rækkefølgen i tabellen begynder med et møbel i et andet træ end basismodellens fyr.
 const valgtForrest = (topOrd?.forrest ?? []).map((e) => billederne.find((im) => im.src.endsWith(e))).find(Boolean);
 const foran1 = (ims: Billede[]) => (valgtForrest ? [valgtForrest, ...ims.filter((im) => im !== valgtForrest)] : ims);
-const images: Billede[] = foerstBillede ? [foerstBillede, ...billederne].sort((a, b) => plads(a) - plads(b)) : foran1(billederne);
+const images: Billede[] = foerstBillede ? [foerstBillede, ...billederne].sort((a, b) => plads(a) - plads(b))
+  : eksBillede ? [eksBillede, ...billederne.filter((im) => im.src !== eksBillede.src)] : foran1(billederne);
 // Brødteksten deles ved mellemoverskrifterne: indledningen står åben, hvert afsnit foldes ud ved klik (teksten står stadig i HTML'en).
 const blokke: { h: string | null; afsnit: string[] }[] = [{ h: null, afsnit: [] }];
 for (const para of (page.body ?? '').split('\n\n').filter(Boolean)) {
@@ -332,13 +336,13 @@ const matDele = materiale.filter((d) => !d.h2);
 // Et billede fra designeren kan åbnes i designeren ("Byg videre på denne"): images[].eks, ellers et eksempelbillede fra
 // /billeder/designer-eksempler/<id>.jpg (også inspirationsbilleder, der er bygget som eksempel: se RENT øverst).
 // Knappen og eksemplets pris under hovedbilledet følger med, når man skifter billede.
-// lockers med fra-pris pr. søjle, andre produkter hele prisen (lib/eksempelpris.ts)
+// lockers med fra-pris pr. rum, andre produkter hele prisen (lib/eksempelpris.ts)
 // "pris_ord" i src/data/landing-top.json: hvad en pris for en hel væg dækker, når billedet ikke siger det ("21 skabe med låge …: fra …").
 const foran = (ord: string | undefined, pris: string) => (ord ? `${ord}: ${pris[0].toLowerCase()}${pris.slice(1)}` : pris);
-const prisTekst = (id: string) => { const p = eksempelPrisTekst(id, lang, ENHED); return p && foran(topOrd?.pris_ord?.[id]?.[lang], p); };
+const prisTekst = (id: string) => { const p = eksempelPrisTekst(id, lang); return p && foran(topOrd?.pris_ord?.[id]?.[lang], p); };
 // Sidens første billede: prisen på netop det skab, billedet viser, og linket, der åbner det.
 const foersteEks = () => {
-  const p = DESIGNER_URL && foerst ? foerstePris(foerst.id, lang, ENHED) : null;
+  const p = DESIGNER_URL && foerst ? foerstePris(foerst.id, lang) : null;
   return p && { id: foerst!.id, produkt: 'locker', href: designerSprog(eksempelLink({ produkt: 'locker', st: p.st }), lang), pris: foran(foerst!.pris_ord?.[lang], p.pris) };
 };
 const eksAf = (im?: { src: string; eks?: string | null }) => {
@@ -368,6 +372,9 @@ const visning = (im?: Billede): Vist | undefined => {
     if (prM2 && fra.enhed === 'm²' && Math.round(fra.ex) === kr) return { tekst: linje(T.basisVist) };
     return { tekst: linje(`${im.vist.pris.replace(/plus moms$/, 'ekskl. moms')}${fra.begge && kr ? ` (${beloeb(kr * 1.25, lang)} inkl. moms)` : ''}.`), href: im.vist.href, navn, pr: prM2 ? kr : undefined };
   }
+  // "vist_model" i landing-top.json: et billede uden eksempel, der viser en basismodel med ét tilvalg
+  const ens = Object.entries(topOrd?.vist_model ?? {}).find(([slut]) => im.src.endsWith(slut))?.[1];
+  if (ens) { const v = fraMedValg(ens.model, ens.valg, lang, fra.begge); return { tekst: linje(`${v.tekst}.`), href: v.href }; }
   const id = eksAf(im)?.id, e = id ? EKS.find((x) => x.id === id) : undefined;
   return (e && af({ eks: e.id }, e.produkt, e.st as Record<string, unknown>, topOrd?.pris_ord?.[e.id]?.[lang])) || { tekst: linje(T.efterTegning) };
 };
@@ -439,7 +446,7 @@ const baand: Kort[] = isGuide || rolig ? [] : egneFoerst ? [
 // Låsen nævnes kun som en del af prisen, hvor siden viser lockers; borde, akustik og reoler har ingen lås.
 const harLaas = baand.some((k) => k.produkt === 'locker' || /[?&]p=locker\b/.test(k.href)) || relProducts.some((p) => DESIGNER_AF[p.slug] === 'locker');
 // Prisen under indledningen. Lockers: den LAVESTE fra-pris pr. søjle blandt de vægge, siden selv viser (galleriet og båndet),
-// så tallet øverst aldrig er højere end et kort længere nede (Joachim 23-12-2026: fra-priser, ikke prisen på annoncens skab).
+// så tallet øverst aldrig er højere end et kort længere nede.
 // Knappen viser den væg i galleriet, eller åbner den i designeren, hvis den kun står i båndet. Akustik: annoncens pris pr. m²
 // ("7,2 m² som denne: …", Annoncer/lav_forrest.py), som i forvejen er den billigste udgave.
 // Der kan stå ord foran prisen ("Skabet uden bænken: fra …").

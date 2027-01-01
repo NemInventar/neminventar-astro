@@ -10,6 +10,7 @@
 import Base from '../../layouts/Base.astro';
 import ContactForm from '../ContactForm.tsx';
 import MobilKnap from '../MobilKnap.astro';
+import FraPrisen from '../FraPrisen.astro';
 import AiMaerke from '../AiMaerke.astro';
 import { PHONE, PHONE_TEL } from '../../lib/contact';
 import { cdn } from '../../lib/img';
@@ -17,6 +18,8 @@ import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
 import { fraEksempel } from '../../lib/eksempelpris';
 import type { LockerPris } from '../../lib/lockerpriser';
 import { LOCKERSIDER } from '../../lib/lockersider';
+import { medPrisForrest } from '../../lib/frapris';
+import { fraPaaSprog } from '../../lib/frapris-sprog';
 import EKS from '../../data/designer-eksempler.json';
 
 type Vis = { id: string; alt: string; cap: string };
@@ -25,7 +28,8 @@ interface Props {
   lang: 'sv' | 'nb';
   sti: string; // fx 'sv/skolskap/'
   brod: string; // navn i brødkrummen
-  title: string; description: string;
+  basis: { model: string; navn: string }; // basismodellen, sidens pris begynder med (src/data/fra-modeller.json), og det, prisen gælder
+  title: string; description: string; // description uden pris; fra-prisen sættes forrest
   label: string; h1: [string, string]; // [tekst, det fremhævede sidste ord]
   intro: string[];
   fakta: string[];
@@ -46,6 +50,8 @@ const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.ht
 const L = LOCKERSIDER[P.lang];
 const T = L.tekst(designer);
 const num = (x: number) => x.toLocaleString(L.locale);
+const fra = fraPaaSprog(P.basis.model, P.lang, P.basis.navn);
+const description = medPrisForrest(fra.seo, P.description);
 
 const visBillede = (v: Vis) => {
   const e = EKS.find((x) => x.id === v.id);
@@ -91,9 +97,13 @@ const jsonLd = [
     '@type': 'Service',
     name: P.h1.join(' '),
     serviceType: P.serviceType,
-    description: P.description,
+    description,
     provider: { '@id': abs('') + '#virksomhed' },
     url,
+    offers: {
+      '@type': 'Offer', name: fra.navn, url: fra.href, price: fra.ialt, priceCurrency: 'DKK',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: fra.ex, priceCurrency: 'DKK', unitText: P.lang === 'sv' ? 'per fack' : 'per rom', valueAddedTaxIncluded: false },
+    },
   },
   {
     '@context': 'https://schema.org',
@@ -104,7 +114,7 @@ const jsonLd = [
 ];
 const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P.alternates.map((a) => ({ hreflang: a.hreflang, href: abs(a.sti) }))] : [];
 ---
-<Base lang={P.lang} title={P.title} description={P.description} image={new URL(cdn(top[0].src), site).href} jsonLd={jsonLd} alternates={alternates}>
+<Base lang={P.lang} title={P.title} description={description} image={new URL(cdn(top[0].src), site).href} jsonLd={jsonLd} alternates={alternates}>
   <header class="hero2"><div class="wrap hero2-grid">
     <div class="hero2-head">
       <span class="label">{P.label}</span>
@@ -123,7 +133,7 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
         </div>
       ))}
     </div>
-    <div class="hero2-sub">{P.intro.map((t, i) => <p style={i ? 'margin-top:12px' : undefined}>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}</div>
+    <div class="hero2-sub"><div style="margin-bottom:24px"><FraPrisen fra={fra} side={P.sti} /></div>{P.intro.map((t, i) => <p style={i ? 'margin-top:12px' : undefined}>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}</div>
     <div class="facts2" aria-label={T.vaelger}>{P.fakta.map((f) => <span class="fact2">{f}</span>)}</div>
   </div></header>
 

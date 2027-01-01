@@ -22,7 +22,7 @@ import { typePaaEngelsk, produkterPaaEngelsk, sagerPaaEngelsk, landingPaaEngelsk
 // Standardudgavens pris i designeren (scripts/produkt_priser.py, designerens egen prismodel). Står synligt på siden og
 // i Product/Offer, så Google og AI-assistenter kan læse den (lockers-SEO 08-11-2026: produktsiderne havde ingen pris).
 import produktPriser from '../../data/produkt-priser.json';
-import { beloeb, fraForProdukt, udenPris } from '../../lib/frapris';
+import { beloeb, fraForProdukt, medPrisForrest } from '../../lib/frapris';
 import VaelgTil from '../VaelgTil.astro';
 
 interface Props { product: WebProduct; products: WebProduct[]; cases: WebCase[]; landing: WebLanding[]; colors: WebColor[]; lang?: 'da' | 'en' }
@@ -119,12 +119,15 @@ const pris = (produktPriser.priser as Record<string, { inkl: number; ex: number;
 // først (Google kræver den til private). Højskabe og opbevaringsskabe sælges kun til erhverv: plus moms først.
 const tilPrivate = designerProdukt === 'locker';
 // Basismodellen bag prisen (lib/frapris.ts): antal, mål, træ og lås, og prisen pr. rum eller skab. Hele modellens pris er den i Product/Offer.
-const fra = pris ? fraForProdukt(daProduct.slug, lang) : null;
+const fra = pris ? fraForProdukt(daProduct.slug, lang, tilPrivate) : null;
 const antal = fra ? fra.ialt / fra.ex : 1, prEnhed = fra && fra.enhed !== 'væg' ? ` ${fra.enhedNavn}` : '';
 const inklEx: Pris2 | null = pris && [{ kr: beloeb(pris.inkl, lang), pr: beloeb(pris.inkl / antal, lang), moms: en ? 'incl. VAT' : 'inkl. moms' }, { kr: beloeb(pris.ex, lang), pr: beloeb(pris.ex / antal, lang), moms: en ? 'excl. VAT' : 'ekskl. moms' }];
 const synligPris = inklEx && (tilPrivate ? inklEx : [inklEx[1], inklEx[0]] satisfies Pris2);
 // Beskrivelsen i Google begynder med fra-prisen, den samme som på siden. Nævner den gemte tekst selv en pris, falder den sætning ud.
-const seoTekst = fra && synligPris ? [`${T.fra} ${synligPris[0].pr}${prEnhed} ${synligPris[0].moms} ${fra.ved}.`, udenPris(product.seo_description)].filter(Boolean).join(' ') : product.seo_description;
+// Er der ikke plads til en sætning efter prisen, står produktets navn foran.
+const prisTekst = (fraOrd: string) => (fra && synligPris ? `${fraOrd} ${synligPris[0].pr}${prEnhed}${fra.vedAntal}, ${synligPris[0].moms}, ${en ? 'excl. delivery and installation' : 'uden levering og montage'}.` : '');
+const medTekst = medPrisForrest(prisTekst(T.fra), product.seo_description);
+const seoTekst = !fra ? product.seo_description : medTekst === prisTekst(T.fra) ? prisTekst(`${product.name} ${T.fra.toLowerCase()}`) : medTekst;
 const egenSti = typeHref(lang, product.slug);
 const produktUrl = new URL(`${base}${en ? egenSti : `produkter/${product.slug}/`}`, site).href;
 const alternates = harTypeEn(product.slug) ? [
@@ -144,6 +147,7 @@ const jsonLd = [...(pris ? [{
   brand: { '@type': 'Brand', name: 'Nem Inventar' },
   offers: {
     '@type': 'Offer',
+    name: fra?.basis, // det, prisen dækker: "8 rum i fyrrekrydsfiner med nøglelås"
     url: pris.link,
     price: pris.inkl,
     priceCurrency: 'DKK',
@@ -197,6 +201,14 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         <span class="kicker">{famNavn(fam, lang)}</span>
         <h1>{product.name}</h1>
         {product.hero_tagline && <p class="lead">{product.hero_tagline}</p>}
+        {/* Siden begynder med basismodellens pris, lige under navnet. Hele modellens pris i linket er den samme som i Product/Offer og i designeren. */}
+        {pris && fra && synligPris && (
+          <div class="pd-fra" id="pris">
+            <p><b>{T.fra} {synligPris[0].pr}{prEnhed} {synligPris[0].moms}</b> <span class="pd-ex">({synligPris[1].pr} {synligPris[1].moms})</span>{fra.vilkaar}</p>
+            <p><a href={designerSprog(pris.link, lang)}>{fra.aabn}: {synligPris[0].kr} {synligPris[0].moms}</a> <span class="pd-ex">({synligPris[1].kr} {synligPris[1].moms})</span></p>
+            <p class="pd-note">{T.prisNote}</p>
+          </div>
+        )}
         {emne && <p class="pd-emne"><a href={emneHref}>{emne[lang][1]} →</a></p>}
         {/* Tre faner som hos Montana: beskrivelse, specifikationer og ressourcer (beskrivelsestekst, IFC, guides), så
             ressourcerne står ved produktet på første skærm. Uden JavaScript står de tre under hinanden (fanebjælken er skjult). */}
@@ -219,14 +231,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
             <ArkitektPakke lang={lang} ifc={designerProdukt ? ifcLink(v0?.kuloer) : undefined} designerProdukt={designerProdukt} />
           </div>
         </div>
-        {/* Prisen begynder med basismodellen. Hele modellens pris i linket er den samme som i Product/Offer og i designeren. */}
-        {pris && fra && synligPris ? (
-          <div class="pd-fra" id="pris">
-            <p><b>{T.fra} {synligPris[0].pr}{prEnhed} {synligPris[0].moms}</b> <span class="pd-ex">({synligPris[1].pr} {synligPris[1].moms})</span>{fra.vilkaar}</p>
-            <p><a href={designerSprog(pris.link, lang)}>{fra.aabn}: {synligPris[0].kr} {synligPris[0].moms}</a> <span class="pd-ex">({synligPris[1].kr} {synligPris[1].moms})</span></p>
-            <p class="pd-note">{T.prisNote}</p>
-          </div>
-        ) : <p class="pd-made" set:html={T.tilMaal} />}
+        {!(pris && fra) && <p class="pd-made" set:html={T.tilMaal} />}
         <div class="detail-cta">
           <a id="pris-knap" href={pHref(v0 ?? { slug: product.slug, navn: product.name })} class="btn btn-primary">{T.prisKnap}<span id="pris-label">{v0 && varianter.length > 1 ? ` · ${v0.label}` : ''}</span> <span class="arr">→</span></a>
           {designerProdukt && dLink(v0?.kuloer) && (

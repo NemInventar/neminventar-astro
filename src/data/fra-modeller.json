@@ -9,10 +9,10 @@
    }
   },
   {
-   "model": "hskab",
+   "model": "hoej",
    "navn": {
     "da": "Garderobeskabe",
-    "en": "Wardrobes"
+    "en": "Wardrobe lockers"
    }
   },
   {
@@ -29,9 +29,9 @@
   "hvad-koster-lockers": "elev",
   "inventar-ved-renovering": "elev",
   "lockers-til-arkitekter": "elev",
-  "omklaedningsskabe": "omk",
-  "omklaedning": "omk",
-  "inventar-til-idraetshaller": "omk",
+  "omklaedningsskabe": "taske",
+  "omklaedning": "taske",
+  "inventar-til-idraetshaller": "taske",
   "lockers-til-kontor": "kontor",
   "omklaedningsskabe-til-fitnesscentre": "taske",
   "lockers-til-hotel-spa-og-fitness": "taske",
@@ -88,8 +88,8 @@
    "en": "Lockers"
   },
   "garderober": {
-   "da": "Garderobeskabe med låger",
-   "en": "Cloakroom lockers with doors"
+   "da": "Lockers",
+   "en": "Lockers"
   },
   "inventar-til-klubhuse-og-foreningshuse": {
    "da": "Skabe med lås",
@@ -124,12 +124,12 @@
    "en": "Bookcases"
   },
   "inventar-til-boligbyggeri": {
-   "da": "Garderobeskabe",
-   "en": "Wardrobes"
+   "da": "Højskabe med bøjlestang",
+   "en": "Tall cabinets with a clothes rail"
   },
   "garderober-til-hotel-og-spa": {
-   "da": "Garderobeskabe",
-   "en": "Wardrobes"
+   "da": "Højskabe med bøjlestang",
+   "en": "Tall cabinets with a clothes rail"
   },
   "akustikvaegge-perforeret-krydsfiner": {
    "da": "Akustikpaneler",
@@ -137,7 +137,11 @@
   },
   "badevaerelsesmoebler-i-krydsfiner": {
    "da": "Vaskeskabe",
-   "en": "Vanity units"
+   "en": "Sink cabinets"
+  },
+  "omklaedningsskabe": {
+   "da": "Omklædningsskabe",
+   "en": "Changing room lockers"
   }
  },
  "produkter": {
@@ -628,13 +632,13 @@
    ],
    "tekst": {
     "da": {
-     "hvad": "1 garderobeskab på 60 × 210 × 60 cm i olieret fyrrekrydsfiner med bøjlestang",
-     "kort": "1 garderobeskab i fyrrekrydsfiner med bøjlestang",
+     "hvad": "1 højskab på 60 × 210 × 60 cm i olieret fyrrekrydsfiner med bøjlestang",
+     "kort": "1 højskab i fyrrekrydsfiner med bøjlestang",
      "aabn": "Åbn skabet i 3D"
     },
     "en": {
-     "hvad": "1 wardrobe of 60 × 210 × 60 cm in oiled pine plywood with a clothes rail",
-     "kort": "1 wardrobe in pine plywood with a clothes rail",
+     "hvad": "1 tall cabinet of 60 × 210 × 60 cm in oiled pine plywood with a clothes rail",
+     "kort": "1 tall cabinet in pine plywood with a clothes rail",
      "aabn": "Open the cabinet in 3D"
     }
    }
@@ -889,9 +893,9 @@
   "bad": {
    "p": "badmoebel",
    "st": {
-    "b": 80,
-    "h": 55,
-    "d": 46,
+    "b": 60,
+    "h": 50,
+    "d": 45,
     "ra": 2,
     "sk": 1,
     "top": "med",
@@ -905,17 +909,20 @@
     "valnoed",
     "egmassiv",
     "birk",
-    "bred-100"
+    "bejdset",
+    "bred-80",
+    "bred-100",
+    "kompakt"
    ],
    "tekst": {
     "da": {
-     "hvad": "1 vaskeskab på 80 × 55 × 46 cm med to skuffer i olieret fyrrekrydsfiner, uden vask",
-     "kort": "1 vaskeskab på 80 cm med to skuffer i fyrrekrydsfiner",
+     "hvad": "1 vaskeskab på 60 × 50 × 45 cm med to skuffer i olieret fyrrekrydsfiner, uden vask",
+     "kort": "1 vaskeskab på 60 cm med to skuffer i fyrrekrydsfiner",
      "aabn": "Åbn vaskeskabet i 3D"
     },
     "en": {
-     "hvad": "1 vanity unit of 80 × 55 × 46 cm with two drawers in oiled pine plywood, without the basin",
-     "kort": "1 vanity unit of 80 cm with two drawers in pine plywood",
+     "hvad": "1 vanity unit of 60 × 50 × 45 cm with two drawers in oiled pine plywood, without the basin",
+     "kort": "1 vanity unit of 60 cm with two drawers in pine plywood",
      "aabn": "Open the vanity unit in 3D"
     }
    }
@@ -1273,6 +1280,29 @@
    },
    "da": "Bredde 100 cm",
    "en": "Width 100 cm"
+  },
+  "bred-80": {
+   "st": {
+    "b": 80
+   },
+   "da": "Bredde 80 cm",
+   "en": "Width 80 cm"
+  },
+  "bejdset": {
+   "st": {
+    "farve": {
+     "kryds": "fern"
+    }
+   },
+   "da": "Bejdset i farve",
+   "en": "Stained in a colour"
+  },
+  "kompakt": {
+   "st": {
+    "mat": "kompakt"
+   },
+   "da": "Kompaktlaminat",
+   "en": "Compact laminate"
   }
  },
  "lockerpriser": {
