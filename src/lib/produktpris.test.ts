@@ -26,13 +26,14 @@ test('Product/Offer bærer inkl-prisen med valueAddedTaxIncluded: true', () => {
 
 test('lockers står med prisen inkl. moms først, alle andre med plus moms først; begge priser vises (dansk og engelsk)', () => {
   assert.match(typeside, /const tilPrivate = designerProdukt === 'locker';/);
-  assert.match(typeside, /const inklEx: Pris2 \| null = pris && \[\{ kr: kr\(pris\.inkl\), moms: en \? 'incl\. VAT' : 'inkl\. moms' \}, \{ kr: kr\(pris\.ex\), moms: en \? 'plus VAT' : 'plus moms' \}\];/);
+  assert.match(typeside, /const inklEx: Pris2 \| null = pris && \[\{ kr: beloeb\(pris\.inkl, lang\),[^\n]*'inkl\. moms' \}, \{ kr: beloeb\(pris\.ex, lang\),[^\n]*'ekskl\. moms' \}\];/);
   assert.match(typeside, /tilPrivate \? inklEx : \[inklEx\[1\], inklEx\[0\]\]/);
-  assert.match(typeside, /\{synligPris!\[0\]\.kr\} kr\.<\/a> \{synligPris!\[0\]\.moms\}<\/b> <span class="pd-ex">\(\{synligPris!\[1\]\.kr\} kr\. \{synligPris!\[1\]\.moms\}\)<\/span>/);
-  assert.match(typeside, /DKK \$\{a\.kr\}<\/a> \$\{a\.moms\}<\/b> <span class="pd-ex">\(DKK \$\{b\.kr\} \$\{b\.moms\}\)<\/span>/);
+  // pr. rum eller skab først, og under den hele modellens pris i linket, den samme som i Product/Offer
+  assert.match(typeside, /<b>\{T\.fra\} \{synligPris\[0\]\.pr\}\{prEnhed\} \{synligPris\[0\]\.moms\}<\/b> <span class="pd-ex">\(\{synligPris\[1\]\.pr\} \{synligPris\[1\]\.moms\}\)<\/span>/);
+  assert.match(typeside, /\{synligPris\[0\]\.kr\} \{synligPris\[0\]\.moms\}<\/a> <span class="pd-ex">\(\{synligPris\[1\]\.kr\} \{synligPris\[1\]\.moms\}\)<\/span>/);
 });
 
-test('kun lockers og skabe har en pris, og de fem skabe er dem, der står med plus moms først', () => {
+test('kun lockers og skabe har en pris, og de seks skabe er dem, der står med plus moms først', () => {
   assert.deepEqual(Object.keys(priser).filter((s) => DESIGNER_AF[s] !== 'locker').sort(),
-    ['hoejskab-hpl-laager', 'hoejskab-kompaktlaminat', 'hoejskab-krydsfiner', 'opbevaringsskab-bejdset-krydsfiner', 'opbevaringsskab-laminat-standard']);
+    ['hoejskab-aaben-reol', 'hoejskab-hpl-laager', 'hoejskab-kompaktlaminat', 'hoejskab-krydsfiner', 'opbevaringsskab-bejdset-krydsfiner', 'opbevaringsskab-laminat-standard']);
 });

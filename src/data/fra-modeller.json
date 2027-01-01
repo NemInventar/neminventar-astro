@@ -1,0 +1,1811 @@
+{
+ "note": "Basismodellen bag hver fra-pris: st = tilstanden i 3D-designeren, n = antal enheder, lille = den mindste ordre af samme model. Ingen beløb her; de regnes af scripts/fra_priser.mjs til fra-priser.json. navne = det, prisen gælder, hvor sidens første billede viser andet end modellen.",
+ "forside": [
+  {
+   "model": "elev",
+   "navn": {
+    "da": "Lockers",
+    "en": "Lockers"
+   }
+  },
+  {
+   "model": "hskab",
+   "navn": {
+    "da": "Garderobeskabe",
+    "en": "Wardrobes"
+   }
+  },
+  {
+   "model": "akustik",
+   "navn": {
+    "da": "Akustikpaneler",
+    "en": "Acoustic panels"
+   }
+  }
+ ],
+ "sider": {
+  "lockers": "elev",
+  "inventar-til-skoler": "elev",
+  "hvad-koster-lockers": "elev",
+  "inventar-ved-renovering": "elev",
+  "lockers-til-arkitekter": "elev",
+  "omklaedningsskabe": "omk",
+  "omklaedning": "omk",
+  "inventar-til-idraetshaller": "omk",
+  "lockers-til-kontor": "kontor",
+  "omklaedningsskabe-til-fitnesscentre": "taske",
+  "lockers-til-hotel-spa-og-fitness": "taske",
+  "garderober": "taske",
+  "inventar-til-klubhuse-og-foreningshuse": "taske",
+  "mobilskab": "mobil",
+  "garderobeskab": "hoej",
+  "inventar-til-daginstitutioner": "boern",
+  "troldegarderober": "boern",
+  "skohylder": "skohylde",
+  "inventar-til-svoemmehaller": "kompaktlocker",
+  "kompaktlaminat-skabe": "hkompakt",
+  "skabe-i-krydsfiner": "hhylde",
+  "inventar-til-faglokaler": "hhylde",
+  "reoler-paa-maal": "reol",
+  "inventar-til-boligbyggeri": "hskab",
+  "garderober-til-hotel-og-spa": "hskab",
+  "akustikpaneler": "akustik",
+  "akustikvaegge-perforeret-krydsfiner": "akustik",
+  "akustikpaneler-i-stof": "stof",
+  "badevaerelsesmoebler-i-krydsfiner": "bad"
+ },
+ "navne": {
+  "hvad-koster-lockers": {
+   "da": "Lockers",
+   "en": "Lockers"
+  },
+  "lockers-til-arkitekter": {
+   "da": "Lockers",
+   "en": "Lockers"
+  },
+  "inventar-til-skoler": {
+   "da": "Elevskabe",
+   "en": "Pupil lockers"
+  },
+  "inventar-ved-renovering": {
+   "da": "Lockers",
+   "en": "Lockers"
+  },
+  "omklaedning": {
+   "da": "Omklædningsskabe",
+   "en": "Changing room lockers"
+  },
+  "inventar-til-idraetshaller": {
+   "da": "Omklædningsskabe",
+   "en": "Changing room lockers"
+  },
+  "inventar-til-svoemmehaller": {
+   "da": "Omklædningsskabe",
+   "en": "Changing room lockers"
+  },
+  "lockers-til-hotel-spa-og-fitness": {
+   "da": "Lockers",
+   "en": "Lockers"
+  },
+  "garderober": {
+   "da": "Garderobeskabe med låger",
+   "en": "Cloakroom lockers with doors"
+  },
+  "inventar-til-klubhuse-og-foreningshuse": {
+   "da": "Skabe med lås",
+   "en": "Lockers"
+  },
+  "inventar-til-daginstitutioner": {
+   "da": "Garderober med bænk",
+   "en": "Cloakroom places with a bench"
+  },
+  "troldegarderober": {
+   "da": "Garderober med bænk",
+   "en": "Cloakroom places with a bench"
+  },
+  "skohylder": {
+   "da": "Lockers med skohylde",
+   "en": "Lockers with a shoe shelf"
+  },
+  "kompaktlaminat-skabe": {
+   "da": "Højskabe",
+   "en": "Tall cabinets"
+  },
+  "skabe-i-krydsfiner": {
+   "da": "Højskabe",
+   "en": "Tall cabinets"
+  },
+  "inventar-til-faglokaler": {
+   "da": "Højskabe",
+   "en": "Tall cabinets"
+  },
+  "reoler-paa-maal": {
+   "da": "Reoler",
+   "en": "Bookcases"
+  },
+  "inventar-til-boligbyggeri": {
+   "da": "Garderobeskabe",
+   "en": "Wardrobes"
+  },
+  "garderober-til-hotel-og-spa": {
+   "da": "Garderobeskabe",
+   "en": "Wardrobes"
+  },
+  "akustikvaegge-perforeret-krydsfiner": {
+   "da": "Akustikpaneler",
+   "en": "Acoustic panels"
+  },
+  "badevaerelsesmoebler-i-krydsfiner": {
+   "da": "Vaskeskabe",
+   "en": "Vanity units"
+  }
+ },
+ "produkter": {
+  "lockers-krydsfiner": "plocker",
+  "garderobeskab-perforerede-lager": "pperf",
+  "lockerskab-ventilerede-laager": "pvent",
+  "lockerskab-omklaedning": "pfem",
+  "lockers-med-baenke": "pbaenk",
+  "mobil-lockers-krydsfiner": "mobil",
+  "hoejskab-krydsfiner": "hskab",
+  "opbevaringsskab-bejdset-krydsfiner": "hbejdset",
+  "hoejskab-hpl-laager": "hlaminat",
+  "opbevaringsskab-laminat-standard": "hlaminat",
+  "hoejskab-kompaktlaminat": "hkompakt",
+  "hoejskab-aaben-reol": "reol"
+ },
+ "modeller": {
+  "elev": {
+   "p": "locker",
+   "st": {
+    "soejler": 8,
+    "raekker": 3,
+    "b": 30,
+    "h": 40,
+    "d": 40,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 24,
+   "enhed": "rum",
+   "tekst": {
+    "da": {
+     "hvad": "24 rum på 30 × 40 × 40 cm i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "24 rum i fyrrekrydsfiner med nøglelås",
+     "aabn": "Åbn de 24 rum i 3D"
+    },
+    "en": {
+     "hvad": "24 compartments of 30 × 40 × 40 cm in oiled pine plywood with key locks",
+     "kort": "24 compartments in pine plywood with key locks",
+     "aabn": "Open the 24 compartments in 3D"
+    }
+   },
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 3,
+    "tekst": {
+     "da": "3 rum",
+     "en": "3 compartments"
+    }
+   },
+   "valg": [
+    "farvede-laager",
+    "birk",
+    "kodelaas",
+    "krog",
+    "hylde",
+    "huller-top",
+    "haengsel-270",
+    "skohylde",
+    "baenk"
+   ]
+  },
+  "omk": {
+   "p": "locker",
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 12,
+   "enhed": "rum",
+   "tekst": {
+    "da": {
+     "hvad": "12 rum på 30 × 50 × 45 cm i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "12 rum i fyrrekrydsfiner med nøglelås",
+     "aabn": "Åbn de 12 rum i 3D"
+    },
+    "en": {
+     "hvad": "12 compartments of 30 × 50 × 45 cm in oiled pine plywood with key locks",
+     "kort": "12 compartments in pine plywood with key locks",
+     "aabn": "Open the 12 compartments in 3D"
+    }
+   },
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 2,
+    "tekst": {
+     "da": "2 rum",
+     "en": "2 compartments"
+    }
+   },
+   "valg": [
+    "farvede-laager",
+    "birk",
+    "kodelaas",
+    "krog",
+    "hylde",
+    "huller-top",
+    "haengsel-270",
+    "skohylde",
+    "baenk"
+   ]
+  },
+  "taske": {
+   "p": "locker",
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 40,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 12,
+   "enhed": "rum",
+   "tekst": {
+    "da": {
+     "hvad": "12 rum på 30 × 80 × 40 cm i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "12 rum i fyrrekrydsfiner med nøglelås",
+     "aabn": "Åbn de 12 rum i 3D"
+    },
+    "en": {
+     "hvad": "12 compartments of 30 × 80 × 40 cm in oiled pine plywood with key locks",
+     "kort": "12 compartments in pine plywood with key locks",
+     "aabn": "Open the 12 compartments in 3D"
+    }
+   },
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 2,
+    "tekst": {
+     "da": "2 rum",
+     "en": "2 compartments"
+    }
+   },
+   "valg": [
+    "farvede-laager",
+    "birk",
+    "kodelaas",
+    "krog",
+    "hylde",
+    "huller-top",
+    "haengsel-270",
+    "skohylde",
+    "baenk"
+   ]
+  },
+  "kontor": {
+   "p": "locker",
+   "st": {
+    "soejler": 8,
+    "raekker": 2,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 16,
+   "enhed": "rum",
+   "tekst": {
+    "da": {
+     "hvad": "16 rum på 35 × 45 × 45 cm i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "16 rum i fyrrekrydsfiner med nøglelås",
+     "aabn": "Åbn de 16 rum i 3D"
+    },
+    "en": {
+     "hvad": "16 compartments of 35 × 45 × 45 cm in oiled pine plywood with key locks",
+     "kort": "16 compartments in pine plywood with key locks",
+     "aabn": "Open the 16 compartments in 3D"
+    }
+   },
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 2,
+    "tekst": {
+     "da": "2 rum",
+     "en": "2 compartments"
+    }
+   },
+   "valg": [
+    "farvede-laager",
+    "birk",
+    "kodelaas",
+    "krog",
+    "hylde",
+    "huller-top",
+    "haengsel-270",
+    "skohylde",
+    "baenk"
+   ]
+  },
+  "hoej": {
+   "p": "locker",
+   "st": {
+    "soejler": 6,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 6,
+   "enhed": "skab",
+   "begge": true,
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 1,
+    "tekst": {
+     "da": "1 skab",
+     "en": "1 cabinet"
+    }
+   },
+   "valg": [
+    "farvede-laager",
+    "birk",
+    "kodelaas",
+    "krog",
+    "hylde",
+    "huller-top",
+    "haengsel-270",
+    "skohylde",
+    "baenk"
+   ],
+   "tekst": {
+    "da": {
+     "hvad": "6 skabe på 30 × 180 × 50 cm i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "6 skabe i fyrrekrydsfiner med nøglelås",
+     "aabn": "Åbn de 6 skabe i 3D"
+    },
+    "en": {
+     "hvad": "6 cabinets of 30 × 180 × 50 cm in oiled pine plywood with key locks",
+     "kort": "6 cabinets in pine plywood with key locks",
+     "aabn": "Open the 6 cabinets in 3D"
+    }
+   }
+  },
+  "skohylde": {
+   "p": "locker",
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "skohylde",
+    "front": "som"
+   },
+   "n": 12,
+   "enhed": "rum",
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 2,
+    "tekst": {
+     "da": "2 rum",
+     "en": "2 compartments"
+    }
+   },
+   "valg": [
+    "farvede-laager",
+    "birk",
+    "kodelaas",
+    "krog",
+    "hylde",
+    "huller-top",
+    "haengsel-270"
+   ],
+   "tekst": {
+    "da": {
+     "hvad": "12 rum på 30 × 50 × 45 cm over en åben skohylde, i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "12 rum over en åben skohylde, i fyrrekrydsfiner med nøglelås",
+     "aabn": "Åbn de 12 rum i 3D"
+    },
+    "en": {
+     "hvad": "12 compartments of 30 × 50 × 45 cm above an open shoe shelf, in oiled pine plywood with key locks",
+     "kort": "12 compartments above an open shoe shelf, in pine plywood with key locks",
+     "aabn": "Open the 12 compartments in 3D"
+    }
+   }
+  },
+  "boern": {
+   "p": "locker",
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 30,
+    "h": 100,
+    "d": 40,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "baenk",
+    "front": "som",
+    "laager": "uden",
+    "krog": "krog"
+   },
+   "n": 8,
+   "enhed": "plads",
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 1,
+    "tekst": {
+     "da": "1 plads",
+     "en": "1 place"
+    }
+   },
+   "valg": [
+    "farvet-olie-locker",
+    "birk",
+    "hylde"
+   ],
+   "tekst": {
+    "da": {
+     "hvad": "8 åbne pladser på 30 × 100 × 40 cm med bænk og krog, i olieret fyrrekrydsfiner",
+     "kort": "8 åbne pladser med bænk og krog i fyrrekrydsfiner",
+     "aabn": "Åbn de 8 pladser i 3D"
+    },
+    "en": {
+     "hvad": "8 open places of 30 × 100 × 40 cm with a bench and a hook, in oiled pine plywood",
+     "kort": "8 open places with a bench and a hook in pine plywood",
+     "aabn": "Open the 8 places in 3D"
+    }
+   }
+  },
+  "mobil": {
+   "p": "locker",
+   "st": {
+    "soejler": 3,
+    "raekker": 10,
+    "b": 26,
+    "h": 16,
+    "d": 28,
+    "mat": "kryds",
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "uden",
+    "front": "som"
+   },
+   "n": 30,
+   "enhed": "rum",
+   "tekst": {
+    "da": {
+     "hvad": "30 rum på 26 × 16 × 28 cm i olieret fyrrekrydsfiner med beslag til hængelås",
+     "kort": "30 rum i fyrrekrydsfiner med beslag til hængelås",
+     "aabn": "Åbn de 30 rum i 3D"
+    },
+    "en": {
+     "hvad": "30 compartments of 26 × 16 × 28 cm in oiled pine plywood with hasps for padlocks",
+     "kort": "30 compartments in pine plywood with hasps for padlocks",
+     "aabn": "Open the 30 compartments in 3D"
+    }
+   },
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 10,
+    "tekst": {
+     "da": "10 rum",
+     "en": "10 compartments"
+    }
+   },
+   "valg": [
+    "farvet-olie-locker",
+    "farvede-laager",
+    "birk",
+    "noegle",
+    "kodelaas"
+   ]
+  },
+  "kompaktlocker": {
+   "p": "locker",
+   "st": {
+    "soejler": 5,
+    "raekker": 3,
+    "b": 30,
+    "h": 50,
+    "d": 50,
+    "mat": "kompakt",
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 15,
+   "enhed": "rum",
+   "tekst": {
+    "da": {
+     "hvad": "15 rum på 30 × 50 × 50 cm i kompaktlaminat med beslag til hængelås",
+     "kort": "15 rum i kompaktlaminat med beslag til hængelås",
+     "aabn": "Åbn de 15 rum i 3D"
+    },
+    "en": {
+     "hvad": "15 compartments of 30 × 50 × 50 cm in compact laminate with hasps for padlocks",
+     "kort": "15 compartments in compact laminate with hasps for padlocks",
+     "aabn": "Open the 15 compartments in 3D"
+    }
+   },
+   "lille": {
+    "st": {
+     "soejler": 1
+    },
+    "n": 3,
+    "tekst": {
+     "da": "3 rum",
+     "en": "3 compartments"
+    }
+   },
+   "valg": [
+    "noegle",
+    "kodelaas",
+    "krog",
+    "huller-top",
+    "haengsel-270"
+   ]
+  },
+  "hskab": {
+   "p": "hoejskab",
+   "st": {
+    "n": 1,
+    "b": 60,
+    "h": 210,
+    "d": 60,
+    "mat": "kryds",
+    "inde": "garderobe",
+    "greb": "std",
+    "front": "som"
+   },
+   "n": 1,
+   "enhed": "skab",
+   "begge": true,
+   "valg": [
+    "eg",
+    "ask",
+    "birk",
+    "farvede-laager-skab",
+    "laminat",
+    "skuffer",
+    "overskab",
+    "traegreb"
+   ],
+   "tekst": {
+    "da": {
+     "hvad": "1 garderobeskab på 60 × 210 × 60 cm i olieret fyrrekrydsfiner med bøjlestang",
+     "kort": "1 garderobeskab i fyrrekrydsfiner med bøjlestang",
+     "aabn": "Åbn skabet i 3D"
+    },
+    "en": {
+     "hvad": "1 wardrobe of 60 × 210 × 60 cm in oiled pine plywood with a clothes rail",
+     "kort": "1 wardrobe in pine plywood with a clothes rail",
+     "aabn": "Open the cabinet in 3D"
+    }
+   }
+  },
+  "hhylde": {
+   "p": "hoejskab",
+   "st": {
+    "n": 1,
+    "b": 60,
+    "h": 210,
+    "d": 40,
+    "mat": "kryds",
+    "inde": "hylder",
+    "greb": "std",
+    "front": "som"
+   },
+   "n": 1,
+   "enhed": "skab",
+   "begge": true,
+   "valg": [
+    "eg",
+    "ask",
+    "birk",
+    "farvede-laager-skab",
+    "laminat",
+    "overskab",
+    "traegreb"
+   ],
+   "tekst": {
+    "da": {
+     "hvad": "1 højskab på 60 × 210 × 40 cm i olieret fyrrekrydsfiner med hylder",
+     "kort": "1 højskab i fyrrekrydsfiner med hylder",
+     "aabn": "Åbn skabet i 3D"
+    },
+    "en": {
+     "hvad": "1 tall cabinet of 60 × 210 × 40 cm in oiled pine plywood with shelves",
+     "kort": "1 tall cabinet in pine plywood with shelves",
+     "aabn": "Open the cabinet in 3D"
+    }
+   }
+  },
+  "hlaminat": {
+   "p": "hoejskab",
+   "st": {
+    "n": 1,
+    "b": 60,
+    "h": 210,
+    "d": 60,
+    "mat": "kryds",
+    "inde": "garderobe",
+    "greb": "std",
+    "front": "laminat"
+   },
+   "n": 1,
+   "enhed": "skab",
+   "begge": true,
+   "valg": [],
+   "tekst": {
+    "da": {
+     "hvad": "1 højskab på 60 × 210 × 60 cm i fyrrekrydsfiner med laminat på lågen",
+     "kort": "1 højskab i fyrrekrydsfiner med laminat på lågen",
+     "aabn": "Åbn skabet i 3D"
+    },
+    "en": {
+     "hvad": "1 tall cabinet of 60 × 210 × 60 cm in pine plywood with laminate on the door",
+     "kort": "1 tall cabinet in pine plywood with laminate on the door",
+     "aabn": "Open the cabinet in 3D"
+    }
+   }
+  },
+  "hbejdset": {
+   "p": "hoejskab",
+   "st": {
+    "n": 1,
+    "b": 60,
+    "h": 210,
+    "d": 60,
+    "mat": "kryds",
+    "inde": "garderobe",
+    "greb": "std",
+    "front": "som",
+    "farve": {
+     "kryds": "fern"
+    }
+   },
+   "n": 1,
+   "enhed": "skab",
+   "begge": true,
+   "valg": [],
+   "tekst": {
+    "da": {
+     "hvad": "1 højskab på 60 × 210 × 60 cm i bejdset fyrrekrydsfiner med bøjlestang",
+     "kort": "1 højskab i bejdset fyrrekrydsfiner",
+     "aabn": "Åbn skabet i 3D"
+    },
+    "en": {
+     "hvad": "1 tall cabinet of 60 × 210 × 60 cm in stained pine plywood with a clothes rail",
+     "kort": "1 tall cabinet in stained pine plywood",
+     "aabn": "Open the cabinet in 3D"
+    }
+   }
+  },
+  "hkompakt": {
+   "p": "hoejskab",
+   "st": {
+    "n": 1,
+    "b": 40,
+    "h": 190,
+    "d": 50,
+    "mat": "kompakt",
+    "inde": "garderobe",
+    "greb": "std",
+    "front": "som"
+   },
+   "n": 1,
+   "enhed": "skab",
+   "begge": true,
+   "valg": [],
+   "tekst": {
+    "da": {
+     "hvad": "1 skab på 40 × 190 × 50 cm i kompaktlaminat med bøjlestang",
+     "kort": "1 skab i kompaktlaminat med bøjlestang",
+     "aabn": "Åbn skabet i 3D"
+    },
+    "en": {
+     "hvad": "1 cabinet of 40 × 190 × 50 cm in compact laminate with a clothes rail",
+     "kort": "1 cabinet in compact laminate with a clothes rail",
+     "aabn": "Open the cabinet in 3D"
+    }
+   }
+  },
+  "reol": {
+   "p": "hoejskab",
+   "st": {
+    "n": 1,
+    "b": 60,
+    "h": 210,
+    "d": 40,
+    "mat": "kryds",
+    "inde": "hylder",
+    "greb": "std",
+    "front": "som",
+    "t": "aaben"
+   },
+   "n": 1,
+   "enhed": "fag",
+   "begge": true,
+   "valg": [
+    "eg",
+    "ask",
+    "birk"
+   ],
+   "tekst": {
+    "da": {
+     "hvad": "1 åbent fag på 60 × 210 × 40 cm i olieret fyrrekrydsfiner",
+     "kort": "1 åbent reolfag i fyrrekrydsfiner",
+     "aabn": "Åbn reolen i 3D"
+    },
+    "en": {
+     "hvad": "1 open section of 60 × 210 × 40 cm in oiled pine plywood",
+     "kort": "1 open bookcase section in pine plywood",
+     "aabn": "Open the bookcase in 3D"
+    }
+   }
+  },
+  "akustik": {
+   "p": "akustik",
+   "st": {
+    "b": 302,
+    "h": 240,
+    "panel": "kryds",
+    "mat": "kryds",
+    "farve": {
+     "birk": "natur",
+     "kryds": "natur"
+    }
+   },
+   "n": 7.2,
+   "enhed": "m²",
+   "begge": true,
+   "valg": [
+    "birk",
+    "farvet-olie",
+    "boelger",
+    "hoejdekurver"
+   ],
+   "lille": {
+    "st": {
+     "b": 60
+    },
+    "n": 1.44,
+    "ialt": true,
+    "tekst": {
+     "da": "Et panel på 60 × 240 cm",
+     "en": "One panel of 60 × 240 cm"
+    }
+   },
+   "tekst": {
+    "da": {
+     "hvad": "et felt på 302 × 240 cm (7,2 m²) i perforeret fyrrekrydsfiner med klar olie",
+     "kort": "7,2 m² i perforeret fyrrekrydsfiner",
+     "aabn": "Åbn feltet i 3D"
+    },
+    "en": {
+     "hvad": "an area of 302 × 240 cm (7.2 m²) in perforated pine plywood with clear oil",
+     "kort": "7.2 m² in perforated pine plywood",
+     "aabn": "Open the area in 3D"
+    }
+   }
+  },
+  "stof": {
+   "p": "akustik",
+   "st": {
+    "b": 302,
+    "h": 240,
+    "panel": "stof",
+    "mat": "kryds",
+    "farve": {
+     "birk": "natur",
+     "kryds": "natur"
+    }
+   },
+   "n": 7.2,
+   "enhed": "m²",
+   "begge": true,
+   "valg": [],
+   "lille": {
+    "st": {
+     "b": 242,
+     "h": 120
+    },
+    "n": 2.88,
+    "ialt": true,
+    "tekst": {
+     "da": "Et felt på 242 × 120 cm",
+     "en": "An area of 242 × 120 cm"
+    }
+   },
+   "tekst": {
+    "da": {
+     "hvad": "et felt på 302 × 240 cm (7,2 m²) med stofbetrukne paneler",
+     "kort": "7,2 m² stofbetrukne paneler",
+     "aabn": "Åbn feltet i 3D"
+    },
+    "en": {
+     "hvad": "an area of 302 × 240 cm (7.2 m²) with fabric-covered panels",
+     "kort": "7.2 m² of fabric-covered panels",
+     "aabn": "Open the area in 3D"
+    }
+   }
+  },
+  "bad": {
+   "p": "badmoebel",
+   "st": {
+    "b": 80,
+    "h": 55,
+    "d": 46,
+    "ra": 2,
+    "sk": 1,
+    "top": "med",
+    "greb": "slids",
+    "mat": "kryds"
+   },
+   "n": 1,
+   "enhed": "skab",
+   "begge": true,
+   "valg": [
+    "valnoed",
+    "egmassiv",
+    "birk",
+    "bred-100"
+   ],
+   "tekst": {
+    "da": {
+     "hvad": "1 vaskeskab på 80 × 55 × 46 cm med to skuffer i olieret fyrrekrydsfiner, uden vask",
+     "kort": "1 vaskeskab på 80 cm med to skuffer i fyrrekrydsfiner",
+     "aabn": "Åbn vaskeskabet i 3D"
+    },
+    "en": {
+     "hvad": "1 vanity unit of 80 × 55 × 46 cm with two drawers in oiled pine plywood, without the basin",
+     "kort": "1 vanity unit of 80 cm with two drawers in pine plywood",
+     "aabn": "Open the vanity unit in 3D"
+    }
+   }
+  },
+  "plocker": {
+   "p": "locker",
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 40,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 8,
+   "enhed": "rum",
+   "tekst": {
+    "da": {
+     "hvad": "8 rum på 30 × 80 × 40 cm i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "8 rum i fyrrekrydsfiner med nøglelås",
+     "aabn": "Åbn de 8 rum i 3D"
+    },
+    "en": {
+     "hvad": "8 compartments of 30 × 80 × 40 cm in oiled pine plywood with key locks",
+     "kort": "8 compartments in pine plywood with key locks",
+     "aabn": "Open the 8 compartments in 3D"
+    }
+   },
+   "valg": [
+    "farvede-laager",
+    "birk",
+    "kodelaas",
+    "krog",
+    "hylde",
+    "huller-top",
+    "haengsel-270",
+    "skohylde",
+    "baenk"
+   ]
+  },
+  "pperf": {
+   "p": "locker",
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 40,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som",
+    "huller": "overalt"
+   },
+   "n": 8,
+   "enhed": "rum",
+   "valg": [],
+   "tekst": {
+    "da": {
+     "hvad": "8 rum på 30 × 80 × 40 cm i olieret fyrrekrydsfiner med huller i lågerne og nøglelås",
+     "kort": "8 rum i fyrrekrydsfiner med huller i lågerne og nøglelås",
+     "aabn": "Åbn de 8 rum i 3D"
+    },
+    "en": {
+     "hvad": "8 compartments of 30 × 80 × 40 cm in oiled pine plywood with holes in the doors and key locks",
+     "kort": "8 compartments in pine plywood with holes in the doors and key locks",
+     "aabn": "Open the 8 compartments in 3D"
+    }
+   }
+  },
+  "pvent": {
+   "p": "locker",
+   "st": {
+    "soejler": 4,
+    "raekker": 1,
+    "b": 30,
+    "h": 180,
+    "d": 50,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som",
+    "huller": "overalt"
+   },
+   "n": 4,
+   "enhed": "skab",
+   "valg": [],
+   "tekst": {
+    "da": {
+     "hvad": "4 skabe på 30 × 180 × 50 cm i olieret fyrrekrydsfiner med huller i lågerne og nøglelås",
+     "kort": "4 høje skabe i fyrrekrydsfiner med huller i lågerne",
+     "aabn": "Åbn de 4 skabe i 3D"
+    },
+    "en": {
+     "hvad": "4 cabinets of 30 × 180 × 50 cm in oiled pine plywood with holes in the doors and key locks",
+     "kort": "4 tall cabinets in pine plywood with holes in the doors",
+     "aabn": "Open the 4 cabinets in 3D"
+    }
+   }
+  },
+  "pfem": {
+   "p": "locker",
+   "st": {
+    "soejler": 4,
+    "raekker": 5,
+    "b": 30,
+    "h": 35,
+    "d": 40,
+    "mat": "kryds",
+    "laas": "haengelaas",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som"
+   },
+   "n": 20,
+   "enhed": "rum",
+   "valg": [],
+   "tekst": {
+    "da": {
+     "hvad": "20 rum på 30 × 35 × 40 cm i olieret fyrrekrydsfiner med beslag til hængelås",
+     "kort": "20 rum i fyrrekrydsfiner med beslag til hængelås",
+     "aabn": "Åbn de 20 rum i 3D"
+    },
+    "en": {
+     "hvad": "20 compartments of 30 × 35 × 40 cm in oiled pine plywood with hasps for padlocks",
+     "kort": "20 compartments in pine plywood with hasps for padlocks",
+     "aabn": "Open the 20 compartments in 3D"
+    }
+   }
+  },
+  "pbaenk": {
+   "p": "locker",
+   "st": {
+    "soejler": 9,
+    "raekker": 2,
+    "b": 30,
+    "h": 40,
+    "d": 45,
+    "mat": "kryds",
+    "laas": "noegle",
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "sokkel": "med",
+    "front": "som",
+    "baenke": "efter",
+    "blok": 3,
+    "bl": 100,
+    "hynde": "uden"
+   },
+   "n": 1,
+   "enhed": "væg",
+   "valg": [],
+   "tekst": {
+    "da": {
+     "hvad": "1 væg med 18 rum på 30 × 40 × 45 cm og 3 bænke i olieret fyrrekrydsfiner med nøglelås",
+     "kort": "18 rum og 3 bænke i fyrrekrydsfiner",
+     "aabn": "Åbn væggen i 3D"
+    },
+    "en": {
+     "hvad": "1 wall with 18 compartments of 30 × 40 × 45 cm and 3 benches in oiled pine plywood with key locks",
+     "kort": "18 compartments and 3 benches in pine plywood",
+     "aabn": "Open the wall in 3D"
+    }
+   }
+  }
+ },
+ "valg": {
+  "valnoed": {
+   "st": {
+    "mat": "valnoed"
+   },
+   "da": "Massiv valnød",
+   "en": "Solid walnut"
+  },
+  "egmassiv": {
+   "st": {
+    "mat": "egmassiv"
+   },
+   "da": "Massiv eg",
+   "en": "Solid oak"
+  },
+  "eg": {
+   "st": {
+    "mat": "eg"
+   },
+   "da": "Egetræsfinér",
+   "en": "Oak veneer"
+  },
+  "ask": {
+   "st": {
+    "mat": "ask"
+   },
+   "da": "Askefinér",
+   "en": "Ash veneer"
+  },
+  "birk": {
+   "st": {
+    "mat": "birk"
+   },
+   "da": "Birkekrydsfiner",
+   "en": "Birch plywood"
+  },
+  "farvede-laager": {
+   "st": {
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    }
+   },
+   "da": "Bejdsede låger",
+   "en": "Stained doors"
+  },
+  "farvede-laager-skab": {
+   "st": {
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "fern"
+    }
+   },
+   "da": "Bejdset låge",
+   "en": "Stained door"
+  },
+  "farvet-olie-locker": {
+   "st": {
+    "farve": {
+     "kryds": "fern"
+    }
+   },
+   "da": "Bejdset i farve",
+   "en": "Stained in a colour"
+  },
+  "farvet-olie": {
+   "st": {
+    "farve": {
+     "birk": "natur",
+     "kryds": "fern"
+    }
+   },
+   "da": "Bejdset i farve",
+   "en": "Stained in a colour"
+  },
+  "laminat": {
+   "st": {
+    "front": "laminat"
+   },
+   "da": "Laminat på lågen",
+   "en": "Laminate on the door"
+  },
+  "kodelaas": {
+   "st": {
+    "laas": "kode"
+   },
+   "da": "Kodelås",
+   "en": "Code lock"
+  },
+  "noegle": {
+   "st": {
+    "laas": "noegle"
+   },
+   "da": "Nøglelås",
+   "en": "Key lock"
+  },
+  "krog": {
+   "st": {
+    "krog": "krog"
+   },
+   "da": "Frakkekrog",
+   "en": "Coat hook"
+  },
+  "hylde": {
+   "st": {
+    "hylder": "en"
+   },
+   "da": "Hylde i rummet",
+   "en": "Shelf inside"
+  },
+  "huller-top": {
+   "st": {
+    "huller": "top"
+   },
+   "da": "Huller øverst i lågen",
+   "en": "Holes at the top of the door"
+  },
+  "haengsel-270": {
+   "st": {
+    "haengsel": "institution"
+   },
+   "da": "Hængsel, der åbner 270°",
+   "en": "Hinge that opens 270°"
+  },
+  "skohylde": {
+   "st": {
+    "sokkel": "skohylde"
+   },
+   "da": "Åben skohylde under",
+   "en": "Open shoe shelf below"
+  },
+  "baenk": {
+   "st": {
+    "sokkel": "baenk"
+   },
+   "da": "Bænk foran med plads til sko",
+   "en": "Bench in front with room for shoes"
+  },
+  "skuffer": {
+   "st": {
+    "inde": "garderobe_skuffer"
+   },
+   "da": "Skuffer under bøjlestangen",
+   "en": "Drawers below the clothes rail"
+  },
+  "overskab": {
+   "st": {
+    "top": 40
+   },
+   "da": "Overskab på 40 cm",
+   "en": "Top cabinet of 40 cm"
+  },
+  "traegreb": {
+   "st": {
+    "greb": "trae"
+   },
+   "da": "Greb i træ",
+   "en": "Wooden handle"
+  },
+  "boelger": {
+   "st": {
+    "motiv": "boelger"
+   },
+   "da": "Bølger tegnet i hullerne",
+   "en": "Waves drawn in the holes"
+  },
+  "hoejdekurver": {
+   "st": {
+    "motiv": "hoejdekurver"
+   },
+   "da": "Højdekurver tegnet i hullerne",
+   "en": "Contour lines drawn in the holes"
+  },
+  "bred-100": {
+   "st": {
+    "b": 100
+   },
+   "da": "Bredde 100 cm",
+   "en": "Width 100 cm"
+  }
+ },
+ "lockerpriser": {
+  "pine": {
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 12
+  },
+  "birch": {
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "birk",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 12
+  },
+  "compact": {
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kompakt",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 12
+  },
+  "code": {
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "kode"
+   },
+   "n": 12
+  },
+  "stained": {
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle",
+    "front": "farve",
+    "farve": {
+     "laage": "blaa"
+    }
+   },
+   "n": 12
+  },
+  "pupil": {
+   "st": {
+    "soejler": 4,
+    "raekker": 3,
+    "b": 30,
+    "h": 40,
+    "d": 40,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 12
+  },
+  "tall30": {
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 12
+  },
+  "tall40": {
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 8
+  },
+  "phone": {
+   "st": {
+    "soejler": 3,
+    "raekker": 10,
+    "b": 26,
+    "h": 16,
+    "d": 28,
+    "mat": "kryds",
+    "sokkel": "uden",
+    "laas": "haengelaas"
+   },
+   "n": 30
+  },
+  "office": {
+   "st": {
+    "soejler": 8,
+    "raekker": 2,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "birk",
+    "haengsel": "standard",
+    "laas": "kode"
+   },
+   "n": 16
+  },
+  "staff": {
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "laas": "kode",
+    "greb": "rustfri",
+    "krog": "krog"
+   },
+   "n": 8
+  },
+  "staffDark": {
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "front": "farve",
+    "farve": {
+     "laage": "charcoal"
+    },
+    "greb": "luksus",
+    "haengsel": "standard",
+    "laas": "kode",
+    "krog": "krog"
+   },
+   "n": 8
+  },
+  "fullHeight": {
+   "st": {
+    "soejler": 10,
+    "raekker": 1,
+    "b": 30,
+    "h": 190,
+    "d": 50,
+    "mat": "kryds",
+    "huller": "top",
+    "hylder": "en",
+    "krog": "krog",
+    "laas": "noegle"
+   },
+   "n": 10
+  },
+  "gym": {
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "chicago-concrete"
+    },
+    "haengsel": "standard",
+    "laas": "kode"
+   },
+   "n": 12
+  },
+  "wall48": {
+   "st": {
+    "soejler": 16,
+    "raekker": 3,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 48
+  },
+  "wall24": {
+   "st": {
+    "soejler": 12,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle"
+   },
+   "n": 1
+  },
+  "bench24": {
+   "st": {
+    "soejler": 12,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle",
+    "baenke": "efter",
+    "blok": 6,
+    "bl": 120
+   },
+   "n": 1
+  },
+  "padlock": {
+   "n": 12,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "haengelaas"
+   }
+  },
+  "wall24pr": {
+   "n": 24,
+   "st": {
+    "soejler": 12,
+    "raekker": 2,
+    "b": 30,
+    "h": 50,
+    "d": 45,
+    "mat": "kryds",
+    "haengsel": "standard",
+    "laas": "noegle"
+   }
+  },
+  "phonecode": {
+   "n": 30,
+   "st": {
+    "soejler": 3,
+    "raekker": 10,
+    "b": 26,
+    "h": 16,
+    "d": 28,
+    "mat": "kryds",
+    "sokkel": "uden",
+    "laas": "kode"
+   }
+  },
+  "pladsbirk": {
+   "n": 8,
+   "st": {
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "raekker": 2,
+    "soejler": 4,
+    "mat": "birk",
+    "laas": "noegle",
+    "haengsel": "standard"
+   }
+  },
+  "pladskompakt": {
+   "n": 8,
+   "st": {
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "raekker": 2,
+    "soejler": 4,
+    "mat": "kompakt",
+    "laas": "noegle",
+    "haengsel": "standard"
+   }
+  },
+  "hoej40": {
+   "p": "hoejskab",
+   "n": 1,
+   "st": {
+    "b": 40,
+    "h": 190,
+    "d": 50,
+    "mat": "kryds",
+    "inde": "garderobe"
+   }
+  },
+  "hoej40eg": {
+   "p": "hoejskab",
+   "n": 1,
+   "st": {
+    "b": 40,
+    "h": 190,
+    "d": 50,
+    "mat": "eg",
+    "inde": "garderobe"
+   }
+  },
+  "hoej40birk": {
+   "p": "hoejskab",
+   "n": 1,
+   "st": {
+    "b": 40,
+    "h": 190,
+    "d": 50,
+    "mat": "birk",
+    "inde": "garderobe"
+   }
+  },
+  "fitramme": {
+   "n": 20,
+   "st": {
+    "soejler": 10,
+    "raekker": 2,
+    "b": 35,
+    "h": 60,
+    "d": 50,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "laage": "dark-roast"
+    },
+    "greb": "luksus",
+    "haengsel": "standard",
+    "laas": "kode",
+    "blok": 5,
+    "ramme": "ramme"
+   }
+  },
+  "fithuller": {
+   "n": 12,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 80,
+    "d": 40,
+    "mat": "kryds",
+    "huller": "top",
+    "hylder": "to",
+    "sokkel": "skohylde",
+    "skohylder": "en",
+    "daekside": "begge",
+    "haengsel": "standard",
+    "laas": "kode"
+   }
+  },
+  "fitsort": {
+   "n": 36,
+   "st": {
+    "soejler": 18,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kryds": "natur",
+     "birk": "natur",
+     "kompakt": "black",
+     "laage": "blaa"
+    },
+    "laager": "med",
+    "front": "som",
+    "laagefarver": "en",
+    "placering": "udenpaa",
+    "sokkel": "med",
+    "haengsel": "standard",
+    "side": "v",
+    "greb": "ingen",
+    "laas": "kode",
+    "laasPlads": "top",
+    "huller": "ingen",
+    "krog": "ingen",
+    "daekside": "ingen",
+    "hylder": "ingen",
+    "skohylder": "en",
+    "saede": 35,
+    "baenke": "ingen",
+    "blok": 0,
+    "bl": 100,
+    "hynde": "uden",
+    "ramme": "ingen"
+   }
+  },
+  "hotelbirk": {
+   "n": 8,
+   "st": {
+    "soejler": 4,
+    "raekker": 2,
+    "b": 40,
+    "h": 90,
+    "d": 50,
+    "mat": "birk",
+    "haengsel": "standard",
+    "laas": "kode",
+    "krog": "krog"
+   }
+  },
+  "hotelgraa": {
+   "n": 12,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kompakt",
+    "haengsel": "standard",
+    "laas": "haengelaas",
+    "krog": "krog"
+   }
+  },
+  "hotelsort": {
+   "n": 12,
+   "st": {
+    "soejler": 6,
+    "raekker": 2,
+    "b": 30,
+    "h": 90,
+    "d": 50,
+    "mat": "kompakt",
+    "farve": {
+     "kompakt": "black"
+    },
+    "haengsel": "standard",
+    "laas": "kode",
+    "krog": "krog"
+   }
+  },
+  "akbirk": {
+   "p": "akustik",
+   "n": 7.2,
+   "st": {
+    "b": 302,
+    "h": 240,
+    "mat": "birk",
+    "farve": {
+     "birk": "natur"
+    }
+   }
+  },
+  "akfern": {
+   "p": "akustik",
+   "n": 7.2,
+   "st": {
+    "b": 302,
+    "h": 240,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "fern"
+    }
+   }
+  },
+  "akbirkdark": {
+   "p": "akustik",
+   "n": 7.2,
+   "st": {
+    "b": 302,
+    "h": 240,
+    "mat": "birk",
+    "farve": {
+     "birk": "dark-roast"
+    }
+   }
+  },
+  "akstor": {
+   "p": "akustik",
+   "n": 12.96,
+   "st": {
+    "b": 544,
+    "h": 240,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "natur"
+    }
+   }
+  },
+  "akstorblaa": {
+   "p": "akustik",
+   "n": 12.96,
+   "st": {
+    "b": 544,
+    "h": 240,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "blaa"
+    }
+   }
+  },
+  "aknatur": {
+   "p": "akustik",
+   "n": 7.2,
+   "st": {
+    "b": 302,
+    "h": 240,
+    "mat": "kryds",
+    "farve": {
+     "kryds": "natur"
+    }
+   }
+  }
+ }
+}

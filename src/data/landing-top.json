@@ -3,36 +3,34 @@
     "overslag": "billedet",
     "behold_top": true,
     "foerst": {
-      "id": "lockers-groenne",
-      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344810108.jpg",
-      "alt": "Lockers med grønne bejdsede låger ved siden af en bænk og planter",
-      "caption": "Mørkegrønne låger mellem lyse sider",
+      "id": "lockers-blaa",
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794344779048.jpg",
+      "alt": "Lockervæg med blå bejdsede låger over en bænk i et lyst kontor",
+      "caption": "Blå bejdsede låger i fyrrekrydsfiner",
       "pris_ord": {
         "da": "Skabet uden bænken",
         "en": "The lockers without the bench"
       },
       "st": {
-        "soejler": 6,
-        "raekker": 2,
-        "b": 40,
-        "h": 100,
-        "d": 50,
-        "mat": "birk",
-        "farve": {
-          "birk": "natur",
-          "laage": "fern"
-        },
+        "soejler": 10,
+        "raekker": 4,
+        "b": 35,
+        "h": 45,
+        "d": 45,
+        "mat": "kryds",
         "front": "farve",
-        "placering": "mellem",
-        "sokkel": "med",
+        "farve": {
+          "kryds": "natur",
+          "laage": "blaa"
+        },
         "haengsel": "standard",
-        "side": "h",
-        "greb": "rund",
-        "laas": "haengelaas"
+        "greb": "fraeset",
+        "laas": "kode"
       }
     },
     "efter": [
       "designer-eksempler/fyr-omklaedning-baenk.jpg",
+      "1794344810108.jpg",
       "1794344827146.jpg",
       "1794340680591.jpg",
       "designer-eksempler/charcoal-bag-scenen.jpg",
@@ -90,7 +88,11 @@
       "tekst": "Akustikpaneler i tekstil og glastavler i klasserummene på Mørkhøj Skole sammen med Ason A/S og Rønnow Arkitekter.",
       "tekst_en": "Fabric acoustic panels and glass boards in the classrooms at Mørkhøj School, together with Ason A/S and Rønnow Arkitekter.",
       "sag": "morkhoj-skole"
-    }
+    },
+    "forrest": [
+      "ff92a9af5f5b-ren.jpg",
+      "1797668151956.jpg"
+    ]
   },
   "lockers-til-kontor": {
     "overslag": "billedet",
@@ -99,7 +101,11 @@
         "da": "21 skabe med låge og fem åbne rum",
         "en": "21 lockers with doors and five open compartments"
       }
-    }
+    },
+    "forrest": [
+      "designer-eksempler/moerk-vaeg-lyse-laager.jpg",
+      "1797090096995.jpg"
+    ]
   },
   "garderober": {
     "fra_ord": {
@@ -124,5 +130,30 @@
   },
   "tekoekkener-og-koekkenoer": {
     "overslag": "ingen"
+  },
+  "omklaedningsskabe": {
+    "forrest": [
+      "1797512840716.jpg"
+    ]
+  },
+  "garderobeskab": {
+    "forrest": [
+      "1797512840716.jpg"
+    ]
+  },
+  "skabe-i-krydsfiner": {
+    "forrest": [
+      "1796508259292.jpg"
+    ]
+  },
+  "inventar-til-daginstitutioner": {
+    "forrest": [
+      "1794203051144.jpg"
+    ]
+  },
+  "inventar-til-svoemmehaller": {
+    "forrest": [
+      "1796540903516.jpg"
+    ]
   }
 }

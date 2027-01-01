@@ -21,6 +21,9 @@ import { getWebLandingPages } from '../../lib/supabase';
 import { guidesFor, guidePath } from '../../lib/guides-i18n';
 import EKS from '../../data/designer-eksempler.json';
 import { LOCKERPRIS, EUR_KURS } from '../../lib/lockerpriser';
+import FraPrisen from '../../components/FraPrisen.astro';
+import VaelgTil from '../../components/VaelgTil.astro';
+import { fraForSide } from '../../lib/frapris';
 import { nordiskeAf } from '../../lib/lockersider';
 import { landingEnSti, LANDING_EN, GUIDE_NAVN } from '../../lib/engelsk';
 
@@ -40,8 +43,9 @@ const guide = (daSlug: string) => {
 const gCompact = guide('kompaktlaminat-eller-laminat');
 const gQuote = guide('forespoergsel-paa-fast-inventar');
 
-// Priser fra designeren 23-12-2026 (beslagpriserne fra samme dag), kr. pr. rum ekskl. moms, med STANDARDHÆNGSEL og fræset greb
-// (fra-priser, Joachim 23-12-2026). Linket åbner præcis den væg. Samme tal som den danske prisguide (/hvad-koster-lockers). Tallene bor i src/lib/lockerpriser.ts.
+// Sidens pris: basismodellen, den samme som på /lockers (lib/frapris.ts).
+const fra = fraForSide('lockers', 'en')!;
+// Priser fra designerens prismodel, kr. pr. rum ekskl. moms, med STANDARDHÆNGSEL og fræset greb. Linket åbner præcis den væg. Samme tal som den danske prisguide (/hvad-koster-lockers). Tallene bor i src/lib/lockerpriser.ts.
 const EUR_RATE = EUR_KURS;
 const P = LOCKERPRIS;
 const num = (x: number) => x.toLocaleString('en-GB');
@@ -101,7 +105,7 @@ const faq: { q: string; a: string }[] = [
   },
   {
     q: 'How much does a locker cost per compartment?',
-    a: `In our designer, a wall of 12 compartments, each 30 cm wide and 50 cm high, in pine plywood with key locks costs from [${dkk(P.pine.dkk)} per compartment](${P.pine.link}) excl. VAT (about ${eur(P.pine.dkk)} at ${EUR_RATE} DKK to the euro), without delivery and installation. Birch plywood costs ${dkk(P.birch.dkk)}, compact laminate ${dkk(P.compact.dkk)} and a code lock ${dkk(P.code.dkk)} per compartment. The prices were calculated on 23 December 2026 with standard hinges.`,
+    a: `In our designer, a wall of 12 compartments, each 30 cm wide and 50 cm high, in pine plywood with key locks costs from [${dkk(P.pine.dkk)} per compartment](${P.pine.link}) excl. VAT (about ${eur(P.pine.dkk)} at ${EUR_RATE} DKK to the euro), without delivery and installation. Birch plywood costs ${dkk(P.birch.dkk)}, compact laminate ${dkk(P.compact.dkk)} and a code lock ${dkk(P.code.dkk)} per compartment, all with standard hinges. ${fra.saetning}`,
   },
   {
     q: 'Are wooden lockers or steel lockers better for a school?',
@@ -143,7 +147,7 @@ const segs = (s: string) => {
 const plain = (s: string) => s.replace(LINK, '$1');
 
 const h1 = 'Plywood lockers made to measure for schools, sports halls and offices';
-const description = 'Custom lockers in pine plywood, birch plywood and compact laminate (HPL) for schools, sports halls, swimming halls and offices, from a Danish company. Prices per compartment.';
+const description = fra.kort + ' Custom lockers in pine plywood, birch plywood and compact laminate (HPL) for schools, sports halls, swimming halls and offices, from a Danish company.';
 const jsonLd = [
   {
     '@context': 'https://schema.org',
@@ -162,6 +166,10 @@ const jsonLd = [
     provider: { '@id': abs('') + '#virksomhed' },
     areaServed: { '@type': 'Country', name: 'Denmark' },
     url,
+    offers: {
+      '@type': 'Offer', name: fra.basis, url: fra.href, price: fra.ialt, priceCurrency: 'DKK',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: fra.ex, priceCurrency: 'DKK', unitText: fra.enhedNavn, valueAddedTaxIncluded: false },
+    },
   },
   {
     '@context': 'https://schema.org',
@@ -201,6 +209,7 @@ const jsonLd = [
       ))}
     </div>
     <div class="hero2-sub">
+      <div style="margin-bottom:24px"><FraPrisen fra={fra} side="en/lockers" /></div>
       <p>Nem Inventar ApS is a Danish company in Copenhagen that designs and builds custom lockers for schools, sports halls, swimming halls, staff rooms and offices, in pine plywood, birch plywood and compact laminate. We model each wall of lockers in 3D, build it in our own production and, in Denmark, install it ourselves.</p>
       <p style="margin-top:12px">For Mørkhøj Skole, together with Ason A/S and Rønnow Arkitekter, we are delivering 342 plywood lockers with code locks and shoe shelves, and the first stage was handed over in 2026. For the changing rooms at Sundby Idrætspark, together with Ason A/S and WE Architecture, we are making lockers with 150 lockable compartments in lacquered plywood, which are being installed in 2026.</p>
     </div>
@@ -217,6 +226,7 @@ const jsonLd = [
   <FilmFelt film="slidt" lang="en" mork />
 
   <section class="sec" id="lockers"><div class="wrap">
+    <div style="margin-bottom:56px"><VaelgTil fra={fra} lang="en" side="en/lockers" /></div>
     <div class="guide-aside">
       <div class="prose lp-prose rv">
         <h2 class="lp-h2">Lockers for schools, with bench and shoe shelf</h2>
@@ -239,7 +249,7 @@ const jsonLd = [
         <p>In an office with flexible desks, the locker is where the laptop, the bag and the papers stay overnight. A compartment 35 cm wide and 45 cm high takes a bag and a laptop. Sixteen such compartments in birch plywood with code locks cost <a href={P.office.link}>{dkk(P.office.dkk)} per compartment</a> excl. VAT (about {eur(P.office.dkk)}). With a code lock there are no keys to hand out or lose.</p>
 
         <h2 class="lp-h2" id="price">Price per compartment</h2>
-        <p>Lockers are priced per compartment, meaning one door with one lock. The prices below were calculated in our designer on 23 December 2026 with standard hinges and a milled finger grip, excluding VAT, delivery and installation. Other hinges and handles can be chosen in the designer and add a little to the price. Each price links to that exact configuration in the designer, where you can change it. Euro amounts are approximate, at {EUR_RATE} DKK to the euro.</p>
+        <p>Lockers are priced per compartment, meaning one door with one lock. The prices below are the ones in our designer, with standard hinges and a milled finger grip, excluding VAT, delivery and installation. Other hinges and handles can be chosen in the designer and add a little to the price. Each price links to that exact configuration in the designer, where you can change it. Euro amounts are approximate, at {EUR_RATE} DKK to the euro.</p>
         <div class="lp-tabel"><table>
           <thead><tr><th>Wall of 12 compartments, 30 × 50 cm</th><th>DKK per compartment, excl. VAT</th><th>Approx. EUR</th></tr></thead>
           <tbody>{tableMaterial.map((r) => <tr><td>{r.t}</td><td><a href={r.p.link}>{num(r.p.dkk)}</a></td><td>{eur(r.p.dkk)}</td></tr>)}</tbody>

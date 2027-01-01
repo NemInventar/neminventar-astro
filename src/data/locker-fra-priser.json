@@ -1567,27 +1567,24 @@
   }
  },
  "foerst": {
-  "lockers-groenne": {
-   "ex": 56160,
-   "vist": 56160,
+  "lockers-blaa": {
+   "ex": 97600,
+   "vist": 97600,
    "st": {
-    "soejler": 6,
-    "raekker": 2,
-    "b": 40,
-    "h": 100,
-    "d": 50,
-    "mat": "birk",
-    "farve": {
-     "birk": "natur",
-     "laage": "fern"
-    },
+    "soejler": 10,
+    "raekker": 4,
+    "b": 35,
+    "h": 45,
+    "d": 45,
+    "mat": "kryds",
     "front": "farve",
-    "placering": "mellem",
-    "sokkel": "med",
+    "farve": {
+     "kryds": "natur",
+     "laage": "blaa"
+    },
     "haengsel": "standard",
-    "side": "h",
-    "greb": "rund",
-    "laas": "haengelaas"
+    "greb": "fraeset",
+    "laas": "kode"
    }
   },
   "mobilskab-bogreoler": {

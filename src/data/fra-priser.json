@@ -1,0 +1,323 @@
+{
+ "note": "ekskl. og inkl. moms for hele modellen, uden levering og montage · valg = tillæg for hele modellen, ekskl. moms (scripts/fra_priser.mjs)",
+ "gitter": {
+  "locker": "2026-12-17T22:29:53+00:00",
+  "hoejskab": "2026-11-20T20:42:23+00:00",
+  "akustik": "2026-12-18T11:37:08+00:00",
+  "badmoebel": "2026-11-25T17:33:34+00:00"
+ },
+ "modeller": {
+  "elev": {
+   "ex": 39360,
+   "inkl": 49200,
+   "lille": {
+    "ex": 5520,
+    "inkl": 6900
+   },
+   "valg": {
+    "farvede-laager": 4800,
+    "birk": 4800,
+    "kodelaas": 7200,
+    "krog": 3840,
+    "hylde": 3840,
+    "huller-top": 1440,
+    "haengsel-270": 2400,
+    "skohylde": 9600,
+    "baenk": 15840
+   }
+  },
+  "omk": {
+   "ex": 23280,
+   "inkl": 29100,
+   "lille": {
+    "ex": 4400,
+    "inkl": 5500
+   },
+   "valg": {
+    "farvede-laager": 3120,
+    "birk": 3600,
+    "kodelaas": 4320,
+    "krog": 1920,
+    "hylde": 2400,
+    "huller-top": 720,
+    "haengsel-270": 1920,
+    "skohylde": 8400,
+    "baenk": 12720
+   }
+  },
+  "taske": {
+   "ex": 29520,
+   "inkl": 36900,
+   "lille": {
+    "ex": 5640,
+    "inkl": 7050
+   },
+   "valg": {
+    "farvede-laager": 3600,
+    "birk": 4320,
+    "kodelaas": 3600,
+    "krog": 1920,
+    "hylde": 1920,
+    "huller-top": 0,
+    "haengsel-270": 1200,
+    "skohylde": 7200,
+    "baenk": 11520
+   }
+  },
+  "kontor": {
+   "ex": 32640,
+   "inkl": 40800,
+   "lille": {
+    "ex": 4480,
+    "inkl": 5600
+   },
+   "valg": {
+    "farvede-laager": 4160,
+    "birk": 4160,
+    "kodelaas": 4800,
+    "krog": 2560,
+    "hylde": 3200,
+    "huller-top": 0,
+    "haengsel-270": 1600,
+    "skohylde": 11200,
+    "baenk": 18560
+   }
+  },
+  "hoej": {
+   "ex": 32640,
+   "inkl": 40800,
+   "lille": {
+    "ex": 6580,
+    "inkl": 8225
+   },
+   "valg": {
+    "farvede-laager": 4440,
+    "birk": 5640,
+    "kodelaas": 2040,
+    "krog": 1200,
+    "hylde": 1440,
+    "huller-top": 240,
+    "haengsel-270": 1440,
+    "skohylde": 8640,
+    "baenk": 13200
+   }
+  },
+  "skohylde": {
+   "ex": 31680,
+   "inkl": 39600,
+   "lille": {
+    "ex": 6000,
+    "inkl": 7500
+   },
+   "valg": {
+    "farvede-laager": 3600,
+    "birk": 4320,
+    "kodelaas": 3600,
+    "krog": 1920,
+    "hylde": 1920,
+    "huller-top": 0,
+    "haengsel-270": 1200
+   }
+  },
+  "boern": {
+   "ex": 33440,
+   "inkl": 41800,
+   "lille": {
+    "ex": 5140,
+    "inkl": 6425
+   },
+   "valg": {
+    "farvet-olie-locker": 3680,
+    "birk": 4000,
+    "hylde": 1280
+   }
+  },
+  "mobil": {
+   "ex": 30000,
+   "inkl": 37500,
+   "lille": {
+    "ex": 10600,
+    "inkl": 13250
+   },
+   "valg": {
+    "farvet-olie-locker": 1800,
+    "farvede-laager": 1800,
+    "birk": 1800,
+    "noegle": 0,
+    "kodelaas": 9000
+   }
+  },
+  "kompaktlocker": {
+   "ex": 38100,
+   "inkl": 47625,
+   "lille": {
+    "ex": 8820,
+    "inkl": 11025
+   },
+   "valg": {
+    "noegle": 0,
+    "kodelaas": 4500,
+    "krog": 900,
+    "haengsel-270": 1500
+   }
+  },
+  "hskab": {
+   "ex": 8960,
+   "inkl": 11200,
+   "valg": {
+    "eg": 40,
+    "ask": 640,
+    "birk": 1500,
+    "farvede-laager-skab": 1900,
+    "laminat": 500,
+    "skuffer": 2140,
+    "overskab": 2320,
+    "traegreb": 540
+   }
+  },
+  "hhylde": {
+   "ex": 7980,
+   "inkl": 9975,
+   "valg": {
+    "eg": 200,
+    "ask": 700,
+    "birk": 1300,
+    "farvede-laager-skab": 1700,
+    "laminat": 560,
+    "overskab": 1820,
+    "traegreb": 500
+   }
+  },
+  "hlaminat": {
+   "ex": 9460,
+   "inkl": 11825,
+   "valg": {}
+  },
+  "hbejdset": {
+   "ex": 10860,
+   "inkl": 13575,
+   "valg": {}
+  },
+  "hkompakt": {
+   "ex": 10020,
+   "inkl": 12525,
+   "valg": {}
+  },
+  "reol": {
+   "ex": 5640,
+   "inkl": 7050,
+   "valg": {
+    "eg": 140,
+    "ask": 540,
+    "birk": 1000
+   }
+  },
+  "akustik": {
+   "ex": 20340,
+   "inkl": 25425,
+   "lille": {
+    "ex": 4060,
+    "inkl": 5075
+   },
+   "valg": {
+    "birk": 400,
+    "farvet-olie": 1840,
+    "boelger": 1340,
+    "hoejdekurver": 1840
+   }
+  },
+  "stof": {
+   "ex": 32280,
+   "inkl": 40350,
+   "lille": {
+    "ex": 12920,
+    "inkl": 16150
+   },
+   "valg": {}
+  },
+  "bad": {
+   "ex": 7840,
+   "inkl": 9800,
+   "valg": {
+    "valnoed": 7200,
+    "egmassiv": 6800,
+    "birk": 1000,
+    "bred-100": 920
+   }
+  },
+  "plocker": {
+   "ex": 19680,
+   "inkl": 24600,
+   "valg": {
+    "farvede-laager": 2880,
+    "birk": 2880,
+    "kodelaas": 2880,
+    "krog": 1600,
+    "hylde": 1600,
+    "huller-top": 480,
+    "haengsel-270": 1280,
+    "skohylde": 5280,
+    "baenk": 8480
+   }
+  },
+  "pperf": {
+   "ex": 20480,
+   "inkl": 25600,
+   "valg": {}
+  },
+  "pvent": {
+   "ex": 22560,
+   "inkl": 28200,
+   "valg": {}
+  },
+  "pfem": {
+   "ex": 30400,
+   "inkl": 38000,
+   "valg": {}
+  },
+  "pbaenk": {
+   "ex": 44460,
+   "inkl": 55575,
+   "valg": {}
+  }
+ },
+ "lockerpriser": {
+  "pine": 23280,
+  "birch": 26880,
+  "compact": 30000,
+  "code": 27600,
+  "stained": 26400,
+  "pupil": 20400,
+  "tall30": 34080,
+  "tall40": 27360,
+  "phone": 30000,
+  "office": 42240,
+  "staff": 36160,
+  "staffDark": 40160,
+  "fullHeight": 61400,
+  "gym": 49680,
+  "wall48": 91200,
+  "wall24": 46560,
+  "bench24": 56520,
+  "padlock": 23280,
+  "wall24pr": 46560,
+  "phonecode": 39000,
+  "pladsbirk": 31360,
+  "pladskompakt": 37440,
+  "hoej40": 6220,
+  "hoej40eg": 6320,
+  "hoej40birk": 7220,
+  "fitramme": 74400,
+  "fithuller": 47040,
+  "fitsort": 177120,
+  "hotelbirk": 35360,
+  "hotelgraa": 47280,
+  "hotelsort": 50880,
+  "akbirk": 20740,
+  "akfern": 22180,
+  "akbirkdark": 22580,
+  "akstor": 36560,
+  "akstorblaa": 39960,
+  "aknatur": 20340
+ }
+}

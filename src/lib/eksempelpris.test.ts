@@ -70,6 +70,6 @@ test('hver locker i annoncebillederne har en fra-pris', () => {
 test('kortene, båndet, hovedbilledet og linkene bruger fra-prisen og dens udgave', () => {
   assert.match(las('../components/DesignerEksempler.astro'), /eksempelLinkDa\(fraEksempel\(e\)\)/);
   assert.match(las('../components/sider/Landingsside.astro'), /eksempelLink\(fraUdgave\(e\)\)/);
-  assert.match(las('../components/sider/Landingsside.astro'), /annonceFra\(f\.src\)/);
+  assert.match(las('../components/sider/Landingsside.astro'), /annonceFra\(f\.src, 'da', ENHED\)/);
   assert.match(las('../pages/en/lockers.astro'), /eksempelLink\(fraEksempel\(e\)\)/);
 });

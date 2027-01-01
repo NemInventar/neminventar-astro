@@ -17,6 +17,7 @@ import H from '../data/engelsk/holdet.json';
 import M from '../data/engelsk/materiale.json';
 import GUIDES from '../data/guides-i18n.en.json';
 import type { WebCase, WebImage, WebLanding, WebPartners, WebProduct } from './supabase';
+import { fyldPriser } from './frapris';
 import { landingSti, sagSti, typeSti, designerSprog, type Lang } from './stier';
 
 type Alt = Record<string, { alt: string; caption?: string | null }>;
@@ -42,11 +43,11 @@ export const fingeraftryk = (felter: (string | null | undefined)[]): string =>
   createHash('sha1').update(felter.map((f) => f ?? '').join('\u0001'), 'utf8').digest('hex').slice(0, 12);
 export const typeKilde = (p: WebProduct) => fingeraftryk([p.name, p.hero_tagline, p.intro, p.story || p.short_description, p.seo_title, p.seo_description]);
 export const sagKilde = (c: WebCase) => fingeraftryk([c.name, c.hero_tagline, c.web_summary, c.web_story, c.delivery_label, c.status_label, c.seo_title, c.seo_description]);
-export const landingKilde = (l: WebLanding) => fingeraftryk([
+export const landingKilde = (l: WebLanding): string => (l.raa ? landingKilde(l.raa) : fingeraftryk([
   l.nav_label, l.kicker, l.h1, l.lead, l.body, (l.faq ?? []).map((f) => `${f.q}\u0002${f.a}`).join('\u0003'),
   (l.highlights ?? []).map((h) => `${h.k}\u0002${h.v}`).join('\u0003'), l.seo_title, l.seo_description,
   (l.images ?? []).map((i) => `${i.src}\u0002${i.alt ?? ''}\u0002${i.caption ?? ''}`).join('\u0003'),
-]);
+]));
 // Forældet = oversættelsen har et fingeraftryk, og det passer ikke længere. Uden fingeraftryk: ukendt, regnes som i orden.
 const foraeldet = (gemt: string | undefined, nu: string) => !!gemt && gemt !== nu;
 
@@ -110,6 +111,12 @@ export function enHref(href: string): string {
 // Linker et dansk link i en engelsk tekst stadig til en dansk side? (så får linket hreflang="da")
 export const enHrefErDansk = (href: string) => href.startsWith('/') && !enHref(href).startsWith('en/');
 
+// Beløbene i de engelske tekster sættes ind ved build som i de danske (lib/frapris.ts fyldPriser).
+const medPriser = (l: LandingEn): LandingEn => ({
+  ...l, lead: fyldPriser(l.lead, 'en'), body: fyldPriser(l.body, 'en'), seo_description: fyldPriser(l.seo_description, 'en'),
+  highlights: l.highlights.map((h) => ({ ...h, v: fyldPriser(h.v, 'en') })), faq: l.faq.map((f) => ({ q: f.q, a: fyldPriser(f.a, 'en') })),
+});
+
 // ---------- rækkerne på engelsk ----------
 const altPaa = <I extends { src: string; alt: string; caption?: string | null }>(ims: I[], alts?: Alt): I[] =>
   ims.map((im) => (alts?.[im.src] ? { ...im, alt: alts[im.src].alt, caption: alts[im.src].caption ?? im.caption } : im));
@@ -159,8 +166,9 @@ export function materialePaaEngelsk(l: WebLanding): { tekst: string; foraeldet: 
 
 export type LandingPaaEngelsk = MedStatus<WebLanding> & { en_slug: string };
 export function landingPaaEngelsk(l: WebLanding): LandingPaaEngelsk | null {
-  const e = LANDING_EN.find((x) => x.da_slug === l.slug);
-  if (!e) return null;
+  const raa = LANDING_EN.find((x) => x.da_slug === l.slug);
+  if (!raa) return null;
+  const e = medPriser(raa);
   const mat = materialePaaEngelsk(l);
   return {
     ...l, en_slug: e.slug, nav_label: e.nav_label, kicker: e.kicker, h1: e.h1, lead: e.lead, body: e.body, faq: e.faq,

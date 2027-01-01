@@ -87,10 +87,10 @@ test('sidens første billede: prisen er regnet på netop det skab, billedet vise
   assert.match(side, /if \(im && im === foerstBillede\) return foersteEks\(\);/);
 });
 
-test('/lockers/: de grønne først, det lyse lockerskab som nummer to, og et annonceklik skifter ikke billedet', () => {
+test('/lockers/: blå låger i fyrrekrydsfiner først, det lyse lockerskab som nummer to, og et annonceklik skifter ikke billedet', () => {
   const { foerst: f, efter, behold_top } = (TOP as unknown as Record<string, Side>).lockers;
   assert.equal(behold_top, true);
-  assert.deepEqual([f!.st.mat, f!.st.placering, (f!.st.farve as { laage: string }).laage, f!.st.greb, f!.st.laas], ['birk', 'mellem', 'fern', 'rund', 'haengelaas']);
+  assert.deepEqual([f!.st.mat, (f!.st.farve as { laage: string }).laage, f!.st.greb, f!.st.laas], ['kryds', 'blaa', 'fraeset', 'kode']);
   assert.equal(efter![0], 'designer-eksempler/fyr-omklaedning-baenk.jpg');
   assert.equal(new Set(efter).size, efter!.length);
 });
