@@ -43,6 +43,7 @@ import { translationsOf } from '../../lib/guides-i18n';
 import { nordiskeAf } from '../../lib/lockersider';
 import { figGrupper, placerBilleder, talKolonner } from '../../lib/guide-billeder';
 import { side, kontaktMedEmne, designerSprog } from '../../lib/stier';
+import { EFTERKLANG } from '../../lib/vaerktoejskasse';
 import {
   landingPaaEngelsk, sagerPaaEngelsk, produkterPaaEngelsk, landingHref, landingEnSti, typeHref, harTypeEn, harSagEn,
   enHref, enHrefErDansk, EKSEMPEL_EN, sagHref, type LandingPaaEngelsk,
@@ -124,6 +125,7 @@ const T = en ? {
   saadanLede: 'We are a joinery firm, and the team are engineers. Every cabinet, bench and niche is built as a 3D model first; the same model gives the drawing for your approval and the parts list for production.',
   tegninger: 'What the drawings look like →', faq: 'Questions and answers', faqH: ['What people often', 'ask us.'], seOgsaa: 'See also:', dansk: '(in Danish)', land: 'Denmark',
   svar: 'We answer emails within one working day.',
+  testLokale: 'Test your room', testLokaleS: 'See how much panels shorten the reverberation time →',
   aabnVist: 'Open the one shown in 3D', vist: 'Shown', basisVist: 'This is the basic model.', efterTegning: 'Price from your drawing.',
   billeder: 'Pictures', baand: 'Examples and inspiration', forrige: 'Previous', naeste: 'Next', eksPris: 'plus VAT and delivery', seAlleLockers: 'See all lockers with prices',
 } : {
@@ -138,6 +140,7 @@ const T = en ? {
   saadanLede: 'Vi er et snedkerfirma, og holdet er ingeniører. Hvert skab, hver bænk og hver niche bygges først som 3D-model; samme model giver tegningen til jeres godkendelse og styklisten til produktionen.',
   tegninger: 'Sådan ser tegningerne ud →', faq: 'Spørgsmål og svar', faqH: ['Det bliver vi ofte', 'spurgt om.'], seOgsaa: 'Se også:', dansk: '', land: 'Danmark',
   svar: 'Vi besvarer mails inden for en arbejdsdag.',
+  testLokale: 'Test jeres lokale', testLokaleS: 'Se, hvor meget paneler sænker efterklangstiden →',
   aabnVist: 'Åbn den viste i 3D', vist: 'Vist', basisVist: 'Det er basismodellen.', efterTegning: 'Pris efter tegning.',
   billeder: 'Billeder', baand: 'Eksempler og inspiration', forrige: 'Forrige', naeste: 'Næste', eksPris: 'plus moms og levering', seAlleLockers: 'Se alle lockers med pris',
 };
@@ -389,6 +392,8 @@ const overslag: { href: string; b: string; s: string; id?: string; produkt?: str
   : topValg?.startsWith('https://') ? { href: designerSprog(topValg, lang), b: S.aabn3d, s: S.ret3dS }
   : { href: `${base}${side(lang, 'designDetSelv')}`, b: S.eksempler, s: S.eksemplerS };
 const ressourcerHref = relProducts[0] ? `${base}${typeHref(lang, relProducts[0].slug)}#ressourcer` : null;
+// The acoustics pages link to the reverberation calculator (designer.neminventar.dk/efterklang), 02-01-2027
+const efterklang = ['akustikpaneler', 'akustikpaneler-i-stof', 'akustikvaegge-perforeret-krydsfiner'].includes(daPage.slug) ? designerSprog(EFTERKLANG, lang) : null;
 // Under indledningen: én diskret linje med en aktuel sag (src/data/landing-top.json) og sidens pris (fraLinje, regnes længere nede).
 // På engelsk kun med en engelsk linje (tekst_en) og en sag, der findes på engelsk.
 const topCaseDa = skabelon ? (TOP as Record<string, { case?: { tekst: string; tekst_en?: string; sag: string } }>)[daPage.slug]?.case : undefined;
@@ -640,7 +645,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
               <a href="tel:+4542422684"><b>{S.ring}</b><span>+45 42 42 26 84 →</span></a>
               {overslag && <div class="lp-ref-h">{S.overslag}</div>}
               {overslag && <a href={overslag.href} id={foelgBilledet ? 'lp-overslag' : undefined} data-eks={overslag.id} data-produkt={overslag.produkt} data-side={sideNavn}><b>{overslag.b}</b><span>{overslag.s}</span></a>}
-              {ressourcerHref && <div class="lp-ref-h">{S.viden}</div>}
+              {(efterklang || ressourcerHref) && <div class="lp-ref-h">{S.viden}</div>}
+              {efterklang && <a href={efterklang} data-side={sideNavn}><b>{T.testLokale}</b><span>{T.testLokaleS}</span></a>}
               {ressourcerHref && <a href={ressourcerHref}><b>{S.ressourcer}</b><span>{S.ressourcerS}</span></a>}
             </div>
           ) : (<>
@@ -648,6 +654,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
             <a href={kontaktHref} class="btn btn-primary">{T.send} <span class="arr">→</span></a>
             {en ? <CallbackForm client:load lang="en" /> : <CallbackForm client:load />}
             {eks0 && <a href={eLink(eks0)} class="btn btn-ghost" data-eks={eks0.id} data-produkt={eks0.produkt} data-side={sideNavn}>{T.bygSelv} <span class="arr">→</span></a>}
+            {efterklang && <a href={efterklang} class="btn btn-ghost" data-side={sideNavn}>{T.testLokale} <span class="arr">→</span></a>}
             <a href="tel:+4542422684" class="btn btn-ghost">+45 42 42 26 84</a>
           </div>
           <p class="lp-svar">{T.svar}</p>
