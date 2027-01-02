@@ -1,13 +1,11 @@
 ---
 // Kort med eksempler fra designeren: alle på /design-det-selv/, udvalgte på landingssider (landing_web.designer_eksempler).
 // Hvert kort åbner designeren med præcis den konfiguration (permalinket ?t=), og billedet er et AI-rumbillede af samme
-// konfiguration (scripts/designer_eksempler_rum.py, Joachim 11-12-2026: "hellere flotte renderinger end tegninger fra
-// designeren"; rummet står i designer-eksempler.json "rum"). Billedet er rent; kortet sætter visualiseringsmærket på (AiMaerke). Et klik tælles i Plausible som "Eksempel valgt" (eksempel, produkt, side) —
+// konfiguration (scripts/designer_eksempler_rum.py; rummet står i designer-eksempler.json "rum"). Billedet er rent; kortet sætter visualiseringsmærket på (AiMaerke). Et klik tælles i Plausible som "Eksempel valgt" (eksempel, produkt, side) —
 // sammen med designerens egen tunnel (fn_plausible_tunnel) viser det, hvad folk vil have, og hvilken side de kom fra.
-// Prisen (Joachim 20-10-2026: "der må der gerne stå pris på") er designerens egen for netop den konfiguration — privat, inkl.
-// moms, ekskl. levering — regnet af samme script (src/data/designer-eksempler-priser.json). Sitet viser den ekskl. moms, og
-// lockers med en fra-pris pr. søjle, hvor linket åbner den udgave, prisen gælder (lib/eksempelpris.ts). Et produkt uden pris i designeren (endnu) får ingen prislinje. filter = knapper over kortene, der viser ét produkt ad gangen (Joachim 20-10-2026: "så man kan
-// filtrere på lockers, osv."); valget står i adressen (#lockers), så et link kan pege direkte på fx lockerne.
+// Prisen er designerens egen for netop den konfiguration, regnet af samme script (src/data/designer-eksempler-priser.json).
+// Sitet viser den ekskl. moms, og lockers med en fra-pris pr. rum, hvor linket åbner den udgave, prisen gælder (lib/eksempelpris.ts).
+// Et produkt uden pris i designeren (endnu) får ingen prislinje. filter = knapper over kortene, der viser ét produkt ad gangen; valget står i adressen (#lockers), så et link kan pege direkte på fx lockerne.
 import EKS from '../data/designer-eksempler.json';
 import PRISER from '../data/designer-eksempler-priser.json';
 import { eksempelLink as eksempelLinkDa } from '../lib/forside';
@@ -15,7 +13,7 @@ import { designerSprog, kontaktMedEmne } from '../lib/stier';
 import { AI_MAERKE } from '../lib/catalog';
 import { EKSEMPEL_EN } from '../lib/engelsk';
 import { cdn } from '../lib/img';
-import { eksempelPris, fraEksempel } from '../lib/eksempelpris';   // lockers: fra-pris pr. søjle
+import { eksempelPris, fraEksempel } from '../lib/eksempelpris';   // lockers: fra-pris pr. rum
 import AiMaerke from './AiMaerke.astro';   // visualiseringsmærket, samme som på alle andre visualiseringer
 
 // lang 'en': titel og tekst fra src/data/engelsk/eksempler.json; et eksempel uden engelsk tekst vises ikke på engelsk.

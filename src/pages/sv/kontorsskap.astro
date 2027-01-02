@@ -3,23 +3,25 @@
 // Vi har ingen fotos af kontorlockers, så siden viser visualiseringer med mærke. Skabelon: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
 import { landingEnSti } from '../../lib/engelsk';
-import { LOCKERPRIS as P } from '../../lib/lockerpriser';
+import { BASIS as B, LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+const pris = (p: LockerPris) => `[${p.dkk.toLocaleString('sv-SE')}\u00a0DKK per fack](${p.link})`;
 const en = landingEnSti('lockers-til-kontor');
 ---
 <Lockerside
   lang="sv"
   sti="sv/kontorsskap/"
   brod="Kontorsskåp"
+  basis={{ model: 'kontor', navn: 'Kontorsskåp' }}
   title="Kontorsskåp och personalskåp med kodlås | Nem Inventar"
-  description="Kontorsskåp och personalskåp med kodlås till kontor med flexibla arbetsplatser. Björkplywood eller furuplywood efter mått, med pris per fack."
+  description="Till kontor med flexibla platser. Välj till kodlås, krok och betsade dörrar."
   serviceType="Kontorsskåp efter mått"
   label="Kontorsskåp"
   h1={['Kontorsskåp med kodlås till den flexibla', 'arbetsplatsen.']}
   intro={[
-    'När medarbetarna inte har ett eget skrivbord behöver de en plats där väska, jacka och dator kan låsas in. Vi tillverkar kontorsskåp och personalskåp i björkplywood och furuplywood efter mått, med kodlås eller nyckellås.',
+    'När medarbetarna inte har ett eget skrivbord behöver de en plats där väska, jacka och dator kan låsas in. Vi tillverkar kontorsskåp och personalskåp i furuplywood och björkplywood efter mått, med nyckellås eller kodlås.',
     'Skåpen ritas efter lokalen, så att de kan stå i en nisch, längs en korridor eller som en vägg mellan två delar av kontoret.',
   ]}
-  fakta={['Björkplywood eller furuplywood', 'Kodlås eller nyckellås', 'Betsade dörrar', 'Krok och hylla i facket', '3D-ritning för godkännande', 'IFC till Revit och ArchiCAD']}
+  fakta={['Furuplywood eller björkplywood', 'Nyckellås eller kodlås', 'Betsade dörrar', 'Krok och hylla i facket', '3D-ritning för godkännande', 'IFC till Revit och ArchiCAD']}
   top={[
     { id: 'lockers-kontor', alt: 'Åtta höga kontorsskåp i björkplywood med mörkgrå dörrar och kodlås', cap: 'Kontorsskåp med kodlås' },
     { id: 'kontor-skyline-birk', alt: 'Personalskåp i björkplywood i olika höjd med öppna hyllor för böcker och växter', cap: 'Skåp i olika höjd' },
@@ -44,7 +46,8 @@ const en = landingEnSti('lockers-til-kontor');
   pris={{
     intro: 'Prisskillnaden mellan raderna beror på fackets storlek, materialet, låset, beslagen och de betsade dörrarna. Skåpen har standardgångjärn och urfräst grepp om inget annat anges.',
     raekker: [
-      { t: '16 fack i björkplywood med kodlås', maal: '35 × 45 cm', p: P.office },
+      { t: '16 fack i furuplywood med nyckellås', maal: '35 × 45 cm', p: B.kontor },
+      { t: 'Samma 16 fack i björkplywood med kodlås', maal: '35 × 45 cm', p: P.office },
       { t: '8 höga fack i furuplywood med nyckellås', maal: '40 × 90 cm', p: P.tall40 },
       { t: '8 höga fack i björkplywood med kodlås, rostfria handtag och krok', maal: '40 × 90 cm', p: P.staff },
       { t: 'Samma åtta fack med mörkgrå dörrar och bronsfärgade designhandtag', maal: '40 × 90 cm', p: P.staffDark },
@@ -57,7 +60,7 @@ const en = landingEnSti('lockers-til-kontor');
     { id: 'personale-birk-krog-hylde', alt: 'Personalskåp i björkplywood med 18 fack, hylla och krok i varje', cap: 'Hylla och krok i varje fack' },
   ]}
   faq={[
-    { q: 'Vad kostar kontorsskåp i trä med kodlås?', a: `Ett skåp med 16 fack i björkplywood med kodlås, där varje fack är 35 cm brett och 45 cm högt, kostar från [2 640 DKK per fack](${P.office.link}) exklusive moms, frakt och montering. Höga fack med plats för jackan kostar mer och står i tabellen på sidan.` },
+    { q: 'Vad kostar kontorsskåp i trä?', a: `En vägg med 16 fack i furuplywood med nyckellås, där varje fack är 35 cm brett och 45 cm högt, kostar ${pris(B.kontor)} exklusive moms, frakt och montering. I björkplywood med kodlås kostar samma fack ${pris(P.office)}. Höga fack med plats för jackan kostar mer och står i tabellen på sidan.` },
     { q: 'Hur många kontorsskåp behöver vi?', a: 'Räkna ett fack per medarbetare utan eget skrivbord och några extra till gäster och nyanställda. Skicka en planritning och antalet, så ritar vi hur skåpen kan stå.' },
     { q: 'Kan skåpen få samma färg som resten av inredningen?', a: 'Ja. Dörrarna kan betsas i en kulör medan stommen är klaroljad. Vi har sju standardkulörer och kan ta fram en projektkulör efter arkitektens färgprov.' },
   ]}

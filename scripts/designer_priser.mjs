@@ -3,6 +3,8 @@
 // Brug denne, når priserne skal følge en ni-apps-mappe, der ikke er udgivet endnu (fx en branch med nye beslagpriser):
 //
 //   node scripts/designer_priser.mjs <ni-apps-mappe> [--tjek]      (--tjek skriver ikke, men melder hvad der ville ændre sig)
+//   node scripts/designer_priser.mjs <ni-apps-mappe> --kun-produkter   (kun produktsiderne)
+//   node scripts/fra_priser.mjs <ni-apps-mappe>                    (basismodellerne og tilvalgene, src/data/fra-modeller.json)
 //   node scripts/locker_fra_priser.mjs <ni-apps-mappe>             (bagefter: fra-priserne på lockers)
 //
 // Skriver src/data/designer-eksempler-priser.json, src/data/produkt-priser.json og priserne i src/data/locker-beregner.json.
@@ -13,7 +15,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const rod = path.resolve(import.meta.dirname, '..'), ni = process.argv[2], TJEK = process.argv.includes('--tjek');
+const rod = path.resolve(import.meta.dirname, '..'), ni = process.argv[2], TJEK = process.argv.includes('--tjek'), KUN_PRODUKTER = process.argv.includes('--kun-produkter');
 if (!ni) { console.error('Brug: node scripts/designer_priser.mjs <ni-apps-mappe> [--tjek]'); process.exit(1); }
 const D = path.resolve(ni, 'public/prisbog/designer');
 const hent = (f) => import(pathToFileURL(path.join(D, f)).href);
@@ -46,7 +48,7 @@ function skriv(f, gammel, ny, tael) {
 const forskel = (a, b) => Object.keys({ ...a, ...b }).filter((x) => a[x]?.ex !== b[x]?.ex || a[x]?.inkl !== b[x]?.inkl).map((x) => `${x} ${a[x]?.ex ?? '–'} → ${b[x]?.ex ?? '–'}`);
 
 // 1) eksemplerne (/design-det-selv/ og emnesiderne): prisen på netop den udgave
-{
+if (!KUN_PRODUKTER) {
   const gammel = laes('designer-eksempler-priser.json'), priser = {};
   for (const e of laes('designer-eksempler.json')) {
     const v = await pris(e.produkt, e.st, `eksempel ${e.id}`);
@@ -70,7 +72,7 @@ const forskel = (a, b) => Object.keys({ ...a, ...b }).filter((x) => a[x]?.ex !==
     (a, b) => [...forskel(a.priser, b.priser), ...Object.keys(b.priser).filter((x) => a.priser[x] && a.priser[x].link !== b.priser[x].link && a.priser[x].ex === b.priser[x].ex).map((x) => `${x} (link)`)]);
 }
 // 3) lockerberegneren: pris pr. rum i en væg på 6 søjler (personale 4) med standardhængsel
-{
+if (!KUN_PRODUKTER) {
   const gammel = laes('locker-beregner.json'), priser = {};
   for (const [rum, m] of Object.entries(gammel.rum)) for (const mat of ['kryds', 'birk', 'kompakt']) for (const laas of ['haengelaas', 'noegle', 'kode']) {
     const v = await pris('locker', { soejler: m.soejler, raekker: m.raekker, b: m.b, h: m.h, d: m.d, mat, laas, haengsel: 'standard' }, `beregner ${rum}/${mat}/${laas}`);

@@ -5,6 +5,7 @@ import type { APIRoute } from 'astro';
 import { getWebLandingPages, getWebCases, getWebProducts } from '../lib/supabase';
 import { guidesFor, guidePath } from '../lib/guides-i18n';
 import { SKABE, TYPER, kr } from '../lib/standardskabe';
+import { fraForSide, fraPris } from '../lib/frapris';
 import { landingPaaEngelsk, landingEnSti, sagerPaaEngelsk, harSagEn, sagHref, produkterPaaEngelsk, harTypeEn, typeHref } from '../lib/engelsk';
 
 // Designerens egen llms.txt (ni-apps scripts/designer/llms.mjs, Joachim 27-10-2026): hvordan en AI-assistent skriver et
@@ -33,6 +34,8 @@ export const GET: APIRoute = async ({ site }) => {
   // massiv eg og massiv valnød (ni-apps #382). Siderne om det linkes her, når de er udgivet i landing_web — før da kun designeren.
   const massivSider = ['massiv-eg-og-valnoed', 'baenk-i-egetrae'].map((s) => pages.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
   const DESIGNER = 'https://designer.neminventar.dk/designer';
+  // Sidens fra-pris med enhed, moms og antal (lib/frapris.ts), den samme som på siden og i designeren
+  const medPris = (slug: string, tekst: string, lang: 'da' | 'en' = 'da') => { const f = fraForSide(slug, lang); return f ? `${tekst} ${f.kort}` : tekst; };
 
   const lines = [
     '# Nem Inventar ApS',
@@ -40,7 +43,7 @@ export const GET: APIRoute = async ({ site }) => {
     '> Dansk snedkerfirma, der leverer fast inventar til byggeri: skoler, daginstitutioner, idrætshaller og erhverv. Vi bygger til mål i krydsfiner, kompaktlaminat (HPL), møbellinoleum og massivt træ i egen produktion, og leverer som fagentreprise til hovedentreprenører og bygherrer i hele Danmark. Garderobeskabe, skabsvægge og lockers kan bygges og prissættes i vores 3D-designer, og skabe kan også bygges i massiv eg og massiv valnød. Vi tager ikke opgaver for private. Kontor: Mågevej 73, st., 2400 København NV. CVR 45085473. Telefon +45 42 42 26 84, tilbud@neminventar.dk.',
     '',
     '## Det laver vi',
-    ...emner.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`),
+    ...emner.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${medPris(p.slug, p.lead ?? p.seo_description)}`),
     '',
     '## 3D-designeren',
     // Designeren er JavaScript på eget domæne og kan ikke læses af AI-crawlere, så det, den kan, står her i ren tekst (backlog 2c7a8099).
@@ -57,7 +60,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Design lockers](https://designer.neminventar.dk/designer?p=locker): 3D-designer til lockers efter mål til skoler, omklædning, personalerum og kontorer. Man vælger antal rum, rummets bredde, højde og dybde, fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat, lås (beslag til hængelås, nøglelås eller kodelås), bænke med ryg og hynde og ventilerede låger. Prisen står i designeren plus moms, mens man bygger. Levering, montage og opmåling vælges til.`,
     `- [Hvad koster lockers?](${abs('hvad-koster-lockers')}): Pris pr. rum regnet i designeren, og hvad materiale, lås, rummets størrelse og bænke betyder for prisen.`,
     `- [Lockers](${abs('lockers')}) · [Lockers til kontor](${abs('lockers-til-kontor')}) · [Omklædningsskabe](${abs('omklaedningsskabe')}) · [Mobilskab til skolen](${abs('mobilskab')})`,
-    '- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. En væg med 12 rum i fyrrekrydsfiner med nøglelås koster fra 1.940 kr. pr. rum plus moms, regnet i designeren 23-12-2026 med standardhængsel.',
+    `- Lockerne er i fyrrekrydsfiner, birkekrydsfiner eller kompaktlaminat og bygges på mål i vores egenproduktion. ${fraPris('elev').saetning} [Åbn netop den væg](${fraPris('elev').href}).`,
     '',
     // Standardskabene (24-12-2026): én linje pr. type med rum og fra-pris, så en AI-assistent kan svare på "hvad koster et elevskab"
     '## Standardskabe med fast pris',
@@ -68,7 +71,7 @@ export const GET: APIRoute = async ({ site }) => {
     }),
     '',
     '## Målgrupper',
-    ...segmenter.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`),
+    ...segmenter.map((p) => `- [${p.nav_label}](${abs(p.slug)}): ${medPris(p.slug, p.lead ?? p.seo_description)}`),
     '',
     ...(guides.length ? ['## Guides', ...guides.map((p) => `- [${p.h1}](${abs(p.slug)}): ${p.lead ?? p.seo_description}`), ''] : []),
     '## Projekter',
@@ -82,11 +85,11 @@ export const GET: APIRoute = async ({ site }) => {
     '## English',
     `- [English overview](${abs('en/')}): Nem Inventar ApS is a Danish joinery firm. Fixed furniture made to measure for schools, daycare centres, sports halls, housing and offices, drawn in 3D and built in our own production. The 3D designer opens in English.`,
     `- [Custom plywood lockers](${abs('en/lockers/')}): Lockers made to measure in pine plywood, birch plywood and compact laminate (HPL) for schools, sports halls, swimming halls, staff rooms and offices, by Nem Inventar ApS, a Danish company. Locks: hasp for a padlock, key or code. Prices per compartment excl. VAT from the designer, with an approximate euro amount.`,
-    ...emner.flatMap((p) => { const e = landingPaaEngelsk(p); return e ? [`- [${e.nav_label}](${abs(landingEnSti(p.slug)!)}): ${e.lead ?? e.seo_description}`] : []; }),
+    ...emner.flatMap((p) => { const e = landingPaaEngelsk(p); return e ? [`- [${e.nav_label}](${abs(landingEnSti(p.slug)!)}): ${medPris(p.slug, e.lead ?? e.seo_description, 'en')}`] : []; }),
     `- [Design it yourself](${abs('en/design-it-yourself/')}): Examples from the 3D designer with prices. Open one, change size and material, and send it to us.`,
     '',
     '## English: who we build for',
-    ...segmenter.flatMap((p) => { const e = landingPaaEngelsk(p); return e ? [`- [${e.nav_label}](${abs(landingEnSti(p.slug)!)}): ${e.lead ?? e.seo_description}`] : []; }),
+    ...segmenter.flatMap((p) => { const e = landingPaaEngelsk(p); return e ? [`- [${e.nav_label}](${abs(landingEnSti(p.slug)!)}): ${medPris(p.slug, e.lead ?? e.seo_description, 'en')}`] : []; }),
     '',
     '## English: projects',
     `- [All projects](${abs('en/projects/')}): The projects and the architects and contractors we built them with.`,

@@ -24,27 +24,32 @@ export const DESIGNER_AF: Record<string, 'locker' | 'hoejskab'> = {
   'opbevaringsskab-laminat-standard': 'hoejskab',
   'hoejskab-hpl-laager': 'hoejskab',
   'hoejskab-kompaktlaminat': 'hoejskab',
+  'hoejskab-aaben-reol': 'hoejskab',
 };
 
 // Typen (og den valgte kulør) som tilstand i designeren. Farvede låger på klar korpus = front 'farve' + farve.laage.
 const laager = (k?: string) => (k && k !== 'natur' ? { mat: 'kryds', front: 'farve', farve: { kryds: 'natur', laage: k } } : { mat: 'kryds', farve: { kryds: 'natur' } });
+// Uden kulør er det basismodellen i src/data/fra-modeller.json ("produkter"), så siden, designeren og priserne siger det samme
+// (src/lib/frapris.test.ts holder dem sammen).
 const TILSTAND: Record<string, (kuloer?: string) => Record<string, unknown>> = {
   'hoejskab-krydsfiner': laager,
-  'opbevaringsskab-bejdset-krydsfiner': laager,
+  // hele skabet bejdset: det er det, siden viser og sælger
+  'opbevaringsskab-bejdset-krydsfiner': (k) => ({ mat: 'kryds', farve: { kryds: k && k !== 'natur' ? k : 'fern' } }),
   'opbevaringsskab-laminat-standard': () => ({ mat: 'kryds', front: 'laminat' }),
   'hoejskab-hpl-laager': () => ({ mat: 'kryds', front: 'laminat' }),
-  'hoejskab-kompaktlaminat': () => ({ mat: 'kompakt' }),
+  'hoejskab-kompaktlaminat': () => ({ mat: 'kompakt', b: 40, h: 190, d: 50 }),
+  'hoejskab-aaben-reol': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, t: 'aaben', b: 60, h: 210, d: 40, inde: 'hylder' }),
   // Lockertyperne (Joachim 07-10-2026: mindst fire forskellige): samme locker i designeren, antal rækker efter typen
-  'garderobeskab-perforerede-lager': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' } }),
+  'garderobeskab-perforerede-lager': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, huller: 'overalt' }),
   'lockers-krydsfiner': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, raekker: 2 }),
-  'lockerskab-ventilerede-laager': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, raekker: 1 }),
-  'lockerskab-omklaedning': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, raekker: 5 }),
+  'lockerskab-ventilerede-laager': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, raekker: 1, h: 180, d: 50, huller: 'overalt' }),
+  'lockerskab-omklaedning': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, raekker: 5, h: 35, d: 40, laas: 'haengelaas' }),
   // Mobil-lockers (Sundby-modellen, 08-10-2026): 3 × 10 små rum, uden sokkel, hængelås — som designerens valg siden 1e074a6
   'mobil-lockers-krydsfiner': (k) => ({ mat: 'kryds', farve: { kryds: k ?? 'natur' }, soejler: 3, raekker: 10, b: 26, h: 16, d: 28, sokkel: 'uden', laas: 'haengelaas' }),
-  // Lockers med bænke (Joachim 30-10-2026, designer-render dff490cf): 3 elementer à 3 × 2 rum, bænk med ryg og hynde efter
+  // Lockers med bænke: 3 elementer à 3 × 2 rum og en bænk med ryg efter
   // hvert — kuløren farver lågerne, korpus og bænke er klar olie (som renderne). Standardhængsel, så prisen på produktsiden
   // er fra-prisen (Joachim 23-12-2026)
-  'lockers-med-baenke': (k) => ({ ...laager(k), soejler: 9, raekker: 2, b: 30, h: 40, d: 45, haengsel: 'standard', laas: 'noegle', baenke: 'efter', blok: 3, bl: 100, hynde: 'med' }),
+  'lockers-med-baenke': (k) => ({ ...laager(k), soejler: 9, raekker: 2, b: 30, h: 40, d: 45, haengsel: 'standard', laas: 'noegle', baenke: 'efter', blok: 3, bl: 100, hynde: 'uden' }),
 };
 export const kod = (st: unknown) => {
   let s = '';

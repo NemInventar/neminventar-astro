@@ -3,7 +3,7 @@
 // Modstykke til /omklaedningsskabe/. Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
 import { landingEnSti } from '../../lib/engelsk';
-import { LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+import { BASIS as B, LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
 const en = landingEnSti('omklaedningsskabe');
 const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom](${p.link})`;
 ---
@@ -11,8 +11,9 @@ const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom
   lang="nb"
   sti="no/omkledningsskap/"
   brod="Omkledningsskap"
+  basis={{ model: 'taske', navn: 'Omkledningsskap' }}
   title="Omkledningsskap og garderobeskap med lås | Nem Inventar"
-  description="Omkledningsskap, garderobeskap og personalskap etter mål. Kryssfiner i tørre garderober og kompaktlaminat nær dusjene. Se eksempler og pris per rom."
+  description="Til idrettshall og ansatte, i kryssfiner eller kompaktlaminat."
   serviceType="Omkledningsskap etter mål"
   label="Omkledningsskap"
   h1={['Omkledningsskap etter mål til idrettshall, svømmehall og', 'arbeidsplass.']}
@@ -45,14 +46,14 @@ const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom
     ] },
   ]}
   pris={{
-    intro: 'Tabellen viser fra-priser. De to første radene er det samme skapet i to materialer. Skapene har standardhengsler og utfrest grep når ikke annet står.',
+    intro: 'Første rad er grunnmodellen. Skapene har standardhengsler og utfrest grep når ikke annet står.',
     raekker: [
-      { t: '12 rom i oljet furukryssfiner med nøkkellås', maal: '30 × 50 cm', p: P.pine },
-      { t: 'Samme skap i kompaktlaminat', maal: '30 × 50 cm', p: P.compact },
-      { t: '12 høye rom i kompaktlaminat med kodelås, til treningssenter', maal: '30 × 90 cm', p: P.gym },
+      { t: '12 høye rom i oljet furukryssfiner med nøkkellås', maal: '30 × 80 cm', p: B.taske },
       { t: '8 personalskap i furukryssfiner med nøkkellås', maal: '40 × 90 cm', p: P.tall40 },
       { t: '8 personalskap i bjørkekryssfiner med kodelås, rustfrie håndtak og krok', maal: '40 × 90 cm', p: P.staff },
       { t: '10 skap i full høyde i furukryssfiner med hylle, krok, hull øverst og nøkkellås', maal: '30 × 190 cm', p: P.fullHeight },
+      { t: '12 lave rom i kompaktlaminat med nøkkellås', maal: '30 × 50 cm', p: P.compact },
+      { t: '12 høye rom i kompaktlaminat med kodelås, til treningssenter', maal: '30 × 90 cm', p: P.gym },
     ],
   }}
   vis={[
@@ -65,7 +66,7 @@ const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom
   ]}
   faq={[
     { q: 'Hvilket materiale bør omkledningsskap være i?', a: 'Nær dusjene og i en svømmehall passer kompaktlaminat (HPL), fordi platen er laminat tvers igjennom og ikke trekker vann. Er dusjene skilt fra garderoben, kan skapene være i oljet eller lakkert kryssfiner, og hull i dørene lar vått tøy tørke.' },
-    { q: 'Hva koster et garderobeskap i tre med lås?', a: `Et skap med 12 rom i oljet furukryssfiner med nøkkellås koster fra ${perRom(P.pine)}. Det samme skapet i kompaktlaminat koster fra ${perRom(P.compact)}. Prisene er uten mva., frakt, toll og montering.` },
+    { q: 'Hva koster et garderobeskap i tre med lås?', a: `12 høye rom i oljet furukryssfiner med nøkkellås, 30 cm brede og 80 cm høye, koster ${perRom(B.taske)}. I kompaktlaminat, 90 cm høye og med kodelås, koster de ${perRom(P.gym)}. Prisene er uten mva., frakt, toll og montering.` },
     { q: 'Kan personalskap bygges i tre i stedet for stål?', a: 'Ja. Vi bygger personalskap i furukryssfiner eller bjørkekryssfiner med hylle, krok, lås og hull i døren, så klærne får luft. Skapene kan være i full høyde eller ha to rom over hverandre.' },
     { q: 'Kan skap og benk bygges sammen?', a: 'Ja. Skap, benk og skorom kan bygges som ett møbel, så det er en sitteplass foran skapene og skoene ikke står på gulvet.' },
   ]}

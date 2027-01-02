@@ -3,14 +3,16 @@
 // Mobilskåp er en række og et spørgsmål her og ikke en egen side: stålskabe til telefoner koster en brøkdel, og siden
 // påstår intet om den svenske lov om mobilfri skole. Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { LOCKERPRIS as P } from '../../lib/lockerpriser';
+import { BASIS as B, LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+const pris = (p: LockerPris) => `[${p.dkk.toLocaleString('sv-SE')}\u00a0DKK per fack](${p.link})`;
 ---
 <Lockerside
   lang="sv"
   sti="sv/skolskap/"
   brod="Skolskåp"
+  basis={{ model: 'elev', navn: 'Elevskåp' }}
   title="Skolskåp och elevskåp i trä efter mått | Nem Inventar"
-  description="Skolskåp och elevskåp i furuplywood och björkplywood, efter mått för korridoren. Med bänk, skohylla och kodlås. Se exempel och pris per fack."
+  description="Skolskåp i trä efter korridorens mått. Välj till bänk, skohylla och kodlås."
   serviceType="Skolskåp och elevskåp efter mått"
   label="Skolskåp"
   h1={['Skolskåp i trä med bänk och', 'skohylla.']}
@@ -44,7 +46,7 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
   pris={{
     intro: 'Skolskåp prissätts per fack, det vill säga en dörr med ett lås. Skåpen har standardgångjärn och urfräst grepp. Bänk och skohylla räknas efter måtten.',
     raekker: [
-      { t: '12 elevskåp i furuplywood, tre rader, nyckellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: '24 elevskåp i furuplywood, tre rader, nyckellås', maal: '30 × 40 cm', p: B.elev },
       { t: '12 fack i furuplywood med nyckellås', maal: '30 × 50 cm', p: P.pine },
       { t: 'Samma skåp med kodlås', maal: '30 × 50 cm', p: P.code },
       { t: '12 höga fack i furuplywood med nyckellås', maal: '30 × 90 cm', p: P.tall30 },
@@ -62,8 +64,8 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
   ]}
   faq={[
     { q: 'Vem tillverkar skolskåp i trä?', a: 'Nem Inventar ApS, ett danskt snickeriföretag, ritar och tillverkar skolskåp och elevskåp i furuplywood och björkplywood efter mått, i egen produktion. Skåpen kan få bänk, skohylla och kodlås.' },
-    { q: 'Vad kostar ett elevskåp i trä?', a: `Ett skåp med 12 fack i furuplywood med nyckellås, där varje fack är 30 cm brett och 40 cm högt, kostar från [1 700 DKK per fack](${P.pupil.link}) exklusive moms, frakt och montering. Höga fack för jacka och väska kostar från 2 840 DKK per fack.` },
+    { q: 'Vad kostar ett elevskåp i trä?', a: `En vägg med 24 fack i furuplywood med nyckellås, där varje fack är 30 cm brett och 40 cm högt, kostar ${pris(B.elev)} exklusive moms, frakt och montering. Höga fack för jacka och väska, 30 cm breda och 90 cm höga, kostar ${pris(P.tall30)}.` },
     { q: 'Hur stort ska ett elevskåp vara?', a: 'Till skolväska och matlåda räcker 30 cm på bredden och 40 cm på höjden, och tre fack över varandra blir ungefär 130 cm högt. Ska jackan hänga i skåpet behövs ett fack som är 90 cm högt.' },
-    { q: 'Tillverkar ni mobilskåp till klassrum?', a: `Ja. Ett mobilskåp i plywood har 30 små fack och hänger på väggen vid klassrumsdörren. Med beslag för hänglås kostar det från [1 000 DKK per fack](${P.phone.link}) exklusive moms, frakt och montering. Behöver ni enklare skåp i standardmått är plåt ofta billigare.` },
+    { q: 'Tillverkar ni mobilskåp till klassrum?', a: `Ja. Ett mobilskåp i plywood har 30 små fack och hänger på väggen vid klassrumsdörren. Med beslag för hänglås kostar det ${pris(P.phone)} exklusive moms, frakt och montering. Behöver ni enklare skåp i standardmått är plåt ofta billigare.` },
   ]}
 />

@@ -71,7 +71,7 @@ const SIDER = Object.entries(TOP as unknown as Record<string, Side>);
 test('sidens første billede: prisen er regnet på netop det skab, billedet viser, og knappen åbner det samme', () => {
   const FRA = JSON.parse(las('../data/locker-fra-priser.json')) as { foerst: Record<string, { ex: number; vist: number; st: unknown }> };
   const med = SIDER.filter(([, v]) => v.foerst);
-  assert.deepEqual(med.map(([s]) => s).sort(), ['lockers', 'mobilskab']);
+  assert.deepEqual(med.map(([s]) => s).sort(), ['garderobeskab', 'lockers', 'mobilskab', 'omklaedningsskabe']);
   assert.deepEqual(Object.keys(FRA.foerst).sort(), med.map(([, v]) => v.foerst!.id).sort(), 'kør scripts/locker_fra_priser.mjs igen');
   for (const [slug, { foerst: f, overslag }] of med) {
     const p = FRA.foerst[f!.id];
@@ -95,8 +95,31 @@ test('/lockers/: de grønne først, det lyse lockerskab som nummer to, og et ann
   assert.equal(new Set(efter).size, efter!.length);
 });
 
+test('garderobe- og omklædningsskabe: første billede har engelsk tekst, og annoncens billeder står i rækken, så et annonceklik finder dem', () => {
+  const FOR = JSON.parse(las('../data/landing-forrest.json')) as Record<string, { src: string }[]>;
+  for (const slug of ['garderobeskab', 'omklaedningsskabe']) {
+    const { foerst: f, efter } = (TOP as unknown as Record<string, Side>)[slug];
+    assert.ok(f!.alt_en && f!.caption_en && f!.pris_ord!.en, slug);
+    assert.equal(efter!.length, 5, `${slug}: rækken har seks billeder`);
+    const navn = (s: string) => s.split('/').pop()!.replace('-maerket', '');
+    assert.equal(efter!.filter((e) => FOR[slug].some((a) => navn(a.src).endsWith(e))).length, 2, slug);
+  }
+});
+
 test('klik på "Få et tilbud" tælles, og prisguiden har knappen i bunden på telefon', () => {
   assert.match(las('../components/MobilKnap.astro'), /<a href=\{href\}[^>]* data-tilbud="/);
   assert.match(las('../layouts/Base.astro'), /closest\('a\[data-tilbud\]'\)[\s\S]{0,80}window\.plausible\('Få et tilbud'/);
   assert.match(side, /daPage\.slug === 'hvad-koster-lockers' && <MobilKnap href=\{kontaktHref\}/);
+});
+
+test('billeder, der viser en basismodel med ét tilvalg: modellen er sidens egen, tilvalget findes, og billedet står først', () => {
+  const M = JSON.parse(las('../data/fra-modeller.json')) as { sider: Record<string, string>; modeller: Record<string, { valg: string[] }> };
+  const V = Object.entries(TOP as unknown as Record<string, { forrest?: string[]; vist_model?: Record<string, { model: string; valg: string }> }>);
+  const vist = V.flatMap(([s, v]) => Object.entries(v.vist_model ?? {}).map(([fil, x]) => ({ s, fil, ...x })));
+  assert.ok(vist.length >= 2);
+  for (const x of vist) {
+    assert.equal(M.sider[x.s], x.model, x.s);
+    assert.ok(M.modeller[x.model]?.valg.includes(x.valg), `${x.s}: ${x.model} med ${x.valg}`);
+    assert.ok(V.find(([s]) => s === x.s)![1].forrest?.includes(x.fil), `${x.s}: ${x.fil} er ikke sidens første billede`);
+  }
 });

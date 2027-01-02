@@ -90,6 +90,15 @@
       "tekst": "Akustikpaneler i tekstil og glastavler i klasserummene på Mørkhøj Skole sammen med Ason A/S og Rønnow Arkitekter.",
       "tekst_en": "Fabric acoustic panels and glass boards in the classrooms at Mørkhøj School, together with Ason A/S and Rønnow Arkitekter.",
       "sag": "morkhoj-skole"
+    },
+    "forrest": [
+      "1796505491419.jpg"
+    ],
+    "vist_model": {
+      "1796505491419.jpg": {
+        "model": "akustik",
+        "valg": "birk"
+      }
     }
   },
   "lockers-til-kontor": {
@@ -120,9 +129,111 @@
     "overslag": "boernehave-fern-aabne"
   },
   "badevaerelsesmoebler-i-krydsfiner": {
-    "overslag": "https://designer.neminventar.dk/designer?p=badmoebel&materiale=kryds&farve=natur&bredde=80&hoejde=55&dybde=46&skuffer=1&raekker=2"
+    "overslag": "https://designer.neminventar.dk/designer?p=badmoebel&materiale=kryds&farve=natur&bredde=60&hoejde=50&dybde=45&skuffer=1&raekker=2"
   },
   "tekoekkener-og-koekkenoer": {
     "overslag": "ingen"
+  },
+  "omklaedningsskabe": {
+    "overslag": "billedet",
+    "foerst": {
+      "id": "omklaedningsskabe-roedbrune",
+      "src": "https://guhbrpektblabndqttgp.supabase.co/storage/v1/object/public/quote-renders/42adeb65-7bc0-46eb-96f3-29d8bdbaef3f/9bbf66ed-64d6-475c-836b-27881626198f_1794341246169.jpg",
+      "alt": "Høje rødbrunt bejdsede omklædningsskabe med hængelås på en bænk i et klubhus",
+      "alt_en": "Tall changing room lockers stained red-brown, with padlocks, standing on a bench in a clubhouse",
+      "caption": "Høje rødbrunt bejdsede skabe på bænk",
+      "caption_en": "Tall red-brown stained lockers on a bench",
+      "pris_ord": {
+        "da": "Med bænk og beslag til hængelås",
+        "en": "With the bench and a hasp for a padlock"
+      },
+      "st": {
+        "soejler": 8,
+        "raekker": 1,
+        "b": 35,
+        "h": 180,
+        "d": 45,
+        "mat": "kryds",
+        "front": "som",
+        "farve": {
+          "kryds": "roedbrun"
+        },
+        "haengsel": "standard",
+        "greb": "fraeset",
+        "laas": "haengelaas",
+        "sokkel": "baenk"
+      }
+    },
+    "efter": [
+      "1796505186856.jpg",
+      "1797512840716.jpg",
+      "1796505355511.jpg",
+      "1794340233887.jpg",
+      "1794340185082.jpg"
+    ]
+  },
+  "garderobeskab": {
+    "overslag": "billedet",
+    "foerst": {
+      "id": "garderobeskabe-moerkebrune",
+      "src": "/billeder/landing/garderobeskabe-moerkebrune.jpg",
+      "alt": "Høje garderobeskabe med mørkebrune låger i et personalerum, ét står åbent med hjelm på hylden, jakke på krogen og støvler i bunden",
+      "alt_en": "Tall wardrobe lockers with dark brown doors in a staff room, one open with a helmet on the shelf, a jacket on the hook and boots at the bottom",
+      "caption": "Høje skabe med mørkebrune låger",
+      "caption_en": "Tall lockers with dark brown doors",
+      "pris_ord": {
+        "da": "Med hylde, knage og beslag til hængelås",
+        "en": "With shelf, hook and a hasp for a padlock"
+      },
+      "st": {
+        "soejler": 8,
+        "raekker": 1,
+        "b": 40,
+        "h": 187,
+        "d": 60,
+        "mat": "kryds",
+        "front": "farve",
+        "farve": {
+          "kryds": "natur",
+          "laage": "dark-roast"
+        },
+        "placering": "mellem",
+        "sokkel": "med",
+        "side": "v",
+        "haengsel": "standard",
+        "greb": "rund",
+        "laas": "haengelaas",
+        "hylder": "en",
+        "krog": "krog"
+      }
+    },
+    "efter": [
+      "1796471245170.jpg",
+      "1796540640569.jpg",
+      "1794167530614.jpg",
+      "fda562ab-29f9-4918-bfce-a0d024725fc8.jpg",
+      "5f0b8898-4e85-43c1-b2bd-970060c07519.jpg"
+    ]
+  },
+  "skabe-i-krydsfiner": {
+    "forrest": [
+      "1790719131905.jpg"
+    ],
+    "vist_model": {
+      "1790719131905.jpg": {
+        "model": "hhylde",
+        "valg": "birk"
+      }
+    }
+  },
+  "inventar-til-daginstitutioner": {
+    "forrest": [
+      "1794203051144.jpg"
+    ]
+  },
+  "inventar-til-svoemmehaller": {
+    "forrest": [
+      "1796540903516.jpg"
+    ]
   }
 }

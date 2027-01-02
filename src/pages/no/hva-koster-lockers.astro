@@ -5,7 +5,7 @@
 // Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
 import { landingEnSti } from '../../lib/engelsk';
-import { LOCKERPRIS as P, LOCKERVAEG as V, iNok, type LockerPris } from '../../lib/lockerpriser';
+import { BASIS as B, LOCKERPRIS as P, LOCKERVAEG as V, iNok, type LockerPris } from '../../lib/lockerpriser';
 const en = landingEnSti('hvad-koster-lockers');
 const n = (x: number) => x.toLocaleString('nb-NO');
 const dkk = (p: LockerPris) => `[${n(p.dkk)}\u00a0DKK](${p.link})`;
@@ -16,14 +16,15 @@ const BUILD = 'https://vbn.aau.dk/ws/portalfiles/portal/465276076/BUILD_Levetids
   lang="nb"
   sti="no/hva-koster-lockers/"
   brod="Hva koster lockers?"
+  basis={{ model: 'elev', navn: 'Lockers' }}
   title="Hva koster lockers og skap med lås i tre? | Nem Inventar"
-  description={`Elevskap i tre fra ${n(P.pupil.dkk)} DKK per rom uten mva. Se hva størrelse, materiale, lås og benk betyr for prisen, og åpne hvert skap i 3D.`}
+  description="Se hva størrelse, materiale, lås og benk legger til, og åpne hvert skap i 3D."
   serviceType="Lockers og skap med lås etter mål"
   label="Priser"
   h1={['Hva koster', 'lockers?']}
   intro={[
-    `Elevskap etter mål i furukryssfiner koster fra ${perRom(P.pupil)}, omtrent ${n(iNok(P.pupil.dkk))} NOK. Lockers med litt større rom koster fra ${perRom(P.pine)}. Prisene er uten mva., frakt, toll og montering.`,
-    'Størrelsen på skaprommet påvirker prisen mest. Deretter kommer materialet og låsen.',
+    'Grunnmodellen er elevskap i oljet furukryssfiner med nøkkellås. Resten velger dere til. Størrelsen på skaprommet påvirker prisen mest. Deretter kommer materialet og låsen.',
+    `Med litt større rom, 30 cm brede og 50 cm høye, koster en vegg med 12 rom ${perRom(P.pine)}. Prisene er uten mva., frakt, toll og montering.`,
   ]}
   fakta={['Pris per rom', 'Uten mva., frakt, toll og montering', 'Furukryssfiner, bjørkekryssfiner eller kompaktlaminat', 'Nøkkellås, hengelås eller kodelås', 'Klikk på en pris for å åpne skapet i 3D']}
   top={[
@@ -34,10 +35,10 @@ const BUILD = 'https://vbn.aau.dk/ws/portalfiles/portal/465276076/BUILD_Levetids
     forst: true,
     intro: 'Med et rom mener vi et skaprom med egen dør og egen lås. Skapene i tabellen har standardhengsler og utfrest grep.',
     raekker: [
-      { t: 'Elevskap, 12 rom i furukryssfiner med nøkkellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: 'Elevskap, 24 rom i furukryssfiner med nøkkellås', maal: '30 × 40 cm', p: B.elev },
       { t: 'Lockers, 12 rom i furukryssfiner med nøkkellås', maal: '30 × 50 cm', p: P.pine },
-      { t: 'Omkledningsskap, 12 rom i kompaktlaminat med nøkkellås', maal: '30 × 50 cm', p: P.compact },
-      { t: 'Lockers til kontor, 16 rom i bjørkekryssfiner med kodelås', maal: '35 × 45 cm', p: P.office },
+      { t: 'Lockers til kontor, 16 rom i furukryssfiner med nøkkellås', maal: '35 × 45 cm', p: B.kontor },
+      { t: 'Omkledningsskap, 12 høye rom i furukryssfiner med nøkkellås', maal: '30 × 80 cm', p: B.taske },
       { t: 'Personalskap, 8 rom i furukryssfiner med nøkkellås', maal: '40 × 90 cm', p: P.tall40 },
       { t: 'Mobilhotell, 30 små rom i furukryssfiner med beslag for hengelås', maal: '26 × 16 cm', p: P.phone },
     ],
@@ -46,7 +47,7 @@ const BUILD = 'https://vbn.aau.dk/ws/portalfiles/portal/465276076/BUILD_Levetids
     { h2: 'Størrelsen på skaprommet', p: [
       'Et lavt rom er nok til en skolesekk, og med tre rom over hverandre får dere plass til flest rom per meter vegg. Et rom på 90 cm i høyden har plass til en jakke på en krok og en veske i bunnen. Det passer for ansatte og i garderober i idrettshaller. Kroken velger dere til.',
     ], raekker: [
-      { t: 'Tre rom over hverandre', maal: '30 × 40 cm', p: P.pupil },
+      { t: 'Tre rom over hverandre', maal: '30 × 40 cm', p: B.elev },
       { t: 'To rom over hverandre', maal: '30 × 50 cm', p: P.pine },
       { t: 'To høye rom over hverandre', maal: '30 × 90 cm', p: P.tall30 },
       { t: 'To høye og brede rom over hverandre', maal: '40 × 90 cm', p: P.tall40 },
@@ -86,9 +87,9 @@ const BUILD = 'https://vbn.aau.dk/ws/portalfiles/portal/465276076/BUILD_Levetids
     { id: 'mobil-lockers', alt: 'Mobilhotell i furukryssfiner med 30 små rom og beslag for hengelås', cap: 'Mobilhotell med 30 rom' },
   ]}
   faq={[
-    { q: 'Hva koster lockers i tre per rom?', a: `Lockers i furukryssfiner med nøkkellås koster fra ${perRom(P.pine)} uten mva., frakt, toll og montering, omtrent ${n(iNok(P.pine.dkk))} NOK. Prisen gjelder en vegg med 12 rom som er 30 cm brede og 50 cm høye. I bjørkekryssfiner koster det samme skapet fra ${n(P.birch.dkk)} DKK og i kompaktlaminat fra ${n(P.compact.dkk)} DKK per rom.` },
-    { q: 'Hva koster 24 elevskap i tre?', a: `24 rom i furukryssfiner med nøkkellås, 30 cm brede og 50 cm høye, koster fra ${dkk(V.wall24)} uten mva., frakt, toll og montering. Med lavere rom, 40 cm høye, er prisen fra ${perRom(P.pupil)}.` },
-    { q: 'Hva koster personalskap i tre med kodelås?', a: `Åtte personalskap i bjørkekryssfiner med kodelås, rustfrie håndtak og en krok i hvert koster ${perRom(P.staff)} uten mva., frakt, toll og montering. Rommene er 40 cm brede og 90 cm høye. I furukryssfiner med nøkkellås koster den samme størrelsen fra ${n(P.tall40.dkk)} DKK per rom.` },
+    { q: 'Hva koster lockers i tre per rom?', a: `En vegg med 24 rom i furukryssfiner med nøkkellås koster ${perRom(B.elev)} uten mva., frakt, toll og montering, omtrent ${n(iNok(B.elev.dkk))} NOK. Rommene er 30 cm brede og 40 cm høye. Med 12 rom som er 50 cm høye, koster det ${perRom(P.pine)}, i bjørkekryssfiner ${n(P.birch.dkk)} DKK og i kompaktlaminat ${n(P.compact.dkk)} DKK per rom.` },
+    { q: 'Hva koster 24 elevskap i tre?', a: `24 rom i furukryssfiner med nøkkellås, 30 cm brede og 40 cm høye, koster ${dkk({ dkk: B.elev.dkk * 24, link: B.elev.link })} uten mva., frakt, toll og montering. Det er ${n(B.elev.dkk)} DKK per rom. Med rom som er 50 cm høye, koster de 24 rommene ${dkk(V.wall24)}.` },
+    { q: 'Hva koster personalskap i tre med kodelås?', a: `Åtte personalskap i bjørkekryssfiner med kodelås, rustfrie håndtak og en krok i hvert koster ${perRom(P.staff)} uten mva., frakt, toll og montering. Rommene er 40 cm brede og 90 cm høye. I furukryssfiner med nøkkellås koster den samme størrelsen ${n(P.tall40.dkk)} DKK per rom.` },
     { q: 'Er treskap eller stålskap best for en skole?', a: 'Stålskap i standardmål har ofte en lavere pris per rom og tåler støt godt. Treskap bråker mindre når dørene slår igjen, en ripe kan slipes og oljes på stedet, og skapene kan bygges etter veggen og få skolens farger. Til Mørkhøj Skole i Københavnsområdet leverer vi 342 lockers i kryssfiner med kodelås, sammen med Ason A/S og Rønnow Arkitekter.' },
     { q: 'Kan vi se prisen på lockers på nett med en gang?', a: 'Ja. I 3D-verktøyet vårt endrer prisen seg mens dere bygger skapet. Verktøyet er på engelsk og viser prisen i danske kroner uten mva. og frakt. Leveringsvalgene i verktøyet gjelder bare Danmark. Send forslaget til oss fra verktøyet, så får dere et tilbud.' },
     { q: 'Kan en skole eller et idrettslag bestille mot faktura?', a: 'Ja. Vi selger til bedrifter, skoler, kommuner og idrettslag. Dere får et tilbud, godkjenner tegningen og betaler mot faktura etter betingelsene i tilbudet.' },
