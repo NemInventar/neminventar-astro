@@ -25,6 +25,7 @@ import MaterialeBlok from '../MaterialeBlok.astro';
 import Prisafsnit from '../Prisafsnit.astro';
 import FraPrisen from '../FraPrisen.astro';
 import VaelgTil from '../VaelgTil.astro';
+import Tjekliste from '../Tjekliste.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
 import { annonceFra, eksempelPrisTekst, foerstePris, fraEksempel as fraUdgave, vistPris } from '../../lib/eksempelpris';
@@ -802,6 +803,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       <DesignerEksempler ids={eks} side={sideNavn} overskrift="h3" lang={lang} sted={!!steder} />
     </div></section>
   )}
+
+  {['forespoergsel-paa-fast-inventar', 'inventar-til-hovedentreprenoerer'].includes(daPage.slug) && <Tjekliste lang={lang} />}
 
   {film && <FilmFelt film={film} lang={lang} />}
 

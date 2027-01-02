@@ -83,18 +83,21 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 //     - Mailen til os siger sproget, og hvilket svar siden har lovet. Danske henvendelser fra neminventar.dk er uændrede, tegn for tegn.
 //   v23 (30-12-2026, Joachim: gæsterne bliver forvirrede, når der står Nem Inventar i mailene): kvitteringen til gæster fra State of Ply
 //     er underskrevet "State of Ply". Firmanavnet står kun i linjen med adressen nederst, hvor loven vil have det. Ellers uændret.
+//   v24 (02-01-2027): spor 'tjekliste' = "Få tjeklisten på mail" (TjeklistePaaMail.tsx). Kunden får tjeklisten på sidens sprog i stedet for
+//     kvitteringen; lead, huskeliste, Teams og mailen til os er som for en besked. Alle andre spor er uændrede.
 // Beskyttelse: fast modtager + honeypot + input-validering + origin-låst CORS + dedup/rate-limit
 // på opkald og leads + tidsfælde/linktæller før lead + filtype/størrelse/antal på upload.
 // verify_jwt=false (offentligt endpoint, ingen nøgle i klienten).
-// Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + kvittering.ts + vedhaeft.ts).
+// Deployes via Supabase MCP (deploy_edge_function, verify_jwt=false, filer: index.ts + lead.ts + mail.ts + kvittering.ts + tjekliste.ts + vedhaeft.ts).
 // Denne fil er kilden.
 import { gaestAf, kvitteringTilGaest } from "./kvittering.ts";
 import { BUDGET, byggLead, erMistaenkelig, erPlywood, fejlTekst, fraSide, kanalFraHost, kvalTekst, mapKanal, MAX_BESKED, MAX_BESKED_PLYWOOD, rensKvalifikation, vindueTiming } from "./lead.ts";
 import { bygMail, historikAf, normPhone, variantInfo, type HistLead, type HistWeb, type Tidligere, type Udtraek } from "./mail.ts";
+import { tjeklisteMail } from "./tjekliste.ts";
 import { ALLOWED_EXT, extAf, filerMedBesked, MAX_FIL_BYTES, MAX_FILE_MB, MAX_FILES, stiRegel, TEKST_EXT, tekstAf, tjekFiler, UPLOAD_ID, type FilFejl } from "./vedhaeft.ts";
 
-const VERSION = 23;
-const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner"]);
+const VERSION = 24;
+const SPOR = new Set(["besked", "skitse", "udbud", "designer", "variant", "beregner", "tjekliste"]);   // v24: tjekliste = tjeklisten på mail (tjekliste.ts)
 
 // v12: Teams til os begge (UPN = team_memory.audience) og siden, hvor det manglende udfyldes og sagen tages.
 // v13: i gruppechatten med begge (kanal_noegle i teams_conversations); NOTIFY er kun reserven, hvis chatten fejler.
@@ -102,7 +105,7 @@ const TEAMS_CHAT = "henvendelser";
 const NOTIFY = ["js@neminventar.dk", "kontakt@neminventar.dk"];
 const HENVENDELSE_URL = "https://ni-apps.pages.dev/henvendelser/";
 const TEAMS_TABLE = "henvendelse_teams_2026_11_24";
-const SPOR_NAVN: Record<string, string> = { besked: "Formularen", skitse: "Skitse", udbud: "Udbud", designer: "Designeren", variant: "Variant", beregner: "Beregneren" };
+const SPOR_NAVN: Record<string, string> = { besked: "Formularen", skitse: "Skitse", udbud: "Udbud", designer: "Designeren", variant: "Variant", beregner: "Beregneren", tjekliste: "Tjeklisten" };
 const NAVN: Record<string, string> = { "js@neminventar.dk": "Joachim", "kontakt@neminventar.dk": "Milot", "michael@neminventar.dk": "Michael" };
 
 const TENANT_ID = Deno.env.get("MS_GRAPH_TENANT_ID") || "";
@@ -789,7 +792,10 @@ Deno.serve(async (req: Request) => {
           `<p>Mvh<br>Nem Inventar</p>` +
           `<p style="margin-top:20px;color:#9a917f;font-size:13px">Nem Inventar ApS · Mågevej 73, st., 2400 København NV · tilbud@neminventar.dk</p>` +
           `</div>`;
-        if (kvittering && !erOverslag) { // v20
+        if (spor === "tjekliste" && !gaest) { // v24: tjeklisten er det, de bad om
+          const t = tjeklisteMail({ name, side });
+          await sendMail([email], t.subject, t.html, FROM);
+        } else if (kvittering && !erOverslag) { // v20
           const { subject: emne, html: brev } = kvittering;
           const fra = plywood ? FROM_PLYWOOD : FROM; // v21
           try {

@@ -1,0 +1,34 @@
+---
+// "4 ting, der skal med, når I beder om pris på fast inventar": boksen med tjeklisten på mail (TjeklistePaaMail.tsx) på guiden
+// om forespørgsler og på siden til hovedentreprenører, dansk og engelsk. Selve mailen: supabase/functions/contact-form/tjekliste.ts.
+import TjeklistePaaMail from './TjeklistePaaMail';
+interface Props { lang: 'da' | 'en' }
+const { lang } = Astro.props;
+const T = lang === 'en' ? {
+  label: 'Checklist', h: ['4 things to include when you ask for a price on', 'built-in joinery.'],
+  p: 'Get the checklist by email, so you have it when you put the next request together.',
+  li: ['Drawings', 'The full specification', 'The bill of quantities', 'The schedule'],
+} : {
+  label: 'Tjekliste', h: ['4 ting, der skal med, når I beder om pris på', 'fast inventar.'],
+  p: 'Få tjeklisten på mail, så I har den, når I samler materialet til den næste forespørgsel.',
+  li: ['Tegninger', 'Hele beskrivelsen', 'Tilbudslisten', 'Tidsplanen'],
+};
+---
+<section class="sec tj" id="tjekliste"><div class="wrap">
+  <div class="tj-boks">
+    <div>
+      <span class="label">{T.label}</span>
+      <h2>{T.h[0]} <em>{T.h[1]}</em></h2>
+      <p>{T.p}</p>
+      <ol>{T.li.map((x) => <li>{x}</li>)}</ol>
+    </div>
+    <TjeklistePaaMail client:visible lang={lang} />
+  </div>
+</div></section>
+<style>
+  .tj-boks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:34px}
+  .tj-boks h2{margin:8px 0 12px}
+  .tj-boks p{line-height:1.6;margin:0}
+  .tj-boks ol{margin:16px 0 0;padding-left:20px;line-height:1.9;font-weight:600}
+  @media(max-width:860px){.tj-boks{grid-template-columns:minmax(0,1fr);gap:26px;padding:24px}}
+</style>

@@ -246,6 +246,33 @@ test('v20: et andet sprog fra neminventar.dk er uændret, og overslaget fra bere
   assert.equal((await kald({ ...o, lang: 'en' })).mails[1].emne, 'Dit overslag fra Nem Inventar');
 });
 
+const TJEK = { ...BASIS, spor: 'tjekliste', side: '/forespoergsel-paa-fast-inventar/', message: 'Vil gerne have tjeklisten på mail.' };
+test('v24: tjeklisten sendes på sidens sprog, og leadet laves som for andre henvendelser', async () => {
+  const T = ['crm_deals', 'team_memory', 'henvendelse_teams'];
+  const antal = (x: Awaited<ReturnType<typeof kald>>) => T.map((t) => x.indsat(t).length); // læses før næste kald: indsat ser altid den nyeste verden
+  const som = antal(await kald({ ...TJEK, spor: 'besked' })), en = await kald({ ...TJEK, side: '/en/guides/joinery-quote/' }), da = await kald(TJEK);
+  assert.deepEqual(antal(da), som);
+  assert.ok(som[0] === 1 && som[1] === 1);
+  assert.equal(da.status, 200);
+  assert.match(da.svar.moede, /^[a-f0-9]{32}$/);
+  assert.equal(da.mails.length, 2);
+  assert.deepEqual(da.mails[1].til, ['mette@example.dk']);
+  assert.equal(da.mails[1].emne, '4 ting, der skal med, når I beder om pris på fast inventar');
+  assert.equal((da.mails[1].html.match(/<li /g) ?? []).length, 4);
+  assert.match(da.mails[0].html, /Mette Hansen fra Skolen på Bakken bad om tjeklisten til en forespørgsel på mail\./);
+  assert.equal(en.mails[1].emne, '4 things to include when you ask for a price on built-in joinery');
+  assert.doesNotMatch(en.mails[1].html.split('Nem Inventar ApS')[0], /[æøå]/i);
+  assert.equal(da.indsat('web_henvendelser')[0].spor, 'tjekliste');
+});
+test('v24: navnet escapes, og bots og mistænkelige får ingen tjekliste', async () => {
+  const x = await kald({ ...TJEK, name: '<b>x</b>' });
+  assert.ok(!x.mails[1].html.includes('<b>x'));
+  assert.equal((await kald({ ...TJEK, hp: 'x' })).mails.length, 0);
+  const hurtig = await kald({ ...TJEK, ms: 500 });
+  assert.equal(hurtig.mails.length, 1);
+  assert.equal(hurtig.indsat('crm_deals').length, 0);
+});
+
 test('v20: kun stateofply.com selv er den engelske side', async () => {
   for (const side of ['stateofply.com.evil.ru/', '/stateofply.com/', 'xstateofply.com/']) {
     const { mails, svar } = await kald({ ...ENGELSK, lang: undefined, side });
