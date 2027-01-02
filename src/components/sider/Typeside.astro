@@ -22,10 +22,13 @@ import { typePaaEngelsk, produkterPaaEngelsk, sagerPaaEngelsk, landingPaaEngelsk
 // Standardudgavens pris i designeren (scripts/produkt_priser.py, designerens egen prismodel). Står synligt på siden og
 // i Product/Offer, så Google og AI-assistenter kan læse den (lockers-SEO 08-11-2026: produktsiderne havde ingen pris).
 import produktPriser from '../../data/produkt-priser.json';
+import { beloeb, fraForProdukt, medPrisForrest } from '../../lib/frapris';
+import VaelgTil from '../VaelgTil.astro';
 
 interface Props { product: WebProduct; products: WebProduct[]; cases: WebCase[]; landing: WebLanding[]; colors: WebColor[]; lang?: 'da' | 'en' }
-// Prisen, der står først, og den anden ved siden af (se synligPris).
-type Pris2 = [{ kr: string; moms: string }, { kr: string; moms: string }];
+// Prisen, der står først, og den anden ved siden af (se synligPris): hele modellen og pr. rum eller skab.
+type Pris1 = { kr: string; pr: string; moms: string };
+type Pris2 = [Pris1, Pris1];
 const { lang = 'da' } = Astro.props;
 const en = lang === 'en';
 const daProduct = Astro.props.product;
@@ -48,7 +51,7 @@ const T = en ? {
 
   materialer: 'Materials', overflade: 'Finish', velegnet: 'Suitable for',
   farveFaq: { q: 'Can I get other colours?', a: 'Yes, of course. Here we show the colours we keep in stock. The oil, the laminate and the fabric come in many more colours, and from a sample or a RAL or NCS code we find the closest match. Write the colour in your enquiry.' },
-  prisLinje: (link: string, [a, b]: Pris2) => `<b>The standard version in the designer: <a href="${link}">DKK ${a.kr}</a> ${a.moms}</b> <span class="pd-ex">(DKK ${b.kr} ${b.moms})</span> · excl. delivery · change the size and number, and the price follows · drawn in 3D for approval before we build · prices for delivery in Denmark`,
+  fra: 'From', prisNote: 'Change the size and number in the designer, and the price follows. We draw it in 3D for approval before we build. Prices for delivery in Denmark.',
   tilMaal: '<b>Made to measure</b> · priced from a site survey · drawn in 3D for approval before we build',
   prisKnap: 'Get a quote for this', ring: 'Call us',
   designerKnap: 'Edit it or build your own in our 3D designer', eksKnap: 'See more examples',
@@ -63,8 +66,8 @@ const T = en ? {
   materialer: 'Materialer', overflade: 'Overflade', velegnet: 'Velegnet til',
   // Andre farver (Joachim 06-10-2026: "Kan man få andre farver??? Og så sige ja selvfølgelig."). Gælder alle typer.
   farveFaq: { q: 'Kan man få andre farver?', a: 'Ja, selvfølgelig. Her viser vi de farver, vi har på lager. Olien, laminatet og stoffet findes i mange flere farver, og ud fra en prøve eller en RAL- eller NCS-kode finder vi den, der ligger tættest på. Skriv farven i forespørgslen.' },
-  prisLinje: null as null | ((link: string, pris: Pris2) => string),
-  tilMaal: null as null | string,
+  fra: 'Fra', prisNote: 'Ret mål og antal i designeren, så følger prisen med. Vi tegner det i 3D til godkendelse, før vi bygger.',
+  tilMaal: '<b>Til mål</b> · pris efter opmåling · tegnet i 3D til godkendelse, før vi bygger',
   prisKnap: 'Få pris på denne', ring: 'Ring',
   // Designerknappen ved "Få pris på denne" (Milot 13-12-2026: der skal være en knap, hvor der står, at man kan redigere
   // typen eller lave sin egen i designeren). Skriveregler: "vores 3D-designer", og "design" byttes ud med "byg".
@@ -112,12 +115,19 @@ const FANER = en
   ? [{ id: 'beskrivelse', t: 'Description' }, { id: 'spec', t: 'Specifications' }, { id: 'ressourcer', t: 'Resources' }]
   : [{ id: 'beskrivelse', t: 'Beskrivelse' }, { id: 'spec', t: 'Specifikationer' }, { id: 'ressourcer', t: 'Ressourcer' }];
 const pris = (produktPriser.priser as Record<string, { inkl: number; ex: number; link: string }>)[product.slug] ?? null;
-const kr = (n: number) => (en ? n.toLocaleString('en-GB') : n.toLocaleString('da-DK'));
 // Begge priser står på siden; den store er den, køberen regner med. Lockers kan private også købe, så dér står inkl. moms
 // først (Google kræver den til private). Højskabe og opbevaringsskabe sælges kun til erhverv: plus moms først.
 const tilPrivate = designerProdukt === 'locker';
-const inklEx: Pris2 | null = pris && [{ kr: kr(pris.inkl), moms: en ? 'incl. VAT' : 'inkl. moms' }, { kr: kr(pris.ex), moms: en ? 'plus VAT' : 'plus moms' }];
+// Basismodellen bag prisen (lib/frapris.ts): antal, mål, træ og lås, og prisen pr. rum eller skab. Hele modellens pris er den i Product/Offer.
+const fra = pris ? fraForProdukt(daProduct.slug, lang, tilPrivate) : null;
+const antal = fra ? fra.ialt / fra.ex : 1, prEnhed = fra && fra.enhed !== 'væg' ? ` ${fra.enhedNavn}` : '';
+const inklEx: Pris2 | null = pris && [{ kr: beloeb(pris.inkl, lang), pr: beloeb(pris.inkl / antal, lang), moms: en ? 'incl. VAT' : 'inkl. moms' }, { kr: beloeb(pris.ex, lang), pr: beloeb(pris.ex / antal, lang), moms: en ? 'excl. VAT' : 'ekskl. moms' }];
 const synligPris = inklEx && (tilPrivate ? inklEx : [inklEx[1], inklEx[0]] satisfies Pris2);
+// Beskrivelsen i Google begynder med fra-prisen, den samme som på siden. Nævner den gemte tekst selv en pris, falder den sætning ud.
+// Er der ikke plads til en sætning efter prisen, står produktets navn foran.
+const prisTekst = (fraOrd: string) => (fra && synligPris ? `${fraOrd} ${synligPris[0].pr}${prEnhed}${fra.vedAntal}, ${synligPris[0].moms}, ${en ? 'excl. delivery and installation' : 'uden levering og montage'}.` : '');
+const medTekst = medPrisForrest(prisTekst(T.fra), product.seo_description);
+const seoTekst = !fra ? product.seo_description : medTekst === prisTekst(T.fra) ? prisTekst(`${product.name} ${T.fra.toLowerCase()}`) : medTekst;
 const egenSti = typeHref(lang, product.slug);
 const produktUrl = new URL(`${base}${en ? egenSti : `produkter/${product.slug}/`}`, site).href;
 const alternates = harTypeEn(product.slug) ? [
@@ -129,7 +139,7 @@ const jsonLd = [...(pris ? [{
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: product.name,
-  description: product.seo_description ?? product.short_description ?? undefined,
+  description: seoTekst ?? product.short_description ?? undefined,
   image: mainImg ? new URL(cdn(mainImg, 1200), site).href : undefined,
   url: produktUrl,
   category: famNavn(fam, lang),
@@ -137,6 +147,7 @@ const jsonLd = [...(pris ? [{
   brand: { '@type': 'Brand', name: 'Nem Inventar' },
   offers: {
     '@type': 'Offer',
+    name: fra?.basis, // det, prisen dækker: "8 rum i fyrrekrydsfiner med nøglelås"
     url: pris.link,
     price: pris.inkl,
     priceCurrency: 'DKK',
@@ -162,7 +173,7 @@ const jsonLd = [...(pris ? [{
 }];
 const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/${daProduct.slug}` : undefined;
 ---
-<Base lang={lang} title={product.seo_title} description={product.seo_description} image={mainImg ? cdn(mainImg, 1200) : undefined} jsonLd={jsonLd} alternates={alternates} foraeldet={foraeldet}>
+<Base lang={lang} title={product.seo_title} description={seoTekst} image={mainImg ? cdn(mainImg, 1200) : undefined} jsonLd={jsonLd} alternates={alternates} foraeldet={foraeldet}>
   <section class="pd"><div class="wrap">
     <div class="crumbrow"><a href={`${base}${side(lang, 'inventar')}`} class="crumb">{T.back}</a>{emne && <a href={emneHref} class="crumb"><span aria-hidden="true">/</span>{emne[lang][0]}</a>}</div>
     <div class="pd-grid">
@@ -190,6 +201,14 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         <span class="kicker">{famNavn(fam, lang)}</span>
         <h1>{product.name}</h1>
         {product.hero_tagline && <p class="lead">{product.hero_tagline}</p>}
+        {/* Siden begynder med basismodellens pris, lige under navnet. Hele modellens pris i linket er den samme som i Product/Offer og i designeren. */}
+        {pris && fra && synligPris && (
+          <div class="pd-fra" id="pris">
+            <p><b>{T.fra} {synligPris[0].pr}{prEnhed} {synligPris[0].moms}</b> <span class="pd-ex">({synligPris[1].pr} {synligPris[1].moms})</span>{fra.vilkaar}</p>
+            <p><a href={designerSprog(pris.link, lang)}>{fra.aabn}: {synligPris[0].kr} {synligPris[0].moms}</a> <span class="pd-ex">({synligPris[1].kr} {synligPris[1].moms})</span></p>
+            <p class="pd-note">{T.prisNote}</p>
+          </div>
+        )}
         {emne && <p class="pd-emne"><a href={emneHref}>{emne[lang][1]} →</a></p>}
         {/* Tre faner som hos Montana: beskrivelse, specifikationer og ressourcer (beskrivelsestekst, IFC, guides), så
             ressourcerne står ved produktet på første skærm. Uden JavaScript står de tre under hinanden (fanebjælken er skjult). */}
@@ -212,11 +231,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
             <ArkitektPakke lang={lang} ifc={designerProdukt ? ifcLink(v0?.kuloer) : undefined} designerProdukt={designerProdukt} />
           </div>
         </div>
-        {en
-          ? (pris ? <p class="pd-made" id="pris" set:html={T.prisLinje!(designerSprog(pris.link, lang), synligPris!)} /> : <p class="pd-made" set:html={T.tilMaal!} />)
-          : pris
-          ? <p class="pd-made" id="pris"><b>Standardudgaven i designeren: <a href={pris.link}>{synligPris![0].kr} kr.</a> {synligPris![0].moms}</b> <span class="pd-ex">({synligPris![1].kr} kr. {synligPris![1].moms})</span> · ekskl. levering · ændr mål og antal, så følger prisen med · tegnet i 3D til godkendelse, før vi bygger</p>
-          : <p class="pd-made"><b>Til mål</b> · pris efter opmåling · tegnet i 3D til godkendelse, før vi bygger</p>}
+        {!(pris && fra) && <p class="pd-made" set:html={T.tilMaal} />}
         <div class="detail-cta">
           <a id="pris-knap" href={pHref(v0 ?? { slug: product.slug, navn: product.name })} class="btn btn-primary">{T.prisKnap}<span id="pris-label">{v0 && varianter.length > 1 ? ` · ${v0.label}` : ''}</span> <span class="arr">→</span></a>
           {designerProdukt && dLink(v0?.kuloer) && (
@@ -228,6 +243,7 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
         </div>
       </div>
     </div>
+    {fra && fra.valg.length > 0 && <VaelgTil fra={fra} begge lang={lang} side={product.slug} />}
   </div></section>
 
   {relCases.length > 0 && (
@@ -280,6 +296,11 @@ const foraeldet = en && (product as { foraeldet?: boolean }).foraeldet ? `type/$
     .btn-designer{border-color:var(--ink)}
     .btn-designer:hover{background:var(--ink);color:var(--paper)}
     @media (max-width:600px){.btn-designer{line-height:1.25;text-align:left}}
+    .pd-fra{margin-top:22px;font-size:15.5px;line-height:1.55;color:var(--ink)}
+    .pd-fra p{margin:0 0 8px}
+    .pd-fra b{font-size:20px;font-weight:600}
+    .pd-fra a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+    .pd-fra .pd-note{color:var(--muted);font-size:14.5px}
     .pd-emne{margin-top:14px;font-size:16px}
     .pd-emne a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     .pd-faner{margin-top:22px}

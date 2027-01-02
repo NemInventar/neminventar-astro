@@ -7,6 +7,7 @@ import EN from '../data/guides-i18n.en.json';
 import DE from '../data/guides-i18n.de.json';
 import type { WebImage, WebLanding } from './supabase';
 import { enHref } from './engelsk';
+import { fyldPriser } from './frapris';
 
 export type GuideLang = 'en' | 'de';
 
@@ -51,6 +52,11 @@ export function guidesFor(lang: GuideLang, daPages: WebLanding[]): GuideI18n[] {
     const { image_alts, ...tekst } = t;
     out.push({
       ...tekst,
+      // priskoder ({{pris:elev}}) bliver til designerens pris ved build (lib/frapris.ts)
+      ...(lang === 'en' && {
+        lead: fyldPriser(tekst.lead, 'en'), body: fyldPriser(tekst.body, 'en'), seo_description: fyldPriser(tekst.seo_description, 'en'),
+        highlights: tekst.highlights.map((h) => ({ ...h, v: fyldPriser(h.v, 'en') })), faq: tekst.faq.map((f) => ({ q: f.q, a: fyldPriser(f.a, 'en') })),
+      }),
       lang,
       images: (da.images ?? []).filter((im) => !image_alts[im.src]?.skjul).map((im) => ({ ...im, ...(image_alts[im.src] ?? {}) })),
       related_slugs: da.related_slugs ?? [],

@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 // Kommer fra .env lokalt (gitignored) og fra GitHub Actions secret i CI.
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from 'astro:env/server';
 import { udenFotos, produktUdenFotos } from './foto';
+import { fyldPriser } from './frapris';
 
 // Vi læser KUN de kuraterede read-only views (v_web_products / v_web_cases) — aldrig rå ERP-tabeller.
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -101,8 +102,16 @@ export interface WebLanding {
   web_display_order: number | null;
   updated_at: string;
   designer_eksempler?: string[]; // id'er fra src/data/designer-eksempler.json; første = hovedknappen
+  raa?: WebLanding; // rækken med priskoderne i, til fingeraftrykket af den danske tekst (lib/engelsk.ts landingKilde)
   materiale_tekst?: string | null; // blok 2 i skabelonen (Materialet): "## " overskrift, "### " mellemoverskrift, [link](/sti)
 }
+
+// Beløbene i teksterne: {{pris:elev}} bliver til prisen fra designeren (lib/frapris.ts fyldPriser). Ingen tal i hånden.
+const medPriser = (l: WebLanding): WebLanding => ({
+  ...l, lead: fyldPriser(l.lead), body: fyldPriser(l.body), seo_title: fyldPriser(l.seo_title), seo_description: fyldPriser(l.seo_description),
+  highlights: (l.highlights ?? []).map((h) => ({ ...h, v: fyldPriser(h.v) })),
+  faq: (l.faq ?? []).map((f) => ({ q: f.q, a: fyldPriser(f.a) })),
+});
 
 // Memoiseret: footeren henter listen på hver side under build.
 let landingCache: Promise<WebLanding[]> | null = null;
@@ -113,7 +122,10 @@ export function getWebLandingPages(): Promise<WebLanding[]> {
       .select('*')
       .order('web_display_order', { ascending: true, nullsFirst: false });
     if (error) throw new Error(`Supabase v_web_landing_pages: ${error.message}`);
-    return (data ?? []).map((p) => ({ ...p, images: udenFotos(p.images as WebImage[] | null) })); // fotos står kun på sagerne (lib/foto.ts)
+    return (data ?? []).map((p) => {
+      const raa = { ...p, images: udenFotos(p.images as WebImage[] | null) } as WebLanding; // fotos står kun på sagerne (lib/foto.ts)
+      return { ...medPriser(raa), raa };
+    });
   })();
   return landingCache;
 }
