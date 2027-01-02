@@ -14,6 +14,7 @@ export const SIDER = {
   omOs: { da: 'om-os', en: 'en/about/' },
   oversigt: { da: 'det-laver-vi', en: 'en/what-we-make/' },
   designDetSelv: { da: 'design-det-selv/', en: 'en/design-it-yourself/' },
+  materialevaelger: { da: 'materialevaelger/', en: 'en/material-chooser/' },
   privatliv: { da: 'privatlivspolitik', en: 'en/privacy/' },
   cookies: { da: 'cookiepolitik', en: 'en/cookies/' },
   betingelser: { da: 'handelsbetingelser', en: 'en/terms/' },
@@ -29,6 +30,10 @@ export const kontaktMedEmne = (lang: Lang, emne?: string): string =>
 // Et link til designeren åbner den på sidens sprog (designeren på engelsk: ?lang=en, #71).
 export const designerSprog = (url: string, lang: Lang): string =>
   lang === 'en' && !/[?&]lang=/.test(url) ? url + (url.includes('?') ? '&' : '?') + 'lang=en' : url;
+
+// Arket "Til arkitekter" i designeren (?vis=arkitekt): IFC-filen hentes frit (Joachim 30-12-2026), og beskrivelsesteksten sendes på mail.
+// Står her uden imports, fordi formularens takkeside også bruger den i browseren.
+export const ARKITEKTARK = 'https://designer.neminventar.dk/designer?p=locker&vis=arkitekt';
 
 // Typer, sager og landingssider. enSlug = den engelske slug (null = ingen engelsk udgave).
 export const typeSti = (lang: Lang, daSlug: string, enSlug?: string | null): string =>
