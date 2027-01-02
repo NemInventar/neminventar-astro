@@ -523,6 +523,8 @@ footer a:hover{color:var(--ink)}
 .moede-dag:focus-visible,.moede-tid:focus-visible{outline:2px solid var(--warm);outline-offset:2px}
 .moede-book{margin-top:16px;width:100%}
 @media(max-width:560px){.moede-tider{grid-template-columns:repeat(4,minmax(0,1fr))}.moede-dag{padding:7px 12px}}
+/* Næste skridt efter rollen (NaesteSkridt.tsx), over mødeboksen */
+.naeste-skridt .btn{width:auto;border:1px solid var(--ink)}
 .moede-ok{text-align:center}
 .moede-ok h4{font-size:18px}
 /* Få overslaget på mail (OverslagPaaMail, 11-12-2026): under en beregner, åbnes med én knap, så booking af 15 minutter */

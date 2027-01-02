@@ -20,6 +20,7 @@ const TXT = {
     invitation: (email: string) => `Invitationen med linket til Teams er sendt til ${email}.`,
     fejl: 'Mødet kunne ikke bookes. Ring på +45 42 42 26 84.', optaget: 'Tiden er netop blevet taget. Vælg en anden.',
     dageAria: 'Vælg dag', tiderAria: 'Vælg tidspunkt',
+    pEnt: 'Så går vi tilbudslisten igennem sammen, post for post, og finder det, der skal afklares. Vælg et tidspunkt.',
   },
   en: {
     h: 'Book 15 minutes on Teams', p: 'We will go through the project together and agree on the next steps. Choose a time.', tz: 'Times are Danish time (CET).',
@@ -29,6 +30,7 @@ const TXT = {
     invitation: (email: string) => `The invitation with the Teams link has been sent to ${email}.`,
     fejl: 'The meeting could not be booked. Please call +45 42 42 26 84.', optaget: 'That time was just taken. Please choose another.',
     dageAria: 'Choose a day', tiderAria: 'Choose a time',
+    pEnt: 'We will go through the bill of quantities together, item by item, and find what needs to be clarified. Choose a time.',
   },
   de: {
     h: '15 Minuten auf Teams buchen', p: 'Wir gehen das Projekt gemeinsam durch und besprechen die nächsten Schritte. Wählen Sie einen Termin.', tz: 'Zeiten in dänischer Zeit (MEZ).',
@@ -74,8 +76,10 @@ async function kald(body: Record<string, unknown>): Promise<{ status: number; da
   return { status: res.status, data: await res.json().catch(() => ({})) };
 }
 
-export default function MoedeBooking({ token, email, lang = 'da' }: { token: string; email: string; lang?: Lang }) {
+// rolle: en entreprenør får tilbudt at gå tilbudslisten igennem på mødet (dansk og engelsk). Alle andre ser teksten som før.
+export default function MoedeBooking({ token, email, lang = 'da', rolle = '' }: { token: string; email: string; lang?: Lang; rolle?: string }) {
   const T = TXT[lang];
+  const intro = rolle === 'entreprenoer' && 'pEnt' in T ? T.pEnt : T.p;
   const [fase, setFase] = useState<Fase>('henter');
   const [dage, setDage] = useState<Dag[]>([]);
   const [dagI, setDagI] = useState(0);
@@ -105,7 +109,7 @@ export default function MoedeBooking({ token, email, lang = 'da' }: { token: str
       if (status === 200 && data?.success) {
         setHos(String(data.hos ?? ''));
         setFase('booket');
-        try { window.plausible?.('Møde booket', { props: { sprog: lang } }); } catch { /* statistik er valgfri */ }
+        try { window.plausible?.('Møde booket', { props: { sprog: lang, ...(rolle ? { rolle } : {}) } }); } catch { /* statistik er valgfri */ }
         return;
       }
       if (data?.kode === 'optaget' || data?.kode === 'ugyldig') {
@@ -142,7 +146,7 @@ export default function MoedeBooking({ token, email, lang = 'da' }: { token: str
   return (
     <div className="moede">
       <h4>{T.h}</h4>
-      <p className="moede-p">{T.p}{T.tz ? ` ${T.tz}` : ''}</p>
+      <p className="moede-p">{intro}{T.tz ? ` ${T.tz}` : ''}</p>
       <div className="moede-dage" role="group" aria-label={T.dageAria}>
         {dage.map((d, i) => (
           <button key={d.dato} type="button" className={`moede-dag${i === dagI ? ' on' : ''}`} aria-pressed={i === dagI}

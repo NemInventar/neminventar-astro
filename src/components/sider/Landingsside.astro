@@ -23,6 +23,7 @@ import Vaerktoejskasse from '../Vaerktoejskasse.astro';
 import EmneTekst from '../EmneTekst.astro';
 import MaterialeBlok from '../MaterialeBlok.astro';
 import Prisafsnit from '../Prisafsnit.astro';
+import Budgetpris from '../Budgetpris.astro';
 import EKS from '../../data/designer-eksempler.json';
 import EKS_PRISER from '../../data/designer-eksempler-priser.json';
 import { annonceFra, eksempelPrisTekst, foerstePris, fraEksempel as fraUdgave } from '../../lib/eksempelpris';
@@ -64,6 +65,8 @@ const LOCKERBEREGNER_SIDER = new Set([
   'lockers', 'hvad-koster-lockers', 'omklaedningsskabe', 'omklaedning', 'lockers-til-kontor',
   'lockers-til-hotel-spa-og-fitness', 'lockers-til-arkitekter',
 ]);
+// "Budgetpris på jeres tegninger" (Budgetpris.astro): siderne til dem, der projekterer. De engelske guides: GuideI18nPage.astro.
+const BUDGET_SIDER = new Set(['lockers-til-arkitekter', 'inventar-til-arkitekter', 'bygherreleverance-eller-entreprise']);
 // Landingssideskabelonen (16-12-2026, Joachim om /lockers): 1 top med boksen Klar til at snakke? · Hurtigt overslag? ·
 // Mere viden, 2 materialet (landing_web.materiale_tekst), 3 eksempler fra det enkle til det farverige, 4 kontaktformularen,
 // 5 projekter, 6 det, I skal vide (teksten), 7 spørgsmål, 8 se også + kontakt. Lockerberegneren, faktaboksen, knaprækken
@@ -708,6 +711,8 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
       )}
     </div></section>
   )}
+
+  {BUDGET_SIDER.has(daPage.slug) && <Budgetpris lang={lang} />}
 
   {!en && !skabelon && LOCKERBEREGNER_SIDER.has(daPage.slug) && <Lockerberegner />}
 
