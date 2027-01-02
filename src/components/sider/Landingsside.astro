@@ -64,6 +64,12 @@ const LOCKERBEREGNER_SIDER = new Set([
   'lockers', 'hvad-koster-lockers', 'omklaedningsskabe', 'omklaedning', 'lockers-til-kontor',
   'lockers-til-hotel-spa-og-fitness', 'lockers-til-arkitekter',
 ]);
+// Fra-prisen på toiletbåse (0b9d357a): den godkendte opskrift "Toiletbås kompaktlaminat pr. klump" regnet på tre båse mellem to vægge,
+// 5,7 m plade, uden levering og montage: 24.450 kr., altså 8.150 kr. pr. bås. Regnes ikke automatisk; ret tallet, når opskriften ændres.
+const TOILET_FRA = {
+  da: ['Fra 8.150 kr. pr. toiletbås', 'plus moms, levering og montage, ved tre båse mellem to vægge.'],
+  en: ['From DKK 8,150 per cubicle', 'excl. VAT, delivery and installation, for three cubicles between two walls.'],
+};
 // Landingssideskabelonen (16-12-2026, Joachim om /lockers): 1 top med boksen Klar til at snakke? · Hurtigt overslag? ·
 // Mere viden, 2 materialet (landing_web.materiale_tekst), 3 eksempler fra det enkle til det farverige, 4 kontaktformularen,
 // 5 projekter, 6 det, I skal vide (teksten), 7 spørgsmål, 8 se også + kontakt. Lockerberegneren, faktaboksen, knaprækken
@@ -580,6 +586,7 @@ const sideNavn = en ? (page as LandingPaaEngelsk).en_slug : page.slug;
           {page.lead && <p class="lead">{page.lead}</p>}
           {fraLinje && <p class="lp-fra"><b>{foran(topOrd?.fra_ord?.[lang], `${S.fra} ${fraLinje.tekst}`)}</b> {fraLinje.href ? <a href={fraLinje.href} data-geks="fra-pris" data-side={sideNavn}>{fraLinje.knap}</a> : <button type="button" id="lp-fra-vis">{fraLinje.knap}</button>}</p>}
           {fraLinje?.soejle && <p class="lp-soejle">{fraLinje.soejle}</p>}
+          {daPage.slug === 'toiletbaase' && <p class="lp-fra"><b>{TOILET_FRA[lang][0]}</b> {TOILET_FRA[lang][1]}</p>}
           {topCase && <p class="lp-case"><span>{S.aktuel}</span> {topCase.tekst} <a href={topCase.href}>{S.laes}</a></p>}
           {skabelon ? (
             // Skabelonens boks i stedet for knaprækken og faktaboksen. Først det, de fleste kommer for: send materialet
