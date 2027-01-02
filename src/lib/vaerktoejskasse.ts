@@ -4,14 +4,12 @@
 // IFC-fil, pris til budgettet, materialeguiden, totaløkonomien, bygherreleverance og mødet. href null = endnu ikke klar:
 // rækken vises med "Kommer snart" og uden link. Når et værktøj bliver klar, sættes href, og mærket forsvinder af sig selv.
 import { harLandingEn, landingHref } from './engelsk';
-import { designerSprog, side, type Lang } from './stier';
+import { ARKITEKTARK, designerSprog, side, type Lang } from './stier';
 
 export type Vaerktoej = { id: string; t: string; d: string; href: string | null; dansk?: boolean };
 export type Gruppe = { id: string; t: string; rk: Vaerktoej[] };
 
 const DESIGNER = 'https://designer.neminventar.dk/designer';
-// Arket "Til arkitekter" i designeren (?vis=arkitekt): IFC-filen hentes frit (Joachim 30-12-2026), og beskrivelsesteksten sendes på mail
-export const ARKITEKTARK = `${DESIGNER}?p=locker&vis=arkitekt`;
 export const totaloekonomiLink = (p: 'locker' | 'hoejskab' = 'hoejskab') => `https://designer.neminventar.dk/totaloekonomi?p=${p}`;
 const EFTERKLANG = 'https://designer.neminventar.dk/efterklang';
 
@@ -43,6 +41,9 @@ const GRUPPER: { id: string; da: string; en: string; rk: Raekke[] }[] = [
   {
     id: 'materialer', da: 'Vælg materialer', en: 'Choose materials',
     rk: [
+      { id: 'materialevaelger', href: (lang, base) => `${base}${side(lang, 'materialevaelger')}`,
+        da: { t: 'Materialevælgeren', d: 'Svar på fire korte spørgsmål, og få et forslag til materiale med begrundelser.' },
+        en: { t: 'The material chooser', d: 'Answer four short questions and get a suggested material, with the reasons.' } },
       { id: 'materialeguide', ...lp('krydsfiner-mdf-eller-spaanplade'),
         da: { t: 'Krydsfiner eller MDF? Materialer til inventar', d: 'Hvilket materiale passer hvor, hvad det tåler, og hvad en skade betyder.' },
         en: { t: 'Plywood or MDF? Materials for fitted furniture', d: 'Which material fits where, what it stands up to, and what damage means.' } },

@@ -3,6 +3,7 @@ import { KILDE_SVAR, hentKilde } from '../lib/kilde';
 import { variantFraUrl } from '../lib/varianter';
 import { formularFetch, uploadAdresse, type Via } from '../lib/api';
 import MoedeBooking from './MoedeBooking';
+import NaesteSkridt from './NaesteSkridt';
 
 // Poster til contact-form edge function på ERP-projektet (guhbrpektblabndqttgp).
 // Adressen vælges i src/lib/api.ts: supabase.co direkte, eller api.neminventar.dk, når API_AKTIV er sat.
@@ -109,6 +110,12 @@ const SPORTXT: Record<'da' | 'en' | 'de' | 'sv' | 'nb', Record<UrlSpor, { h: str
     skitse: { h: 'Send mål eller en skisse', p: 'Skriv mål, antall og materiale. Du kan legge ved et bilde av lokalet eller en skisse nedenfor.' },
     udbud: { h: 'Send tegninger eller anbudsgrunnlag', p: 'Legg ved tegninger, beskrivelse og mengdeoversikt nedenfor, eller lim inn lenken til prosjektplattformen i meldingen.' },
   },
+};
+// "Budgetpris på jeres tegninger" (Budgetpris.astro på arkitekt- og bygherresiderne) åbner formularen med ?fase=projektering:
+// fasen er valgt på forhånd (den kan ændres på næste side), og overskriften siger, hvad der skal sendes. Kun dansk og engelsk.
+const BUDGETTXT: Partial<Record<'da' | 'en' | 'de' | 'sv' | 'nb', { h: string; p: string }>> = {
+  da: { h: 'Budgetpris på jeres tegninger', p: 'Til projekter, hvor der er tegninger. Vedhæft plan og opstalter herunder, og skriv, hvad der ikke er besluttet endnu.' },
+  en: { h: 'A budget price from your drawings', p: 'For projects that have drawings. Attach plans and elevations below, and tell us what has not been decided yet.' },
 };
 const TXT = {
   da: {
@@ -358,7 +365,8 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
   // Sporet: det, siden har givet (prop), ellers varianten i adressen, ellers ?spor= fra "Send mål"/"Send udbud".
   const [urlSpor, setUrlSpor] = useState<UrlSpor | null>(null);
   const sporNu: Spor = konfiguration ? spor ?? 'besked' : urlVariant ? 'variant' : spor ?? urlSpor ?? 'besked';
-  const sporTekst = !spor && urlSpor ? SPORTXT[lang][urlSpor] : null;
+  const [budgetpris, setBudgetpris] = useState(false);
+  const sporTekst = spor ? null : urlSpor ? SPORTXT[lang][urlSpor] : budgetpris ? BUDGETTXT[lang] ?? null : null;
   // "Hvor fandt I os?" — valgfrit. Besøgerens eget svar vinder over referreren i leadets lead_kanal.
   const [kilde, setKilde] = useState('');
   // Tidsfælde: en formular udfyldt på under 3 sekunder får ingen lead (edge-funktionen afgør det).
@@ -399,6 +407,10 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
     // efter mount, så server- og klient-HTML er ens
     const us = spor ? null : q.get('spor');
     if (us === 'skitse' || us === 'udbud') setUrlSpor(us);
+    else if (!spor && q.get('fase') === 'projektering' && BUDGETTXT[lang]) { setBudgetpris(true); setFase('projektering'); }
+    // materialevælgeren spørger også om levetiden; svaret følger med hertil (?levetid=10_20)
+    const lt = q.get('levetid');
+    if (!spor && LEVETID_V.some((v) => v === lt)) setLevetid(lt!);
     if (besked) setForm((f) => ({ ...f, message: `${besked}\n\n` }));
     else if (emne) setForm((f) => (f.message ? f : { ...f, message: `${lang === 'sv' ? 'Ang.' : lang === 'nb' ? 'Ang.' : lang === 'de' ? 'Betreff:' : en ? 'Re:' : 'Vedr.'} ${emne}\n\n` }));
     setUrlVariant(variantFraUrl(location.search));
@@ -564,7 +576,8 @@ export default function ContactForm({ spor, besked = '', konfiguration, lang = '
           <h3>{T.thanks(sentFiles)}</h3>
           <p>{T.thanksP}</p>
         </div>
-        {moede && <MoedeBooking token={moede} email={form.email} lang={lang} />}
+        {(lang === 'da' || lang === 'en') && <NaesteSkridt rolle={rolle} lang={lang} />}
+        {moede && <MoedeBooking token={moede} email={form.email} lang={lang} rolle={rolle} />}
       </div>
     );
   }

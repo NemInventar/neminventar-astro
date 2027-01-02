@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import MoedeBooking from './MoedeBooking';
+import NaesteSkridt from './NaesteSkridt';
 import { funktionFetch } from '../lib/api';
 import { hentKilde } from '../lib/kilde';
 
@@ -74,7 +75,8 @@ export default function OverslagPaaMail() {
       <div className="om om-ok" role="status">
         <p className="om-h">Overslaget er sendt til {f.email.trim()}.</p>
         <p className="om-p">Vi kontakter dig inden for én arbejdsdag.</p>
-        {moede && <MoedeBooking token={moede} email={f.email.trim()} lang="da" />}
+        <NaesteSkridt rolle={rolle} lang="da" />
+        {moede && <MoedeBooking token={moede} email={f.email.trim()} lang="da" rolle={rolle} />}
       </div>
     );
   }

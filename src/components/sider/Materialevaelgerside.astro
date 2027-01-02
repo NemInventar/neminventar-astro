@@ -1,0 +1,66 @@
+---
+// Materialevælgeren på begge sprog: /materialevaelger/ og /en/material-chooser/. Spørgsmålene er en React-ø; listen over
+// materialerne under den er almindelig HTML, så siden også kan læses uden JavaScript.
+import Base from '../../layouts/Base.astro';
+import Materialevaelger from '../Materialevaelger.tsx';
+import { MATERIALER, MATTEKST, levetidTekst } from '../../lib/materialevalg';
+import { SIDER } from '../../lib/stier';
+
+interface Props { lang?: 'da' | 'en' }
+const { lang = 'da' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const abs = (p: string) => new URL(base + p, Astro.site!).href;
+const T = lang === 'en' ? {
+  title: 'Material chooser for built-in furniture | Nem Inventar',
+  description: 'Four short questions about lifetime, wear, moisture and look give a suggested material for your built-in furniture, with the reasons.',
+  label: 'Material chooser', h1: ['Which material suits', 'your furniture?'],
+  lede: 'Answer four short questions, and you get a suggested material with the reasons. You can send the answers on to us with an enquiry.',
+  h2: 'The materials we choose between', kilde: 'The service lives are the standard figures from our guide',
+  guide: ['en/guides/melamine-vs-veneer-vs-solid-wood/', 'melamine, veneer or solid wood'], og: 'Read also', guide2: ['en/guides/plywood-vs-mdf-vs-chipboard/', 'plywood or MDF'],
+} : {
+  title: 'Materialevælger til fast inventar | Nem Inventar',
+  description: 'Fire korte spørgsmål om levetid, slid, fugt og udtryk giver et forslag til materiale til jeres faste inventar, med begrundelser.',
+  label: 'Materialevælger', h1: ['Hvilket materiale passer til', 'jeres inventar?'],
+  lede: 'Svar på fire korte spørgsmål, så får I et forslag til materiale med begrundelser. I kan sende svarene videre til os med en forespørgsel.',
+  h2: 'Materialerne, vi vælger imellem', kilde: 'Levetiderne er standardtallene fra vores guide',
+  guide: ['melamin-finer-eller-massivt-trae/', 'melamin, finér eller massivt træ'], og: 'Læs også', guide2: ['krydsfiner-mdf-eller-spaanplade/', 'krydsfiner eller MDF'],
+};
+---
+<Base lang={lang} title={T.title} description={T.description}
+  alternates={[{ hreflang: 'da', href: abs(SIDER.materialevaelger.da) }, { hreflang: 'en', href: abs(SIDER.materialevaelger.en) }]}>
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><div>
+      <span class="label">{T.label}</span>
+      <h1>{T.h1[0]} <em>{T.h1[1]}</em></h1>
+      <p class="lede">{T.lede}</p>
+    </div></div>
+    <Materialevaelger client:load lang={lang} />
+  </div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <h2 class="mv-h2">{T.h2}</h2>
+    <dl class="mv-liste">
+      {MATERIALER.map((m) => (
+        <div><dt>{MATTEKST[lang][m].navn}</dt><dd>{MATTEKST[lang][m].kort} {levetidTekst(m, lang)}</dd></div>
+      ))}
+    </dl>
+    <p class="mv-kilde">{T.kilde} <a href={base + T.guide[0]}>{T.guide[1]}</a>. {T.og} <a href={base + T.guide2[0]}>{T.guide2[1]}</a>.</p>
+  </div></section>
+</Base>
+<style is:global>
+  .mv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:start}
+  .mv-spg{display:grid;gap:34px}
+  .mv-svar{position:sticky;top:110px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:30px}
+  .mv-svar h2{font-size:27px;margin:8px 0 12px}
+  .mv-svar p{line-height:1.6;margin:0 0 14px}
+  .mv-svar .mv-tom{margin:0;color:var(--muted)}
+  .mv-svar .mv-note{color:var(--muted);font-size:14.5px}
+  .mv-svar .btn{margin-top:4px}
+  .mv-h2{margin-bottom:22px}
+  .mv-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0}
+  .mv-liste > div{border-top:1px solid var(--line);padding:16px 0}
+  .mv-liste dt{font-weight:700}
+  .mv-liste dd{margin:4px 0 0;color:var(--muted);line-height:1.55}
+  .mv-kilde{margin-top:22px;font-size:15px;color:var(--muted)}
+  .mv-kilde a{text-decoration:underline}
+  @media(max-width:900px){.mv,.mv-liste{grid-template-columns:1fr}.mv-svar{position:static;padding:24px}}
+</style>

@@ -1,0 +1,38 @@
+---
+// "Budgetpris på jeres tegninger": det navngivne tilbud til projekterende på arkitekt- og bygherresiderne (se BUDGET_SIDER i
+// sider/Landingsside.astro og GuideI18nPage.astro). Kun til projekter med tegninger, for hver pris tager tid at regne.
+// Knappen åbner formularen med fasen valgt (?fase=projektering), så henvendelserne kan tælles på kvalifikation.fase.
+import { side } from '../lib/stier';
+interface Props { lang: 'da' | 'en' }
+const { lang } = Astro.props;
+const emne = lang === 'en' ? 'a budget price from our drawings' : 'budgetpris på vores tegninger';
+const href = `${import.meta.env.BASE_URL}${side(lang, 'kontakt')}${lang === 'da' ? '/' : ''}?fase=projektering&emne=${encodeURIComponent(emne)}#formular`;
+const T = lang === 'en' ? {
+  label: 'At the design stage', h: ['A budget price from', 'your drawings.'],
+  p: 'Send us the plans and elevations, and we work out a figure for the budget while the specification can still be changed. We also point out where a choice of material moves the price.',
+  krav: 'The tender does not have to be finished, but there must be drawings of the project.', knap: 'Send drawings for a budget price',
+} : {
+  label: 'Til projekterende', h: ['Budgetpris på', 'jeres tegninger.'],
+  p: 'Send plan og opstalter, så regner vi et tal til budgettet, mens beskrivelsen stadig kan ændres. Vi peger også på, hvor et materialevalg flytter prisen.',
+  krav: 'Udbuddet behøver ikke være færdigt, men der skal være tegninger af projektet.', knap: 'Send tegninger til en budgetpris',
+};
+---
+<section class="sec bp" id="budgetpris"><div class="wrap">
+  <div class="bp-boks rv">
+    <div>
+      <span class="label">{T.label}</span>
+      <h2>{T.h[0]} <em>{T.h[1]}</em></h2>
+      <p>{T.p}</p>
+      <p class="bp-krav">{T.krav}</p>
+    </div>
+    <a href={href} class="btn btn-primary">{T.knap} <span class="arr">→</span></a>
+  </div>
+</div></section>
+<style>
+  .bp-boks{display:flex;align-items:center;justify-content:space-between;gap:32px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:34px}
+  .bp-boks h2{margin:8px 0 12px}
+  .bp-boks p{max-width:62ch;margin:0;line-height:1.6}
+  .bp-boks .bp-krav{margin-top:10px;color:var(--muted);font-size:15px}
+  .bp-boks .btn{flex:none}
+  @media(max-width:860px){.bp-boks{flex-direction:column;align-items:stretch;padding:24px;gap:22px}.bp-boks .btn{justify-content:center}}
+</style>

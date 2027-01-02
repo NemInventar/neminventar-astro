@@ -8,6 +8,7 @@ import { cdn } from '../lib/img';
 import { imgLabel, erAi, renKopi } from '../lib/catalog';
 import { figGrupper, placerBilleder, talKolonner } from '../lib/guide-billeder';
 import AiMaerke from './AiMaerke.astro';
+import Budgetpris from './Budgetpris.astro';
 import { GUIDE_DIR, guidePath, translationsOf, localHref, type GuideI18n, type GuideLang } from '../lib/guides-i18n';
 import type { WebLanding } from '../lib/supabase';
 import { PHONE, PHONE_TEL } from '../lib/contact';
@@ -173,6 +174,8 @@ const jsonLd = [
       </aside>
     </div>
   </div></section>
+
+  {lang === 'en' && ['lockers-til-arkitekter', 'bygherreleverance-eller-entreprise'].includes(page.da_slug) && <Budgetpris lang="en" />}
 
   {page.faq.length > 0 && (
     <section class="sec lp-faq"><div class="wrap">
