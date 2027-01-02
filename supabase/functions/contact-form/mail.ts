@@ -307,6 +307,8 @@ export function resumeAf(i: MailInput): string {
     const pris = String(i.message).split('\n').map((l) => l.trim()).find((l) => /^Prisoverslag:/.test(l));
     s.push(`${hvem} bad om overslaget fra ${fra || 'beregneren'} på mail.`);
     if (pris) s.push(`${pris.replace(/[.]$/, '')}.`);
+  } else if (i.spor === 'tjekliste') {
+    s.push(`${hvem} bad om tjeklisten til en forespørgsel på mail.`); // v24
   } else {
     s.push(`${hvem} skriver: ${citat(i.message)}.`);
   }
