@@ -6,6 +6,8 @@
 // leveringstiden i forvejen, så linjen står kun i den korte udgave og på engelsk.
 // `formular` (landingssideskabelonen, 16-12-2026): siden har selv kontaktformularen (#kontaktformular), så blokken har
 // samme overskrift som formularen, og knappen fører op til den i stedet for til /kontakt.
+// Mellemrummet {' '} mellem telefon, mail og resten i .clines ses ikke (flex), men uden det klistrer teksten sammen for
+// den, der læser siden uden layout (skærmlæsere, AI-crawlere, Googles uddrag).
 import { PHONE, PHONE_TEL } from '../lib/contact';
 import { leveringstid } from '../lib/leveringstid';
 interface Props { variant?: 'full' | 'short' | 'formular'; subject?: string; lang?: 'da' | 'en'; lockers?: boolean }
@@ -32,7 +34,7 @@ const maal = medSpor('kontakt', 'skitse');
       <a href={`tel:${PHONE_TEL}`} class="btn btn-dark-ghost">{PHONE}</a>
     </div>
     <div class="clines rv" data-nosnippet>
-      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
+      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>{' '}
       <span>Nem Inventar ApS · Mågevej 73, st. · 2400 Copenhagen NV · Denmark · VAT DK45085473</span>
     </div>
   </div></section>
@@ -51,7 +53,7 @@ const maal = medSpor('kontakt', 'skitse');
     </div>
     <p class="cta2-grund rv">We reply within one working day. {LEV.linje}, so send what you have today.</p>
     <div class="clines rv" data-nosnippet>
-      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
+      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>{' '}
       <span>Nem Inventar ApS · Mågevej 73, st. · 2400 Copenhagen NV · Denmark · VAT DK45085473</span>
     </div>
   </div></section>
@@ -70,7 +72,7 @@ const maal = medSpor('kontakt', 'skitse');
     </div>
     <p class="cta2-grund rv">Vi besvarer mails inden for en arbejdsdag. {LEV.linje}.</p>
     <div class="clines rv" data-nosnippet>
-      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
+      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>{' '}
       <span>Generelle henvendelser: <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a></span>
     </div>
   </div></section>
@@ -108,8 +110,8 @@ const maal = medSpor('kontakt', 'skitse');
       <p class="cta2-grund rv">Vi svarer inden for én arbejdsdag. {LEV.linje}, så send det, I har, i dag.</p>
     )}
     <div class="clines rv" data-nosnippet>
-      <a href={`tel:${PHONE_TEL}`} class="tel">{PHONE}</a>
-      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>
+      <a href={`tel:${PHONE_TEL}`} class="tel">{PHONE}</a>{' '}
+      <span><a href="mailto:tilbud@neminventar.dk">tilbud@neminventar.dk</a></span>{' '}
       <span>Generelle henvendelser: <a href="mailto:kontakt@neminventar.dk">kontakt@neminventar.dk</a></span>
     </div>
   </div></section>

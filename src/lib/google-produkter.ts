@@ -21,9 +21,11 @@ const detaljer = (s: Skab): string[] => [
   ['Materiale', 'Plade', 'Fyrrekrydsfiner'], ['Materiale', 'Låger', s.olie.replace(/,/g, '')],
   ['Materiale', 'Lågetype', s.indeliggende ? 'Indeliggende' : 'Udenpåliggende'],
 ].map((x) => x.join(':'));
+// Google vil se farven i teksten, og "Natur" stod kun i kolonnen (de andre farver står i olien: "Grøn olie").
+const olieTekst = (s: Skab) => (s.farve === 'Natur' ? 'Klar olie, så træet ses i sin naturlige farve (natur)' : s.olie);
 export const beskrivelse = (s: Skab) => [
   s.brug, `Skabet er ${maalTekst(s)}. ${s.rum > 1 ? 'Hvert rum' : 'Rummet'} er ca. ${s.inde.b} cm bredt og ${s.inde.h} cm højt indvendigt.`,
-  `Det er bygget i fyrrekrydsfiner med olie. ${s.olie}. Grebet er fræset i lågen, og der er nøglelås på hvert rum.`,
+  `Det er bygget i fyrrekrydsfiner med olie. ${olieTekst(s)}. Grebet er fræset i lågen, og der er nøglelås på hvert rum.`,
   `Skabet leveres samlet og uden krog og hylder. Vi bygger det på bestilling i egen produktion.`,
 ].join(' ');
 
