@@ -1607,6 +1607,51 @@
     "laas": "haengelaas",
     "haengsel": "standard"
    }
+  },
+  "omklaedningsskabe-roedbrune": {
+   "ex": 72640,
+   "vist": 72640,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 35,
+    "h": 180,
+    "d": 45,
+    "mat": "kryds",
+    "front": "som",
+    "farve": {
+     "kryds": "roedbrun"
+    },
+    "haengsel": "standard",
+    "greb": "fraeset",
+    "laas": "haengelaas",
+    "sokkel": "baenk"
+   }
+  },
+  "garderobeskabe-moerkebrune": {
+   "ex": 71040,
+   "vist": 71040,
+   "st": {
+    "soejler": 8,
+    "raekker": 1,
+    "b": 40,
+    "h": 187,
+    "d": 60,
+    "mat": "kryds",
+    "front": "farve",
+    "farve": {
+     "kryds": "natur",
+     "laage": "dark-roast"
+    },
+    "placering": "mellem",
+    "sokkel": "med",
+    "side": "v",
+    "haengsel": "standard",
+    "greb": "rund",
+    "laas": "haengelaas",
+    "hylder": "en",
+    "krog": "krog"
+   }
   }
  }
 }

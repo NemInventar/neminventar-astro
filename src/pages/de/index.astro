@@ -10,6 +10,11 @@ import { PHONE, PHONE_TEL } from '../../lib/contact';
 import { cdn } from '../../lib/img';
 import AiMaerke from '../../components/AiMaerke.astro';
 import { DESIGNER_URL } from '../../lib/forside';
+import FraPrisen from '../../components/FraPrisen.astro';
+import { medPrisForrest } from '../../lib/frapris';
+import { fraPaaSprog, tilvalgPaaSprog } from '../../lib/frapris-sprog';
+// Sidens pris: basismodellen uden bænk, og hvad bænken lægger til (samme model som /lockers)
+const fra = fraPaaSprog('elev', 'de', 'Spinde');
 const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.html'}?p=locker&lang=en`;
 const base = import.meta.env.BASE_URL;
 const site = Astro.site!;
@@ -36,7 +41,7 @@ const jsonLd = [{
 <Base
   lang="de"
   title="Spind mit Sitzbank für Schulen und Sporthallen | Nem Inventar"
-  description="Spinde mit Sitzbank und Schuhregal aus Sperrholz, nach Maß gebaut als Schulgarderobe oder Umkleideschrank für Schulen, Sporthallen und Schwimmbäder. Von wenigen Spinden bis zu mehreren hundert."
+  description={medPrisForrest(fra.seo, 'Mit Sitzbank und Schuhregal nach Maß für Schulen, Sporthallen und Umkleiden.')}
   image={new URL(cdn(billeder[0].src), site).href}
   jsonLd={jsonLd}
   alternates={[
@@ -63,7 +68,11 @@ const jsonLd = [{
         <AiMaerke lang="de" />
       </div>
     </div>
-    <p class="hero2-sub">In der Garderobe einer Schule oder im Umkleideraum kommen alle gleichzeitig. Wenn Schließfach, Sitzbank und Schuhregal als ein Möbel gebaut sind, hat jedes Kind einen Platz für Tasche, Jacke und Schuhe und kann sich beim Umziehen setzen. Unter der Sitzbank bleibt der Boden frei und lässt sich täglich reinigen. Nem Inventar ist ein dänischer Hersteller von Festeinbauten mit Sitz in Kopenhagen und eigener Fertigung.</p>
+    <div class="hero2-sub">
+    <div style="margin-bottom:24px"><FraPrisen fra={fra} side="de" />
+      <p style="margin-top:12px;font-size:16px">Eine Sitzbank davor mit Platz für Schuhe wählen Sie dazu: {tilvalgPaaSprog('elev', 'baenk', 'de')} mehr pro Fach.</p></div>
+    <p>In der Garderobe einer Schule oder im Umkleideraum kommen alle gleichzeitig. Wenn Schließfach, Sitzbank und Schuhregal als ein Möbel gebaut sind, hat jedes Kind einen Platz für Tasche, Jacke und Schuhe und kann sich beim Umziehen setzen. Unter der Sitzbank bleibt der Boden frei und lässt sich täglich reinigen. Nem Inventar ist ein dänischer Hersteller von Festeinbauten mit Sitz in Kopenhagen und eigener Fertigung.</p>
+    </div>
   </div></header>
 
   <section class="sec" id="auswahl"><div class="wrap">

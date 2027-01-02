@@ -2,15 +2,16 @@
 // Norsk forside = lockers (720 søgninger/md. i Norge), låsbare skap (720), skap med lås (390). Modstykke til /lockers/ og /en/lockers/.
 // Skabelon og regler: components/sider/Lockerside.astro. Prisen i teksten hentes fra lib/lockerpriser.ts, så den aldrig er et håndtal.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+import { BASIS as B, LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
 const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom](${p.link})`;
 ---
 <Lockerside
   lang="nb"
   sti="no/"
   brod="Lockers"
+  basis={{ model: 'elev', navn: 'Lockers' }}
   title="Lockers og låsbare skap i tre etter mål | Nem Inventar"
-  description="Lockers og låsbare skap etter mål i kryssfiner og kompaktlaminat, til skole, idrettshall og kontor. Med kodelås eller nøkkellås. Se pris per rom."
+  description="Låsbare skap etter mål til skole, idrettshall og kontor."
   serviceType="Lockers etter mål"
   label="Lockers etter mål"
   h1={['Lockers og låsbare skap i tre til skole, idrettshall og', 'kontor.']}
@@ -46,15 +47,16 @@ const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom
     ] },
   ]}
   pris={{
-    intro: 'Vi priser lockers per rom, det vil si én dør med én lås. Tabellen viser fra-priser for skap med standardhengsler og utfrest grep.',
+    intro: 'Vi priser lockers per rom, det vil si én dør med én lås. Tabellen viser skap med standardhengsler og utfrest grep.',
     raekker: [
+      { t: '24 elevskap i furukryssfiner med nøkkellås', maal: '30 × 40 cm', p: B.elev },
       { t: '12 rom i furukryssfiner med nøkkellås', maal: '30 × 50 cm', p: P.pine },
       { t: 'Samme skap i bjørkekryssfiner', maal: '30 × 50 cm', p: P.birch },
       { t: 'Samme skap i kompaktlaminat', maal: '30 × 50 cm', p: P.compact },
       { t: 'Samme skap i furukryssfiner med kodelås', maal: '30 × 50 cm', p: P.code },
-      { t: '12 elevskap i furukryssfiner med nøkkellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: '16 rom til kontor i furukryssfiner med nøkkellås', maal: '35 × 45 cm', p: B.kontor },
+      { t: 'De samme 16 rommene i bjørkekryssfiner med kodelås', maal: '35 × 45 cm', p: P.office },
       { t: '8 høye rom i furukryssfiner med nøkkellås', maal: '40 × 90 cm', p: P.tall40 },
-      { t: '16 rom til kontor i bjørkekryssfiner med kodelås', maal: '35 × 45 cm', p: P.office },
     ],
     efter: 'I et byggeprosjekt regner vi ut prisen fra tegningene og beskrivelsen, post for post.',
   }}
@@ -68,7 +70,7 @@ const perRom = (p: LockerPris) => `[${p.dkk.toLocaleString('nb-NO')} DKK per rom
   ]}
   faq={[
     { q: 'Hvem lager lockers i tre etter mål?', a: 'Nem Inventar ApS, et dansk snekkerfirma, tegner og bygger lockers etter mål i furukryssfiner, bjørkekryssfiner og kompaktlaminat til skoler, idrettshaller og kontorer, i egen produksjon. Dere kan bygge skapene i [3D-verktøyet](https://designer.neminventar.dk/designer?p=locker&lang=en) vårt og se prisen, eller sende tegninger til tilbud@neminventar.dk.' },
-    { q: 'Hva koster et låsbart skap i tre?', a: `Et skap med 12 rom i furukryssfiner med nøkkellås, der hvert rom er 30 cm bredt og 50 cm høyt, koster fra ${perRom(P.pine)}. Prisen er uten mva., frakt, toll og montering. Tabellen på siden viser hva skapet koster i bjørkekryssfiner og kompaktlaminat, og med kodelås.` },
+    { q: 'Hva koster et låsbart skap i tre?', a: `En vegg med 24 rom i furukryssfiner med nøkkellås, der hvert rom er 30 cm bredt og 40 cm høyt, koster ${perRom(B.elev)}. Med 12 rom som er 50 cm høye, koster det ${perRom(P.pine)}. Prisene er uten mva., frakt, toll og montering. Tabellen på siden viser hva bjørkekryssfiner, kompaktlaminat og kodelås koster.` },
     { q: 'Hvem bygger skap i tre med benk til skoler?', a: 'Det gjør vi i Nem Inventar. Vi bygger elevskap, benk og åpne skohyller som ett møbel etter mål, i oljet furukryssfiner eller bjørkekryssfiner. Benken kan stå foran skapene, eller mellom dem med ryggstøtte og pute. Send oss en plantegning med antall elever per rom, så svarer vi med hva vi kan levere.' },
     { q: 'Hvilke låser kan skapene få?', a: 'Kodelås, nøkkellås eller et beslag for brukerens egen hengelås. Kodelås og nøkkellås passer når samme person har skapet hver dag. Hengelås passer der brukerne kommer og går i løpet av dagen.' },
     { q: 'Kan arkitekten få en IFC-modell av skapene?', a: 'Ja. Bygg skapene i 3D-verktøyet vårt og last ned modellen som IFC til Revit eller ArchiCAD. Verktøyet er på engelsk.' },

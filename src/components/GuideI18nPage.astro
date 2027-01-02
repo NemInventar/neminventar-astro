@@ -3,12 +3,12 @@
 // (Article + FAQPage + BreadcrumbList) som de danske guides i src/pages/[slug].astro, så AI-motorerne kan citere
 // spørgsmål og svar på sproget. Teksten: src/lib/guides-i18n.ts.
 import Base from '../layouts/Base.astro';
+import Tjekliste from './Tjekliste.astro';
 import ContactCta from './ContactCta.astro';
 import { cdn } from '../lib/img';
 import { imgLabel, erAi, renKopi } from '../lib/catalog';
 import { figGrupper, placerBilleder, talKolonner } from '../lib/guide-billeder';
 import AiMaerke from './AiMaerke.astro';
-import Tjekliste from './Tjekliste.astro';
 import { GUIDE_DIR, guidePath, translationsOf, localHref, type GuideI18n, type GuideLang } from '../lib/guides-i18n';
 import type { WebLanding } from '../lib/supabase';
 import { PHONE, PHONE_TEL } from '../lib/contact';
@@ -174,7 +174,6 @@ const jsonLd = [
       </aside>
     </div>
   </div></section>
-
   {lang === 'en' && page.da_slug === 'forespoergsel-paa-fast-inventar' && <Tjekliste lang="en" />}
 
   {page.faq.length > 0 && (

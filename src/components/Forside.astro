@@ -18,6 +18,7 @@ import ProcessSteps from './ProcessSteps.astro';
 import ProjectCard from './ProjectCard.astro';
 import { getWebProducts, getWebCases, getWebLandingPages, getWebColors } from '../lib/supabase';
 import { cdn } from '../lib/img';
+import { fraForside } from '../lib/frapris';
 import { KATALOG_TOP, PROJEKTER, INDLEJR_URL } from '../lib/forside';
 import { TEAM } from '../lib/team';
 import { PHONE, PHONE_TEL } from '../lib/contact';
@@ -50,7 +51,7 @@ const T = en ? {
   description: 'Fixed furniture made to measure for schools, institutions, sports halls and homes. See it in 3D, send a sketch or a tender, and get a reply within one working day.',
   itemList: 'Fixed furniture from Nem Inventar',
   yd: { h: 'What we make', til: 'Furniture for:', alle: 'The full overview: types, materials and guides →' },
-  insp: { label: 'Inspiration', h: ['Seen in 3D before it is', 'built.'], lede: 'Visualisations of types we build. Each version can be priced as it stands, or rebuilt to your measurements and colour.', op: 'To the catalogue at the top ↑' },
+  insp: { label: 'Inspiration', h: ['Seen in 3D before it is', 'built.'], lede: 'Visualisations of types we build. Each version can be priced as it stands, or rebuilt to your measurements and colour.', op: 'To the catalogue at the top ↑', fra: 'All excl. VAT. Delivery and installation are added.' },
   saadan: { id: 'how', label: 'How we work', h: ['From 3D model to', 'finished room.'], lede: 'We are a joinery firm, and the team are engineers. Every cabinet, bench and niche is built as a 3D model first; the same model gives the drawing for your approval and the parts list for production.' },
   docs: 'Documentation and files:', chips: ['Nordic Swan Ecolabel buildings', 'DGNB', 'EPD', 'IFC models'], dalux: 'https://www.dalux.com/', ibinder: 'https://ibinder.com/en/',
   proj: { label: 'Projects', h: ['Schools, housing and', 'sport.'], lede: 'A selection of the projects we have delivered or have in production.', alle: 'All projects, architects and contractors →' },
@@ -65,7 +66,7 @@ const T = en ? {
   description: 'Fast inventar på mål til skoler, institutioner, idrætshaller og boliger. Se det i 3D, send en skitse eller et udbud, og få svar inden for én arbejdsdag.',
   itemList: 'Fast inventar fra Nem Inventar',
   yd: { h: 'Det laver vi', til: 'Inventar til:', alle: 'Hele oversigten: typer, materialer og guides →' },
-  insp: { label: 'Inspiration', h: ['Set i 3D, før det', 'bygges.'], lede: 'Visualiseringer af typer, vi bygger. Hver udgave kan prissættes, som den står, eller bygges om til jeres mål og kulør.', op: 'Til kataloget i toppen ↑' },
+  insp: { label: 'Inspiration', h: ['Set i 3D, før det', 'bygges.'], lede: 'Visualiseringer af typer, vi bygger. Hver udgave kan prissættes, som den står, eller bygges om til jeres mål og kulør.', op: 'Til kataloget i toppen ↑', fra: 'Alt ekskl. moms. Levering og montage kommer oveni.' },
   saadan: { id: 'saadan', label: 'Sådan arbejder vi', h: ['Fra 3D-model til', 'færdigt rum.'], lede: 'Vi er et snedkerfirma, og holdet er ingeniører. Hvert skab, hver bænk og hver niche bygges først som 3D-model; samme model giver tegningen til jeres godkendelse og styklisten til produktionen.' },
   docs: 'Dokumentation og filer:', chips: ['Svanemærket byggeri', 'DGNB', 'EPD', 'IFC-modeller'], dalux: 'https://www.dalux.com/da/', ibinder: 'https://ibinder.com/da/',
   proj: { label: 'Projekter', h: ['Skoler, boliger og', 'idræt.'], lede: 'Et udvalg af de sager, vi har leveret eller har i produktion.', alle: 'Alle projekter, arkitekter og entreprenører →' },
@@ -131,6 +132,8 @@ const itemList = {
         <span class="label">{T.insp.label}</span>
         <h2>{T.insp.h[0]} <em>{T.insp.h[1]}</em></h2>
         <p class="lede">{T.insp.lede}</p>
+        {/* basismodellernes priser, hver med link til netop den model i designeren */}
+        <p class="fra-priser">{fraForside(lang).map((x) => <><a href={x.href}>{x.navn} {x.pris}</a> {x.ved}.<br /></>)}{T.insp.fra}</p>
       </div>
       <a href="#katalog" class="ulink">{T.insp.op}</a>
     </div>
@@ -212,6 +215,8 @@ const itemList = {
   </div></section>
 
   <style>
+    .fra-priser{margin-top:14px;max-width:74ch;font-size:15.5px;line-height:1.6;color:var(--muted)}
+    .fra-priser a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     .yd-links{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
     .yd-h{margin-bottom:6px}
     .yd-alle{display:inline-block;font-size:14px;margin-top:18px}

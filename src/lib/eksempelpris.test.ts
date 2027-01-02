@@ -1,5 +1,5 @@
-// Prisen på eksemplerne fra designeren (lib/eksempelpris.ts): lockers med en fra-pris (Joachim 23-12-2026: "lav fra priser i
-// stedet for max priser"), andre produkter med prisen på netop den udgave. Reglen genregnes her af datafilerne.
+// Prisen på eksemplerne fra designeren (lib/eksempelpris.ts): lockers med en fra-pris pr. rum, andre produkter med prisen på
+// netop den udgave. Reglen genregnes her af datafilerne.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -29,12 +29,11 @@ test('fra-prisen skifter kun beslagene: samme væg, mål, træ, farve og indretn
   }
 });
 
-// Med beslagpriserne fra 23-12-2026 (ni-apps: beslagene som tillæg) koster de dyreste beslag 1.400 kr. pr. søjle oven i
-// fra-prisen på dette eksempel; før var det 4.600 kr. (11.120 mod 6.520).
-test('eksemplet med ramme, bronzefarvet greb og kodelås: fra 6.520 kr. pr. søjle, og beslagene lægger højst 1.400 kr. til', () => {
-  const f = FRA.eksempler['ramme-dark-roast-elektronisk'];
-  assert.equal(f.ex / 10, 6520);
-  assert.ok(f.vist / 10 - f.ex / 10 <= 1400, `beslagene lægger ${f.vist / 10 - f.ex / 10} kr. til pr. søjle`);
+// Beslagene er et tillæg i prismodellen: de dyreste koster 1.400 kr. for de to rum i en søjle oven i fra-prisen på dette eksempel.
+test('eksemplet med ramme, bronzefarvet greb og kodelås: fra 3.260 kr. pr. rum, og beslagene lægger højst 700 kr. til', () => {
+  const f = FRA.eksempler['ramme-dark-roast-elektronisk'], rum = Number(f.st.soejler) * Number(f.st.raekker);
+  assert.equal(f.ex / rum, 3260);
+  assert.ok((f.vist - f.ex) / rum <= 700, `beslagene lægger ${(f.vist - f.ex) / rum} kr. til pr. rum`);
 });
 
 test('fra-udgaven har standardhængsel, fræset greb og nøglelås eller beslag til hængelås', () => {
@@ -46,10 +45,10 @@ test('fra-udgaven har standardhængsel, fræset greb og nøglelås eller beslag 
   }
 });
 
-test('mobilskabe står pr. rum, andre vægge pr. søjle', () => {
+test('alle vægge står pr. rum som fra-prisen øverst på siderne, når prisen går op', () => {
   // eksempelpris.ts importerer JSON og kan ikke indlæses af node --test: reglen tjekkes i kilden og på dataene
   const kilde = las('./eksempelpris.ts');
-  assert.match(kilde, /Number\(f\.st\.h \?\? 99\) < 30/);
+  assert.match(kilde, /prRum = prSoejle && rum > 0 && f\.ex % rum === 0;/);
   assert.match(kilde, /'pr\. rum plus moms'/);
   const mobil = LOCKERS.filter((e) => Number(e.st.h) < 30);
   assert.ok(mobil.length >= 4);
@@ -70,6 +69,6 @@ test('hver locker i annoncebillederne har en fra-pris', () => {
 test('kortene, båndet, hovedbilledet og linkene bruger fra-prisen og dens udgave', () => {
   assert.match(las('../components/DesignerEksempler.astro'), /eksempelLinkDa\(fraEksempel\(e\)\)/);
   assert.match(las('../components/sider/Landingsside.astro'), /eksempelLink\(fraUdgave\(e\)\)/);
-  assert.match(las('../components/sider/Landingsside.astro'), /annonceFra\(f\.src\)/);
+  assert.match(las('../components/sider/Landingsside.astro'), /annonceFra\(f\.src, 'da'\)/);
   assert.match(las('../pages/en/lockers.astro'), /eksempelLink\(fraEksempel\(e\)\)/);
 });

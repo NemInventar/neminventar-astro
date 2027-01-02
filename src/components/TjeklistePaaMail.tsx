@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import MoedeBooking from './MoedeBooking';
 import { funktionFetch } from '../lib/api';
 import { hentKilde } from '../lib/kilde';
@@ -28,7 +28,6 @@ export default function TjeklistePaaMail({ lang = 'da' }: { lang?: 'da' | 'en' }
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle');
   const [fejl, setFejl] = useState('');
   const [moede, setMoede] = useState('');
-  const t0 = useRef(Date.now());
   const saet = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF((x) => ({ ...x, [k]: e.target.value }));
 
   async function send(e: React.FormEvent) {
@@ -43,7 +42,9 @@ export default function TjeklistePaaMail({ lang = 'da' }: { lang?: 'da' | 'en' }
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: f.name.trim(), company: f.company.trim(), email: f.email.trim(), hp: f.hp, message: T.besked,
-          side: location.pathname, spor: 'tjekliste', ...hentKilde(), ms: Date.now() - t0.current,
+          // ms tælles fra sidens start, ikke fra feltet kom til syne: med autoudfyld sender et menneske på under de 3 sekunder,
+          // hvor funktionen regner afsenderen for en robot og svarer ok uden at sende noget.
+          side: location.pathname, spor: 'tjekliste', ...hentKilde(), ms: Math.round(performance.now()),
         }),
       });
       const d = await res.json().catch(() => ({}));

@@ -32,7 +32,7 @@ test('designerLink: kuløren som farvede låger, IFC-download og intet link for 
   const st = JSON.parse(Buffer.from(u.searchParams.get('t')!, 'base64url').toString('utf8'));
   assert.deepEqual(st, { mat: 'kryds', front: 'farve', farve: { kryds: 'natur', laage: 'blaa' } });
   const lock = JSON.parse(Buffer.from(new URL(designerLink('garderobeskab-perforerede-lager', 'fern')!).searchParams.get('t')!, 'base64url').toString('utf8'));
-  assert.deepEqual(lock, { mat: 'kryds', farve: { kryds: 'fern' } });
+  assert.deepEqual(lock, { mat: 'kryds', farve: { kryds: 'fern' }, huller: 'overalt' });
   assert.equal(designerLink('akustikpanel-kvadrat-stof'), null);
 });
 

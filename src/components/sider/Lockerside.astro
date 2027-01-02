@@ -10,13 +10,16 @@
 import Base from '../../layouts/Base.astro';
 import ContactForm from '../ContactForm.tsx';
 import MobilKnap from '../MobilKnap.astro';
+import FraPrisen from '../FraPrisen.astro';
 import AiMaerke from '../AiMaerke.astro';
 import { PHONE, PHONE_TEL } from '../../lib/contact';
 import { cdn } from '../../lib/img';
 import { DESIGNER_URL, eksempelLink } from '../../lib/forside';
-import { fraEksempel } from '../../lib/eksempelpris';
+import { fraEksempel, vistPris } from '../../lib/eksempelpris';
 import type { LockerPris } from '../../lib/lockerpriser';
 import { LOCKERSIDER } from '../../lib/lockersider';
+import { medPrisForrest } from '../../lib/frapris';
+import { fraPaaSprog, vistPaaSprog } from '../../lib/frapris-sprog';
 import EKS from '../../data/designer-eksempler.json';
 
 type Vis = { id: string; alt: string; cap: string };
@@ -25,7 +28,8 @@ interface Props {
   lang: 'sv' | 'nb';
   sti: string; // fx 'sv/skolskap/'
   brod: string; // navn i brødkrummen
-  title: string; description: string;
+  basis: { model: string; navn: string }; // basismodellen, sidens pris begynder med (src/data/fra-modeller.json), og det, prisen gælder
+  title: string; description: string; // description uden pris; fra-prisen sættes forrest
   label: string; h1: [string, string]; // [tekst, det fremhævede sidste ord]
   intro: string[];
   fakta: string[];
@@ -46,6 +50,8 @@ const designer = `${DESIGNER_URL ?? 'https://designer.neminventar.dk/designer.ht
 const L = LOCKERSIDER[P.lang];
 const T = L.tekst(designer);
 const num = (x: number) => x.toLocaleString(L.locale);
+const fra = fraPaaSprog(P.basis.model, P.lang, P.basis.navn);
+const description = medPrisForrest(fra.seo, P.description);
 
 const visBillede = (v: Vis) => {
   const e = EKS.find((x) => x.id === v.id);
@@ -54,6 +60,12 @@ const visBillede = (v: Vis) => {
 };
 const top = P.top.map(visBillede);
 const visuals = P.vis.map(visBillede);
+// Linjen "Bilden visar: …" under fra-prisen: prisen på netop det, billedet viser, med alle tilvalg, og linket dertil. På pc gælder den
+// det store billede (a), på telefon det andet (b), for dér vises kun det (site.css .slot.a).
+const vist = P.top.slice(0, 2).flatMap((t, i) => {
+  const e = EKS.find((x) => x.id === t.id)!, v = vistPris({ eks: e.id }, e.st as Record<string, unknown>, 'en');
+  return v ? [{ ...vistPaaSprog(t.cap, v, P.lang), id: t.id, slot: i ? 'b' : 'a', href: DESIGNER_URL ? `${eksempelLink(e)}&lang=en` : undefined }] : [];
+});
 
 // Links i teksten: [tekst](https://…) eller [tekst](/sti). Samme tekst går ud som FAQPage.
 const LINK = /\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^)\s]+)\)/g;
@@ -91,9 +103,13 @@ const jsonLd = [
     '@type': 'Service',
     name: P.h1.join(' '),
     serviceType: P.serviceType,
-    description: P.description,
+    description,
     provider: { '@id': abs('') + '#virksomhed' },
     url,
+    offers: {
+      '@type': 'Offer', name: fra.navn, url: fra.href, price: fra.ialt, priceCurrency: 'DKK',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: fra.ex, priceCurrency: 'DKK', unitText: P.lang === 'sv' ? 'per fack' : 'per rom', valueAddedTaxIncluded: false },
+    },
   },
   {
     '@context': 'https://schema.org',
@@ -104,7 +120,7 @@ const jsonLd = [
 ];
 const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P.alternates.map((a) => ({ hreflang: a.hreflang, href: abs(a.sti) }))] : [];
 ---
-<Base lang={P.lang} title={P.title} description={P.description} image={new URL(cdn(top[0].src), site).href} jsonLd={jsonLd} alternates={alternates}>
+<Base lang={P.lang} title={P.title} description={description} image={new URL(cdn(top[0].src), site).href} jsonLd={jsonLd} alternates={alternates}>
   <header class="hero2"><div class="wrap hero2-grid">
     <div class="hero2-head">
       <span class="label">{P.label}</span>
@@ -123,7 +139,7 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
         </div>
       ))}
     </div>
-    <div class="hero2-sub">{P.intro.map((t, i) => <p style={i ? 'margin-top:12px' : undefined}>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}</div>
+    <div class="hero2-sub"><div style="margin-bottom:24px"><FraPrisen fra={fra} side={P.sti} />{vist.map((v) => <p class={`ls-vist ${v.slot}`}>{v.tekst} {v.href && <a href={v.href} data-geks="vist" data-side={P.sti}>{v.aabn}</a>}</p>)}</div>{P.intro.map((t, i) => <p style={i ? 'margin-top:12px' : undefined}>{segs(t).map((g) => (g.href ? <a href={g.href}>{g.t}</a> : g.t))}</p>)}</div>
     <div class="facts2" aria-label={T.vaelger}>{P.fakta.map((f) => <span class="fact2">{f}</span>)}</div>
   </div></header>
 
@@ -213,6 +229,10 @@ const alternates = P.alternates?.length ? [{ hreflang: P.lang, href: url }, ...P
   <style>
     .ls-svar{flex-basis:100%;margin:0;font-size:14.5px;color:var(--muted);text-align:right}
     @media(max-width:1020px){.ls-svar{text-align:left}}
+    .ls-vist{margin:12px 0 0;font-size:14.5px;line-height:1.5}
+    .ls-vist a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;white-space:nowrap}
+    .ls-vist.b{display:none}
+    @media(max-width:860px){.ls-vist.a{display:none}.ls-vist.b{display:block}}
     .lp-tabel a,.lp-prose a,.hero2-sub a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
     .lp-tabel td:first-child{white-space:normal}
     @media(max-width:600px){.lp-tabel th,.lp-tabel td{padding:10px 7px;font-size:12.5px;white-space:normal}.lp-tabel th:first-child,.lp-tabel td:first-child{padding-left:12px}.lp-tabel td:nth-child(n+2){white-space:nowrap}}

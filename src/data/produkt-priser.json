@@ -1,12 +1,18 @@
 {
- "regnet": "2026-12-23T16:16:18+00:00",
+ "regnet": "2027-01-01T21:47:22+00:00",
  "note": "standardudgaven i designeren · privat, inkl. moms, ekskl. levering (scripts/produkt_priser.py)",
  "priser": {
   "garderobeskab-perforerede-lager": {
-   "inkl": 24600,
-   "ex": 19680,
+   "inkl": 25600,
+   "ex": 20480,
    "gitter": "2026-12-17T22:29:53+00:00",
-   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifX0"
+   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwiaHVsbGVyIjoib3ZlcmFsdCJ9"
+  },
+  "hoejskab-aaben-reol": {
+   "inkl": 7050,
+   "ex": 5640,
+   "gitter": "2026-11-20T20:42:23+00:00",
+   "link": "https://designer.neminventar.dk/designer.html?p=hoejskab&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwidCI6ImFhYmVuIiwiYiI6NjAsImgiOjIxMCwiZCI6NDAsImluZGUiOiJoeWxkZXIifQ"
   },
   "hoejskab-hpl-laager": {
    "inkl": 11825,
@@ -15,10 +21,10 @@
    "link": "https://designer.neminventar.dk/designer.html?p=hoejskab&t=eyJtYXQiOiJrcnlkcyIsImZyb250IjoibGFtaW5hdCJ9"
   },
   "hoejskab-kompaktlaminat": {
-   "inkl": 18625,
-   "ex": 14900,
+   "inkl": 12525,
+   "ex": 10020,
    "gitter": "2026-11-20T20:42:23+00:00",
-   "link": "https://designer.neminventar.dk/designer.html?p=hoejskab&t=eyJtYXQiOiJrb21wYWt0In0"
+   "link": "https://designer.neminventar.dk/designer.html?p=hoejskab&t=eyJtYXQiOiJrb21wYWt0IiwiYiI6NDAsImgiOjE5MCwiZCI6NTB9"
   },
   "hoejskab-krydsfiner": {
    "inkl": 11200,
@@ -33,22 +39,22 @@
    "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwicmFla2tlciI6Mn0"
   },
   "lockers-med-baenke": {
-   "inkl": 62250,
-   "ex": 49800,
+   "inkl": 55575,
+   "ex": 44460,
    "gitter": "2026-12-17T22:29:53+00:00",
-   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwic29lamxlciI6OSwicmFla2tlciI6MiwiYiI6MzAsImgiOjQwLCJkIjo0NSwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUiLCJiYWVua2UiOiJlZnRlciIsImJsb2siOjMsImJsIjoxMDAsImh5bmRlIjoibWVkIn0"
+   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwic29lamxlciI6OSwicmFla2tlciI6MiwiYiI6MzAsImgiOjQwLCJkIjo0NSwiaGFlbmdzZWwiOiJzdGFuZGFyZCIsImxhYXMiOiJub2VnbGUiLCJiYWVua2UiOiJlZnRlciIsImJsb2siOjMsImJsIjoxMDAsImh5bmRlIjoidWRlbiJ9"
   },
   "lockerskab-omklaedning": {
-   "inkl": 36300,
-   "ex": 29040,
+   "inkl": 38000,
+   "ex": 30400,
    "gitter": "2026-12-17T22:29:53+00:00",
-   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwicmFla2tlciI6NX0"
+   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwicmFla2tlciI6NSwiaCI6MzUsImQiOjQwLCJsYWFzIjoiaGFlbmdlbGFhcyJ9"
   },
   "lockerskab-ventilerede-laager": {
-   "inkl": 13100,
-   "ex": 10480,
+   "inkl": 28200,
+   "ex": 22560,
    "gitter": "2026-12-17T22:29:53+00:00",
-   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwicmFla2tlciI6MX0"
+   "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwicmFla2tlciI6MSwiaCI6MTgwLCJkIjo1MCwiaHVsbGVyIjoib3ZlcmFsdCJ9"
   },
   "mobil-lockers-krydsfiner": {
    "inkl": 37500,
@@ -57,10 +63,10 @@
    "link": "https://designer.neminventar.dk/designer.html?p=locker&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifSwic29lamxlciI6MywicmFla2tlciI6MTAsImIiOjI2LCJoIjoxNiwiZCI6MjgsInNva2tlbCI6InVkZW4iLCJsYWFzIjoiaGFlbmdlbGFhcyJ9"
   },
   "opbevaringsskab-bejdset-krydsfiner": {
-   "inkl": 11200,
-   "ex": 8960,
+   "inkl": 13575,
+   "ex": 10860,
    "gitter": "2026-11-20T20:42:23+00:00",
-   "link": "https://designer.neminventar.dk/designer.html?p=hoejskab&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoibmF0dXIifX0"
+   "link": "https://designer.neminventar.dk/designer.html?p=hoejskab&t=eyJtYXQiOiJrcnlkcyIsImZhcnZlIjp7ImtyeWRzIjoiZmVybiJ9fQ"
   },
   "opbevaringsskab-laminat-standard": {
    "inkl": 11825,

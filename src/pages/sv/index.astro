@@ -1,14 +1,16 @@
 ---
 // Svensk forside = lockers. Modstykke til /lockers/ og /en/lockers/. Skabelon og regler: components/sider/Lockerside.astro.
 import Lockerside from '../../components/sider/Lockerside.astro';
-import { LOCKERPRIS as P } from '../../lib/lockerpriser';
+import { BASIS as B, LOCKERPRIS as P, type LockerPris } from '../../lib/lockerpriser';
+const pris = (p: LockerPris) => `[${p.dkk.toLocaleString('sv-SE')}\u00a0DKK per fack](${p.link})`;
 ---
 <Lockerside
   lang="sv"
   sti="sv/"
   brod="Lockers"
+  basis={{ model: 'elev', navn: 'Lockers' }}
   title="Lockers och skåp i trä efter mått | Nem Inventar"
-  description="Lockers efter mått i furuplywood, björkplywood och kompaktlaminat till skolor, idrottshallar och kontor. Med kodlås eller nyckellås och pris per fack."
+  description="Efter mått till skolor, idrottshallar och kontor. Välj trä, lås och bänk i 3D."
   serviceType="Lockers efter mått"
   label="Lockers efter mått"
   h1={['Lockers i trä till skolor, idrottshallar och', 'kontor.']}
@@ -43,13 +45,14 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
   pris={{
     intro: 'Lockers prissätts per fack, det vill säga en dörr med ett lås. Skåpen har standardgångjärn och urfräst grepp.',
     raekker: [
+      { t: '24 elevskåp i furuplywood med nyckellås', maal: '30 × 40 cm', p: B.elev },
       { t: '12 fack i furuplywood med nyckellås', maal: '30 × 50 cm', p: P.pine },
       { t: 'Samma skåp i björkplywood', maal: '30 × 50 cm', p: P.birch },
       { t: 'Samma skåp i kompaktlaminat', maal: '30 × 50 cm', p: P.compact },
       { t: 'Samma skåp i furuplywood med kodlås', maal: '30 × 50 cm', p: P.code },
-      { t: '12 elevskåp i furuplywood med nyckellås', maal: '30 × 40 cm', p: P.pupil },
+      { t: '16 fack till kontor i furuplywood med nyckellås', maal: '35 × 45 cm', p: B.kontor },
+      { t: 'Samma 16 fack i björkplywood med kodlås', maal: '35 × 45 cm', p: P.office },
       { t: '8 höga fack i furuplywood med nyckellås', maal: '40 × 90 cm', p: P.tall40 },
-      { t: '16 fack till kontor i björkplywood med kodlås', maal: '35 × 45 cm', p: P.office },
     ],
     efter: 'I ett byggprojekt räknar vi priset utifrån ritningarna och beskrivningen, post för post.',
   }}
@@ -63,7 +66,7 @@ import { LOCKERPRIS as P } from '../../lib/lockerpriser';
   ]}
   faq={[
     { q: 'Vem tillverkar lockers i trä efter mått?', a: 'Nem Inventar ApS, ett danskt snickeriföretag, ritar och tillverkar lockers efter mått i furuplywood, björkplywood och kompaktlaminat till skolor, idrottshallar och kontor, i egen produktion. Ni kan bygga skåpen i vårt [3D-verktyg](https://designer.neminventar.dk/designer?p=locker&lang=en) och se priset, eller skicka ritningar till tilbud@neminventar.dk.' },
-    { q: 'Vad kostar en locker i trä?', a: `Ett skåp med 12 fack i furuplywood med nyckellås, där varje fack är 30 cm brett och 50 cm högt, kostar från [1 940 DKK per fack](${P.pine.link}) exklusive moms, frakt och montering. Tabellen på sidan visar priset i björkplywood och kompaktlaminat och med kodlås.` },
+    { q: 'Vad kostar en locker i trä?', a: `En vägg med 24 fack i furuplywood med nyckellås, där varje fack är 30 cm brett och 40 cm högt, kostar ${pris(B.elev)} exklusive moms, frakt och montering. Med 12 fack som är 50 cm höga kostar det ${pris(P.pine)}. Tabellen på sidan visar vad björkplywood, kompaktlaminat och kodlås kostar.` },
     { q: 'Vilka lås kan skåpen få?', a: 'Kodlås, nyckellås eller ett beslag för användarens eget hänglås. Kodlås passar när samma person har skåpet varje dag. Hänglås passar där användarna växlar under dagen.' },
     { q: 'Kan arkitekten få en IFC-modell av skåpen?', a: 'Ja. Bygg skåpen i vårt 3D-verktyg och hämta modellen som IFC till Revit eller ArchiCAD. Verktyget är på engelska.' },
   ]}

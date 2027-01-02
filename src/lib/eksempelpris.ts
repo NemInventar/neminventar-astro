@@ -1,13 +1,13 @@
 // Prisen på et eksempel fra designeren, som den står på sitet (kort på /design-det-selv/, båndet og hovedbilledet på
-// emnesiderne). Lockers står med en FRA-pris (Joachim 23-12-2026: "lav fra priser i stedet for max priser"): samme væg, mål,
-// træ og farve som billedet, men med de enkleste beslag (src/data/locker-fra-priser.json, scripts/locker_fra_priser.mjs).
-// Linket åbner præcis den udgave (fraEksempel), så designeren viser den pris, der står på kortet. Prisen er pr. søjle, når
-// væggens pris går op i antal søjler; ellers (bænke imellem, søjler i hver sin højde, én søjle) er det væggens pris.
-// Mobilskabe (små rum under 30 cm, mange over hinanden) står pr. rum: "10.000 kr. pr. søjle" får et skab til 1.000 kr. pr. rum
-// til at se dyrt ud, og siderne om mobilskabe regner selv pr. rum (23-12-2026).
+// emnesiderne). Lockers står med en FRA-pris: samme væg, mål, træ og farve som billedet, men med de enkleste beslag
+// (src/data/locker-fra-priser.json, scripts/locker_fra_priser.mjs). Linket åbner præcis den udgave (fraEksempel), så designeren
+// viser den pris, der står på kortet. Prisen er pr. rum (pr. skab, når der kun er én låge i højden), samme enhed som fra-prisen
+// øverst på siderne (lib/frapris.ts). Går væggens pris ikke op i antal rum, står den pr. søjle, og ellers (bænke imellem, søjler
+// i hver sin højde, én søjle) er det væggens pris.
 // Andre produkter: hele prisen på netop den udgave plus moms og levering (src/data/designer-eksempler-priser.json).
 import PRISER from '../data/designer-eksempler-priser.json';
 import FRA from '../data/locker-fra-priser.json';
+import { beloeb } from './frapris';
 
 type Lang = 'da' | 'en';
 type Fra = { ex: number; vist: number; st: { soejler?: number; raekker?: number; h?: number; top?: string } };
@@ -26,10 +26,11 @@ function fraPris(f: Fra, lang: Lang): EksPris {
   // viser billedet dyrere beslag end prisen, siges det
   const beslag = f.ex < f.vist ? (en ? ', with standard fittings' : ', med standardbeslag') : '';
   const prSoejle = n > 1 && f.ex % n === 0;
-  const rum = n * Number(f.st.raekker ?? 0), prRum = prSoejle && Number(f.st.h ?? 99) < 30 && rum > 0 && f.ex % rum === 0;
+  const raekker = Number(f.st.raekker ?? 0), rum = n * raekker, prRum = prSoejle && rum > 0 && f.ex % rum === 0;
+  const prSkab = prRum && raekker === 1;   // én låge i højden: et skab
   return {
     foer: en ? 'From' : 'Fra', kr: kr(prRum ? f.ex / rum : prSoejle ? f.ex / n : f.ex),
-    efter: (prRum ? (en ? 'per compartment plus VAT' : 'pr. rum plus moms') : prSoejle ? (en ? 'per column plus VAT' : 'pr. søjle plus moms') : (en ? 'plus VAT and delivery' : 'plus moms og levering')) + beslag,
+    efter: (prSkab ? (en ? 'per cabinet plus VAT' : 'pr. skab plus moms') : prRum ? (en ? 'per compartment plus VAT' : 'pr. rum plus moms') : prSoejle ? (en ? 'per column plus VAT' : 'pr. søjle plus moms') : (en ? 'plus VAT and delivery' : 'plus moms og levering')) + beslag,
   };
 }
 
@@ -58,3 +59,17 @@ const prisOgSt = (f: Fra | undefined, lang: Lang) => (f ? { pris: tekst(fraPris(
 export const annonceFra = (src: string, lang: Lang = 'da') => prisOgSt(FRA_ANNONCE[src], lang);
 /** Sidens første billede (landing-top.json "foerst"): prisen på netop det skab, billedet viser, og skabet, linket åbner. */
 export const foerstePris = (id: string, lang: Lang = 'da') => prisOgSt(FOERST[id], lang);
+
+/** Prisen på det, et billede viser, med alle tilvalg: linjen "Vist: …" under fra-prisen. pr = prisen pr. rum eller skab, når
+ *  væggen er ens hele vejen (ingen bænke, ingen skyline); ellers er det prisen for hele møblet. null = billedet har ingen pris. */
+export type VistPris = { ex: number; pr: number | null; enhed: 'rum' | 'skab' | null; tekst: string };
+export function vistPris(kilde: { eks?: string; annonce?: string; foerst?: string }, st: Record<string, unknown>, lang: Lang, begge = false): VistPris | null {
+  const ex = kilde.foerst ? FOERST[kilde.foerst]?.vist : kilde.annonce ? FRA_ANNONCE[kilde.annonce]?.vist : kilde.eks ? FRA_EKS[kilde.eks]?.vist ?? PRIS[kilde.eks]?.ex : undefined;
+  if (ex == null) return null;
+  const raekker = Number(st.raekker ?? 0), n = Number(st.soejler ?? 0) * raekker, en = lang === 'en';
+  const ens = n > 0 && ex % n === 0 && st.top !== 'skyline' && (!st.baenke || st.baenke === 'ingen');
+  const pr = ens ? ex / n : null, enhed = ens ? (raekker === 1 ? 'skab' as const : 'rum' as const) : null;
+  const moms = (v: number) => `${en ? 'excl. VAT' : 'ekskl. moms'}${begge ? ` (${beloeb(v * 1.25, lang)} ${en ? 'incl. VAT' : 'inkl. moms'})` : ''}`;
+  return { ex, pr, enhed, tekst: pr == null ? `${beloeb(ex, lang)} ${moms(ex)}`
+    : `${beloeb(pr, lang)} ${enhed === 'skab' ? (en ? 'per cabinet' : 'pr. skab') : (en ? 'per compartment' : 'pr. rum')} ${moms(pr)}` };
+}

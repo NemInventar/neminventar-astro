@@ -1,0 +1,40 @@
+---
+// "Vælg til": basismodellen øverst, hvert tilvalg med det, det lægger til prisen, og nederst det, sidens første billede viser.
+// Tallene er de samme som i designeren (lib/frapris.ts). På sider, private også bruger, står begge priser.
+import { beloeb, type FraPris } from '../lib/frapris';
+interface Props { fra: FraPris; begge?: boolean; lang?: 'da' | 'en'; side?: string; vist?: { navn: string; ex: number } }
+const { fra, lang = 'da', side, vist, begge = fra.begge } = Astro.props;
+const en = lang === 'en';
+const enhed = fra.enhedNavn[0].toUpperCase() + fra.enhedNavn.slice(1);
+const T = en
+  ? { label: 'Prices', h: ['Start with the basic model and', 'choose.'], til: 'Choose', ex: 'excl. VAT', inkl: 'incl. VAT', vist: 'Shown at the top', note: 'You choose in the 3D designer, and the price follows. Several choices together can add a little more or less than the sum.' }
+  : { label: 'Priser', h: ['Begynd med basismodellen, og', 'vælg til.'], til: 'Vælg til', ex: 'ekskl. moms', inkl: 'inkl. moms', vist: 'Vist øverst', note: 'I vælger i 3D-designeren, og prisen følger med. Flere valg på én gang kan give lidt mere eller mindre end summen.' };
+const inkl = (v: number) => beloeb(v * 1.25, lang);
+---
+<div class="vt" id="vaelg-til">
+  <span class="label">{T.label}</span>
+  <h2>{T.h[0]} <em>{T.h[1]}</em></h2>
+  <div class="lp-tabel vt-t"><table>
+    <thead><tr><th>{T.til}</th><th class="n">{enhed} {T.ex}</th>{begge && <th class="n">{T.inkl}</th>}</tr></thead>
+    <tbody>
+      <tr class="vt-basis"><td>{fra.basis}</td><td class="n"><a href={fra.href} data-geks="fra-pris" data-produkt={fra.produkt} data-side={side}>{beloeb(fra.ex, lang)}</a></td>{begge && <td class="n">{beloeb(fra.ialtInkl / (fra.ialt / fra.ex), lang)}</td>}</tr>
+      {fra.valg.map((v) => <tr><td>{v.navn}</td><td class="n">{v.pris}</td>{begge && <td class="n">{v.inkl}</td>}</tr>)}
+      {vist && <tr class="vt-vist"><td>{T.vist}: {vist.navn}</td><td class="n">{beloeb(vist.ex, lang)}</td>{begge && <td class="n">{inkl(vist.ex)}</td>}</tr>}
+    </tbody>
+  </table></div>
+  <p class="vt-note">{T.note}</p>
+</div>
+<style>
+  .vt{margin-top:56px;scroll-margin-top:90px}
+  .vt h2{font-size:clamp(28px,3vw,42px);margin-top:6px}
+  .vt-t{max-width:860px;overflow-x:visible}
+  .vt-t table{font-size:16px;width:100%}
+  .vt-t td,.vt-t th{padding:11px 14px;vertical-align:top;white-space:normal;line-height:1.4}
+  .vt-t .n{text-align:right;font-variant-numeric:tabular-nums}
+  .vt-t td.n{white-space:nowrap}
+  .vt-basis td{font-weight:600}
+  .vt-vist td{color:var(--muted)}
+  .vt-t a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px}
+  .vt-note{margin-top:12px;font-size:15px;color:var(--muted);max-width:72ch}
+  @media(max-width:680px){.vt{margin-top:40px}.vt-t table{font-size:15px}.vt-t td,.vt-t th{padding:10px 9px}.vt-t th{font-size:13.5px}}
+</style>

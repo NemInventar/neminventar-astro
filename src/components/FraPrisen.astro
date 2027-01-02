@@ -1,0 +1,21 @@
+---
+// Sidens pris (lib/frapris.ts): fra-prisen på basismodellen med enhed, moms, antal, træ og lås i samme sætning, og knappen, der
+// åbner netop den model i 3D-designeren. Derunder, mindre, hvad billedet viser, og hvad det koster; den linje følger det valgte billede.
+import type { FraPris } from '../lib/frapris';
+interface Props { fra: Pick<FraPris, 'pris' | 'vilkaar' | 'href' | 'knap' | 'produkt'>; side?: string; vist?: { tekst: string; href?: string }; aabnVist?: string }
+const { fra, side, vist, aabnVist } = Astro.props;
+---
+<div class="fp" id="fra-pris">
+  <p class="fp-pris"><b>{fra.pris}</b>{fra.vilkaar}</p>
+  <a class="btn btn-ghost fp-knap" href={fra.href} data-geks="fra-pris" data-produkt={fra.produkt} data-side={side}>{fra.knap} <span class="arr">→</span></a>
+  {aabnVist && <p class="fp-vist" id="main-pris" hidden={!vist}><span>{vist?.tekst}</span> <a href={vist?.href ?? '#'} hidden={!vist?.href} data-geks="vist" data-side={side}>{aabnVist}</a></p>}
+</div>
+<style>
+  .fp{margin-top:14px}
+  .fp [hidden]{display:none !important}
+  .fp-pris{font-size:16px;line-height:1.5;color:var(--ink);max-width:78ch;margin:0}
+  .fp-pris b{display:block;font-size:clamp(20px,1.9vw,25px);line-height:1.25;font-weight:600;margin-bottom:4px}
+  .fp-knap{margin-top:12px;line-height:1.3;text-align:left}
+  .fp-vist{margin:12px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:78ch}
+  .fp-vist a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:3px;white-space:nowrap}
+</style>
