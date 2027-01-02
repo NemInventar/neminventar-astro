@@ -13,7 +13,7 @@ const DESIGNER = 'https://designer.neminventar.dk/designer';
 // Arket "Til arkitekter" i designeren (?vis=arkitekt): IFC-filen hentes frit (Joachim 30-12-2026), og beskrivelsesteksten sendes på mail
 export const ARKITEKTARK = `${DESIGNER}?p=locker&vis=arkitekt`;
 export const totaloekonomiLink = (p: 'locker' | 'hoejskab' = 'hoejskab') => `https://designer.neminventar.dk/totaloekonomi?p=${p}`;
-const EFTERKLANG = 'https://designer.neminventar.dk/efterklang';
+export const EFTERKLANG = 'https://designer.neminventar.dk/efterklang';
 
 type Tekst = { t: string; d: string };
 type Raekke = { id: string; da: Tekst; en: Tekst; href: (lang: Lang, base: string) => string | null; kunDansk?: boolean; slug?: string };
